@@ -1,0 +1,3327 @@
+{
+ "eventos": [
+  {
+   "id": "2023-06-LQ-01",
+   "fecha": "2023-06-23/2023-06-24",
+   "comuna": "Lonquimay",
+   "lugar": "Localidad de Liucura, desborde del río Tralilhue",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2023/06/24/intensas-lluvias-provocan-desborde-de-rios-y-graves-inundaciones-en-lonquimay.shtml",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "modelo": 6,
+     "nada": 11
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.174,
+    "n": 10145
+   }
+  },
+  {
+   "id": "2023-06-LQ-02",
+   "fecha": "2023-06-23/2023-06-24",
+   "comuna": "Lonquimay",
+   "lugar": "Población Cayunco y parroquia San Sebastián, pueblo de Lonquimay, desborde del río Cayunco",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2023/06/24/intensas-lluvias-provocan-desborde-de-rios-y-graves-inundaciones-en-lonquimay.shtml",
+   "titular": {
+    "nivel": "medio",
+    "decide": "registros",
+    "titulo": "Hay registros de inundación cerca",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 3,
+    "débil": 8,
+    "omite": 6,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 3,
+     "lejanos": 8,
+     "modelo": 4,
+     "nada": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 368,
+     "mas_cercano": {
+      "d": 368,
+      "nivel": "Medio",
+      "sector": "RIO CAYUNCO"
+     },
+     "n_en_error_mas_300": 3
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "D_registros (a 368 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.174,
+    "n": 10145
+   }
+  },
+  {
+   "id": "2023-06-LQ-03",
+   "fecha": "2023-06-23/2023-06-24",
+   "comuna": "Lonquimay",
+   "lugar": "Población Avutardas, pueblo de Lonquimay, desborde del río Cayunco",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2023/06/24/intensas-lluvias-provocan-desborde-de-rios-y-graves-inundaciones-en-lonquimay.shtml",
+   "titular": {
+    "nivel": "medio",
+    "decide": "registros",
+    "titulo": "Hay registros de inundación cerca",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 3,
+    "débil": 8,
+    "omite": 6,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 3,
+     "lejanos": 8,
+     "modelo": 4,
+     "nada": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 368,
+     "mas_cercano": {
+      "d": 368,
+      "nivel": "Medio",
+      "sector": "RIO CAYUNCO"
+     },
+     "n_en_error_mas_300": 3
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "D_registros (a 368 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.174,
+    "n": 10145
+   }
+  },
+  {
+   "id": "2023-06-LQ-04",
+   "fecha": "2023-06-23/2023-06-24",
+   "comuna": "Lonquimay",
+   "lugar": "Sector Matadero, salida hacia el camino a Troyo",
+   "fenomeno": "anegamiento (causa no precisada)",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "baja",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2023/06/24/intensas-lluvias-provocan-desborde-de-rios-y-graves-inundaciones-en-lonquimay.shtml",
+   "titular": {
+    "nivel": "medio",
+    "decide": "registros",
+    "titulo": "Hay registros de inundación cerca",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 3,
+    "débil": 8,
+    "omite": 6,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 3,
+     "lejanos": 8,
+     "modelo": 4,
+     "nada": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 368,
+     "mas_cercano": {
+      "d": 368,
+      "nivel": "Medio",
+      "sector": "RIO CAYUNCO"
+     },
+     "n_en_error_mas_300": 3
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "D_registros (a 368 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.174,
+    "n": 10145
+   }
+  },
+  {
+   "id": "2023-06-LQ-05",
+   "fecha": "2023-06-23/2023-06-25",
+   "comuna": "Lonquimay",
+   "lugar": "Sector El Naranjo, río El Naranjo; alcantarillas sobrepasadas y puente colapsado; ruta R-95",
+   "fenomeno": "anegamiento + corte de ruta",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "no aplica",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2023/06/24/intensas-lluvias-provocan-desborde-de-rios-y-graves-inundaciones-en-lonquimay.shtml",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "nada": 17
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "fuera"
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [],
+   "tasa_base_comuna": {
+    "acierta": 0.174,
+    "n": 10145
+   }
+  },
+  {
+   "id": "2023-06-LQ-06",
+   "fecha": "2023-06-24/2023-06-29",
+   "comuna": "Lonquimay",
+   "lugar": "Puentes colapsados en sectores Llanquén (puente Llanquén Dos), Ránquil y Pino Solo; tránsito Lonquimay-Icalma suspendido por crecida del río Liucura",
+   "fenomeno": "corte de ruta",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "alta",
+   "agua": "no aplica",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2023/06/25/balance-del-sistema-frontal-en-la-araucania-11-personas-damnificadas-y-150-aisladas.shtml",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "nada": 17
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "fuera"
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [],
+   "tasa_base_comuna": {
+    "acierta": 0.174,
+    "n": 10145
+   }
+  },
+  {
+   "id": "2023-06-CC-01",
+   "fecha": "2023-06-24",
+   "comuna": "Curacautín",
+   "lugar": "Sector Corralco, colapso de puente, 10 familias aisladas",
+   "fenomeno": "corte de ruta",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "media",
+   "agua": "no aplica",
+   "fuente_url": "https://web.archive.org/web/20230629215040/https://senapred.cl/monitoreo-por-evento-meteorologico-entre-las-regiones-de-valparaiso-y-los-rios/",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "nada": 17
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "fuera"
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [],
+   "tasa_base_comuna": {
+    "acierta": 0.324,
+    "n": 18452
+   }
+  },
+  {
+   "id": "2023-06-MP-01",
+   "fecha": "2023-06-24/2023-06-26",
+   "comuna": "Melipeuco",
+   "lugar": "Ruta S-575 cortada por desborde del río Carén; 46 personas aisladas por crecida del río Carén",
+   "fenomeno": "desborde (sobre ruta) + corte de ruta",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "no aplica",
+   "fuente_url": "https://web.archive.org/web/20230629215040/https://senapred.cl/monitoreo-por-evento-meteorologico-entre-las-regiones-de-valparaiso-y-los-rios/",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 1,
+    "débil": 2,
+    "omite": 14,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "nada": 14,
+     "lejanos": 2,
+     "registros": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "en círculo",
+     "d": 1974,
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore (a 1974 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.008,
+    "n": 6758
+   }
+  },
+  {
+   "id": "2023-06-AN-01",
+   "fecha": "2023-06-26",
+   "comuna": "Angol",
+   "lugar": "Sector La Arcadia, desborde del río Malleco, 3 viviendas anegadas",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.soychile.cl/temuco/sociedad/2023/06/26/817437/desborde-rio-malleco-anego-viviendas.html",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 6,
+    "débil": 11,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 11,
+     "registros": 6
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "a menos de error+300 m",
+     "d": 530,
+     "mas_cercano": {
+      "d": 530,
+      "nivel": "Alto",
+      "sector": "CUTIPAY"
+     },
+     "n_en_error_mas_300": 3
+    }
+   },
+   "con_evidencia": [
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.305,
+    "n": 52605
+   }
+  },
+  {
+   "id": "2023-06-CL-01",
+   "fecha": "2023-06-25/2023-06-29",
+   "comuna": "Collipulli",
+   "lugar": "Ruta R-235, sectores Maica Bajo, Quilquilcura y Lolenco",
+   "fenomeno": "corte de ruta",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "media",
+   "agua": "no aplica",
+   "fuente_url": "https://web.archive.org/web/20230629215040/https://senapred.cl/monitoreo-por-evento-meteorologico-entre-las-regiones-de-valparaiso-y-los-rios/",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 7,
+    "débil": 10,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 10,
+     "registros": 7
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "fuera"
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "a menos de error+300 m",
+     "d": 565,
+     "mas_cercano": {
+      "d": 565,
+      "nivel": "Alto",
+      "sector": "Maica Bajo"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [],
+   "tasa_base_comuna": {
+    "acierta": 0.026,
+    "n": 23935
+   }
+  },
+  {
+   "id": "2023-06-PU-01",
+   "fecha": "2023-06-24/2023-06-29",
+   "comuna": "Purén",
+   "lugar": "Ruta R-436 Puntún-Melinchique (luego restablecida) y ruta Correo Viejo; Ruta R-240 el 24-jun",
+   "fenomeno": "corte de ruta",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "media",
+   "agua": "no aplica",
+   "fuente_url": "https://web.archive.org/web/20230629215040/https://senapred.cl/monitoreo-por-evento-meteorologico-entre-las-regiones-de-valparaiso-y-los-rios/",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "nada": 17
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "fuera"
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [],
+   "tasa_base_comuna": {
+    "acierta": 0.208,
+    "n": 12130
+   }
+  },
+  {
+   "id": "2023-06-CU-01",
+   "fecha": "2023-06-25/2023-06-29",
+   "comuna": "Curarrehue",
+   "lugar": "Ruta S-965 por socavón; ruta Relicura y Correo Viejo",
+   "fenomeno": "corte de ruta (socavón)",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "baja",
+   "agua": "no aplica",
+   "fuente_url": "https://web.archive.org/web/20230629215040/https://senapred.cl/monitoreo-por-evento-meteorologico-entre-las-regiones-de-valparaiso-y-los-rios/",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 2,
+    "débil": 12,
+    "omite": 3,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 12,
+     "registros": 2,
+     "nada": 3
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 534,
+     "mas_cercano": {
+      "d": 534,
+      "nivel": "Alto",
+      "sector": "LOS SAUCES"
+     },
+     "n_en_error_mas_300": 2
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "D_registros (a 534 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.271,
+    "n": 7687
+   }
+  },
+  {
+   "id": "2023-06-PC-01",
+   "fecha": "2023-06-25/2023-06-29",
+   "comuna": "Pucón",
+   "lugar": "Ruta S-989, sector Tres Esquinas",
+   "fenomeno": "corte de ruta",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "baja",
+   "agua": "no aplica",
+   "fuente_url": "https://web.archive.org/web/20230629215040/https://senapred.cl/monitoreo-por-evento-meteorologico-entre-las-regiones-de-valparaiso-y-los-rios/",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "modelo": 11,
+     "nada": 6
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.252,
+    "n": 32022
+   }
+  },
+  {
+   "id": "2026-ANG-01",
+   "fecha": "2026-08-01/2026-08-02",
+   "comuna": "Angol",
+   "lugar": "Villa La Arboleda (Villa Arboleda), sector El Rosario",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.24horas.cl/regiones/zona-sur/araucania/desborde-rio-rehue-vecinos-equipos-emergencia-evacuan-botes-angol",
+   "titular": {
+    "nivel": "alto",
+    "decide": "normativa",
+    "titulo": "Estás en un área de riesgo por inundación del plan regulador",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 16,
+    "débil": 1,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "normativa": 3,
+     "registros": 10,
+     "borde": 3,
+     "lejanos": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "dentro",
+     "props": [
+      "Angol AR-2a fluvial"
+     ]
+    },
+    "A_derivado": {
+     "estado": "dentro",
+     "props": [
+      "ANGOL Alto 2013"
+     ]
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 52,
+     "mas_cercano": {
+      "d": 52,
+      "nivel": "Alto",
+      "sector": "VILLA LA ARBOLEDA"
+     },
+     "n_en_error_mas_300": 3
+    }
+   },
+   "con_evidencia": [
+    "A_normativo",
+    "A_derivado",
+    "C_gore",
+    "D_registros (a 52 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.305,
+    "n": 52605
+   }
+  },
+  {
+   "id": "2026-ANG-02",
+   "fecha": "2026-08-02/2026-08-05",
+   "comuna": "Angol",
+   "lugar": "Villa Santa Teresita, sector El Rosario",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/03/inundaciones-perdidas-y-anegamientos-los-estragos-del-sistema-frontal-en-angol.shtml",
+   "titular": {
+    "nivel": "alto",
+    "decide": "normativa",
+    "titulo": "Estás en un área de riesgo por inundación del plan regulador",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 15,
+    "débil": 2,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "normativa": 5,
+     "registros": 9,
+     "borde": 1,
+     "lejanos": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "dentro",
+     "props": [
+      "Angol AR-2a fluvial"
+     ]
+    },
+    "A_derivado": {
+     "estado": "dentro",
+     "props": [
+      "ANGOL Alto 2013"
+     ]
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 97,
+     "mas_cercano": {
+      "d": 97,
+      "nivel": "Alto",
+      "sector": "VILLA SANTA TERESITA"
+     },
+     "n_en_error_mas_300": 3
+    }
+   },
+   "con_evidencia": [
+    "A_normativo",
+    "A_derivado",
+    "C_gore",
+    "D_registros (a 97 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.305,
+    "n": 52605
+   }
+  },
+  {
+   "id": "2026-ANG-03",
+   "fecha": "2026-08-02/2026-08-03",
+   "comuna": "Angol",
+   "lugar": "Villa España",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/03/inundaciones-perdidas-y-anegamientos-los-estragos-del-sistema-frontal-en-angol.shtml",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 4,
+    "débil": 13,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 13,
+     "borde": 2,
+     "registros": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "en círculo",
+     "d": 72,
+     "props": [
+      "Angol AR-2a fluvial"
+     ]
+    },
+    "A_derivado": {
+     "estado": "en círculo",
+     "d": 69,
+     "props": [
+      "ANGOL Alto 2013"
+     ]
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "a menos de error+300 m",
+     "d": 727,
+     "mas_cercano": {
+      "d": 727,
+      "nivel": "Alto",
+      "sector": "VILLA LA ARBOLEDA"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "A_normativo (a 72 m)",
+    "A_derivado (a 69 m)",
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.305,
+    "n": 52605
+   }
+  },
+  {
+   "id": "2026-ANG-04",
+   "fecha": "2026-08-02/2026-08-03",
+   "comuna": "Angol",
+   "lugar": "Villa Los Ríos, sector El Rosario",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/03/inundaciones-perdidas-y-anegamientos-los-estragos-del-sistema-frontal-en-angol.shtml",
+   "titular": {
+    "nivel": "alto",
+    "decide": "registros",
+    "titulo": "Tu sector tiene registro de inundaciones",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 14,
+    "débil": 3,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 9,
+     "normativa": 4,
+     "derivada": 1,
+     "lejanos": 3
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "en círculo",
+     "d": 31,
+     "props": [
+      "Angol AR-2a fluvial"
+     ]
+    },
+    "A_derivado": {
+     "estado": "en círculo",
+     "d": 24,
+     "props": [
+      "ANGOL Alto 2013"
+     ]
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 138,
+     "mas_cercano": {
+      "d": 138,
+      "nivel": "Alto",
+      "sector": "VILLA LOS RIOS"
+     },
+     "n_en_error_mas_300": 3
+    }
+   },
+   "con_evidencia": [
+    "A_normativo (a 31 m)",
+    "A_derivado (a 24 m)",
+    "C_gore",
+    "D_registros (a 138 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.305,
+    "n": 52605
+   }
+  },
+  {
+   "id": "2026-ANG-05",
+   "fecha": "2026-08-02/2026-08-03",
+   "comuna": "Angol",
+   "lugar": "Las Rocas 2 (Condominio Villa Las Rocas)",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.latercera.com/nacional/noticia/angol-bajo-el-agua-vecinos-denuncian-que-la-alerta-sae-llego-hasta-7-horas-despues-de-que-el-rio-inundo-sus-casas/",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 3,
+    "débil": 14,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 14,
+     "borde": 1,
+     "normativa": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "en círculo",
+     "d": 228,
+     "props": [
+      "Angol AR-2a fluvial"
+     ]
+    },
+    "A_derivado": {
+     "estado": "en círculo",
+     "d": 239,
+     "props": [
+      "ANGOL Alto 2013"
+     ]
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "lejos",
+     "d": 1116,
+     "mas_cercano": {
+      "d": 1116,
+      "nivel": "Alto",
+      "sector": "PUENTE MALLECO"
+     },
+     "n_en_error_mas_300": 0
+    }
+   },
+   "con_evidencia": [
+    "A_normativo (a 228 m)",
+    "A_derivado (a 239 m)",
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.305,
+    "n": 52605
+   }
+  },
+  {
+   "id": "2026-CAR-01",
+   "fecha": "2026-08-03/2026-08-05",
+   "comuna": "Carahue",
+   "lugar": "Villa Estación, sector más bajo de Carahue a orillas del río Imperial",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/05/sistema-frontal-en-la-araucania-mantiene-mas-de-4-500-aislados-en-carahue-y-ruta-a-pitrufquen-cerrada.shtml",
+   "titular": {
+    "nivel": "medio",
+    "decide": "registros",
+    "titulo": "Hay registros de inundación cerca",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 13,
+    "débil": 4,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 13,
+     "lejanos": 4
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "dentro",
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 234,
+     "mas_cercano": {
+      "d": 234,
+      "nivel": "Bajo",
+      "sector": "VILLA ESTACIÓN"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100",
+    "D_registros (a 234 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.126,
+    "n": 24858
+   }
+  },
+  {
+   "id": "2026-CAR-02",
+   "fecha": "2026-08-03/2026-08-05",
+   "comuna": "Carahue",
+   "lugar": "Villa Damas",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/05/sistema-frontal-en-la-araucania-mantiene-mas-de-4-500-aislados-en-carahue-y-ruta-a-pitrufquen-cerrada.shtml",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 1,
+    "débil": 0,
+    "omite": 16,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "modelo": 16,
+     "borde": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "dentro",
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "en círculo",
+     "d": 242,
+     "props": [
+      "2026-08-03"
+     ],
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100",
+    "B_observado (a 242 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.126,
+    "n": 24858
+   }
+  },
+  {
+   "id": "2026-CAR-03",
+   "fecha": "2026-08-03",
+   "comuna": "Carahue",
+   "lugar": "Villa Portales",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "media",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://www.cooperativa.cl/noticias/pais/tiempo/sistema-frontal-casas-bajo-el-agua-socavones-y-miles-de-afectados/2026-08-03/202321.html",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 4,
+    "débil": 13,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 13,
+     "registros": 4
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "en círculo",
+     "d": 208,
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "a menos de error+300 m",
+     "d": 623,
+     "mas_cercano": {
+      "d": 623,
+      "nivel": "Bajo",
+      "sector": "VILLA ESTACIÓN"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100 (a 208 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.126,
+    "n": 24858
+   }
+  },
+  {
+   "id": "2026-CAR-04",
+   "fecha": "2026-08-04/2026-08-05",
+   "comuna": "Carahue",
+   "lugar": "Sector Taife, entre Nueva Imperial y la costa, antes de Carahue",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/05/sistema-frontal-en-la-araucania-mantiene-mas-de-4-500-aislados-en-carahue-y-ruta-a-pitrufquen-cerrada.shtml",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 4,
+    "débil": 6,
+    "omite": 7,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 6,
+     "modelo": 7,
+     "observada": 2,
+     "borde": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "dentro",
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "en círculo",
+     "d": 42,
+     "props": [
+      "2026-08-03"
+     ],
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 1021,
+     "mas_cercano": {
+      "d": 1021,
+      "nivel": "Medio",
+      "sector": "TAIFE 2"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100",
+    "B_observado (a 42 m)",
+    "D_registros (a 1021 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.126,
+    "n": 24858
+   }
+  },
+  {
+   "id": "2026-CAR-05",
+   "fecha": "2026-08-05",
+   "comuna": "Carahue",
+   "lugar": "Imperialito",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.cooperativa.cl/noticias/pais/tiempo/sistema-frontal-casas-bajo-el-agua-socavones-y-miles-de-afectados/2026-08-03/202321.html",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 4,
+    "débil": 6,
+    "omite": 7,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 6,
+     "observada": 2,
+     "modelo": 7,
+     "registros": 1,
+     "borde": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "dentro",
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "en círculo",
+     "d": 371,
+     "props": [
+      "2026-08-03"
+     ],
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 1346,
+     "mas_cercano": {
+      "d": 1346,
+      "nivel": "Medio",
+      "sector": "IMPERIALITO"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100",
+    "B_observado (a 371 m)",
+    "D_registros (a 1346 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.126,
+    "n": 24858
+   }
+  },
+  {
+   "id": "2026-LUM-01",
+   "fecha": "2026-08-03",
+   "comuna": "Lumaco",
+   "lugar": "Sector Cancha Carrera y población El Parque, junto al río Lumaco",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/03/piden-evacuar-dos-sectores-de-lumaco-por-desborde-de-rio-en-la-araucania.shtml",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 6,
+    "débil": 11,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 11,
+     "borde": 2,
+     "observada": 2,
+     "registros": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "en círculo",
+     "d": 119,
+     "props": [
+      "2026-08-03"
+     ],
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "a menos de error+300 m",
+     "d": 651,
+     "mas_cercano": {
+      "d": 651,
+      "nivel": "Medio",
+      "sector": "Cancha Carrera"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "B_observado (a 119 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.101,
+    "n": 9220
+   }
+  },
+  {
+   "id": "2026-PUR-01",
+   "fecha": "2026-07-30/2026-07-31",
+   "comuna": "Purén",
+   "lugar": "Sector Tranamán",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/08/12/44523/01/2850488.pdf",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 3,
+    "débil": 10,
+    "omite": 4,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 10,
+     "modelo": 3,
+     "registros": 3,
+     "nada": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 547,
+     "mas_cercano": {
+      "d": 547,
+      "nivel": "Alto",
+      "sector": "TRANAMAN"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "D_registros (a 547 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.208,
+    "n": 12130
+   }
+  },
+  {
+   "id": "2026-PUR-02",
+   "fecha": "2026-07-30/2026-07-31",
+   "comuna": "Purén",
+   "lugar": "Sector La Isla",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/08/12/44523/01/2850488.pdf",
+   "titular": {
+    "nivel": "alto",
+    "decide": "registros",
+    "titulo": "Tu sector tiene registro de inundaciones",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 2,
+    "débil": 10,
+    "omite": 5,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 1,
+     "lejanos": 10,
+     "modelo": 5,
+     "observada": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "en círculo",
+     "d": 1093,
+     "props": [
+      "2026-08-03"
+     ],
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 283,
+     "mas_cercano": {
+      "d": 283,
+      "nivel": "Muy Alto",
+      "sector": "LA ISLA"
+     },
+     "n_en_error_mas_300": 2
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "B_observado (a 1093 m)",
+    "D_registros (a 283 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.208,
+    "n": 12130
+   }
+  },
+  {
+   "id": "2026-PUR-03",
+   "fecha": "2026-07-30/2026-07-31",
+   "comuna": "Purén",
+   "lugar": "Sector El Valle",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/08/12/44523/01/2850488.pdf",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 1,
+    "débil": 0,
+    "omite": 16,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "modelo": 16,
+     "borde": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "en círculo",
+     "d": 265,
+     "props": [
+      "2026-08-03"
+     ],
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "B_observado (a 265 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.208,
+    "n": 12130
+   }
+  },
+  {
+   "id": "2026-TRA-01",
+   "fecha": "2026-07-31",
+   "comuna": "Traiguén",
+   "lugar": "Sector Las Obras (humedal urbano Las Obras)",
+   "fenomeno": "desborde",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "media",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/07/31/por-desborde-de-humedales-y-rio-ordenan-evacuar-sector-las-obras-en-traiguen-50-familias-afectadas.shtml",
+   "titular": {
+    "nivel": "alto",
+    "decide": "normativa",
+    "titulo": "Estás en un área de riesgo por inundación del plan regulador",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 7,
+    "débil": 10,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "normativa": 4,
+     "lejanos": 10,
+     "borde": 2,
+     "registros": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "dentro",
+     "props": [
+      "Traiguén ZR1 fluvial"
+     ]
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "a menos de error+300 m",
+     "d": 535,
+     "mas_cercano": {
+      "d": 535,
+      "nivel": "Muy Alto",
+      "sector": "LAS OBRAS"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "A_normativo",
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.516,
+    "n": 18790
+   }
+  },
+  {
+   "id": "2026-TEM-01",
+   "fecha": "2026-08-01",
+   "comuna": "Temuco",
+   "lugar": "Villa Las Tranqueras",
+   "fenomeno": "anegamiento",
+   "precision": "sector",
+   "error_m": 3000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://cooperativa.cl/noticias/pais/tiempo/cuatro-dias-bajo-el-sistema-frontal-dos-fallecidos-mas-de-6-mil/2026-07-30/142152.html",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 2,
+    "débil": 0,
+    "omite": 15,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "nada": 13,
+     "modelo": 2,
+     "normativa": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "en círculo",
+     "d": 141,
+     "props": [
+      "Temuco ARRI anegamiento"
+     ]
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "en círculo",
+     "d": 212,
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "A_normativo (a 141 m)",
+    "C_gore (a 212 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.075,
+    "n": 290661
+   }
+  },
+  {
+   "id": "2026-PLC-01",
+   "fecha": "2026-07-30/2026-08-04",
+   "comuna": "Padre Las Casas",
+   "lugar": "Sectores Coipulafquén y Llamaico",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 3000,
+   "confianza": "baja",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://cooperativa.cl/noticias/pais/tiempo/cuatro-dias-bajo-el-sistema-frontal-dos-fallecidos-mas-de-6-mil/2026-07-30/142152.html",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 2,
+    "débil": 7,
+    "omite": 8,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 7,
+     "registros": 2,
+     "modelo": 6,
+     "nada": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 936,
+     "mas_cercano": {
+      "d": 936,
+      "nivel": "Muy Alto",
+      "sector": "COIPOLAFQUEN"
+     },
+     "n_en_error_mas_300": 2
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "D_registros (a 936 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.304,
+    "n": 80384
+   }
+  },
+  {
+   "id": "2026-NIM-01",
+   "fecha": "2026-07-30/2026-08-18",
+   "comuna": "Nueva Imperial",
+   "lugar": "Distintos sectores de la comuna (no nombrados)",
+   "fenomeno": "anegamiento",
+   "precision": "comuna",
+   "error_m": 10000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/08/28/44536/01/2861179.pdf",
+   "titular": {
+    "nivel": "medio",
+    "decide": "registros",
+    "titulo": "Hay registros de inundación cerca",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 3,
+    "débil": 1,
+    "omite": 13,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 3,
+     "modelo": 7,
+     "nada": 6,
+     "lejanos": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "en círculo",
+     "d": 284,
+     "props": [
+      "Nueva Imperial AR-1 fluvial"
+     ]
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "en círculo",
+     "d": 359,
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "dentro",
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "en círculo",
+     "d": 1483,
+     "props": [
+      "2026-08-03"
+     ],
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 399,
+     "mas_cercano": {
+      "d": 399,
+      "nivel": "Muy Alto",
+      "sector": "AV OHIGGINS"
+     },
+     "n_en_error_mas_300": 12
+    }
+   },
+   "con_evidencia": [
+    "A_normativo (a 284 m)",
+    "C_gore (a 359 m)",
+    "C_jrc100",
+    "B_observado (a 1483 m)",
+    "D_registros (a 399 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.456,
+    "n": 33840
+   }
+  },
+  {
+   "id": "2026-TOL-01",
+   "fecha": "2026-08-04/2026-08-05",
+   "comuna": "Toltén",
+   "lugar": "Ruta Toltén-Pitrufquén, sector Pocoyán aislado entre dos cortes",
+   "fenomeno": "corte de ruta",
+   "precision": "localidad",
+   "error_m": 3000,
+   "confianza": "media",
+   "agua": "no aplica",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/08/05/sistema-frontal-en-la-araucania-mantiene-mas-de-4-500-aislados-en-carahue-y-ruta-a-pitrufquen-cerrada.shtml",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 1,
+    "débil": 6,
+    "omite": 10,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 6,
+     "modelo": 5,
+     "nada": 5,
+     "registros": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "dentro",
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 942,
+     "mas_cercano": {
+      "d": 942,
+      "nivel": "Muy Alto",
+      "sector": "Pocoyan bajo"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100",
+    "D_registros (a 942 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.255,
+    "n": 9995
+   }
+  },
+  {
+   "id": "2026-LUM-02",
+   "fecha": "2026-08-03",
+   "comuna": "Lumaco",
+   "lugar": "Población Las Encinas",
+   "fenomeno": "remoción/aluvión",
+   "precision": "sector",
+   "error_m": 500,
+   "confianza": "media",
+   "agua": "no aplica",
+   "fuente_url": "https://cooperativa.cl/noticias/pais/tiempo/cuatro-dias-bajo-el-sistema-frontal-dos-fallecidos-mas-de-6-mil/2026-07-30/142152.html",
+   "titular": {
+    "nivel": "medio",
+    "decide": "registros",
+    "titulo": "Hay registros de inundación cerca",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 14,
+    "débil": 3,
+    "omite": 0,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 14,
+     "lejanos": 3
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "fuera",
+     "miro": true
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 301,
+     "mas_cercano": {
+      "d": 301,
+      "nivel": "Medio",
+      "sector": "Poblacion Anadela"
+     },
+     "n_en_error_mas_300": 2
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "D_registros (a 301 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.101,
+    "n": 9220
+   }
+  },
+  {
+   "id": "2026S-CUN-01",
+   "fecha": "2026-09-24",
+   "comuna": "Cunco",
+   "lugar": "Villa García (y sector Río Negro)",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/09/24/piden-evacuar-dos-sectores-en-cunco-y-uno-en-gobea-por-desborde-de-rios.shtml",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "modelo": 15,
+     "nada": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.399,
+    "n": 18939
+   }
+  },
+  {
+   "id": "2026S-GOR-01",
+   "fecha": "2026-09-24",
+   "comuna": "Gorbea",
+   "lugar": "Localidad de Lastarria",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/09/24/piden-evacuar-dos-sectores-en-cunco-y-uno-en-gobea-por-desborde-de-rios.shtml",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "nada": 17
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "fuera"
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [],
+   "tasa_base_comuna": {
+    "acierta": 0.171,
+    "n": 13990
+   }
+  },
+  {
+   "id": "2026S-CUR-01",
+   "fecha": "2026-09-24",
+   "comuna": "Curarrehue",
+   "lugar": "Sector Reigolil",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://radio.uchile.cl/2026/09/24/sistema-frontal-provoca-desbordes-en-la-araucania-senapred-ordena-evacuaciones-en-curarrehue-y-pucon/",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "modelo": 6,
+     "nada": 11
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.271,
+    "n": 7687
+   }
+  },
+  {
+   "id": "2026S-PUC-01",
+   "fecha": "2026-09-24",
+   "comuna": "Pucón",
+   "lugar": "Sector Menetué (uno de seis sectores evacuados: La Fortuna, ex Balsa Queule, San Luis, Menetué, Relicura, Carileufu)",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://radio.uchile.cl/2026/09/24/sistema-frontal-provoca-desbordes-en-la-araucania-senapred-ordena-evacuaciones-en-curarrehue-y-pucon/",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 1,
+    "débil": 8,
+    "omite": 8,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 8,
+     "nada": 7,
+     "modelo": 1,
+     "registros": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "en círculo",
+     "d": 266,
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 1229,
+     "mas_cercano": {
+      "d": 1229,
+      "nivel": "Alto",
+      "sector": ""
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "C_gore (a 266 m)",
+    "D_registros (a 1229 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.252,
+    "n": 32022
+   }
+  },
+  {
+   "id": "2024-CAR-01",
+   "fecha": "2024-06-14",
+   "comuna": "Carahue",
+   "lugar": "Isla Lolocura (con Taife Chico y Grande y Pozo de Pancul)",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "alta",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://www.cnnchile.com/pais/alerta-roja-pitrufquen-carahue-senapred/",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 3,
+    "débil": 4,
+    "omite": 10,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "modelo": 10,
+     "lejanos": 4,
+     "observada": 3
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "dentro",
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.126,
+    "n": 24858
+   }
+  },
+  {
+   "id": "2024-PIT-01",
+   "fecha": "2024-06-14",
+   "comuna": "Pitrufquén",
+   "lugar": "Sector Comuy",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "alta",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://www.cnnchile.com/pais/alerta-roja-pitrufquen-carahue-senapred/",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 1,
+    "débil": 4,
+    "omite": 12,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "modelo": 11,
+     "lejanos": 4,
+     "nada": 1,
+     "registros": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "en círculo",
+     "d": 223,
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100 (a 223 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.119,
+    "n": 26848
+   }
+  },
+  {
+   "id": "2024-TSC-01",
+   "fecha": "2024-06-28",
+   "comuna": "Teodoro Schmidt",
+   "lugar": "Sector Isla Licán",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://www.meganoticias.cl/nacional/451404-alerta-teodoro-schmidt-sector-region-araucania-desborde-rio-estero-comuna-teodoro-schmidt-brk-28-06-2024.html",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 2,
+    "débil": 6,
+    "omite": 9,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "modelo": 8,
+     "lejanos": 6,
+     "registros": 2,
+     "nada": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "dentro",
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore",
+    "C_jrc100"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.329,
+    "n": 15581
+   }
+  },
+  {
+   "id": "2024-FRE-01",
+   "fecha": "2024-06-27",
+   "comuna": "Freire",
+   "lugar": "Sector Rucahue Quepe",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 3000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.cooperativa.cl/noticias/site/artic/20240627/pags-amp/20240627113144.html",
+   "titular": {
+    "nivel": "alto",
+    "decide": "registros",
+    "titulo": "Tu sector tiene registro de inundaciones",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 2,
+    "débil": 6,
+    "omite": 9,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "registros": 2,
+     "lejanos": 6,
+     "nada": 9
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "fuera"
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 213,
+     "mas_cercano": {
+      "d": 213,
+      "nivel": "Alto",
+      "sector": "RUCAHUE QUEPE"
+     },
+     "n_en_error_mas_300": 2
+    }
+   },
+   "con_evidencia": [
+    "D_registros (a 213 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.256,
+    "n": 25994
+   }
+  },
+  {
+   "id": "2024-PIT-02",
+   "fecha": "2024-06-27",
+   "comuna": "Pitrufquén",
+   "lugar": "Sector Filoco - Los Galpones",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.cooperativa.cl/noticias/site/artic/20240627/pags-amp/20240627113144.html",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 1,
+    "omite": 16,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "nada": 8,
+     "modelo": 8,
+     "lejanos": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "en círculo",
+     "d": 18,
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore (a 18 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.119,
+    "n": 26848
+   }
+  },
+  {
+   "id": "2024-GAL-01",
+   "fecha": "2024-06-27",
+   "comuna": "Galvarino",
+   "lugar": "Sector Rinconada de Quinahue",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 3000,
+   "confianza": "media",
+   "agua": "solo evacuación o aislamiento",
+   "fuente_url": "https://www.cooperativa.cl/noticias/site/artic/20240627/pags-amp/20240627113144.html",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "modelo",
+    "titulo": "Sin registros observados ni norma, pero un modelo sí marca este punto",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 1,
+    "débil": 2,
+    "omite": 14,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "modelo": 5,
+     "nada": 9,
+     "registros": 1,
+     "lejanos": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "fuera"
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "C_gore"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.301,
+    "n": 12611
+   }
+  },
+  {
+   "id": "2024-LON-01",
+   "fecha": "2024-06-27/2024-06-28",
+   "comuna": "Loncoche",
+   "lugar": "Sectores urbanos de Loncoche (no nombrados)",
+   "fenomeno": "desborde",
+   "precision": "localidad",
+   "error_m": 2000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.latercera.com/nacional/noticia/declaran-alerta-roja-para-la-comuna-de-loncoche-por-desborde-del-rio-las-cruces-que-inundo-viviendas/U6IRPOCJAVGQLGV7GZZ7DUHYG4/",
+   "titular": {
+    "nivel": "bajo",
+    "decide": "lejanos",
+    "titulo": "Registros de inundación a cierta distancia",
+    "clase": "débil"
+   },
+   "circulo": {
+    "acierta": 4,
+    "débil": 12,
+    "omite": 1,
+    "total": 17,
+    "estable": false,
+    "decide": {
+     "lejanos": 12,
+     "registros": 3,
+     "borde": 1,
+     "nada": 1
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "en círculo",
+     "d": 412,
+     "props": [
+      "Loncoche ZR-2B fluvial"
+     ]
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "en círculo",
+     "d": 269,
+     "props": [
+      "MAXIMA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "en círculo",
+     "d": 703,
+     "mas_cercano": {
+      "d": 703,
+      "nivel": "Alto",
+      "sector": "BARRIO SUR"
+     },
+     "n_en_error_mas_300": 4
+    }
+   },
+   "con_evidencia": [
+    "A_normativo (a 412 m)",
+    "C_gore (a 269 m)",
+    "D_registros (a 703 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.301,
+    "n": 24889
+   }
+  },
+  {
+   "id": "2021-TOL-01",
+   "fecha": "2021-06-02",
+   "comuna": "Toltén",
+   "lugar": "Comuna de Toltén (sin sectores nombrados)",
+   "fenomeno": "desborde",
+   "precision": "comuna",
+   "error_m": 10000,
+   "confianza": "media",
+   "agua": "confirmada por la fuente",
+   "fuente_url": "https://www.emol.com/noticias/Nacional/2021/06/02/1022733/Alerta-Roja-Tolten-desbordes-damnificados.html",
+   "titular": {
+    "nivel": "sindato",
+    "decide": "nada",
+    "titulo": "Sin registros en las fuentes consultadas",
+    "clase": "omite"
+   },
+   "circulo": {
+    "acierta": 0,
+    "débil": 0,
+    "omite": 17,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "nada": 15,
+     "modelo": 2
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "en círculo",
+     "d": 7539,
+     "props": [
+      "Toltén AR2 napa_freatica"
+     ]
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "en círculo",
+     "d": 5921,
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "en círculo",
+     "d": 6475,
+     "props": [
+      "JRC T=100"
+     ]
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "ninguno a 1,5 km"
+    }
+   },
+   "con_evidencia": [
+    "A_normativo (a 7539 m)",
+    "C_gore (a 5921 m)",
+    "C_jrc100 (a 6475 m)"
+   ],
+   "tasa_base_comuna": {
+    "acierta": 0.255,
+    "n": 9995
+   }
+  },
+  {
+   "id": "2018-TEM-01",
+   "fecha": "2018-06-27/2018-06-28",
+   "comuna": "Temuco / Padre Las Casas",
+   "lugar": "Puente ferroviario sobre el río Cautín",
+   "fenomeno": "corte de ruta",
+   "precision": "calle",
+   "error_m": 100,
+   "confianza": "media",
+   "agua": "no aplica",
+   "fuente_url": "https://www.emol.com/noticias/Nacional/2018/06/28/911429/Lluvias-en-La-Araucania-dejan-8600-aislados-y-en-Temuco-colapsa-puente-sobre-rio-Cautin.html",
+   "titular": {
+    "nivel": "alto",
+    "decide": "normativa",
+    "titulo": "Estás en un área de riesgo por anegamiento del plan regulador",
+    "clase": "acierta"
+   },
+   "circulo": {
+    "acierta": 17,
+    "débil": 0,
+    "omite": 0,
+    "total": 17,
+    "estable": true,
+    "decide": {
+     "normativa": 14,
+     "registros": 3
+    }
+   },
+   "capas": {
+    "A_normativo": {
+     "estado": "dentro",
+     "props": [
+      "Temuco ARRI anegamiento"
+     ]
+    },
+    "A_derivado": {
+     "estado": "fuera"
+    },
+    "C_gore": {
+     "estado": "dentro",
+     "props": [
+      "MEDIA"
+     ]
+    },
+    "C_jrc100": {
+     "estado": "fuera"
+    },
+    "campamento": {
+     "estado": "fuera"
+    },
+    "B_observado": {
+     "estado": "no comparable",
+     "nota": "el radar sólo observó 2026-07-25 a 2026-08-10"
+    },
+    "D_registros": {
+     "estado": "a menos de error+300 m",
+     "d": 144,
+     "mas_cercano": {
+      "d": 144,
+      "nivel": "Alto",
+      "sector": "Barrera fluvial"
+     },
+     "n_en_error_mas_300": 1
+    }
+   },
+   "con_evidencia": [
+    "A_normativo",
+    "C_gore"
+   ],
+   "tasa_base_comuna": null
+  }
+ ],
+ "fuera_region": [
+  {
+   "id": "2023-06-REF-LICANTEN",
+   "fuera_region": true,
+   "fecha": "2023-06-24/2023-06-26",
+   "comuna": "Licantén (Región del Maule)",
+   "lugar_texto": "Pueblo de Licantén: hospital, comisaría y calles inundadas por desborde del río Mataquito",
+   "lon": -71.9860488,
+   "lat": -34.9819357,
+   "precision": "calle",
+   "error_m": 100,
+   "geocodificacion": {
+    "consulta": "nominatim q='Hospital de Licantén' countrycodes=cl",
+    "resultado": "hospital (-34.98194, -71.98605), calle Caupolicán. El punto es del hospital; la mancha inundada cubrió buena parte del pueblo (plaza de armas en -34.98557, -71.98462)."
+   },
+   "fenomeno": "desborde",
+   "fuente_url": "https://radio.uchile.cl/2023/06/26/hospital-y-comisaria-de-licanten-con-perdidas-totales-presidente-boric-recorrera-hoy-la-zona/",
+   "fuente_tipo": "prensa",
+   "fuente_dice": "26-jun-2023: el desborde del Mataquito dejó con pérdida total el hospital y la comisaría de Licantén; vecinos se movían en bote por las calles; miles de damnificados. Referencia fuera de la región.",
+   "confianza": "alta",
+   "agua": "confirmada por la fuente",
+   "verificacion_independiente": null
+  }
+ ],
+ "sin_coordenada": [
+  {
+   "id": "2023-06-CC-02",
+   "fecha": "2023-06-24/2023-06-26",
+   "comuna": "Curacautín",
+   "lugar_texto": "Río Cautín en estación DGA Rari-Ruca: umbral amarillo; Alerta Amarilla comunal por amenaza de desborde",
+   "lon": null,
+   "lat": null,
+   "precision": "comuna",
+   "error_m": 10000,
+   "geocodificacion": {
+    "consulta": "nominatim q='Rari-Ruca, Curacautín / Rari Ruca' countrycodes=cl",
+    "resultado": "Sin resultado. No se asigna coordenada: no es un evento de inundación, es una amenaza."
+   },
+   "fenomeno": "amenaza de desborde (no es evento: no se reportó agua fuera de cauce)",
+   "fuente_url": "https://web.archive.org/web/20230625055946/https://senapred.cl/se-declara-alerta-amarilla-para-la-comuna-de-curacautin-por-amenaza-de-desborde/",
+   "fuente_tipo": "oficial",
+   "fuente_dice": "24-jun-2023 05:21: la estación DGA Río Cautín en Rari-Ruca alcanzó umbral amarillo con tendencia al alza; Senapred declara Alerta Amarilla en Curacautín por amenaza de desborde. Se canceló el 26-jun según búsqueda (página de cancelación no abierta). Sirve como control negativo, no como punto inundado.",
+   "confianza": "baja",
+   "agua": "no aplica",
+   "verificacion_independiente": null
+  }
+ ]
+}

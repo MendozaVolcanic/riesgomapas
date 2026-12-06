@@ -49,7 +49,7 @@ const { cargar } = require('./fA_harness_evaluar.js');
 // fecha no puede ser acierto ni omisión de B: el radar no estaba mirando.
 const VENTANA_B = ['2026-07-25', '2026-08-10'];
 const REGLAS = new Set(['observada', 'normativa', 'derivada', 'registros', 'borde', 'campamento', 'lejanos', 'modelo', 'nada']);
-const NO_INUNDACION = /remoci|aluvi|corte de ruta/i;
+const NO_INUNDACION = /remoci|aluvi|corte de ruta|amenaza/i;
 
 function clase(nivel) {
   return nivel === 'alto' || nivel === 'medio' ? 'acierta' : nivel === 'bajo' ? 'débil' : 'omite';
@@ -122,7 +122,7 @@ function medirEvento(h, ev) {
   const cerca = r.cerca.map((c) => ({ d: Math.round(c.d), nivel: c.f.properties.nivel, sector: c.f.properties.sector }));
   capas.D_registros = cerca.length
     ? { estado: cerca[0].d <= errorM + 300 ? (cerca[0].d <= errorM ? 'en círculo' : 'a menos de error+300 m') : 'lejos',
-        mas_cercano: cerca[0], n_en_error_mas_300: cerca.filter((c) => c.d <= errorM + 300).length }
+        d: cerca[0].d, mas_cercano: cerca[0], n_en_error_mas_300: cerca.filter((c) => c.d <= errorM + 300).length }
     : { estado: 'ninguno a 1,5 km' };
 
   const conEvidencia = Object.entries(capas)
@@ -132,7 +132,7 @@ function medirEvento(h, ev) {
   const total = muestras.acierta + muestras['débil'] + muestras.omite;
   return {
     id: ev.id, fecha: ev.fecha, comuna: ev.comuna, lugar: ev.lugar_texto, fenomeno: ev.fenomeno,
-    precision: ev.precision, error_m: errorM, confianza: ev.confianza || null, fuente_url: ev.fuente_url,
+    precision: ev.precision, error_m: errorM, confianza: ev.confianza || null, agua: ev.agua || null, fuente_url: ev.fuente_url,
     titular: { nivel: r.nivel, decide: r.decide, titulo: r.titulo, clase: clase(r.nivel) },
     circulo: { ...muestras, total, estable: Math.max(muestras.acierta, muestras['débil'], muestras.omite) === total, decide: decideCirculo },
     capas, con_evidencia: conEvidencia,
@@ -160,8 +160,10 @@ function normComuna(s) {
 async function principal(ruta, rutaCenso, rutaSalida) {
   const h = await cargar();
   const eventos = JSON.parse(fs.readFileSync(ruta, 'utf8'));
+  // Sin coordenada no hay medición: se listan aparte, no se cuentan como omisión.
+  const sinCoord = eventos.filter((e) => !e.fuera_region && (e.lon == null || e.lat == null));
   const fuera = eventos.filter((e) => e.fuera_region);
-  const dentro = eventos.filter((e) => !e.fuera_region);
+  const dentro = eventos.filter((e) => !e.fuera_region && e.lon != null && e.lat != null);
   const res = dentro.map((e) => medirEvento(h, e));
   if (res.length !== dentro.length) throw new Error('INSTRUMENTO MUERTO: no se midieron todos los eventos');
 
@@ -177,29 +179,45 @@ async function principal(ruta, rutaCenso, rutaSalida) {
   }
 
   const cuenta = (arr) => arr.reduce((o, x) => { o[x.titular.clase] = (o[x.titular.clase] || 0) + 1; return o; }, {});
-  const inund = res.filter((x) => !NO_INUNDACION.test(x.fenomeno || ''));
-  const solidos = inund.filter((x) => x.confianza !== 'baja');
-  console.log(`eventos: ${eventos.length} (${fuera.length} fuera de la región, sólo referencia)`);
-  console.log(`medidos en la región: ${res.length}; inundación: ${inund.length}; con confianza no baja: ${solidos.length}`);
-  console.log('titular en el punto, inundación con confianza no baja:', JSON.stringify(cuenta(solidos)));
-  console.log('estables en el círculo de error:', solidos.filter((x) => x.circulo.estable).length, 'de', solidos.length);
-  const porCapa = {};
-  for (const x of solidos) for (const c of x.con_evidencia) { const k = c.split(' ')[0]; porCapa[k] = (porCapa[k] || 0) + 1; }
-  console.log('eventos con evidencia por capa (dentro o en el círculo):', JSON.stringify(porCapa));
-  if (base) {
-    // Esperado bajo la hipótesis nula: cada evento acierta con la tasa base de su comuna.
-    const conBase = solidos.filter((x) => x.tasa_base_comuna);
-    const esperado = conBase.reduce((s, x) => s + x.tasa_base_comuna.acierta, 0);
-    const observado = conBase.filter((x) => x.titular.clase === 'acierta').length;
-    console.log(`aciertos observados ${observado} de ${conBase.length}; esperados si el visor no supiera nada más que la tasa base de la comuna: ${esperado.toFixed(1)}`);
+  // Cuatro grupos que no se mezclan: agua en viviendas o calles según la fuente
+  // (la validación propiamente tal), con confianza baja aparte; órdenes de
+  // evacuación o aislamiento (la autoridad esperaba agua, la fuente no prueba
+  // que llegara); y lo que no es inundación (cortes de ruta, remociones).
+  const esInund = (x) => !NO_INUNDACION.test(x.fenomeno || '');
+  const evac = (x) => x.agua === 'solo evacuación o aislamiento';
+  const grupos = {
+    'agua confirmada, confianza no baja': res.filter((x) => esInund(x) && !evac(x) && x.confianza !== 'baja'),
+    'agua confirmada, confianza baja': res.filter((x) => esInund(x) && !evac(x) && x.confianza === 'baja'),
+    'solo evacuación o aislamiento': res.filter((x) => esInund(x) && evac(x)),
+    'no es inundación': res.filter((x) => !esInund(x)),
+  };
+  console.log(`eventos: ${eventos.length} (${fuera.length} fuera de la región, sólo referencia; ${sinCoord.length} sin coordenada: ${sinCoord.map((e) => e.id).join(', ') || 'ninguno'})`);
+  for (const [g, arr] of Object.entries(grupos)) {
+    console.log(`\n[${g}] ${arr.length} eventos`);
+    if (!arr.length) continue;
+    console.log('  titular en el punto:', JSON.stringify(cuenta(arr)));
+    console.log('  titular estable en todo el círculo de error:', arr.filter((x) => x.circulo.estable).length, 'de', arr.length);
+    const porCapa = {};
+    for (const x of arr) for (const c of x.con_evidencia) { const k = c.split(' ')[0]; porCapa[k] = (porCapa[k] || 0) + 1; }
+    console.log('  eventos con evidencia por capa (dentro o en el círculo):', JSON.stringify(porCapa));
+    const bComp = arr.filter((x) => x.capas.B_observado.estado !== 'no comparable');
+    console.log(`  capa B comparable (fecha en la ventana del radar) en ${bComp.length}: ` +
+      JSON.stringify(bComp.reduce((o, x) => { const k = `${x.capas.B_observado.estado}, ${x.capas.B_observado.miro ? 'miró' : 'no miró el punto'}`; o[k] = (o[k] || 0) + 1; return o; }, {})));
+    if (base) {
+      // Hipótesis nula: cada evento acierta con la tasa base de su comuna.
+      const conBase = arr.filter((x) => x.tasa_base_comuna);
+      const esperado = conBase.reduce((s, x) => s + x.tasa_base_comuna.acierta, 0);
+      const observado = conBase.filter((x) => x.titular.clase === 'acierta').length;
+      console.log(`  aciertos (alto o medio) ${observado} de ${conBase.length}; esperados con la tasa base de cada comuna: ${esperado.toFixed(1)}`);
+    }
   }
   console.log('\nPOR EVENTO');
   for (const x of res) {
     console.log(`  ${x.id} | ${x.fecha} | ${x.comuna} | ${x.fenomeno} | ±${x.error_m} m | ${x.titular.clase} (${x.titular.nivel}, ${x.titular.decide})` +
-      ` | círculo ${x.circulo.acierta}/${x.circulo.total} acierta | evidencia: ${x.con_evidencia.join(', ') || 'ninguna'}` +
+      ` | ${x.agua || ''} | círculo ${x.circulo.acierta}/${x.circulo.total} acierta | evidencia: ${x.con_evidencia.join(', ') || 'ninguna'}` +
       (x.tasa_base_comuna ? ` | base comuna ${(100 * x.tasa_base_comuna.acierta).toFixed(0)} %` : ''));
   }
-  if (rutaSalida) fs.writeFileSync(rutaSalida, JSON.stringify({ eventos: res, fuera_region: fuera }, null, 1));
+  if (rutaSalida) fs.writeFileSync(rutaSalida, JSON.stringify({ eventos: res, fuera_region: fuera, sin_coordenada: sinCoord }, null, 1));
 }
 
 async function control() {

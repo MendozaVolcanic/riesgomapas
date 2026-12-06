@@ -1,0 +1,6 @@
+  OK    capa total: base 100 %
+  OK    capas reales: GORE entre 0 y 100 % exclusivos
+  OK    cola Poisson binomial: 1 de 1 con p 0,5 da 0,5
+  OK    cola Poisson binomial: 0 de n da 1
+  OK    sin unidades censales: aborta
+CONTROL: la tasa base ve una capa total y el nulo está bien calculado
