@@ -48,7 +48,7 @@ const { cargar } = require('./fA_harness_evaluar.js');
 // 30-jul-2026 y las pasadas Sentinel-1 del 3 y 4 de agosto. Un evento de otra
 // fecha no puede ser acierto ni omisión de B: el radar no estaba mirando.
 const VENTANA_B = ['2026-07-25', '2026-08-10'];
-const REGLAS = new Set(['observada', 'normativa', 'derivada', 'registros', 'borde', 'campamento', 'lejanos', 'modelo', 'nada']);
+const REGLAS = new Set(['observada', 'normativa', 'derivada', 'registros', 'borde', 'campamento', 'lejanos', 'modelo_validado', 'modelo', 'nada']);
 const NO_INUNDACION = /remoci|aluvi|corte de ruta|amenaza/i;
 
 function clase(nivel) {

@@ -93,6 +93,9 @@ async function cargarDatos() {
   try { estado.jrc = await cargarJSON('data/jrc/rp100.geojson'); } catch { estado.jrc = null; }
   try { estado.gore = await cargarJSON('data/gore/amenaza-inundacion.geojson'); }
   catch { estado.gore = null; }
+  // Pesos medidos contra inundaciones documentadas (ver modeloValidado()). Sin
+  // el archivo ninguna capa de modelo sube el nivel: es la opción conservadora.
+  try { estado.pesos = await cargarJSON('data/pesos-capas.json'); } catch { estado.pesos = null; }
   try {
     estado.areasRiesgo = await cargarJSON('data/areas-riesgo-inundacion.geojson');
   } catch { estado.areasRiesgo = null; }
@@ -448,6 +451,34 @@ function laminaAlta(f) {
   return Boolean(p.efecto_legal) || /alt/i.test(String(p.clase || ''));
 }
 
+/* Peso por inferencia, no por jerarquía escrita a mano (decisión de Nicolás,
+ * 6-dic-2026). Una capa de modelo sube el nivel a «medio» sólo si, comparada
+ * con inundaciones que sí ocurrieron, la cota inferior de su lift supera 1:
+ * dentro de su mancha se inundó más que en el resto de la misma comuna, aun en
+ * el extremo pesimista del intervalo. El peso no se escribe acá: se lee de
+ * data/pesos-capas.json, que produce tools/auditoria/vH_inferencia_pesos.js.
+ *
+ * Medido el 6-dic-2026 con 23 eventos en 12 conglomerados (comuna y año):
+ * GORE 1,54 [0,79; 2,03], GORE máxima 1,91 [0,54; 2,88], JRC 5,34 [0,00; 8,45].
+ * Ninguna cota inferior supera 1, así que hoy esta función no valida nada y el
+ * visor responde igual que antes. No es un olvido: con tan pocos eventos los
+ * datos no sostienen el peso, y no se inventa. La única capa cuya cota supera
+ * 1 es «registro a menos de 500 m», 2,26 [1,21; 3,05], y ésa ya sube a medio.
+ *
+ * Las capas no se fusionan (REGLAS §1.3): la regla elige UNA capa, la de mayor
+ * lift entre las validadas que contienen el punto, y el titular la nombra. */
+function modeloValidado(gore, enMancha) {
+  const c = estado.pesos && estado.pesos.capas;
+  if (!c) return null;
+  const maxima = gore.some((f) => f.properties.clase === 'MAXIMA');
+  const media = gore.some((f) => f.properties.clase === 'MEDIA') && !maxima;
+  const dentro = { C_jrc100: enMancha, C_gore_maxima: maxima, C_gore_media: media, C_gore: gore.length > 0 };
+  const validas = Object.keys(dentro)
+    .filter((k) => dentro[k] && c[k] && c[k].validada === true)
+    .sort((a, b) => c[b].lift - c[a].lift);
+  return validas.length ? { capa: validas[0], ...c[validas[0]], eventos: estado.pesos.eventos } : null;
+}
+
 function evaluar(lon, lat) {
   const cerca = [];
   for (const f of estado.puntos.features) {
@@ -504,7 +535,7 @@ function evaluar(lon, lat) {
   // `decide` dice qué regla puso el titular. porQue(), la ficha y el texto que
   // se reenvía lo leen en vez de volver a deducirlo cada uno por su cuenta: así
   // se desalinearon antes, y el texto compartido quedaba sin la capa que mandó.
-  let nivel, titulo, decide;
+  let nivel, titulo, decide, validado = null;
   if (sar.length >= 1) {
     nivel = 'alto';
     decide = 'observada';
@@ -566,6 +597,13 @@ function evaluar(lon, lat) {
     nivel = 'medio';
     decide = 'registros';
     titulo = 'Hay registros de inundación cerca';
+  } else if ((validado = modeloValidado(gore, enMancha))) {
+    // Un modelo cuyo acierto contra inundaciones reales está medido (ver
+    // modeloValidado). Va después de los registros a menos de 500 m porque esa
+    // capa tiene mayor lift medido (2,26), y antes de los registros lejanos.
+    nivel = 'medio';
+    decide = 'modelo_validado';
+    titulo = 'Un modelo que acertó en inundaciones pasadas marca este punto';
   } else if (cerca.length >= 1) {
     nivel = 'bajo';
     decide = 'lejanos';
@@ -586,7 +624,7 @@ function evaluar(lon, lat) {
     titulo = 'Sin registros en las fuentes consultadas';
   }
 
-  return { nivel, titulo, decide, precision: estado.precisionPos || null, cerca, areas, sar, coberturaSar, laminas, borde,
+  return { nivel, titulo, decide, validado, precision: estado.precisionPos || null, cerca, areas, sar, coberturaSar, laminas, borde,
            enCoberturaSar: coberturaSar.length > 0,
            planos: planosQueCubren(lon, lat),
            campamentos,
@@ -997,6 +1035,18 @@ function porQueBase(res) {
       return `Ningún registro observado ni norma alcanza este punto, pero
               ${fraseModelo(res)}. Un modelo no es un registro: dice dónde podría
               llegar el agua, no dónde llegó.`;
+    case 'modelo_validado': {
+      const v = res.validado;
+      const quien = v.capa === 'C_jrc100'
+        ? 'la mancha que un modelo global calcula para una crecida de 100 años'
+        : `el modelo regional de 2016${v.capa === 'C_gore_maxima' ? ', en su clase de amenaza máxima,' : ''}`;
+      return `Ningún registro cercano ni norma alcanza este punto, pero cae en
+              ${quien}. Ese modelo se comparó con ${esc(v.eventos)} inundaciones
+              documentadas: dentro de su mancha hubo ${esc(num(v.lift))} veces más
+              inundaciones que en el resto de la comuna (entre ${esc(num(v.ic95[0]))}
+              y ${esc(num(v.ic95[1]))}, con 95 % de confianza). Sigue siendo un
+              modelo: dice dónde podría llegar el agua, no dónde llegó.`;
+    }
     default:
       return `Ninguna de las fuentes consultadas registra inundación en este punto.`;
   }
