@@ -142,7 +142,14 @@ ausente en Lumaco). Los errores de 500 m y 2.000 m los cubren, pero no son error
 `fA_harness_evaluar.js` se cae con `el.classList.contains is not a function` en
 `traerRespuesta()` (`web/app.js:1053`), que llegó con el PR #1 del celular: el elemento falso del
 arnés no tiene `contains`. Es un defecto del instrumento, no del visor; afecta a todo instrumento
-que la use: `fA_detalle_sin_banda.js` y `vA_sondas.js`. No se arregló aquí.
+que la use: `fA_detalle_sin_banda.js` y `vA_sondas.js`.
+**Arreglado en esta rama, después del primer cierre** (pedido de la sesión que inició ésta, con el
+OK de Nicolás): el elemento falso trae ahora `contains`, `closest`, `getBoundingClientRect` y
+`scrollIntoView`, y el contexto `innerHeight`. Línea base roja en `h11_*_antes.txt` (los dos se
+caían); después, `fA_detalle_sin_banda.js` da control OK, 552 puntos de borde y 0 detalles sin
+explicación (`h11_fA_detalle_sin_banda_despues.txt`), y `vA_sondas.js` corre sus nueve sondas
+(`h11_vA_sondas_despues.txt`). De paso apareció una trampa: `vA_sondas.js` no tiene `--control`;
+lo tomaba como nombre de sonda, no corría ninguna y salía con 0. Ahora un nombre desconocido aborta.
 
 ## 5. Verificación de las fuentes
 
@@ -194,7 +201,12 @@ node tools/auditoria/vH_tasa_base_capas.js PUNTOS.json RES.json
 
 `GEOIDE_CAPA29_WGS84.geojson` es `data/raw/geoide_minvu_araucania/capa_29.json` (Esri JSON en
 EPSG:32719) pasado a GeoJSON en WGS84. El script lo pide en GeoJSON con `properties` y la capa cruda
-no lo es: con la capa sin reproyectar, D6 da 0 sin avisar. Queda como deuda del instrumento.
+no lo es: con la capa sin reproyectar, D6 daba 0 sin avisar. **Ahora el script se cae antes de
+leer el censo** si la capa no es GeoJSON con `properties` o si algún vértice queda fuera del
+recuadro de la región de `config/araucania.yaml` (`geoide_guarda_despues_utm.txt`: 11.861 de
+11.861 vértices fuera). `--control` agrega cuatro casos (WGS84 se acepta; UTM, Esri crudo y
+feature sin `properties` se rechazan; `geoide_guarda_control.txt`), y con la guarda apagada caen
+tres por aserción.
 
 ## 8. Límites
 

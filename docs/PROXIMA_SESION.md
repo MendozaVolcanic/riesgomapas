@@ -19,7 +19,7 @@ choque dejando los dos bloques. (Pasó: main trajo el PR #3 y el choque se resol
 | Resultado | de 23 eventos con agua confirmada, el titular da alto o medio en 9 (la tasa base predice 5,0; P = 0,043). Sólo 2 de 23 son estables en su círculo de error. GORE contiene 17 de 23 (base: 42,9 %) | `resultados.txt`, `tasa_base_capas.txt` |
 | Capa «inundaciones documentadas» | **propuesta, no publicada** | INFORME §9 |
 | PR | https://github.com/MendozaVolcanic/riesgomapas/pull/4, sin CI, MERGEABLE | `gh pr view 4` |
-| Pruebas | 95 verdes | `python -m pytest tests/ -q`, con el censo copiado al worktree |
+| Pruebas | 107 verdes, tras unir main | `python -m pytest tests/ -q`, con el censo copiado al worktree |
 | main | `3444b8d`, sin tocar | `git ls-remote` |
 
 ### b. Decisiones que espera Nicolás
@@ -57,17 +57,21 @@ choque dejando los dos bloques. (Pasó: main trajo el PR #3 y el choque se resol
 
 ### d. Problemas abiertos
 
-- CONFIRMADO: `renderDetalle()` del arnés falla desde el PR #1 con `el.classList.contains is not a
-  function`, en `traerRespuesta()` (`web/app.js:1053`). Eso rompe `fA_detalle_sin_banda.js` y
-  `vA_sondas.js`. El arreglo es agregar `contains` al `classList` del elemento falso del arnés.
 - CONFIRMADO: en Angol 2026 el radar miró las cinco villas inundadas y no vio agua a menos de 500 m.
   SOSPECHA sobre la causa: pasó 2 días después del máximo, y en zona construida hay rebote doble.
 - SOSPECHA: la capa D no es independiente de los eventos, porque el Programa Invierno se arma con
   emergencias pasadas. El conjunto no trae la fecha de alta de cada punto.
-- CONFIRMADO: `fA_veredicto_censo.py --geoide` no valida el sistema de coordenadas de su entrada.
 - 38 de las 48 fuentes no tuvieron segundo lector.
 
 ### e. Cerrado, no rehacer
+
+- H-11 arreglado en el arnés, no en el visor: `renderDetalle()` vuelve a correr.
+  `fA_detalle_sin_banda.js` da control OK, 552 puntos de borde y 0 sin explicación. `vA_sondas.js`
+  corre sus nueve sondas y aborta si recibe un nombre desconocido: antes, `--control` no corría
+  nada y salía con 0.
+- `fA_veredicto_censo.py --geoide` se cae si la capa no está en WGS84 (vértices fuera del recuadro
+  de la región) o no es GeoJSON. Tiene 4 casos en `--control`.
+- main (PR #3) ya está unido en la rama. El único choque fue este traspaso.
 
 - Copernicus EMS no tuvo ninguna activación por inundación en La Araucanía (se revisaron las 1.071
   activaciones).
@@ -87,10 +91,8 @@ Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesg
 2. Lee CLAUDE.md, REGLAS.md, este bloque y
    docs/auditorias/2026-12-06-validacion-historica/INFORME.md.
 3. Pregunta a Nicolás por el PR #4 y por las decisiones 2 y 3 de la tabla b. No unas sin su OK.
-4. Luego: arreglar classList.contains en tools/auditoria/fA_harness_evaluar.js y volver a correr
-   fA_detalle_sin_banda.js y vA_sondas.js; validar el CRS en fA_veredicto_censo.py --geoide;
-   si Nicolás aprueba la capa E, verificar las 38 fuentes sin segundo lector y medir con
-   polígonos de villa (H-04).
+4. Luego: si Nicolás aprueba la capa E, verificar las 38 fuentes sin segundo lector y medir
+   con polígonos de villa (H-04); medir falsos positivos de GORE antes de la decisión 2.
 5. Reglas: capas nunca se fusionan; ningún número sin error; auditar no es arreglar;
    data/raw no se toca; sin guiones largos; español de Chile.
 6. Si no alcanza: /cierre por contexto.
