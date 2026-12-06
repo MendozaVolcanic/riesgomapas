@@ -101,7 +101,7 @@ def test_cada_fuente_tiene_url_y_fecha_de_consulta():
 def test_la_guia_no_tiene_guiones_largos():
     for ruta in (GUIA, PAGINA):
         t = ruta.read_text(encoding="utf-8")
-        assert "—" not in t and "–" not in t, f"guion largo o medio en {ruta.name}"
+        assert chr(0x2014) not in t and chr(0x2013) not in t, f"guion largo o medio en {ruta.name}"
 
 
 # ---------------------------------------------------------------- la página
