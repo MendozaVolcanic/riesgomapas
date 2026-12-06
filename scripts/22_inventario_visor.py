@@ -70,6 +70,14 @@ def sin_cartografia(comunas: list[dict]) -> list[str]:
                     or c.get("planos_georreferenciados") or c.get("laminas_localizadas"))]
 
 
+def con_plan_en_geoide(comunas: list[dict], sin_mapa: list[str]) -> list[str]:
+    """De las comunas sin cartografía, las que tienen su plan regulador en GeoIDE
+    sin área de riesgo por inundación (`prc_en_geoide`, lo escribe el script 19).
+    «Sin mapa» no es «sin plan»."""
+    con_plan = {c["comuna"] for c in comunas if c.get("prc_en_geoide")}
+    return [c for c in sin_mapa if c in con_plan]
+
+
 def _sin_tildes(t: str) -> str:
     return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
 
@@ -178,6 +186,8 @@ def main() -> None:
         "planos": planos_inv,
         "documentos": documentos,
         "sin_cartografia": [con_tildes(c, nombres) for c in sin_cartografia(comunas)],
+        "sin_cartografia_con_plan_en_geoide": [
+            con_tildes(c, nombres) for c in con_plan_en_geoide(comunas, sin_cartografia(comunas))],
         "otras_capas": {
             "puntos_criticos": {"puntos": len(puntos),
                                 "comunas": len({f["properties"]["comuna"] for f in puntos})},

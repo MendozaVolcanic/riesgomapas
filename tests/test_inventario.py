@@ -101,3 +101,19 @@ def test_nombre_con_tilde_si_otra_capa_lo_trae():
     assert m22.con_tildes("Curacautin", {"Curacautín", "Angol"}) == "Curacautín"
     # Control: no se fuerza un nombre distinto aunque se parezca.
     assert m22.con_tildes("Cholchol", {"Chol Chol"}) == "Cholchol"
+
+
+def test_sin_cartografia_dice_cuales_tienen_plan_en_geoide():
+    """De las comunas sin ningún mapa, cuatro tienen su plan regulador publicado
+    en GeoIDE sin área de riesgo por inundación (17-nov-2026). «Sin mapa» no es
+    «sin plan»: el inventario lo distingue para que nadie lea que no hay nada."""
+    comunas = [
+        {"comuna": "Victoria", "prc_en_geoide": True},
+        {"comuna": "Cholchol", "prc_en_geoide": False},
+    ]
+    assert m22.con_plan_en_geoide(comunas, ["Victoria", "Cholchol"]) == ["Victoria"]
+    inv = _j("inventario.json")
+    assert set(inv["sin_cartografia_con_plan_en_geoide"]) <= set(inv["sin_cartografia"])
+    assert "Victoria" in inv["sin_cartografia_con_plan_en_geoide"]
+    app = (RAIZ / "web" / "app.js").read_text(encoding="utf-8")
+    assert "sin_cartografia_con_plan_en_geoide" in app
