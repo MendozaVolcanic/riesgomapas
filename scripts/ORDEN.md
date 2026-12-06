@@ -17,6 +17,7 @@
 | 01 | `01_senapred_puntos_criticos.py` | capa D + índice de comunas | — |
 | 06 | `06_areas_riesgo_prc.py` | capa A: áreas de riesgo del MINVU (hídricas desde GeoIDE) | — (05 opcional: fecha EAE) |
 | 13 | `13_campamentos_riesgo.py` | campamentos dentro de área de riesgo | — (MINVU entrega el cruce hecho) |
+| 23 | `23_inundaciones_documentadas.py` | capa E: agua registrada por prensa o autoridad, círculo del error | nada (lee la copia del insumo en processed/documentadas/) |
 | 02 | `02_jrc_amenaza_modelada.py` | capa C global | — |
 | 15 | `15_gore_amenaza.py` | capa C regional a 35 m | — |
 | 14 | `14_sar_huella_observada.py` | capa B: huella por Sentinel-1 | 01 (para verificar) |
@@ -46,6 +47,7 @@ de documentos:
 python scripts/01_senapred_puntos_criticos.py
 python scripts/06_areas_riesgo_prc.py
 python scripts/13_campamentos_riesgo.py
+python scripts/23_inundaciones_documentadas.py
 python scripts/19_estado_comunas.py
 python scripts/21_poblacion_expuesta.py
 python scripts/22_inventario_visor.py
