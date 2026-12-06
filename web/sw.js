@@ -13,7 +13,7 @@
  */
 // Subir este número en cada publicación: al activarse, el service worker borra
 // las cachés de versiones anteriores.
-const VERSION = 'riesgomapas-v32';
+const VERSION = 'riesgomapas-v33';
 const CACHE_APP = `${VERSION}-app`;
 // La caché de teselas NO lleva la versión en el nombre, a propósito: son
 // imágenes del mapa base que no cambian cuando cambia el sitio, y son lo más
@@ -43,6 +43,7 @@ const ARMAZON = [
   'data/poblacion-expuesta.json',
   'data/inventario.json',
   'data/laminas/vectorizadas.geojson',
+  'data/documentadas/inundaciones-documentadas.geojson',
 ];
 
 self.addEventListener('install', (e) => {

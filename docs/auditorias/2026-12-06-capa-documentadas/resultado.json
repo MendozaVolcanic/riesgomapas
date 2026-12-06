@@ -1,0 +1,33 @@
+{
+ "evento": "2026-ANG-01",
+ "control": false,
+ "capas_en_el_mapa": [
+  "doc-fill",
+  "doc-line",
+  "doc-punto"
+ ],
+ "al_abrir": [
+  "none",
+  "none",
+  "none"
+ ],
+ "encendida": [
+  "visible",
+  "visible",
+  "visible"
+ ],
+ "rotulo_visible": true,
+ "puntos_regionales": 21,
+ "circulos_en_angol": 10,
+ "globos_abiertos": 1,
+ "globo": "Inundación documentada · 2026-08-02 a 2026-08-03\nVilla Los Ríos, sector El Rosario · Angol\nFenómeno: desborde\nQué dice la fuente (resumen nuestro): BioBio, 3-ago-2026: en Los Ríos (junto a La Alborada y Santa Teresita) los vecinos sólo pueden ingresar a sus hogares en bote, por desborde del Rehue. La nota dice 'Los Ríos' sin 'Villa'; se asume Villa Los Ríos, contigua a Santa Teresita.\nFuente: prensa · abrir la fuente\nError de ubicación: ±500 m (lugar nombrado: sector)\nConfianza: media\nSegundo lector: no: la clasificación es la del primer investigador\nInundación documentada · 2026-08-02 a 2026-08-05\nVilla Santa Teresita, sector El Rosario · Angol\nFenómeno: desborde\nQué dice la fuente (resumen nuestro): BioBio, 3-ago-2026: por desborde del Rehue, en La Alborada, Santa Teresita y Los Ríos los vecinos sólo entran a sus casas en bote; más de 500 viviendas afectadas en esos sectores y Villa España. Cooperativa registra nueva orden de evacuación de La Arboleda y Santa Teresita el 5-ago por otro desborde del Rehue.\nFuente: prensa · abrir la fuente\nError de ubicación: ±500 m (lugar nombrado: sector)\nConfianza: alta\nSegundo lector: no: la clasificación es la del primer investigador\nInundación documentada · 2026-08-01 a 2026-08-02\nVilla La Arboleda (Villa Arboleda), sector El Rosario · Angol\nFenómeno: desborde\nQué dice la fuente (resumen nuestro): 24horas, 2-ago-2026: el río Rehue se desbordó y Villa La Arboleda quedó completamente inundada, agua sobre 1,5 m dentro de las casas, rescate en botes. La Tercera (3-ago) agrega que el agua entró a las viviendas cerca de las 19:00 del sábado 1-ago y la alerta SAE llegó a las 2:04 del domingo.\nFuente: prensa · abrir la fuente\nError de ubicación: ±500 m (lugar nombrado: sector)\nConfianza: alta\nSegundo lector: sí (confirmada)\nCONFIRMADA: 24horas 2-ago-2026 nombra Villa La Arboleda; 'El Rosario' no esta en la fuente, viene solo de Nominatim. El dato de las 19:00 del 1-ago y la SAE a las 2:04 sale de La Tercera (otra URL), que tambien lo confirma.\nRegistro de prensa o de la autoridad, no mapa de amenaza. El círculo es el error de ubicación, no hasta dónde llegó el agua.\n×",
+ "href": "https://www.24horas.cl/regiones/zona-sur/araucania/desborde-rio-rehue-vecinos-equipos-emergencia-evacuan-botes-angol",
+ "disparo_consulta": false,
+ "apagada": [
+  "none",
+  "none",
+  "none"
+ ],
+ "errores_js": [],
+ "hallazgos": []
+}

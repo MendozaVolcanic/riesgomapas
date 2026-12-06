@@ -1,0 +1,45 @@
+{
+ "evento": "2026-ANG-01",
+ "control": true,
+ "capas_en_el_mapa": [
+  "doc-fill",
+  "doc-line",
+  "doc-punto"
+ ],
+ "al_abrir": [
+  "none",
+  "none",
+  "none"
+ ],
+ "encendida": [
+  "visible",
+  "visible",
+  "visible"
+ ],
+ "rotulo_visible": true,
+ "puntos_regionales": 0,
+ "circulos_en_angol": 0,
+ "globos_abiertos": 1,
+ "globo": "Áreas de Riesgo Inundables o Potencialmente Inundables\nPlan Regulador de Angol · zona AR-2a\nProhibido: Para mayor detalle revisar ordenanza local\nMINVU GeoIDE: interpretación referencial de las áreas de riesgo del Plan Regulador Comunal (Art. 2.1.17 OGUC)\nAño: 2022\n×",
+ "href": null,
+ "disparo_consulta": false,
+ "apagada": [
+  "none",
+  "none",
+  "none"
+ ],
+ "errores_js": [],
+ "hallazgos": [
+  "a zoom 8 no se dibuja ningún evento",
+  "a zoom 14 sobre Angol no se dibuja ningún círculo",
+  "el globo no muestra fecha («2026-08-01 a 2026-08-02»)",
+  "el globo no muestra lugar («Villa La Arboleda (Villa Arboleda), sector El Rosario»)",
+  "el globo no muestra fenómeno («desborde»)",
+  "el globo no muestra tipo de fuente («prensa»)",
+  "el globo no muestra error («±500 m»)",
+  "el globo no muestra confianza («Confianza: alta»)",
+  "el globo no muestra segundo lector («Segundo lector:»)",
+  "el globo no muestra advertencia («no mapa de amenaza»)",
+  "el enlace del globo no es la fuente: None"
+ ]
+}

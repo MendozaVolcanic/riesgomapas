@@ -277,7 +277,7 @@ def procedencia(
     """Bloque de procedencia que acompaña a TODO producto del pipeline.
 
     `capa_evidencia` es una de: A_normativo | B_observado | C_modelado |
-    D_operacional | inventario. Esta etiqueta es la que el frontend usa para no
+    D_operacional | E_documentado | inventario. Esta etiqueta es la que el frontend usa para no
     mezclar evidencia legal con modelo global. Si un producto no puede declarar
     su capa, no se publica.
     """
@@ -295,8 +295,14 @@ def procedencia(
     # el organismo sí publica y que sí tiene efecto legal por sí mismo. El
     # docstring del script 18 prometía esta etiqueta desde el principio; el
     # `assert` la rechazaba, así que quedaba la de más peso por omisión.
+    # `E_documentado` es lo que la prensa o la autoridad registró: agua en
+    # viviendas o calles en una fecha, ubicada por el lugar que la fuente nombra.
+    # No es `B_observado`, que es una medición del radar con su propia física y
+    # su propio error; juntarlas haría pasar una nota de prensa por medición.
+    # Tampoco entra al veredicto (`evaluar()` en web/app.js no la lee).
     assert capa_evidencia in ("A_normativo", "A_derivado", "B_observado",
-                              "C_modelado", "D_operacional", "inventario"), (
+                              "C_modelado", "D_operacional", "E_documentado",
+                              "inventario"), (
         f"capa de evidencia desconocida: {capa_evidencia!r}")
     return {
         "fuente": fuente,

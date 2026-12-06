@@ -730,7 +730,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     auditar_lo_que_dice_el_veredicto(page, aud, etq)
 
     for cid in ["cap-areas", "cap-derivadas", "cap-planos", "cap-puntos",
-                "cap-camp", "cap-jrc", "cap-sar", "cap-gore"]:
+                "cap-camp", "cap-jrc", "cap-sar", "cap-gore", "cap-doc"]:
         el = page.locator(f"#{cid}")
         if el.count() == 0:
             aud.falla(f"control #{cid} [{etq}]", "no existe en el DOM")
@@ -853,22 +853,22 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.wait_for_timeout(400)
     prendidas = page.evaluate(
         "() => ['cap-areas','cap-derivadas','cap-planos','cap-sar','cap-gore',"
-        "'cap-jrc','cap-puntos','cap-camp']"
+        "'cap-jrc','cap-puntos','cap-camp','cap-doc']"
         ".filter(i => document.getElementById(i).checked).length")
-    if prendidas == 8:
-        aud.ok(f"«encender todo» prende las 8 capas [{etq}]")
+    if prendidas == 9:
+        aud.ok(f"«encender todo» prende las 9 capas [{etq}]")
     else:
-        aud.falla(f"encender todo [{etq}]", f"quedaron {prendidas} de 8")
+        aud.falla(f"encender todo [{etq}]", f"quedaron {prendidas} de 9")
     page.locator("#btn-capas-ninguna").click(timeout=3000)
     page.wait_for_timeout(400)
     apagadas = page.evaluate(
         "() => ['cap-areas','cap-derivadas','cap-planos','cap-sar','cap-gore',"
-        "'cap-jrc','cap-puntos','cap-camp']"
+        "'cap-jrc','cap-puntos','cap-camp','cap-doc']"
         ".filter(i => !document.getElementById(i).checked).length")
-    if apagadas == 8:
-        aud.ok(f"«apagar todo» apaga las 8 capas [{etq}]")
+    if apagadas == 9:
+        aud.ok(f"«apagar todo» apaga las 9 capas [{etq}]")
     else:
-        aud.falla(f"apagar todo [{etq}]", f"quedaron {8 - apagadas} encendidas")
+        aud.falla(f"apagar todo [{etq}]", f"quedaron {9 - apagadas} encendidas")
     # Restaurar el estado inicial por ESTADO, no por clic.
     #
     # Restaurar clicando dependía de que las casillas siguieran visibles y

@@ -64,6 +64,9 @@ const estado = {
   areasRiesgo: null,   // capa A normativa (MINVU)
   planos: null,        // planos de PRC georreferenciados
   campamentos: null,   // campamentos MINVU en área de riesgo
+  // Capa E: agua que registró la prensa o la autoridad. Sólo se dibuja; NO la
+  // lee `evaluar()` ni entra al nivel ni al titular (script 23).
+  documentadas: null,
   // Precisión en metros que informó el GPS del aparato, o null si la posición
   // no viene de ahí (una dirección escrita, un toque en el mapa). Decide el
   // ancho de la franja donde el veredicto no puede distinguir adentro de
@@ -130,6 +133,10 @@ async function cargarDatos() {
   try {
     estado.campamentos = await cargarJSON('data/campamentos-inundacion.geojson');
   } catch { estado.campamentos = null; }
+  try {
+    estado.documentadas =
+      await cargarJSON('data/documentadas/inundaciones-documentadas.geojson');
+  } catch { estado.documentadas = null; }
   // Capa B — huella observada por Sentinel-1. Las tres piezas se cargan por
   // separado a propósito: la cobertura vale por sí sola aunque no haya ninguna
   // huella (sirve para responder "el satélite miró y no vio agua"), y el índice
@@ -276,11 +283,11 @@ function planosQueCubren(lon, lat) {
 // mide menos de 50 px en pantalla —a zoom regional son 9x7 px, invisibles— y
 // cargar 23 imágenes de ~870 KB para no mostrar nada es lo peor de los dos
 // mundos: el usuario cree que el control no funciona mientras baja 19 MB.
-/** Las ocho casillas que encienden capas del mapa. Vive acá arriba porque la
+/** Las nueve casillas que encienden capas del mapa. Vive acá arriba porque la
  *  usan dos cosas: el botón «todas / ninguna» y la sincronización que corre
  *  cuando el mapa termina de agregar capas. */
 const CASILLAS_CAPAS = ['cap-areas', 'cap-derivadas', 'cap-planos', 'cap-sar',
-                        'cap-gore', 'cap-jrc', 'cap-puntos', 'cap-camp'];
+                        'cap-gore', 'cap-jrc', 'cap-puntos', 'cap-camp', 'cap-doc'];
 
 const ZOOM_MIN_PLANO = 11;
 const MAX_PLANOS_SIMULTANEOS = 6;
@@ -1097,6 +1104,46 @@ function esc(t) {
   return String(t ?? '').replace(/[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
+
+/** Globo de un evento de la capa E. Todo lo que dice sale del feature: fecha,
+ *  lugar, fenómeno, fuente con enlace, tipo de fuente, error de ubicación,
+ *  confianza y segundo lector. Las propiedades llegan como texto o número
+ *  porque MapLibre aplana los features al consultarlos. */
+function popupDocumentada(p) {
+  const url = String(p.fuente_url || '');
+  const enlace = /^https?:\/\//i.test(url)
+    ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">abrir la fuente</a>`
+    : 'enlace no declarado';
+  const tipo = p.fuente_tipo === 'oficial' ? 'autoridad (oficial)' : 'prensa';
+  const lector = p.segundo_lector === 'no'
+    ? 'no: la clasificación es la del primer investigador'
+    : esc(p.segundo_lector);
+  const fecha = String(p.fecha || 'no declarada').replace('/', ' a ');
+  return `<strong>Inundación documentada · ${esc(fecha)}</strong><br>` +
+    `<span style="font-size:.85em">${esc(p.lugar)} · ${esc(p.comuna)}<br>` +
+    `Fenómeno: ${esc(p.fenomeno)}</span>` +
+    (p.fuente_dice
+      ? `<br><span style="font-size:.8em">Qué dice la fuente (resumen nuestro): ` +
+        `${esc(p.fuente_dice)}</span>` : '') +
+    `<hr style="margin:.4em 0"><span style="font-size:.75em">` +
+    `Fuente: ${tipo} · ${enlace}<br>` +
+    `Error de ubicación: ±${esc(p.error_m)} m (lugar nombrado: ${esc(p.precision)})<br>` +
+    `Confianza: ${esc(p.confianza)}` +
+    (p.confianza === 'baja' ? ' <strong>(baja)</strong>' : '') + `<br>` +
+    `Segundo lector: ${lector}` +
+    (p.segundo_lector_nota && p.segundo_lector_nota !== 'null'
+      ? `<br><em>${esc(p.segundo_lector_nota)}</em>` : '') + `</span>`;
+}
+
+/** Globo con todos los eventos bajo el toque y, una sola vez, qué es la capa. */
+function globoDocumentadas(lista) {
+  return `<div style="max-height:230px;overflow:auto">` +
+    lista.map(popupDocumentada).join('<hr style="margin:.5em 0;border-width:2px">') +
+    `<hr style="margin:.4em 0"><span style="font-size:.75em">` +
+    `Registro de prensa o de la autoridad, no mapa de amenaza. ` +
+    `El círculo es el error de ubicación, no hasta dónde llegó el agua.</span></div>`;
+}
+
 
 /** Línea de atribución. Todo dato mostrado tiene que decir de dónde salió y de
  *  cuándo es: un área de riesgo de un plan regulador de 1978 no significa lo
@@ -2311,6 +2358,59 @@ function iniciarMapa() {
       m.on('mouseenter', 'camp-fill', () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', 'camp-fill', () => { m.getCanvas().style.cursor = ''; });
     }
+    if (estado.documentadas) {
+      // Capa E. Cada evento es un CÍRCULO del radio de su error de ubicación,
+      // no un alfiler: la fuente nombra una villa o una localidad, y un alfiler
+      // en su centro afirmaría una precisión que la nota no da. El círculo no
+      // es la extensión del agua, y el popup lo dice.
+      m.addSource('doc', { type: 'geojson', data: estado.documentadas });
+      m.addLayer({
+        id: 'doc-fill', type: 'fill', source: 'doc',
+        layout: { visibility: 'none' },
+        paint: { 'fill-color': '#1f8a70', 'fill-opacity': 0.16 },
+      });
+      m.addLayer({
+        id: 'doc-line', type: 'line', source: 'doc',
+        layout: { visibility: 'none' },
+        paint: { 'line-color': '#1f8a70', 'line-width': 1.6 },
+      });
+      // Un punto central sólo a zoom regional, donde un círculo de 500 m mide
+      // menos de un píxel y no se podría tocar. Desde zoom 11 queda sólo el
+      // círculo, que es lo que dice la verdad sobre la ubicación.
+      m.addSource('doc-c', { type: 'geojson', data: {
+        type: 'FeatureCollection',
+        features: estado.documentadas.features.map((f) => ({
+          type: 'Feature', properties: f.properties,
+          geometry: { type: 'Point', coordinates: [f.properties.lon, f.properties.lat] },
+        })),
+      } });
+      m.addLayer({
+        id: 'doc-punto', type: 'circle', source: 'doc-c', maxzoom: 11,
+        layout: { visibility: 'none' },
+        paint: { 'circle-radius': 5, 'circle-color': '#1f8a70',
+                 'circle-stroke-width': 1.5, 'circle-stroke-color': '#ffffff' },
+      });
+      for (const capa of ['doc-fill', 'doc-punto']) {
+        m.on('click', capa, (e) => {
+          // Los círculos se traslapan (en Angol hay cinco villas en 2 km): se
+          // listan todos los eventos bajo el toque, no sólo el de encima. Un
+          // solo globo aunque el toque caiga en el círculo y en su punto.
+          if (capa === 'doc-fill' && m.queryRenderedFeatures(e.point,
+            { layers: ['doc-punto'] }).length) return;
+          // El área de riesgo o el campamento de abajo abren su globo en el
+          // mismo toque (sus manejadores se registraron antes) y quedaban dos
+          // globos encimados e ilegibles. Con la capa E encendida y un círculo
+          // bajo el dedo, el globo que queda es el de la fuente documentada.
+          for (const el of m.getContainer().querySelectorAll('.maplibregl-popup')) el.remove();
+          const vistos = new Map();
+          for (const f of e.features) vistos.set(f.properties.id, f.properties);
+          new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(e.lngLat)
+            .setHTML(globoDocumentadas([...vistos.values()])).addTo(m);
+        });
+        m.on('mouseenter', capa, () => { m.getCanvas().style.cursor = 'pointer'; });
+        m.on('mouseleave', capa, () => { m.getCanvas().style.cursor = ''; });
+      }
+    }
     m.addSource('pc', { type: 'geojson', data: estado.puntos });
     m.addLayer({
       id: 'pc-circ', type: 'circle', source: 'pc',
@@ -2380,7 +2480,8 @@ function iniciarMapa() {
       // completa: un toque daba dos respuestas a la vez, el popup y la ficha,
       // y la segunda tapaba a la primera. Faltaban las áreas de riesgo y los
       // campamentos, que sí tienen popup desde antes.
-      const capas = ['pc-circ', 'huellas-fill', 'ar-fill', 'camp-fill']
+      const capas = ['pc-circ', 'huellas-fill', 'ar-fill', 'camp-fill',
+                     'doc-fill', 'doc-punto']
         .filter((c) => m.getLayer(c));
       if (m.queryRenderedFeatures(e.point, { layers: capas }).length) return;
       consultar(e.lngLat.lng, e.lngLat.lat,
@@ -2487,6 +2588,17 @@ function iniciarMapa() {
       if (m.getLayer(capa)) {
         m.setLayoutProperty(capa, 'visibility', e.target.checked ? 'visible' : 'none');
       }
+    }
+  });
+  $('#cap-doc').addEventListener('change', (e) => {
+    for (const capa of ['doc-fill', 'doc-line', 'doc-punto']) {
+      if (m.getLayer(capa)) {
+        m.setLayoutProperty(capa, 'visibility', e.target.checked ? 'visible' : 'none');
+      }
+    }
+    if (e.target.checked && !estado.documentadas) {
+      elEstado().textContent = 'Las inundaciones documentadas no están en esta '
+        + 'instalación: corre el script 23 para publicarlas.';
     }
   });
   $('#cap-planos').addEventListener('change', (e) => {
