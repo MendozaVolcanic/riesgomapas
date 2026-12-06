@@ -38,6 +38,14 @@ def control():
 if __name__ == '__main__':
     if '--control' in sys.argv: control(); sys.exit()
     g = gpd.read_file(R / 'data/processed/censo/censo-2024-araucania.geojson')
+    # Desde la corrección de F-300 el censo procesado se publica SIN aldeas, y
+    # medir() sobre cero aldeas daba un DataFrame vacío y un AttributeError.
+    # Ahora el instrumento lo dice: cero aldeas es el estado corregido, y si
+    # vuelven a aparecer, se miden como antes.
+    if not (g.unidad_censal == 'aldea').any():
+        print(f'el censo procesado no trae aldeas: {len(g)} unidades, {int(g.n_per.sum())} personas. '
+              'F-300 sigue corregido (no hay doble conteo que medir).')
+        sys.exit()
     d = medir(g)
     d['igual'] = d.n == d.suma_rp
     pd.set_option('display.width', 250); pd.set_option('display.max_rows', 100)

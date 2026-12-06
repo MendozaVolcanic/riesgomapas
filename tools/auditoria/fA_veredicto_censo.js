@@ -38,7 +38,7 @@ function clasificar(h, r, p) {
   const en300 = r.cerca.filter((c) => c.d <= 300).length;
   const dec = decisor(r);
   if (dec === 'banda de borde' && (graves.length >= 1 || en300 >= 3)) out.push('D1 borde rebaja alto->medio');
-  if (dec === 'A derivado' && r.laminas.every((f) => MEDIAS.has(f.properties.clase))) out.push('D2 clase media -> nivel alto');
+  if (dec === 'A derivado' && r.nivel === 'alto' && r.laminas.every((f) => MEDIAS.has(f.properties.clase))) out.push('D2 clase media -> nivel alto');
   if (r.campamentos.length && r.nivel !== 'alto') out.push('D3 campamento en AR sin nivel alto');
   if (r.campamentos.length && r.nivel === 'sindato') out.push('D3b campamento en AR con «sin registros»');
   const gMax = r.gore.some((f) => f.properties.clase === 'MAXIMA');

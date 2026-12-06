@@ -306,7 +306,21 @@ function huellasGeoJSON() {
  *  pesa cerca de 1 MB y cargarlos todos volvería inusable el sitio en 3G. */
 function mostrarPlano(p) {
   const m = estado.mapa;
-  if (!m || !m.isStyleLoaded()) return false;
+  if (!m) return false;
+  // Sin guarda `isStyleLoaded()`: en MapLibre 4.7.1 da falso mientras carga
+  // cualquier tesela, y si el `moveend` llegaba en ese momento el plano no se
+  // agregaba ni se reintentaba (falla intermitente del e2e «plano sobre el
+  // mapa [móvil]», 15-nov). Se intenta; si el estilo todavía no acepta capas,
+  // se reintenta una vez cuando el mapa queda quieto.
+  try {
+    return agregarPlano(m, p);
+  } catch {
+    m.once('idle', () => { try { agregarPlano(m, p); } catch { /* sin estilo: nada que hacer */ } });
+    return true;
+  }
+}
+
+function agregarPlano(m, p) {
   const id = `plano-${p.archivo.replace(/[^\w]/g, '')}`;
   if (m.getLayer(id)) {
     m.setLayoutProperty(id, 'visibility', 'visible');
@@ -428,6 +442,12 @@ function listaEnEspanol(xs) {
 
 /* ------------------------------------------------------------- evaluación */
 
+/** Clase alta o con efecto legal de una lámina derivada (F-107). */
+function laminaAlta(f) {
+  const p = f.properties || {};
+  return Boolean(p.efecto_legal) || /alt/i.test(String(p.clase || ''));
+}
+
 function evaluar(lon, lat) {
   const cerca = [];
   for (const f of estado.puntos.features) {
@@ -479,6 +499,8 @@ function evaluar(lon, lat) {
     }
   }
 
+  const campamentos = poligonosQueContienen(lon, lat, estado.campamentos);
+
   // `decide` dice qué regla puso el titular. porQue(), la ficha y el texto que
   // se reenvía lo leen en vez de volver a deducirlo cada uno por su cuenta: así
   // se desalinearon antes, y el texto compartido quedaba sin la capa que mandó.
@@ -502,14 +524,21 @@ function evaluar(lon, lat) {
       ? `Estás en un área de riesgo por ${FENOMENO_CORTO[t] || t} del plan regulador`
       : 'Estás en un área de riesgo por inundación del plan regulador';
   } else if (laminas.length >= 1) {
-    nivel = 'alto';
+    // Una clase «media» de un estudio sin efecto legal no es la misma evidencia
+    // que agua medida o un área legal: el estudio distingue dos clases y el
+    // veredicto las borraba al pintar las dos de rojo (auditoría 15-nov, F-107).
+    // Sube a alto lo que tiene efecto legal o clase alta; lo medio queda medio.
+    const altas = laminas.filter(laminaAlta);
+    nivel = altas.length ? 'alto' : 'medio';
     decide = 'derivada';
     // El título distingue lo que la fuente distingue: 26 de estos polígonos son
     // el área de riesgo de un plan regulador aprobado —traen `efecto_legal`— y
     // el resto son levantamientos de riesgo sin efecto normativo propio.
     titulo = laminas.some((f) => f.properties.efecto_legal)
       ? 'Estás en un área de riesgo por inundación del plan regulador'
-      : 'Estás dentro de la zona que el estudio de riesgo de tu comuna marcó como inundable';
+      : altas.length
+        ? 'Estás dentro de la zona que el estudio de riesgo de tu comuna marcó como inundable'
+        : 'Estás en una zona que el estudio de riesgo de tu comuna marcó con peligro medio';
   } else if (graves.length >= 1 || en(RADIOS.cercano).length >= 3) {
     // Los registros graves van ANTES que la banda de borde. Al revés, estar a
     // pocos metros de un polígono BAJABA el nivel: el mismo punto daba «medio»
@@ -525,6 +554,14 @@ function evaluar(lon, lat) {
     nivel = 'medio';
     decide = 'borde';
     titulo = 'Estás justo en el borde de un área marcada como inundable';
+  } else if (campamentos.length) {
+    // El catastro del MINVU ubica este campamento en área de riesgo por
+    // inundación, y la ficha lo decía; el titular, en cambio, podía decir «Sin
+    // registros» (Temuco, La Ribera: auditoría 15-nov, F-108). No es norma ni
+    // medición, así que no sube a alto: queda medio y se nombra.
+    nivel = 'medio';
+    decide = 'campamento';
+    titulo = 'Estás en un campamento que el catastro del MINVU ubica en área de riesgo por inundación';
   } else if (en(RADIOS.medio).length >= 1) {
     nivel = 'medio';
     decide = 'registros';
@@ -552,7 +589,7 @@ function evaluar(lon, lat) {
   return { nivel, titulo, decide, precision: estado.precisionPos || null, cerca, areas, sar, coberturaSar, laminas, borde,
            enCoberturaSar: coberturaSar.length > 0,
            planos: planosQueCubren(lon, lat),
-           campamentos: poligonosQueContienen(lon, lat, estado.campamentos),
+           campamentos,
            enMancha, gore };
 }
 
@@ -866,7 +903,7 @@ function porQue(res) {
   const extra = [];
   if (res.borde && res.decide === 'registros') extra.push(`Además, ${fraseBorde(res)}`);
   if ((res.gore.length || res.enMancha) &&
-      ['registros', 'borde', 'lejanos'].includes(res.decide)) {
+      ['registros', 'borde', 'lejanos', 'campamento'].includes(res.decide)) {
     extra.push(`Por otra parte, ${fraseModelo(res)}. Un modelo no es un
                 registro: dice dónde podría llegar el agua, no dónde llegó.`);
   }
@@ -921,7 +958,7 @@ function porQueBase(res) {
               Es la única fuente con efecto legal.`;
     }
     case 'derivada': {
-      const p = res.laminas[0].properties;
+      const p = (res.laminas.find(laminaAlta) || res.laminas[0]).properties;
       const norma = res.laminas.some((f) => f.properties.efecto_legal);
       return `${norma
         ? `El plano del plan regulador de tu comuna raya esta zona como
@@ -943,6 +980,13 @@ function porQueBase(res) {
               municipio reportó inundación a menos de 500 metros` +
              (cronicos ? `, y ${cronicos} se ${cronicos > 1 ? 'repiten' : 'repite'}
               temporada tras temporada.` : '.');
+    }
+    case 'campamento': {
+      const c = res.campamentos[0].properties;
+      return `El catastro de campamentos del MINVU (${esc(c.anio)}) ubica el
+              campamento <strong>${esc(c.nombre)}</strong> dentro de un área de
+              riesgo por inundación. Es un catastro, no una norma ni una medición
+              del agua.`;
     }
     case 'lejanos':
       return `El registro más cercano de inundación está a
@@ -1289,9 +1333,16 @@ function render(res, etiqueta, lon, lat) {
     const cuando = fechas.length === 1
       ? ` el <strong>${esc(fechas[0])}</strong>`
       : fechas.length ? ` los días <strong>${esc(listaEnEspanol(fechas))}</strong>` : '';
-    html += `<p>El satélite <strong>sí miró este punto</strong>${cuando}
+    // «Sí miró este punto» decía de más: la cobertura es un contorno de bloques
+    // de ~1,5 km y adentro hay laderas y terrazas donde el método no busca agua
+    // (pendiente > 5°). Ahí el dato no dice «no vio», dice «no podía ver»
+    // (auditoría 15-nov, F-109).
+    html += `<p>El satélite <strong>pasó sobre esta zona</strong>${cuando}
              y <strong>no detectó agua</strong>
-             ${fechas.length > 1 ? 'en esas pasadas' : 'en esa pasada'}.</p>
+             ${fechas.length > 1 ? 'en esas pasadas' : 'en esa pasada'}. Ojo: el
+             método sólo busca agua en terreno casi plano (pendiente de hasta 5°);
+             si estás en una ladera o una terraza alta, ahí el satélite no podía
+             verla.</p>
              ${res.borde && res.borde.capa === 'observada'
                ? `<p>Pero queda a <strong>${metros(res.borde.d)}</strong>
                   del borde de una mancha donde sí midió agua, y ese borde tiene
@@ -2552,7 +2603,11 @@ function renderInventario() {
   if (inv.sin_cartografia.length) {
     filas.push(`<li><strong>Sin ninguna cartografía de inundación que hayamos encontrado:</strong>
       ${n(inv.sin_cartografia.length)} comunas: ${lista(inv.sin_cartografia)}. Que no haya
-      mapa no quiere decir que no se inunde.</li>`);
+      mapa no quiere decir que no se inunde.${
+      (inv.sin_cartografia_con_plan_en_geoide || []).length
+        ? ` De ellas, ${lista(inv.sin_cartografia_con_plan_en_geoide)} sí tienen su plan
+          regulador publicado por el MINVU, pero ese plan no trae área de riesgo por
+          inundación.` : ''}</li>`);
   }
   const o = inv.otras_capas;
   filas.push(`<li><strong>Lo que no es un plan:</strong>
