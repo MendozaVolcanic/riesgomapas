@@ -993,6 +993,37 @@ function resumen(res, etiqueta) {
   cont.classList.remove('oculto');
   $('#btn-ver-detalle').addEventListener('click', () => irAPestana('detalle'));
   $('#btn-compartir-corto').addEventListener('click', compartir);
+  traerRespuesta();
+}
+
+/** Lleva el veredicto a la pantalla si quedó fuera de ella.
+ *
+ *  En un celular de 375 px la respuesta aparece debajo del buscador, del texto
+ *  de para qué sirve y del descargo: a 790 px de arriba, en una pantalla de
+ *  812. Quien tocaba «Buscar» no veía cambiar nada; quien tocaba el mapa, que
+ *  está más abajo, tampoco, porque la respuesta le quedaba arriba, fuera de la
+ *  vista (medido el 5-dic-2026, tools/auditoria/vM_visor_celular.py). Si ya se
+ *  ve, no se mueve nada: en escritorio la página no salta. */
+function traerRespuesta() {
+  const el = $('#respuesta');
+  if (!el || el.classList.contains('oculto') || el.closest('[hidden]')) return;
+  const r = el.getBoundingClientRect();
+  if (r.top >= 0 && r.top < innerHeight * 0.6) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ block: 'start', behavior: quieto ? 'auto' : 'smooth' });
+}
+
+/** Muestra el mapa desde cualquier pestaña y después lo mueve.
+ *
+ *  «Ver en el mapa» y «Ver el plano» viven en la pestaña de detalle, pero el
+ *  mapa vive en la otra. Movían un mapa oculto: el botón no hacía nada visible,
+ *  en ningún tamaño de pantalla. Ahora se cambia de pestaña, MapLibre vuelve a
+ *  medirse (irAPestana) y la página baja hasta el mapa antes de moverlo. */
+function verEnMapa(mover) {
+  irAPestana('respuesta', false);
+  const env = document.querySelector('.mapa-envoltorio');
+  if (env) env.scrollIntoView({ block: 'start' });
+  if (estado.mapa && mover) mover(estado.mapa);
 }
 
 /* ----------------------------------------------------------------- render */
@@ -1478,7 +1509,7 @@ function render(res, etiqueta, lon, lat) {
   estado.ultimo = { res, etiqueta, lon, lat };
   $('#btn-compartir').addEventListener('click', compartir);
   $('#btn-centrar').addEventListener('click', () =>
-    estado.mapa && estado.mapa.flyTo({ center: [lon, lat], zoom: 14 }));
+    verEnMapa((m) => m.flyTo({ center: [lon, lat], zoom: 14 })));
 
   enlazarBloqueComuna(comunaDe(res, lon, lat));
 
@@ -1497,10 +1528,10 @@ function render(res, etiqueta, lon, lat) {
       }
       if (estado.mapa) {
         const [w, s, e, n] = p.bounds_wgs84;
-        estado.mapa.fitBounds([[w, s], [e, n]], { padding: 30 });
-        estado.mapa.once('moveend', () => mostrarPlano(p));
-        document.querySelector('.mapa-envoltorio')
-          .scrollIntoView({ behavior: 'smooth' });
+        verEnMapa((m) => {
+          m.fitBounds([[w, s], [e, n]], { padding: 30 });
+          m.once('moveend', () => mostrarPlano(p));
+        });
       }
       const ok = mostrarPlano(p);
       // «Cargado» sería una promesa sobre algo que todavía no ocurre:
@@ -1805,6 +1836,9 @@ function pedirSugerencias() {
   SUG.timer = setTimeout(async () => {
     const dirs = await sugerenciasDirecciones(texto);
     if ($('#q').value !== texto) return;         // ya escribió otra cosa
+    // Si ya buscó, el campo perdió el foco: la lista no se vuelve a abrir.
+    // Llegaba medio segundo tarde y tapaba la respuesta y «Usar mi ubicación».
+    if (document.activeElement !== $('#q')) return;
     pintarSugerencias([...sugerenciasLocales(texto), ...dirs]);
   }, 450);
 }
@@ -1858,7 +1892,8 @@ function renderFuera(etiqueta, lon, lat) {
          <a href="https://senapred.cl" rel="noopener">SENAPRED</a>.</p>
     </div>`;
   cont.classList.remove('oculto');
-  cont.focus();
+  cont.focus({ preventScroll: true });
+  traerRespuesta();
   estado.ultimo = null;   // no hay ficha que compartir
 }
 
@@ -1875,6 +1910,9 @@ async function buscar() {
       ? 'No se encontró ese número exacto: la respuesta es para un punto medio de '
         + 'esa calle. Si puedes, toca el mapa sobre el lugar preciso.'
       : '';
+    // Se suelta el campo: en un celular eso cierra el teclado, que si no tapa
+    // media pantalla justo donde aparece la respuesta.
+    $('#q').blur();
     await consultar(hit.lon, hit.lat, hit.etiqueta);
   } catch (e) {
     elEstado().textContent = `No se pudo buscar (${e.message}). Prueba tocando el mapa.`;
@@ -2653,6 +2691,7 @@ function renderComuna(c, feats) {
       <button type="button" id="btn-ver-detalle">Qué información hay para ${esc(c.comuna)}</button>
     </div>`;
   cont.classList.remove('oculto');
+  traerRespuesta();
   $('#btn-ver-detalle').addEventListener('click', () => irAPestana('detalle'));
 
   $('#detalle-ficha').innerHTML = inv

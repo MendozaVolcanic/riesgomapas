@@ -1,6 +1,98 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 17-nov-2026: GeoIDE rotulado como referencial y la solicitud corregida
+## Estado al 5-dic-2026: el visor se usa bien desde un celular (PR #1, sin unir)
+
+### a. Todo en una pantalla
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| Visor adaptado a 375 px | hecho, **en la rama, sin unir** | `49097dd`; PR https://github.com/MendozaVolcanic/riesgomapas/pull/1 |
+| Instrumento `tools/auditoria/vM_visor_celular.py` con `--control` | hecho, en la rama | `d429350`; control rojo: los 3 defectos fabricados se denuncian |
+| Medición antes y después, con capturas | hecho | `docs/auditorias/2026-12-05-celular/README.md` y un `medidas.json` por corrida |
+| Resultado | 375 px: 11 hallazgos antes, 0 después; escritorio: 2 antes, 0 después | mismo instrumento; `--web` apunta a la versión anterior |
+| e2e | celular 108 OK y 0 hallazgos; escritorio claro y oscuro 212 OK y 0 hallazgos | `python tests/auditoria_e2e.py --solo movil` y `--solo escritorio`, 5-dic |
+| Pruebas | 94 verdes | `python -m pytest tests/ -q`, 5-dic (ver d: el worktree necesita el censo) |
+| `sw.js` | v29 | `web/sw.js` |
+| Deuda del 17-nov (F-104/107/108/109, carrera de planos, instrumentos, `prc_en_geoide` en el inventario) | **no se tocó** | quedó fuera para que el PR sea sólo del celular |
+| Trabajo en curso | ninguno | sin procesos ni servidores al cerrar |
+
+Rama `claude/visor-celular-4d3e17` (worktree `.claude/worktrees/visor-celular-4d3e17`), en
+`49097dd` más el commit de este traspaso, verificada contra el remoto. `main` sigue en
+`70a9d6e`. La rama vieja `visor-simple-y-laminas-vectorizadas` es igual a main en el remoto.
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Opciones | Recomendación |
+|---|---|---|---|
+| 1 | ¿Unir el PR #1 a main? | sí / pedir cambios | Sí: «Ver en el mapa» no funcionaba en ningún tamaño de pantalla y el veredicto quedaba fuera de la vista del celular; e2e en verde en los tres perfiles |
+| 2 | En la portada del celular el mapa queda bajo el pliegue (empieza a 855 px, pantalla de 812) | dejarlo / subir el mapa | Dejarlo: la página contesta primero, y tras una consulta veredicto y mapa quedan juntos en pantalla |
+| 3 | Guiones largos en textos que se ven en pantalla | limpiar ahora / después | Limpiarlos en un PR propio, junto con la deuda de los documentos del practicante |
+| 4 | Las del 17-nov (canales, Los Sauces/Lumaco/Purén, población de B y C, escribir a Sarricolea y Hormazábal) | | siguen abiertas, sin cambios |
+
+### c. Lo aprendido
+
+- **El control rojo cazó al instrumento antes del primer número.** `page.evaluate(js, [a, b])`
+  entrega UN argumento: la función `(a, b) => ...` recibía el arreglo en `a` y `b` indefinido, y
+  comparaba contra NaN. Pasaba todo. Regla general del workspace (trampa de Playwright): la
+  función evaluada se escribe `([a, b]) => ...`. Va a la memoria.
+- **El e2e encontró lo que el instrumento eximía**: 15 enlaces de documento de 21 px en
+  `documentos.html`. Eximir «enlaces dentro de un `li`» era demasiado: un `li` puede contener un
+  control suelto. Sólo se exime el enlace dentro de un párrafo (WCAG 2.5.8).
+- **Un botón que mueve algo en otra pestaña no hace nada visible.** «Ver en el mapa» y «Ver el
+  plano» viven en la pestaña de detalle y movían el mapa oculto de la otra. Ahora pasan por
+  `verEnMapa()`.
+- **Una respuesta que se escribe fuera de la pantalla es, para quien busca, ninguna respuesta.**
+  `traerRespuesta()` sólo desplaza si el veredicto no se ve, para no hacer saltar el escritorio.
+- `auditoria_e2e.py` sirve con un solo hilo; el instrumento nuevo usa `ThreadingHTTPServer`
+  porque una conexión colgada de MapLibre bloqueaba la carga entera.
+- En Windows, los scripts que imprimen Unicode necesitan `PYTHONIOENCODING=utf-8` (el e2e se
+  cae con `UnicodeEncodeError` en cp1252 si no).
+
+### d. Problemas abiertos
+
+- CONFIRMADO: en un worktree, `test_reparto_coincide_con_el_verificador_independiente` falla
+  porque `data/processed/censo/` está en `.gitignore`. Con una copia del archivo del checkout
+  principal da 94 verdes. No es un defecto del código.
+- CONFIRMADO: quedan guiones largos en textos visibles (tras «Mira la mancha, no su borde» y
+  tras «con su fecha y su método», entre otros).
+- SOSPECHA: no se probó en un celular físico, sólo con emulación de Chromium con toque. El
+  teclado virtual y la hoja real de `navigator.share` no se midieron.
+- Pendientes del 17-nov, sin tocar: F-104, F-107, F-108, F-109; carrera
+  `mostrarPlano`/`isStyleLoaded`; instrumentos `fA_zoom_comuna.js` y `vC_aldeas_doble_conteo.py`
+  con `--control`; que el inventario diga cuáles de las 9 comunas «sin ningún mapa» tienen plan
+  en GeoIDE (Curacautín, Lautaro, Padre Las Casas, Victoria, según el 17-nov).
+
+### e. Cerrado, no rehacer
+
+- Desborde horizontal a 375 px: no había ni hay (ancho de documento 375 en todas las etapas).
+- «Compartir» funciona en celular: entrega la ficha (637 caracteres en la medición).
+- Toque y letra en celular: 0 controles bajo 44 px y 0 textos bajo 12 px, en el visor y en el
+  catálogo de documentos.
+- La vista grande no cambió de aspecto: el bloque táctil sólo aplica bajo 560 px o con
+  `pointer: coarse`.
+
+### f. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica antes de creer: git status -sb; git ls-remote origin -h refs/heads/main
+   refs/heads/claude/visor-celular-4d3e17; gh pr view 1 --json state,mergedAt;
+   python -m pytest tests/ -q (esperado 94; en un worktree, copia antes
+   data/processed/censo/censo-2024-araucania.geojson del checkout principal).
+2. Lee CLAUDE.md, REGLAS.md y el bloque del 5-dic de docs/PROXIMA_SESION.md.
+3. Pregunta a Nicolás si une el PR #1 (no unir sin su OK).
+4. Luego, en orden: F-104/F-107/F-108/F-109; carrera mostrarPlano/isStyleLoaded;
+   instrumentos fA_zoom_comuna.js y vC_aldeas_doble_conteo.py con --control;
+   que el inventario diga cuáles de las comunas sin mapa tienen plan en GeoIDE.
+   En cada cambio del visor: subir VERSION en web/sw.js y correr
+   tools/auditoria/vM_visor_celular.py y tests/auditoria_e2e.py
+   (con PYTHONIOENCODING=utf-8).
+5. Reglas: capas de evidencia nunca se fusionan; ningún número sin error; auditar no es
+   arreglar; data/raw no se toca; sin guiones largos; español de Chile.
+6. Si no alcanza: /cierre por contexto.
+```
+
+## Histórico: estado al 17-nov-2026: GeoIDE rotulado como referencial y la solicitud corregida
 
 ### a. Todo en una pantalla
 

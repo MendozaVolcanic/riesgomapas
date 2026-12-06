@@ -523,7 +523,39 @@ li.lamina .geo {
   .cifras { grid-template-columns: repeat(2, 1fr); gap: .45rem; }
   .cifra { padding: .6rem .7rem; }
   .buscador { padding: .8rem; }
+
+  /* Ningún texto bajo 12 px en el celular. El paso más chico (11,5 px) y los
+     sellos de peso legal (9,4 px) se leían mal justo donde dicen lo que más
+     consecuencias tiene: «vigente» o «anteproyecto». */
+  :root { --paso-1: .78rem; }
+  span.sello, .etiqueta { font-size: .75rem; }   /* span.: la regla base va más abajo */
+  .maplibregl-ctrl-scale { font-size: .75rem; }
 }
+
+/* Tamaño de toque: 44 px, en celular y en cualquier pantalla táctil.
+   Lo que se toca con el dedo no puede medir lo que se apunta con un mouse:
+   las casillas de capas medían 40 px, el desplegable de capas 36, «Por qué es
+   un rango» 20, y los botones de zoom de MapLibre 29 de ancho (medido el
+   5-dic-2026 con tools/auditoria/vM_visor_celular.py). */
+@media (max-width: 560px), (pointer: coarse) {
+  .chip { min-height: 44px; }
+  details > summary { min-height: 44px; padding-block: .6rem; box-sizing: border-box; }
+  .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+  .maplibregl-ctrl-attrib-button { width: 44px !important; height: 44px !important;
+                                   background-position: center; }
+  .maplibregl-compact { min-height: 44px; min-width: 44px; }
+  /* Catálogo de documentos: el título abre el PDF y el número abre la lámina.
+     Son botones con forma de enlace y medían 21 px de alto. */
+  a.doc-titulo { display: inline-block; min-height: 44px; padding-block: .6rem;
+                 box-sizing: border-box; }
+  li.lamina a.pag { display: inline-flex; align-items: center; justify-content: center;
+                    min-height: 44px; min-width: 44px; box-sizing: border-box; }
+}
+
+/* Al traer el veredicto a la pantalla (traerRespuesta en app.js) queda un
+   respiro arriba, en vez de pegado al borde. */
+#respuesta { scroll-margin-top: .6rem; }
+.mapa-envoltorio { scroll-margin-top: .6rem; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
