@@ -1,0 +1,73 @@
+{
+ "hallazgos": [],
+ "medidas": {
+  "portada": {
+   "viewport": [
+    375,
+    812
+   ],
+   "ancho_documento": 375,
+   "controles_chicos": [],
+   "texto_chico": [],
+   "elementos_anchos": []
+  },
+  "mapa en portada": {
+   "existe": true,
+   "top": 855,
+   "alto": 422,
+   "visible_px": 0,
+   "fraccion": 0
+  },
+  "capas abiertas": {
+   "viewport": [
+    375,
+    812
+   ],
+   "ancho_documento": 375,
+   "controles_chicos": [],
+   "texto_chico": [],
+   "elementos_anchos": []
+  },
+  "en_pantalla tras Buscar, el veredicto": {
+   "existe": true,
+   "top": 28,
+   "alto": 76,
+   "visible_px": 76,
+   "fraccion": 1
+  },
+  "veredicto": {
+   "viewport": [
+    375,
+    812
+   ],
+   "ancho_documento": 375,
+   "controles_chicos": [],
+   "texto_chico": [],
+   "elementos_anchos": []
+  },
+  "detalle": {
+   "viewport": [
+    375,
+    812
+   ],
+   "ancho_documento": 375,
+   "controles_chicos": [],
+   "texto_chico": [],
+   "elementos_anchos": []
+  },
+  "en_pantalla tras «Ver en el mapa», el mapa": {
+   "existe": true,
+   "top": 10,
+   "alto": 422,
+   "visible_px": 422,
+   "fraccion": 1
+  },
+  "en_pantalla tras tocar el mapa, el veredicto": {
+   "existe": true,
+   "top": 28,
+   "alto": 76,
+   "visible_px": 76,
+   "fraccion": 1
+  }
+ }
+}

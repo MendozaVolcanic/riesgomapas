@@ -1170,6 +1170,27 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     else:
         aud.ok(f"sin desborde horizontal [{etq}]")
 
+    # ------------------------------------------------- dedo y letra (celular)
+    # Vista celular: lo que se toca mide 44 px y ningún texto baja de 12 px.
+    # La medición es la de tools/auditoria/vM_visor_celular.py (que además
+    # prueba buscar, compartir, «Ver en el mapa» y tocar el mapa, con su
+    # control rojo); acá se repite sólo la parte de tamaños, sobre la página
+    # tal como quedó después de todo lo anterior.
+    if movil:
+        sys.path.insert(0, str(RAIZ / "tools" / "auditoria"))
+        from vM_visor_celular import JS_MEDIR, MIN_LETRA, MIN_TOQUE
+        m = page.evaluate(JS_MEDIR, [MIN_TOQUE, MIN_LETRA])
+        if m["controles_chicos"]:
+            aud.falla(f"toque [{etq}]", f"{len(m['controles_chicos'])} controles bajo "
+                      f"{MIN_TOQUE} px: " + "; ".join(m["controles_chicos"][:5]))
+        else:
+            aud.ok(f"controles de {MIN_TOQUE} px o más [{etq}]")
+        if m["texto_chico"]:
+            aud.falla(f"letra [{etq}]", f"{len(m['texto_chico'])} textos bajo "
+                      f"{MIN_LETRA} px: " + "; ".join(m["texto_chico"][:5]), gravedad="media")
+        else:
+            aud.ok(f"ningún texto bajo {MIN_LETRA} px [{etq}]")
+
     # ---------------------------------------------------------- contraste
     page.goto(f"{base}/index.html", wait_until="networkidle")
     page.wait_for_timeout(1200)

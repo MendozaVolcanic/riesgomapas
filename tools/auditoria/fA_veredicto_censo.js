@@ -111,13 +111,19 @@ async function control() {
   // D2: lámina sintética de clase Medio.
   h.run(`estado.laminas.features.push({type:'Feature',geometry:__g,properties:{clase:'Medio',anio:'2013',comuna:'X'}});`);
   const r2 = h.evaluar(lon, lat, null);
-  casos.push(['D2 detectado', clasificar(h, r2, { apto: true }).defectos.includes('D2 clase media -> nivel alto')]);
+  // Desde el arreglo de F-107 (6-dic-2026) el visor ya no puede producir D2.
+  // Dos casos: el detector sigue viendo el defecto en un resultado fabricado
+  // (si no, estaría muerto), y el visor real ya no lo produce.
+  casos.push(['D2 detectado (resultado fabricado)', clasificar(h, { ...r2, nivel: 'alto' }, { apto: true }).defectos.includes('D2 clase media -> nivel alto')]);
+  casos.push(['D2 ya no ocurre (F-107)', r2.nivel === 'medio' && !clasificar(h, r2, { apto: true }).defectos.includes('D2 clase media -> nivel alto')]);
   h.run('estado.laminas.features.pop();');
 
   // D3: campamento sintético en área de riesgo.
   h.run(`estado.campamentos.features.push({type:'Feature',geometry:__g,properties:{nombre:'X',hogares:10,comuna:'X',tipo_riesgo:'Inundación',anio:2024}});`);
   const r3 = h.evaluar(lon, lat, null);
-  casos.push(['D3b detectado', clasificar(h, r3, { apto: true }).defectos.includes('D3b campamento en AR con «sin registros»')]);
+  // Igual que D2: desde F-108 el campamento pone su propio titular.
+  casos.push(['D3b detectado (resultado fabricado)', clasificar(h, { ...r3, nivel: 'sindato' }, { apto: true }).defectos.includes('D3b campamento en AR con «sin registros»')]);
+  casos.push(['D3b ya no ocurre (F-108)', r3.decide === 'campamento' && !clasificar(h, r3, { apto: true }).defectos.includes('D3b campamento en AR con «sin registros»')]);
   h.run('estado.campamentos.features.pop();');
 
   // D5: cobertura SAR sintética sobre terreno no apto.
