@@ -53,15 +53,80 @@ TERRENO = RAIZ / "data/processed/sar/2026-07-30_sistema_frontal/terreno.tif"
 JS = Path(__file__).with_name("fA_veredicto_censo.js")
 
 
+def problemas_geoide(gj: dict, bbox: list[float]) -> list[str]:
+    """Por qué una capa --geoide no sirve, o [] si sirve.
+
+    La capa cruda de GeoIDE es Esri JSON en EPSG:32719. Pasada a GeoJSON sin
+    reproyectar, ningún punto del censo (en grados) cae dentro de ningún
+    polígono (en metros), y D6 daba 0 sin avisar (6-dic-2026). Se exige
+    GeoJSON con `properties` y todas las coordenadas dentro del recuadro de la
+    región, el mismo de config/araucania.yaml.
+    """
+    if gj.get("type") != "FeatureCollection" or not gj.get("features"):
+        return ["no es un FeatureCollection de GeoJSON con features (¿Esri JSON crudo?)"]
+    malos, fuera, n = [], 0, 0
+    lon0, lat0, lon1, lat1 = bbox
+    for i, f in enumerate(gj["features"]):
+        if "properties" not in f or not f.get("geometry"):
+            malos.append(f"feature {i} sin properties o sin geometry")
+            continue
+        def recorrer(c):
+            if c and isinstance(c[0], (int, float)):
+                yield c
+            else:
+                for x in c:
+                    yield from recorrer(x)
+        for x, y, *_ in recorrer(f["geometry"]["coordinates"]):
+            n += 1
+            if not (lon0 <= x <= lon1 and lat0 <= y <= lat1):
+                fuera += 1
+    if malos:
+        return malos[:3]
+    if n == 0:
+        return ["la capa no trae coordenadas"]
+    if fuera:
+        return [f"{fuera} de {n} vértices fuera del recuadro de la región {bbox}: "
+                "la capa no está en WGS84 (la de GeoIDE viene en EPSG:32719)"]
+    return []
+
+
+def control_geoide(bbox: list[float]) -> bool:
+    """La guarda rechaza Esri JSON y UTM, y acepta la misma capa en grados."""
+    cuadro = lambda x, y, s: [[[x - s, y - s], [x + s, y - s], [x + s, y + s], [x - s, y + s], [x - s, y - s]]]
+    fc = lambda coords: {"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"ZONA": "AR-2a"}, "geometry": {"type": "Polygon", "coordinates": coords}}]}
+    casos = [
+        ("WGS84 en Angol: se acepta", problemas_geoide(fc(cuadro(-72.71, -37.80, 0.01)), bbox) == []),
+        ("UTM 19S en Angol: se rechaza", bool(problemas_geoide(fc(cuadro(171060.0, 5811005.0, 500.0)), bbox))),
+        ("Esri JSON crudo: se rechaza", bool(problemas_geoide({"features": [{"attributes": {}, "geometry": {"rings": []}}]}, bbox))),
+        ("feature sin properties: se rechaza", bool(problemas_geoide(
+            {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": {"type": "Polygon", "coordinates": cuadro(-72.71, -37.80, 0.01)}}]}, bbox))),
+    ]
+    for nombre, ok in casos:
+        print(f"  {'OK   ' if ok else 'FALLA'} {nombre}")
+    return all(ok for _, ok in casos)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--geoide", help="GeoJSON de PRC_Angol_Area_de_riesgo (GeoIDE capa 29)")
+    ap.add_argument("--geoide", help="GeoJSON en WGS84 de PRC_Angol_Area_de_riesgo (GeoIDE capa 29)")
     ap.add_argument("--salida", help="JSON intermedio de puntos (fuera del repo)")
     ap.add_argument("--control", action="store_true")
     a = ap.parse_args()
+    bbox = yaml.safe_load(open(RAIZ / "config/araucania.yaml", encoding="utf-8"))["region"]["bbox"]
 
     if a.control:
-        return subprocess.call(["node", str(JS), "--control"])
+        ok_geoide = control_geoide(bbox)
+        return subprocess.call(["node", str(JS), "--control"]) or (0 if ok_geoide else 1)
+
+    # La guarda va antes del censo: una capa mala se rechaza en segundos, no al final.
+    gj_geoide = None
+    if a.geoide:
+        gj_geoide = json.load(open(a.geoide, encoding="utf-8"))
+        p = problemas_geoide(gj_geoide, bbox)
+        if p:
+            print("GEOIDE RECHAZADO: " + "; ".join(p))
+            return 2
 
     cfg = yaml.safe_load(open(RAIZ / "config/araucania.yaml", encoding="utf-8"))["sar"]
     d = json.load(open(CENSO, encoding="utf-8"))
@@ -96,7 +161,7 @@ def main() -> int:
 
     # GeoIDE Angol: áreas de riesgo hídricas (AR-2a inundable, AR-2b anegamiento).
     if a.geoide:
-        gj = json.load(open(a.geoide, encoding="utf-8"))
+        gj = gj_geoide
         geoms, zonas = [], []
         for f in gj["features"]:
             z = f["properties"].get("ZONA")

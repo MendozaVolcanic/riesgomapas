@@ -1,0 +1,9 @@
+núcleo: 23 eventos con agua confirmada y confianza no baja
+censo de sus comunas: 8659 unidades, 521185 personas
+  C_gore       eventos con el punto dentro 17 de 23 (74 %); población dentro 42.9 %
+  C_gore_maxima eventos con el punto dentro 12 de 23 (52 %); población dentro 24.9 %
+  C_jrc100     eventos con el punto dentro 5 de 23 (22 %); población dentro 2.7 %
+  A_normativo  eventos con el punto dentro 2 de 23 (9 %); población dentro 5.2 %
+  A_derivado   eventos con el punto dentro 2 de 23 (9 %); población dentro 0.2 %
+titular débil u omite: 14; con el punto dentro de GORE: 10 (máxima 7)
+titular alto o medio: 9 de 23; nulo (tasa base de cada comuna): media 5.04, desviación 1.93; P(>= 9 | nulo) = 0.043

@@ -1,0 +1,5 @@
+CONTROL (dentro de derivado, el detalle trae «±»): OK
+puntos con titular de borde: 552
+  detalle SIN explicación de la banda: 0
+  ... y además con «Este punto no cae dentro de un área de riesgo»: 0
+  ejemplo: null

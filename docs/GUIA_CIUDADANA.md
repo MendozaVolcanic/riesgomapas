@@ -84,10 +84,37 @@ Lo que sigue es **recomendación práctica del proyecto**, no obligación legal:
 4. Si tu comuna no tiene estudio de riesgo, puedes pedirlo por Ley de
    Transparencia (sección 3.4): el visor arma la solicitud.
 
-**PENDIENTE DE REVISIÓN HUMANA:** si el vendedor o el arrendador tienen la
-obligación legal de informar que el inmueble se inunda, y qué acciones tiene
-quien compra o arrienda sin saberlo. No se encontró una norma que lo diga
-expresamente y no se afirma nada al respecto.
+### ¿Tiene que avisarte el vendedor o el arrendador que el lugar se inunda?
+
+Se buscó el 6-dic-2026 en el Código Civil, la Ley General de Urbanismo (art. 18),
+la Ley del Consumidor (19.496) y la Ley de Arrendamiento de Predios Urbanos
+(18.101). **Ninguna obliga expresamente a informar que un inmueble es inundable
+o que está en un área de riesgo.** El art. 18 de la Ley General de Urbanismo
+trata de las fallas de construcción, no del riesgo del terreno [F2, art. 18].
+
+Lo que sí existe son reglas generales que podrían aplicarse:
+
+- **Compraventa, Código Civil.** Se llaman *vicios redhibitorios* los defectos
+  que existían al vender, que impiden usar la cosa o la hacen servir
+  imperfectamente, y que el vendedor no manifestó [F26, art. 1858]. Si el
+  vendedor **conocía el vicio y no lo declaró**, además de devolver o rebajar el
+  precio debe indemnizar los perjuicios [F26, art. 1861]. Para un inmueble, la
+  acción redhibitoria dura **un año desde la entrega real** [F26, art. 1866].
+- **Arriendo, Código Civil.** Si el mal estado de la cosa impide usarla para lo
+  que se arrendó, el arrendatario puede pedir el término del contrato, lo
+  conociera o no el arrendador [F26, art. 1932]; y si el arrendador lo conocía o
+  debía preverlo, la indemnización incluye el lucro cesante [F26, art. 1933].
+- **Vivienda comprada a una constructora, inmobiliaria o SERVIU.** Se aplica la
+  Ley del Consumidor [F27, art. 2 letra e], que da derecho a una información veraz
+  y oportuna sobre las características relevantes de lo que se vende
+  [F27, art. 3 letra b]. No rige para la venta entre particulares.
+
+**PENDIENTE DE REVISIÓN HUMANA:** si un tribunal considera que la
+inundabilidad de un terreno **es** un vicio redhibitorio o una «característica
+relevante». No se encontró una sentencia en una fuente oficial que lo diga, así
+que la guía sólo cita las normas y no afirma que se apliquen a tu caso. Por eso
+el consejo práctico sigue siendo el mismo: pide el certificado y pregunta
+**por escrito**, para que la respuesta quede.
 
 ---
 
@@ -194,9 +221,28 @@ la derivación también queda por escrito.
   MINVU (SIAC, Minvu Aló 600 901 11 11, o el formulario de reclamos) y pide que
   te digan por escrito si el colector es de la red primaria o secundaria** [F25].
 
-**PENDIENTE DE REVISIÓN HUMANA:** el papel exacto del municipio en la limpieza
-de sumideros y en la mantención menor. La Ley 19.525 no lo nombra en los
-artículos revisados, y no se afirma nada al respecto.
+**¿Y el municipio?** Se buscó el 6-dic-2026 en la Ley 19.525, en la Ley de
+Municipalidades y en la jurisprudencia de la Contraloría. Lo que se encontró:
+
+- La Ley 19.525 no nombra al municipio ni remite a un reglamento [F7].
+- El aseo y ornato de la comuna es función privativa del municipio
+  [F4, art. 3 letra f], y su unidad de aseo se encarga del aseo de las vías
+  públicas y, en general, de los bienes nacionales de uso público
+  [F4, art. 25 letra a]. Ninguno de los dos artículos nombra los sumideros.
+- La Contraloría dictaminó que el SERVIU **no puede traspasarle al municipio** la
+  mantención de un sistema de aguas lluvias de la red secundaria, porque esa
+  mantención es competencia del propio SERVIU [F35].
+- La empresa sanitaria no responde por la limpieza de sumideros, salvo que esa
+  labor esté incluida en su tarifa [F36].
+- A pedido de la Municipalidad de Temuco, la Contraloría dijo que limpiar cauces
+  y riberas de ríos es función municipal de aseo [F37]. Trata de cauces, no de
+  sumideros.
+
+**PENDIENTE DE REVISIÓN HUMANA:** quién debe destapar una rejilla de sumidero
+llena de hojas o basura. No hay un dictamen que lo diga expresamente: separar
+«rejilla tapada es aseo municipal» de «colector es mantención del SERVIU» sería
+una inferencia, y la guía no la hace. En la práctica: **reclama por escrito al
+municipio y al MINVU a la vez**, y que ellos se deriven entre sí.
 
 ### 3.3 El plan regulador: municipio y Seremi de Vivienda
 
@@ -228,9 +274,13 @@ artículos revisados, y no se afirma nada al respecto.
 - El organismo tiene **20 días hábiles** para responder, prorrogables una vez
   por **10 días hábiles** si lo avisa antes del vencimiento [F9, art. 14].
 - Si no responde, o niega la información, puedes **reclamar ante el Consejo para
-  la Transparencia (amparo)** dentro de **15 días** desde la negativa o desde que
-  venció el plazo [F9, art. 24] [F18]. La ley no dice si esos 15 días son
-  hábiles o corridos: **cuéntalos corridos** para no perder el plazo.
+  la Transparencia (amparo)** dentro de **15 días hábiles** desde la negativa o
+  desde que venció el plazo [F9, art. 24] [F18]. La ley dice sólo «quince días»,
+  y su reglamento tampoco lo precisa [F28, art. 44]; pero el Consejo los cuenta
+  **hábiles** (sin sábados, domingos ni festivos) en sus decisiones y lo dice en
+  su boletín jurídico [F29] [F30]. Que no te confunda el plazo del reclamo
+  siguiente, ante la Corte de Apelaciones contra lo que resuelva el Consejo: ese
+  sí es de **15 días corridos** por ley [F9, art. 28].
 
 ### 3.5 Contraloría General de la República
 
@@ -256,12 +306,37 @@ artículos revisados, y no se afirma nada al respecto.
   por sus propias leyes [F8, art. 21].
 - Ninguna de las dos leyes define qué es «falta de servicio».
 
-**PENDIENTE DE REVISIÓN HUMANA:** qué se entiende por falta de servicio (su
-contenido lo han ido fijando los tribunales, no la ley), qué hay que probar, ante
-qué tribunal se demanda y en qué plazo prescribe la acción. Son preguntas para
-una abogada o un abogado; esta guía no las responde. Lo que sí sirve en
-cualquier caso: **guardar los reclamos escritos con fecha**, porque muestran que
-el organismo sabía del problema.
+**Qué es, según la Corte Suprema.** La ley no la define, así que el contenido lo
+fijan los tribunales. La Corte Suprema ha dicho que hay falta de servicio cuando
+el servicio **«ha funcionado deficientemente, no ha funcionado debiendo hacerlo o
+lo ha hecho en forma tardía»**, en un caso de viviendas inundadas por aguas
+lluvias en Pudahuel [F31]. Para pedir indemnización, quien demanda debe
+**acreditar que el servicio no funcionó, o funcionó tarde o mal, y que eso le
+causó un daño** [F32]. En el caso de Pudahuel, la Corte rechazó el daño a los
+bienes porque se probó sólo de forma genérica [F31]: el daño hay que probarlo en
+detalle.
+
+**Plazo.** El Código Civil fija **cuatro años desde la perpetración del acto**
+para las acciones por daño [F26, art. 2332], y sus reglas de prescripción se
+aplican a favor y en contra del Estado y de las municipalidades
+[F26, art. 2497]. La Corte Suprema ha aplicado ese plazo de cuatro años a la
+acción por falta de servicio contra una municipalidad [F33]. Es el criterio de
+un fallo, no una regla escrita para este caso: **no esperes al último año**.
+
+**Ante qué tribunal.** Las demandas contra el Fisco son *causas de hacienda* y
+las conocen en primera instancia los jueces de letras de las comunas asiento de
+Corte de Apelaciones [F34, art. 48]. Una municipalidad tiene personalidad
+jurídica propia y no es el Fisco [F4, art. 1].
+
+**PENDIENTE DE REVISIÓN HUMANA:** ante qué tribunal se demanda a una
+municipalidad. La regla general es el juez del domicilio del demandado
+[F34, art. 134], pero no se encontró una norma o sentencia que lo aplique
+expresamente a la falta de servicio municipal. Para un caso concreto, consulta a
+una abogada o un abogado.
+
+Lo que sirve en cualquier caso: **guardar los reclamos escritos con fecha**,
+porque muestran que el organismo sabía del problema, y fotos o facturas de cada
+daño, porque el daño se prueba en detalle.
 
 ### 3.7 Ayudas después de una emergencia: la Ficha Básica de Emergencia (FIBE)
 
@@ -272,6 +347,16 @@ el organismo sabía del problema.
 - **No se postula** a la FIBE. Si no estabas cuando pasó el equipo encuestador,
   comunícate con tu municipalidad: cada municipio tiene un encargado comunal del
   Sistema de Información Social en Emergencias (SISE) [F16].
+- **No hay un plazo para ti, pero sí para la emergencia.** El manual de la FIBE
+  no le fija plazo al hogar: lo que se cierra es el evento en la plataforma
+  SISE, en forma automática según el nivel de la emergencia [F38]. Según la
+  tabla 21 del manual (una imagen dentro de la norma), el cierre es a los
+  **5 días corridos** si la emergencia es local, **8** si es comunal, **30** si es
+  regional y **40** si es nacional, plazos que las autoridades pueden acortar o
+  ampliar [F38]. Después del cierre, sólo la autoridad puede pedir reabrir el
+  evento, y una de las causales es que el hogar **haya reclamado o denunciado
+  que no lo encuestaron** mientras el evento estaba abierto [F38]. Por eso: **si
+  no te encuestaron, reclama pronto y por escrito** en tu municipalidad.
 - Cada ficha vale para **una emergencia a la vez** [F15], y **la sola aplicación
   de la FIBE no garantiza el acceso a beneficios** [F15].
 - Las ayudas se definen para cada emergencia. Ejemplo vigente: el **Bono de
@@ -282,9 +367,18 @@ el organismo sabía del problema.
   **viviendas de emergencia**, y el MINVU puede crear barrios transitorios en
   coordinación con el municipio [F3, art. 52].
 
-**PENDIENTE DE REVISIÓN HUMANA:** plazo para pedir que te apliquen la FIBE (no
-encontrado en páginas oficiales) y los subsidios de reparación o reconstrucción
-del MINVU para viviendas dañadas por inundación (no revisados).
+- **Subsidios del MINVU.** Cuando el Ministerio del Interior declara una zona
+  afectada por catástrofe, el MINVU o los SERVIU **pueden** abrir llamados
+  extraordinarios a postulación para los damnificados [F39, art. 1]. Por el
+  sistema frontal de julio de 2026, La Araucanía fue declarada zona afectada por
+  catástrofe [F40, art. 1]. El programa regular de mejoramiento de viviendas pide
+  estar en el Registro Social de Hogares [F41].
+
+**PENDIENTE DE REVISIÓN HUMANA:** si hoy existe un llamado especial del MINVU
+para La Araucanía por esa catástrofe. Se revisaron resoluciones del MINVU de
+2026 en el Diario Oficial y no se encontró ninguno; tampoco se verificaron los
+textos vigentes del DS 27, el DS 49 ni el DS 255. Pregunta en el SERVIU
+Araucanía (sección 3.2 para el contacto del MINVU).
 
 ---
 
@@ -299,9 +393,9 @@ del MINVU para viviendas dañadas por inundación (no revisados).
 | Colector de aguas lluvias que no da abasto | MINVU/SERVIU o MOP, según la red; reclama al MINVU y pide que lo aclare | [F7] [F25] |
 | Un permiso de la DOM contrario al plan o a la Ordenanza | Seremi de Vivienda y Urbanismo | [F2, art. 12] |
 | Opinar sobre un plan regulador en trámite | Observaciones escritas al municipio | [F2, art. 43] |
-| Un organismo no entrega la información pedida | Amparo ante el Consejo para la Transparencia | [F9, art. 24] [F18] |
+| Un organismo no entrega la información pedida | Amparo ante el Consejo para la Transparencia, 15 días hábiles | [F9, art. 24] [F29] |
 | Un servicio o municipio que no cumple | Sugerencia de fiscalización a Contraloría | [F20] |
-| Daño causado por un organismo público | Responsabilidad por falta de servicio (consulta a una abogada o abogado) | [F8] [F4, art. 152] |
+| Daño causado por un organismo público | Responsabilidad por falta de servicio: 4 años según la Corte Suprema (consulta a una abogada o un abogado) | [F8] [F4, art. 152] [F33] |
 | Ayuda después de la emergencia | FIBE, por tu municipalidad | [F15] [F16] |
 
 ---
@@ -315,14 +409,14 @@ y respondieron con código 200, salvo donde se dice otra cosa.
 | Ref | Fuente | Enlace | Consultada |
 |---|---|---|---|
 | F1 | Ordenanza General de Urbanismo y Construcciones (DS 47 de 1992, MINVU), arts. 1.4.4 y 2.1.17 | https://www.bcn.cl/leychile/navegar?idNorma=8201 | 2026-12-06 |
-| F2 | Ley General de Urbanismo y Construcciones (DFL 458 de 1975), arts. 12, 43, 60 y 116 | https://www.bcn.cl/leychile/navegar?idNorma=13560 | 2026-12-06 |
+| F2 | Ley General de Urbanismo y Construcciones (DFL 458 de 1975), arts. 12, 18, 43, 60 y 116 | https://www.bcn.cl/leychile/navegar?idNorma=13560 | 2026-12-06 |
 | F3 | Ley 21.364, Sistema Nacional de Prevención y Respuesta ante Desastres, arts. 1, 8, 28, 32, 38 y 52 | https://www.bcn.cl/leychile/navegar?idNorma=1163423 | 2026-12-06 |
-| F4 | Ley 18.695, Orgánica Constitucional de Municipalidades (DFL 1 de 2006), arts. 4, 26 bis y 152 | https://www.bcn.cl/leychile/navegar?idNorma=251693 | 2026-12-06 |
+| F4 | Ley 18.695, Orgánica Constitucional de Municipalidades (DFL 1 de 2006), arts. 1, 3, 4, 25, 26 bis y 152 | https://www.bcn.cl/leychile/navegar?idNorma=251693 | 2026-12-06 |
 | F5 | Código de Aguas (DFL 1.122 de 1981), arts. 41, 171, 299 y 304 | https://www.bcn.cl/leychile/navegar?idNorma=5605 | 2026-12-06 |
 | F6 | DFL 850 de 1997 del MOP, Ley Orgánica del Ministerio de Obras Públicas, arts. 14 y 96 | https://www.bcn.cl/leychile/navegar?idNorma=97993 | 2026-12-06 |
 | F7 | Ley 19.525, sistemas de evacuación y drenaje de aguas lluvias, arts. 1 y 2 | https://www.bcn.cl/leychile/navegar?idNorma=76725 | 2026-12-06 |
 | F8 | Ley 18.575, Bases Generales de la Administración del Estado (DFL 1/19.653), arts. 4, 21 y 42 | https://www.bcn.cl/leychile/navegar?idNorma=191865 | 2026-12-06 |
-| F9 | Ley 20.285, Acceso a la Información Pública, arts. 12, 14 y 24 | https://www.bcn.cl/leychile/navegar?idNorma=276363 | 2026-12-06 |
+| F9 | Ley 20.285, Acceso a la Información Pública, arts. 12, 14, 24 y 28 | https://www.bcn.cl/leychile/navegar?idNorma=276363 | 2026-12-06 |
 | F10 | Ley 19.880, Bases de los Procedimientos Administrativos, art. 59 | https://www.bcn.cl/leychile/navegar?idNorma=210676 | 2026-12-06 |
 | F11 | SENAPRED, Pruebas del Sistema de Alerta de Emergencia (SAE) | https://senapred.cl/pruebas-sae/ | 2026-12-06 |
 | F12 | SUBTEL, Sistema de Alerta de Emergencia | https://www.subtel.gob.cl/sae/ | 2026-12-06 |
@@ -339,15 +433,35 @@ y respondieron con código 200, salvo donde se dice otra cosa.
 | F23 | Dirección de Obras Hidráulicas, quiénes somos | https://doh.mop.gob.cl/direccion-de-doh/ | 2026-12-06 |
 | F24 | MINVU, formularios de trámites de Direcciones de Obras Municipales | https://www.minvu.gob.cl/elementos-tecnicos/formularios-de-tramites-direcciones-de-obras-municipales-dom/ | 2026-12-06 |
 | F25 | MINVU, atención ciudadana (SIAC, Minvu Aló, formulario de reclamos) | https://www.minvu.gob.cl/atencion-ciudadana/ | 2026-12-06 |
+| F26 | Código Civil, arts. 1858, 1861, 1866, 1932, 1933, 2332 y 2497 | https://www.bcn.cl/leychile/navegar?idNorma=172986 | 2026-12-06 |
+| F27 | Ley 19.496, protección de los derechos de los consumidores, arts. 2 y 3 | https://www.bcn.cl/leychile/navegar?idNorma=61438 | 2026-12-06 |
+| F28 | DS 13 de 2009 (Segpres), Reglamento de la Ley 20.285, art. 44 | https://www.bcn.cl/leychile/navegar?idNorma=1001095 | 2026-12-06 |
+| F29 | Consejo para la Transparencia, decisión de amparo C2509-25 («quince días hábiles»; plazo vencido el 30-ene-2025 corre hasta el 20-feb-2025). Mismo criterio en C12925-24, C10203-24, C1058-22, C1827-20 y C875-19 | https://extranet.consejotransparencia.cl/Web_SCW/Archivos/C2509-25/DecisionWeb_C2509-25.pdf | 2026-12-06 |
+| F30 | Consejo para la Transparencia, Boletín Jurídico N° 62 (mayo de 2026): amparo «dentro del plazo de 15 días hábiles» | https://www.consejotransparencia.cl/wp-content/uploads/instruccion/2026/07/Boleti%CC%81n-Juri%CC%81dico-N62.pdf | 2026-12-06 |
+| F31 | Corte Suprema, Tercera Sala, Rol 1083-2010, 30-ene-2013 (inundación de viviendas por aguas lluvias, Pudahuel; considerando 34°). El buscador no da enlace permanente: buscar por rol | https://juris.pjud.cl/busqueda?Corte_Suprema | 2026-12-06 |
+| F32 | Corte Suprema, Rol 82-2021, 5-ago-2021 (Luchsinger Mackay con Fisco): qué debe acreditar quien demanda | https://www.pjud.cl/prensa-y-comunicaciones/getRulingNew/4170 | 2026-12-06 |
+| F33 | Corte Suprema, Tercera Sala, Rol 65.998-2021, 8-jun-2022 (Construcciones Taito con Fisco, Serviu y Municipalidad de Tucapel; considerando 8°): aplica el art. 2332 a la falta de servicio. Buscar por rol | https://juris.pjud.cl/busqueda?Corte_Suprema | 2026-12-06 |
+| F34 | Código Orgánico de Tribunales, arts. 48 y 134 | https://www.bcn.cl/leychile/navegar?idNorma=25563 | 2026-12-06 |
+| F35 | Contraloría General de la República, dictamen E139914 de 2025 (20-ago-2025): la mantención de la red secundaria de aguas lluvias es competencia del SERVIU y no se traspasa al municipio | https://www.contraloria.cl/pdfbuscador/dictamenes/E139914N25/html | 2026-12-06 |
+| F36 | Contraloría General de la República, dictamen 11.600 de 2005 (7-mar-2005): limpieza de sumideros y empresas sanitarias | https://www.contraloria.cl/pdfbuscador/dictamenes/011600N05/html | 2026-12-06 |
+| F37 | Contraloría General de la República, dictamen 26.522 de 2017 (19-jul-2017), a la Municipalidad de Temuco: limpieza de riberas y cauces | https://www.contraloria.cl/pdfbuscador/dictamenes/026522N17/html | 2026-12-06 |
+| F38 | Resolución exenta 43 de 2025, Subsecretaría de Servicios Sociales: Manual de procedimiento de la Ficha Básica de Emergencia (cierre y reapertura de eventos en SISE, tablas 21 y 22) | https://www.bcn.cl/leychile/navegar?idNorma=1211035 | 2026-12-06 |
+| F39 | DS 332 de 2000, MINVU, sistema de atención habitacional para situaciones de emergencia, art. 1 | https://www.bcn.cl/leychile/navegar?idNorma=181530 | 2026-12-06 |
+| F40 | DS 113 de 2026, Ministerio del Interior, declara zonas afectadas por catástrofe (incluye La Araucanía), art. 1 | https://www.bcn.cl/leychile/navegar?idNorma=1226225 | 2026-12-06 |
+| F41 | ChileAtiende, Programa de Mejoramiento de Viviendas y Barrios (ficha 5180) | https://www.chileatiende.gob.cl/fichas/5180/1/pdf | 2026-12-06 |
 
 ## Afirmaciones pendientes de revisión humana
 
-Ninguna de estas aparece en el resumen del visor (`web/que-hacer.html`):
+Los cinco puntos que la primera versión (6-dic-2026, mañana) dejó pendientes se
+investigaron el mismo día en la BCN, la jurisprudencia de la Contraloría, el
+buscador de sentencias del Poder Judicial y las páginas del CPLT, el MINVU y
+ChileAtiende. Lo que quedó anclado pasó al cuerpo de la guía y al visor. Lo que
+sigue sin texto oficial queda aquí, **fuera del visor**, con lo que se buscó:
 
-1. Si el vendedor o el arrendador deben informar que el inmueble se inunda (§1).
-2. El papel del municipio en la limpieza de sumideros de aguas lluvias (§3.2).
-3. Qué es la falta de servicio según los tribunales, qué se prueba, dónde se
-   demanda y en qué plazo prescribe (§3.6).
-4. Plazo para pedir la FIBE, y subsidios MINVU de reparación tras inundación (§3.7).
-5. Si los 15 días del amparo ante el Consejo para la Transparencia son hábiles o
-   corridos (§3.4): la guía recomienda contarlos corridos.
+| # | Punto | Qué quedó anclado | Qué sigue pendiente, y dónde se buscó |
+|---|---|---|---|
+| 1 | Informar que el inmueble se inunda (§1) | No hay deber expreso; rigen los vicios redhibitorios y el arriendo del Código Civil, y la Ley del Consumidor si vende una empresa | Si la inundabilidad **es** vicio redhibitorio o «característica relevante». Buscado en Código Civil, LGUC art. 18, Ley 19.496 y Ley 18.101; sin sentencia oficial que lo resuelva |
+| 2 | Sumideros (§3.2) | El SERVIU mantiene la red secundaria y no la traspasa al municipio; la sanitaria no responde salvo tarifa; el aseo de bienes de uso público es municipal | Quién destapa una rejilla tapada. Buscado en Ley 19.525, Ley 18.695 y jurisprudencia de la Contraloría (dictámenes E139914, 11.600, 26.522, 6.336 y D365); ninguno lo dice expresamente |
+| 3 | Falta de servicio (§3.6) | Definición y prueba según la Corte Suprema; cuatro años (art. 2332) aplicados por la Corte; causas contra el Fisco ante juez de letras de asiento de Corte | Tribunal competente para demandar a una municipalidad. Buscado en COT, Ley 18.695 y sentencias; sólo la regla general del domicilio, sin aplicación expresa |
+| 4 | FIBE y subsidios (§3.7) | Cierre del evento SISE por nivel (5, 8, 30, 40 días corridos) y reapertura si el hogar reclamó; llamados extraordinarios del MINVU tras zona de catástrofe; La Araucanía declarada | Si hay hoy un llamado especial del MINVU para La Araucanía. Buscado en resoluciones MINVU 2026 del Diario Oficial, SERVIU Araucanía y ChileAtiende; no se encontró. DS 27, 49 y 255 sin verificar en su texto vigente |
+| 5 | Plazo del amparo (§3.4) | **Resuelto:** 15 días hábiles, criterio del Consejo en sus decisiones y su boletín jurídico | Sin sentencia judicial que lo discuta, pero no hace falta: es el criterio de quien recibe el reclamo |

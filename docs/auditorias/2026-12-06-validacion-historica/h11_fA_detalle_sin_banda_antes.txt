@@ -1,0 +1,13 @@
+web/app.js:1053
+  if (!el || el.classList.contains('oculto') || el.closest('[hidden]')) return;
+                          ^
+
+TypeError: el.classList.contains is not a function
+    at traerRespuesta (web/app.js:1053:27)
+    at resumen (web/app.js:1040:3)
+    at render (web/app.js:1135:3)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.renderDetalle (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas\.claude\worktrees\validacion-historica-177d5c\tools\auditoria\fA_harness_evaluar.js:114:10)
+    at C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas\.claude\worktrees\validacion-historica-177d5c\tools\auditoria\fA_detalle_sin_banda.js:44:27

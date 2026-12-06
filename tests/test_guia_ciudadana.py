@@ -40,6 +40,7 @@ OFICIALES = (
     "portaltransparencia.cl",
     "minvu.cl",
     "diariooficial.interior.gob.cl",
+    "pjud.cl",                 # Poder Judicial (sentencias de la Corte Suprema)
 )
 
 RE_URL = re.compile(r"https?://[^\s)\]>\"'<]+")

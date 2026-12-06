@@ -1,0 +1,56 @@
+== M1 clase() siempre acierta
+  OK    Angol AR-2a acierta
+  OK    Angol AR-2a con evidencia en A
+  FALLA mar omite
+  OK    mar sin evidencia en ninguna capa
+  OK    mar: B no comparable fuera de la ventana
+  OK    B en ventana: dentro
+  OK    B fuera de ventana: no comparable aunque haya polígono
+  OK    B a 300 m con error 500: en círculo
+  FALLA ... y el titular es inestable en el círculo
+  OK    B a 300 m con error 100: fuera
+  OK    evento sin error_m rechazado
+CONTROL FALLIDO
+exit=1
+== M2 ventana B siempre abierta
+  OK    Angol AR-2a acierta
+  OK    Angol AR-2a con evidencia en A
+  OK    mar omite
+  OK    mar sin evidencia en ninguna capa
+  FALLA mar: B no comparable fuera de la ventana
+  OK    B en ventana: dentro
+  FALLA B fuera de ventana: no comparable aunque haya polígono
+  OK    B a 300 m con error 500: en círculo
+  OK    ... y el titular es inestable en el círculo
+  OK    B a 300 m con error 100: fuera
+  OK    evento sin error_m rechazado
+CONTROL FALLIDO
+exit=1
+== M3 sin círculo de error
+  OK    Angol AR-2a acierta
+  OK    Angol AR-2a con evidencia en A
+  OK    mar omite
+  OK    mar sin evidencia en ninguna capa
+  OK    mar: B no comparable fuera de la ventana
+  OK    B en ventana: dentro
+  OK    B fuera de ventana: no comparable aunque haya polígono
+  FALLA B a 300 m con error 500: en círculo
+  OK    ... y el titular es inestable en el círculo
+  OK    B a 300 m con error 100: fuera
+  OK    evento sin error_m rechazado
+CONTROL FALLIDO
+exit=1
+== M4 no exige error_m
+  OK    Angol AR-2a acierta
+  OK    Angol AR-2a con evidencia en A
+  OK    mar omite
+  OK    mar sin evidencia en ninguna capa
+  OK    mar: B no comparable fuera de la ventana
+  OK    B en ventana: dentro
+  OK    B fuera de ventana: no comparable aunque haya polígono
+  OK    B a 300 m con error 500: en círculo
+  OK    ... y el titular es inestable en el círculo
+  OK    B a 300 m con error 100: fuera
+  FALLA evento sin error_m rechazado
+CONTROL FALLIDO
+exit=1

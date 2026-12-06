@@ -1,0 +1,77 @@
+eventos: 48 (1 fuera de la región, sólo referencia; 1 sin coordenada: 2023-06-CC-02)
+
+[agua confirmada, confianza no baja] 23 eventos
+  titular en el punto: {"omite":6,"acierta":9,"débil":8}
+  titular estable en todo el círculo de error: 2 de 23
+  eventos con evidencia por capa (dentro o en el círculo): {"C_gore":22,"D_registros":13,"A_normativo":9,"A_derivado":5,"C_jrc100":6,"B_observado":7}
+  capa B comparable (fecha en la ventana del radar) en 15: {"fuera, miró":8,"en círculo, miró":7}
+  aciertos (alto o medio) 9 de 23; esperados con la tasa base de cada comuna: 5.0
+
+[agua confirmada, confianza baja] 2 eventos
+  titular en el punto: {"acierta":1,"débil":1}
+  titular estable en todo el círculo de error: 0 de 2
+  eventos con evidencia por capa (dentro o en el círculo): {"C_gore":2,"D_registros":2}
+  capa B comparable (fecha en la ventana del radar) en 1: {"fuera, miró":1}
+  aciertos (alto o medio) 1 de 2; esperados con la tasa base de cada comuna: 0.5
+
+[solo evacuación o aislamiento] 10 eventos
+  titular en el punto: {"débil":2,"acierta":1,"omite":7}
+  titular estable en todo el círculo de error: 3 de 10
+  eventos con evidencia por capa (dentro o en el círculo): {"C_gore":9,"C_jrc100":4,"A_normativo":1,"D_registros":1}
+  capa B comparable (fecha en la ventana del radar) en 2: {"fuera, miró":2}
+  aciertos (alto o medio) 1 de 10; esperados con la tasa base de cada comuna: 2.6
+
+[no es inundación] 11 eventos
+  titular en el punto: {"omite":6,"débil":3,"acierta":2}
+  titular estable en todo el círculo de error: 6 de 11
+  eventos con evidencia por capa (dentro o en el círculo): {"C_gore":6,"D_registros":3,"C_jrc100":1,"A_normativo":1}
+  capa B comparable (fecha en la ventana del radar) en 2: {"fuera, miró":2}
+  aciertos (alto o medio) 1 de 10; esperados con la tasa base de cada comuna: 1.8
+
+POR EVENTO
+  2023-06-LQ-01 | 2023-06-23/2023-06-24 | Lonquimay | desborde | ±2000 m | omite (sindato, modelo) | confirmada por la fuente | círculo 0/17 acierta | evidencia: C_gore | base comuna 17 %
+  2023-06-LQ-02 | 2023-06-23/2023-06-24 | Lonquimay | desborde | ±2000 m | acierta (medio, registros) | confirmada por la fuente | círculo 3/17 acierta | evidencia: C_gore, D_registros (a 368 m) | base comuna 17 %
+  2023-06-LQ-03 | 2023-06-23/2023-06-24 | Lonquimay | desborde | ±2000 m | acierta (medio, registros) | confirmada por la fuente | círculo 3/17 acierta | evidencia: C_gore, D_registros (a 368 m) | base comuna 17 %
+  2023-06-LQ-04 | 2023-06-23/2023-06-24 | Lonquimay | anegamiento (causa no precisada) | ±2000 m | acierta (medio, registros) | confirmada por la fuente | círculo 3/17 acierta | evidencia: C_gore, D_registros (a 368 m) | base comuna 17 %
+  2023-06-LQ-05 | 2023-06-23/2023-06-25 | Lonquimay | anegamiento + corte de ruta | ±2000 m | omite (sindato, nada) | no aplica | círculo 0/17 acierta | evidencia: ninguna | base comuna 17 %
+  2023-06-LQ-06 | 2023-06-24/2023-06-29 | Lonquimay | corte de ruta | ±2000 m | omite (sindato, nada) | no aplica | círculo 0/17 acierta | evidencia: ninguna | base comuna 17 %
+  2023-06-CC-01 | 2023-06-24 | Curacautín | corte de ruta | ±500 m | omite (sindato, nada) | no aplica | círculo 0/17 acierta | evidencia: ninguna | base comuna 32 %
+  2023-06-MP-01 | 2023-06-24/2023-06-26 | Melipeuco | desborde (sobre ruta) + corte de ruta | ±2000 m | omite (sindato, nada) | no aplica | círculo 1/17 acierta | evidencia: C_gore (a 1974 m) | base comuna 1 %
+  2023-06-AN-01 | 2023-06-26 | Angol | desborde | ±500 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 6/17 acierta | evidencia: C_gore | base comuna 31 %
+  2023-06-CL-01 | 2023-06-25/2023-06-29 | Collipulli | corte de ruta | ±500 m | débil (bajo, lejanos) | no aplica | círculo 7/17 acierta | evidencia: ninguna | base comuna 3 %
+  2023-06-PU-01 | 2023-06-24/2023-06-29 | Purén | corte de ruta | ±500 m | omite (sindato, nada) | no aplica | círculo 0/17 acierta | evidencia: ninguna | base comuna 21 %
+  2023-06-CU-01 | 2023-06-25/2023-06-29 | Curarrehue | corte de ruta (socavón) | ±2000 m | débil (bajo, lejanos) | no aplica | círculo 2/17 acierta | evidencia: C_gore, D_registros (a 534 m) | base comuna 27 %
+  2023-06-PC-01 | 2023-06-25/2023-06-29 | Pucón | corte de ruta | ±500 m | omite (sindato, modelo) | no aplica | círculo 0/17 acierta | evidencia: C_gore | base comuna 25 %
+  2026-ANG-01 | 2026-08-01/2026-08-02 | Angol | desborde | ±500 m | acierta (alto, normativa) | confirmada por la fuente | círculo 16/17 acierta | evidencia: A_normativo, A_derivado, C_gore, D_registros (a 52 m) | base comuna 31 %
+  2026-ANG-02 | 2026-08-02/2026-08-05 | Angol | desborde | ±500 m | acierta (alto, normativa) | confirmada por la fuente | círculo 15/17 acierta | evidencia: A_normativo, A_derivado, C_gore, D_registros (a 97 m) | base comuna 31 %
+  2026-ANG-03 | 2026-08-02/2026-08-03 | Angol | desborde | ±500 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 4/17 acierta | evidencia: A_normativo (a 72 m), A_derivado (a 69 m), C_gore | base comuna 31 %
+  2026-ANG-04 | 2026-08-02/2026-08-03 | Angol | desborde | ±500 m | acierta (alto, registros) | confirmada por la fuente | círculo 14/17 acierta | evidencia: A_normativo (a 31 m), A_derivado (a 24 m), C_gore, D_registros (a 138 m) | base comuna 31 %
+  2026-ANG-05 | 2026-08-02/2026-08-03 | Angol | desborde | ±500 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 3/17 acierta | evidencia: A_normativo (a 228 m), A_derivado (a 239 m), C_gore | base comuna 31 %
+  2026-CAR-01 | 2026-08-03/2026-08-05 | Carahue | desborde | ±500 m | acierta (medio, registros) | confirmada por la fuente | círculo 13/17 acierta | evidencia: C_gore, C_jrc100, D_registros (a 234 m) | base comuna 13 %
+  2026-CAR-02 | 2026-08-03/2026-08-05 | Carahue | desborde | ±500 m | omite (sindato, modelo) | confirmada por la fuente | círculo 1/17 acierta | evidencia: C_gore, C_jrc100, B_observado (a 242 m) | base comuna 13 %
+  2026-CAR-03 | 2026-08-03 | Carahue | desborde | ±500 m | débil (bajo, lejanos) | solo evacuación o aislamiento | círculo 4/17 acierta | evidencia: C_gore, C_jrc100 (a 208 m) | base comuna 13 %
+  2026-CAR-04 | 2026-08-04/2026-08-05 | Carahue | desborde | ±2000 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 4/17 acierta | evidencia: C_gore, C_jrc100, B_observado (a 42 m), D_registros (a 1021 m) | base comuna 13 %
+  2026-CAR-05 | 2026-08-05 | Carahue | desborde | ±2000 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 4/17 acierta | evidencia: C_gore, C_jrc100, B_observado (a 371 m), D_registros (a 1346 m) | base comuna 13 %
+  2026-LUM-01 | 2026-08-03 | Lumaco | desborde | ±500 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 6/17 acierta | evidencia: C_gore, B_observado (a 119 m) | base comuna 10 %
+  2026-PUR-01 | 2026-07-30/2026-07-31 | Purén | desborde | ±2000 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 3/17 acierta | evidencia: C_gore, D_registros (a 547 m) | base comuna 21 %
+  2026-PUR-02 | 2026-07-30/2026-07-31 | Purén | desborde | ±2000 m | acierta (alto, registros) | confirmada por la fuente | círculo 2/17 acierta | evidencia: C_gore, B_observado (a 1093 m), D_registros (a 283 m) | base comuna 21 %
+  2026-PUR-03 | 2026-07-30/2026-07-31 | Purén | desborde | ±2000 m | omite (sindato, modelo) | confirmada por la fuente | círculo 1/17 acierta | evidencia: C_gore, B_observado (a 265 m) | base comuna 21 %
+  2026-TRA-01 | 2026-07-31 | Traiguén | desborde | ±500 m | acierta (alto, normativa) | solo evacuación o aislamiento | círculo 7/17 acierta | evidencia: A_normativo, C_gore | base comuna 52 %
+  2026-TEM-01 | 2026-08-01 | Temuco | anegamiento | ±3000 m | omite (sindato, nada) | confirmada por la fuente | círculo 2/17 acierta | evidencia: A_normativo (a 141 m), C_gore (a 212 m) | base comuna 8 %
+  2026-PLC-01 | 2026-07-30/2026-08-04 | Padre Las Casas | desborde | ±3000 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 2/17 acierta | evidencia: C_gore, D_registros (a 936 m) | base comuna 30 %
+  2026-NIM-01 | 2026-07-30/2026-08-18 | Nueva Imperial | anegamiento | ±10000 m | acierta (medio, registros) | confirmada por la fuente | círculo 3/17 acierta | evidencia: A_normativo (a 284 m), C_gore (a 359 m), C_jrc100, B_observado (a 1483 m), D_registros (a 399 m) | base comuna 46 %
+  2026-TOL-01 | 2026-08-04/2026-08-05 | Toltén | corte de ruta | ±3000 m | débil (bajo, lejanos) | no aplica | círculo 1/17 acierta | evidencia: C_gore, C_jrc100, D_registros (a 942 m) | base comuna 26 %
+  2026-LUM-02 | 2026-08-03 | Lumaco | remoción/aluvión | ±500 m | acierta (medio, registros) | no aplica | círculo 14/17 acierta | evidencia: C_gore, D_registros (a 301 m) | base comuna 10 %
+  2026S-CUN-01 | 2026-09-24 | Cunco | desborde | ±2000 m | omite (sindato, modelo) | solo evacuación o aislamiento | círculo 0/17 acierta | evidencia: C_gore | base comuna 40 %
+  2026S-GOR-01 | 2026-09-24 | Gorbea | desborde | ±2000 m | omite (sindato, nada) | solo evacuación o aislamiento | círculo 0/17 acierta | evidencia: ninguna | base comuna 17 %
+  2026S-CUR-01 | 2026-09-24 | Curarrehue | desborde | ±2000 m | omite (sindato, modelo) | solo evacuación o aislamiento | círculo 0/17 acierta | evidencia: C_gore | base comuna 27 %
+  2026S-PUC-01 | 2026-09-24 | Pucón | desborde | ±2000 m | débil (bajo, lejanos) | solo evacuación o aislamiento | círculo 1/17 acierta | evidencia: C_gore (a 266 m), D_registros (a 1229 m) | base comuna 25 %
+  2024-CAR-01 | 2024-06-14 | Carahue | desborde | ±2000 m | omite (sindato, modelo) | solo evacuación o aislamiento | círculo 3/17 acierta | evidencia: C_gore, C_jrc100 | base comuna 13 %
+  2024-PIT-01 | 2024-06-14 | Pitrufquén | desborde | ±2000 m | omite (sindato, modelo) | solo evacuación o aislamiento | círculo 1/17 acierta | evidencia: C_gore, C_jrc100 (a 223 m) | base comuna 12 %
+  2024-TSC-01 | 2024-06-28 | Teodoro Schmidt | desborde | ±2000 m | omite (sindato, modelo) | solo evacuación o aislamiento | círculo 2/17 acierta | evidencia: C_gore, C_jrc100 | base comuna 33 %
+  2024-FRE-01 | 2024-06-27 | Freire | desborde | ±3000 m | acierta (alto, registros) | confirmada por la fuente | círculo 2/17 acierta | evidencia: D_registros (a 213 m) | base comuna 26 %
+  2024-PIT-02 | 2024-06-27 | Pitrufquén | desborde | ±2000 m | omite (sindato, nada) | confirmada por la fuente | círculo 0/17 acierta | evidencia: C_gore (a 18 m) | base comuna 12 %
+  2024-GAL-01 | 2024-06-27 | Galvarino | desborde | ±3000 m | omite (sindato, modelo) | solo evacuación o aislamiento | círculo 1/17 acierta | evidencia: C_gore | base comuna 30 %
+  2024-LON-01 | 2024-06-27/2024-06-28 | Loncoche | desborde | ±2000 m | débil (bajo, lejanos) | confirmada por la fuente | círculo 4/17 acierta | evidencia: A_normativo (a 412 m), C_gore (a 269 m), D_registros (a 703 m) | base comuna 30 %
+  2021-TOL-01 | 2021-06-02 | Toltén | desborde | ±10000 m | omite (sindato, nada) | confirmada por la fuente | círculo 0/17 acierta | evidencia: A_normativo (a 7539 m), C_gore (a 5921 m), C_jrc100 (a 6475 m) | base comuna 26 %
+  2018-TEM-01 | 2018-06-27/2018-06-28 | Temuco / Padre Las Casas | corte de ruta | ±100 m | acierta (alto, normativa) | no aplica | círculo 17/17 acierta | evidencia: A_normativo, C_gore
