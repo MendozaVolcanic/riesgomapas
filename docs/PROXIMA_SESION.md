@@ -1,6 +1,25 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 17-nov-2026: GeoIDE rotulado como referencial y la solicitud corregida
+## Estado al 6-dic-2026: deuda del 17-nov pagada en la rama `deuda-17nov`
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| Visor en celular (375 px) | PR #1, abierto, sin unir | rama `claude/visor-celular-4d3e17`, `742af60` |
+| F-107, F-108, F-109, carrera del plano, inventario GeoIDE, dos instrumentos | PR de `deuda-17nov`, sin unir | `b19325e` |
+| F-104 (semáforo único) | **decisión de Nicolás** | rediseño, no arreglo |
+
+Medido con `fA_veredicto_censo.js` sobre 17.074 puntos del censo, antes (main) y después:
+- D2, clase media que subía a alto: de 662 personas a 0 (Curarrehue).
+- D3b, campamento en área de riesgo con «Sin registros»: de 124 a 0 (Temuco, Collipulli).
+- D3, campamento sin nivel alto: 341 igual, a propósito: el catastro no es norma ni medición y queda medio.
+- D5 sigue en 131.000 porque el instrumento cuenta la exposición, no lee el texto; el texto ya no dice «sí miró este punto».
+
+Abierto:
+- CONFIRMADO (código leído): `decisor()` de `fA_veredicto_censo.js` devuelve «banda de borde» si `r.borde` existe aunque el titular lo haya puesto un registro, así que D1 (475) es un falso positivo del instrumento desde que F-105 se arregló. Hay que corregirlo para que lea `r.decide`.
+- `test_reparto_coincide_con_el_verificador_independiente` falla sólo en un worktree, porque el censo procesado no está en git.
+- Los dos PR tocan `web/app.js` y `web/sw.js`: el segundo en unirse va a necesitar resolver la versión del service worker.
+
+## Histórico: estado al 17-nov-2026: GeoIDE rotulado como referencial y la solicitud corregida
 
 ### a. Todo en una pantalla
 
