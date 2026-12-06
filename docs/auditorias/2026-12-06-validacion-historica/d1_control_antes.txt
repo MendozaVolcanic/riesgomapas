@@ -1,0 +1,11 @@
+  OK    base sin defectos
+  OK    D1 detectado (resultado fabricado)
+  FALLA D1 ya no ocurre (F-105)
+  OK    D2 detectado (resultado fabricado)
+  OK    D2 ya no ocurre (F-107)
+  OK    D3b detectado (resultado fabricado)
+  OK    D3b ya no ocurre (F-108)
+  OK    D5 detectado
+  OK    D5 no se marca si apto
+  OK    D6 detectado
+CONTROL FALLIDO

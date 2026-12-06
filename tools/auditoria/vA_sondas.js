@@ -17,6 +17,14 @@
 const { cargar } = require('./fA_harness_evaluar.js');
 const L = (s) => String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 const quiero = new Set(process.argv.slice(2));
+const SONDAS = ['F100', 'F101', 'F102', 'F105', 'F106', 'F110', 'F114', 'F117', 'F120'];
+// Un nombre desconocido (p. ej. «--control») corría cero sondas y salía con 0:
+// un verde sin medir nada (6-dic-2026). Ahora aborta.
+const desconocidas = [...quiero].filter((k) => !SONDAS.includes(k));
+if (desconocidas.length) {
+  console.error(`INSTRUMENTO SIN SONDAS: no existen ${desconocidas.join(', ')}. Sondas: ${SONDAS.join(' ')}. Sin argumentos corren todas, cada una con su control.`);
+  process.exit(2);
+}
 const corre = (k) => !quiero.size || quiero.has(k);
 const PASO = Number(process.env.PASO || 4);   // 1 de cada PASO polígonos (la evaluación completa tarda minutos)
 

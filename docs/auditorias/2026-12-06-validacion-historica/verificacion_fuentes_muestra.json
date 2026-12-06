@@ -1,0 +1,112 @@
+[
+ {
+  "id": "2026-ANG-01",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "si: desborde del Rehue, mas de 1,5 m dentro de viviendas, rescate en botes",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "CONFIRMADA",
+  "nota": "24horas 2-ago-2026 nombra Villa La Arboleda; 'El Rosario' no esta en la fuente, viene solo de Nominatim. El dato de las 19:00 del 1-ago y la SAE a las 2:04 sale de La Tercera (otra URL), que tambien lo confirma."
+ },
+ {
+  "id": "2026-ANG-05",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "parcial: evacuacion de Las Rocas 2 a las 15:43 del domingo por desborde del Vergara; el lunes 'el nivel del agua comenzo a descender' en el condominio Villa Las Rocas. No dice explicitamente agua dentro de casas",
+  "coord_ok": null,
+  "distancia_m": 0,
+  "veredicto": "PARCIAL",
+  "nota": "Las '40 viviendas anegadas' atribuidas a BioBio no estan en la URL citada. La coordenada es Condominio Las Rocas I (Nominatim 0 m), no Las Rocas 2; que sean contiguos no lo pude verificar, y la fuente no aclara si 'Villa Las Rocas' es Las Rocas 2."
+ },
+ {
+  "id": "2026-CAR-01",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "si: desborde del Imperial, agua en calles, pasajes y viviendas de Villa Estacion y Villa Damas; una casa totalmente cubierta",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "CONFIRMADA",
+  "nota": "Nota del 5-ago dice que el agua llego a las casas 'desde hace dos dias' (unos 3-ago). 'Villa Estacion' no existe en OSM; la coordenada es 'Bajada Estacion' (0 m) y Ex Estacion Carahue a 171 m, proxy razonable dentro de 500 m pero no comprobado como la villa. Villa Damas tambien inundada y no figura en la entrada."
+ },
+ {
+  "id": "2026-CAR-04",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "si, alrededor: cerca de 600 viviendas rodeadas por agua del Imperial, acceso en botes; no dice agua dentro de las casas",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "CONFIRMADA",
+  "nota": "Ojo: la misma nota habla de 102 familias residentes en el sector, lo que choca con 600 viviendas; el alcalde habla de 600 personas. Usar la cifra con cautela. La URL no menciona el rio por nombre en Taife, pero el contexto es el desborde del Imperial."
+ },
+ {
+  "id": "2026-LUM-01",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "si, limitado: el alcalde constato que el rio ingresaba a zonas pobladas del radio urbano (incluye Poblacion El Parque y Cancha de Carreras); agua por debajo de las estructuras, humedad y aislamiento, no dentro de viviendas",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "CONFIRMADA",
+  "nota": "Evacuacion SAE el 3-ago. Nominatim ubica Cancha Carrera en 'Comunidad Pichicautin' a 575 m del centro de Lumaco; Poblacion El Parque no geocodifica. Precisar en el visor que el agua paso bajo casas elevadas."
+ },
+ {
+  "id": "2026-PUR-01",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "si, limitado: desborde del rio Puren el 30-jul tarde y madrugada del 31; 3 viviendas con accesos inundados en Tranaman (fuente escribe 'Tranaman')",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "CONFIRMADA",
+  "nota": "Diario Oficial 12-ago-2026, CVE 2850488, resolucion Seremi Salud que cita Informe Alfa municipal. Inundacion de accesos, no de interior de viviendas."
+ },
+ {
+  "id": "2026-TRA-01",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "no consta: solo orden de evacuacion (SAE) por desborde de humedales y rio Traiguen, al menos 50 familias deben salir",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "PARCIAL",
+  "nota": "La fuente no dice que entrara agua a casas ni calles; la entrada ya lo declara. Nominatim da el humedal (wetland), no el sector habitado; distancia 0 al humedal."
+ },
+ {
+  "id": "2024-PIT-01",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "no consta: desborde del Tolten en Comuy con seis viviendas aisladas; aislamiento, no agua en viviendas",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "PARCIAL",
+  "nota": "CNN Chile: Alerta Roja la noche del viernes 14-jun-2024 (tuit Senapred 15-jun). 'Aisladas' no equivale a inundadas."
+ },
+ {
+  "id": "2024-CAR-01",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "no consta: desborde del Imperial en Taife Chico y Grande, Isla Lolocura y Pozo de Pancul, corta conectividad y deja 36 viviendas aisladas",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "PARCIAL",
+  "nota": "Misma nota CNN. Lolocura a 0 m; Pancul geocodifica a 3,6 km del punto (fuera de 2000 m), Taife a unos 1 km. Aislamiento, no agua en viviendas."
+ },
+ {
+  "id": "2026S-PUC-01",
+  "abierta": true,
+  "fecha_ok": true,
+  "lugar_ok": true,
+  "agua_en_terreno": "no consta: solo orden de evacuacion SAE por desborde de Trancura, Liucura y Claro",
+  "coord_ok": true,
+  "distancia_m": 0,
+  "veredicto": "PARCIAL",
+  "nota": "Radio U. de Chile 24-sep-2026 nombra los seis sectores, Menetue incluido. Evacuacion, sin reporte de agua en casas o calles. Menetue hamlet a 0 m; el homonimo en Villa Lafquen esta a 21 km, bien descartado."
+ }
+]

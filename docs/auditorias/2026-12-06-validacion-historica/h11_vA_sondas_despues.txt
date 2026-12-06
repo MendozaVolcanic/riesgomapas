@@ -1,0 +1,100 @@
+== F-100: ¿el detalle explica la banda?, ¿y qué más se imprime?
+  puntos con titular de borde: 401; detalle sin explicar banda: 0; resumen (panel que TAMBIEN se imprime) explica la banda: 401; detalle dice "no cae dentro": 0
+  CONTROL (dentro de lámina el detalle trae ±): OK
+== F-101: elegir comuna con el zoomComuna REAL
+PUCÓN            puntos= 26 🗺️ PUCÓN: 26 puntos donde el municipio reportó inundación 11 se repiten en 3 o
+NUEVA IMPERIAL   puntos= 34 🗺️ NUEVA IMPERIAL: 34 puntos donde el municipio reportó inundación 12 se repite
+SAAVEDRA         puntos= 23 🗺️ SAAVEDRA: 23 puntos donde el municipio reportó inundación 15 se repiten en 3
+TEODORO SCHMIDT  puntos= 32 🗺️ TEODORO SCHMIDT: 32 puntos donde el municipio reportó inundación 17 se repit
+RENAICO          puntos= 19 🗺️ RENAICO: 19 puntos donde el municipio reportó inundación Elegiste una comuna
+PADRE LAS CASAS  puntos= 30 🗺️ PADRE LAS CASAS: 30 puntos donde el municipio reportó inundación 21 se repit
+CURARREHUE       puntos= 18 🗺️ CURARREHUE: 18 puntos donde el municipio reportó inundación 17 se repiten en
+LAUTARO          puntos= 16 🗺️ LAUTARO: 16 puntos donde el municipio reportó inundación 10 se repiten en 3
+GALVARINO        puntos= 14 🗺️ GALVARINO: 14 puntos donde el municipio reportó inundación 9 se repiten en 3
+VILLARRICA       puntos= 18 🗺️ VILLARRICA: 18 puntos donde el municipio reportó inundación 2 se repiten en
+LOS SAUCES       puntos= 16 🗺️ LOS SAUCES: 16 puntos donde el municipio reportó inundación 9 se repiten en
+FREIRE           puntos= 26 🗺️ FREIRE: 26 puntos donde el municipio reportó inundación 15 se repiten en 3 o
+TOLTÉN           puntos= 13 🗺️ TOLTÉN: 13 puntos donde el municipio reportó inundación 11 se repiten en 3 o
+ANGOL            puntos= 14 🗺️ ANGOL: 14 puntos donde el municipio reportó inundación 3 se repiten en 3 o m
+COLLIPULLI       puntos= 10 🗺️ COLLIPULLI: 10 puntos donde el municipio reportó inundación Elegiste una com
+TRAIGUÉN         puntos=  8 🗺️ TRAIGUÉN: 8 puntos donde el municipio reportó inundación 6 se repiten en 3 o
+LONCOCHE         puntos=  8 🗺️ LONCOCHE: 8 puntos donde el municipio reportó inundación 8 se repiten en 3 o
+PITRUFQUÉN       puntos= 23 🗺️ PITRUFQUÉN: 23 puntos donde el municipio reportó inundación 5 se repiten en
+PURÉN            puntos= 10 🗺️ PURÉN: 10 puntos donde el municipio reportó inundación 8 se repiten en 3 o m
+MELIPEUCO        puntos=  7 🗺️ MELIPEUCO: 7 puntos donde el municipio reportó inundación 3 se repiten en 3
+LONQUIMAY        puntos= 11 🗺️ LONQUIMAY: 11 puntos donde el municipio reportó inundación 9 se repiten en 3
+CUNCO            puntos= 14 🗺️ CUNCO: 14 puntos donde el municipio reportó inundación 9 se repiten en 3 o m
+ERCILLA          puntos= 10 🗺️ ERCILLA: 10 puntos donde el municipio reportó inundación Elegiste una comuna
+CARAHUE          puntos=  9 🗺️ CARAHUE: 9 puntos donde el municipio reportó inundación 4 se repiten en 3 o
+LUMACO           puntos=  4 🗺️ LUMACO: 4 puntos donde el municipio reportó inundación Elegiste una comuna,
+PERQUENCO        puntos=  4 🗺️ PERQUENCO: 4 puntos donde el municipio reportó inundación 1 se repite en 3 o
+CURACAUTÍN       puntos=  9 🗺️ CURACAUTÍN: 9 puntos donde el municipio reportó inundación 4 se repiten en 3
+GORBEA           puntos=  1 🗺️ GORBEA: 1 punto donde el municipio reportó inundación 1 se repite en 3 o más
+VILCÚN           puntos= 10 🗺️ VILCÚN: 10 puntos donde el municipio reportó inundación 1 se repite en 3 o m
+CHOL CHOL        puntos=  3 🗺️ CHOL CHOL: 3 puntos donde el municipio reportó inundación Elegiste una comun
+  comunas con registros: 30; titular "Sin registros" al elegirlas: 0
+  comunas totales en estado-comunas: 32
+== F-102: texto compartido en punto dentro de lámina derivada y en borde
+  [lamina] titular: Estás en un área de riesgo por inundación del plan regulador
+    | ESTÁS EN UN ÁREA DE RIESGO POR INUNDACIÓN DEL PLAN REGULADOR
+    | Ubicación: x
+    | Por qué: El plan regulador de tu comuna declaró esta zona área de riesgo por inundación. Es la única fuente con efecto legal.
+    | 
+    | El satélite miró este punto el 3 de agosto de 2026 y no detectó agua.
+    |   Ojo: el radar no ve agua bajo bosque cerrado ni en zona urbana densa,
+    |   y es la foto del instante de la pasada, no el máximo del evento.
+    | 
+    | Plan Regulador, área de riesgo declarada:
+    | • Áreas de Riesgo Inundables o Potencialmente Inundables
+    |   Fuente: MINVU GeoIDE: interpretación referencial de las áreas de riesgo del Plan Regulador Comunal (Art. 2.1.17 OGUC) (año: 2022)
+    | 
+    | Cartografía del documento comunal (trazado derivado: la dibujamos nosotros
+    | desde la lámina impresa, con ±7,7 m en el borde):
+    | • Alto (estudio de riesgo, sin efecto legal)
+    |   Fuente: Estudio de Riesgo, Actualización Plan Regulador Comunal de Angol, I. Municipalidad de Angol, septiembre de 2013 (año: 2013)
+    | 
+    | Modelo regional: amenaza máxima.
+    |   Fuente: Gobierno Regional de La Araucanía — Informe Componente Amenazas Naturales, Plan Regional de Ordenamiento Territorial (año: 2016)
+    |   Un modelo no es un registro: dice dónde podría llegar el agua, no dónde llegó.
+    | 
+    | Puntos críticos registrados a menos de 1,5 km: 1.
+    | • 499 m: Inundación por desborde de cauce (riesgo Alto)
+    |   Fuente: SENAPRED — Puntos Críticos, Programa Invierno (temporada 2026)
+    | 
+    | Esto NO es información oficial ni un pronóstico.
+    | En emergencia: SENAPRED y tu municipio.
+  [borde] titular: Estás justo en el borde de un área marcada como inundable
+    | ESTÁS JUSTO EN EL BORDE DE UN ÁREA MARCADA COMO INUNDABLE
+    | Ubicación: x
+    | Por qué: Estás a 8 metros del borde de una zona que la cartografía de tu comuna marca como inundable (trazado nuestro, desde la lámina impresa). Ese borde tiene ±7,7 m de incertidumbre, así que a esta distancia adentro y afuera no se distinguen. Por otra parte, el modelo regional de 2016 clasifica este punto como amenaza media. Un modelo no es un registro: dice dónde podría llegar el agua, no dónde llegó.
+    | 
+    | El satélite miró este punto el 3 de agosto de 2026 y no detectó agua.
+    |   Ojo: el radar no ve agua bajo bosque cerrado ni en zona urbana densa,
+    |   y es la foto del instante de la pasada, no el máximo del evento.
+    | 
+    | Modelo regional: amenaza media.
+    |   Fuente: Gobierno Regional de La Araucanía — Informe Componente Amenazas Naturales, Plan Regional de Ordenamiento Territorial (año: 2016)
+    | 
+    | Puntos críticos registrados a menos de 1,5 km: 1.
+    | • 839 m: Inundación por desborde de cauce (riesgo Alto)
+    |   Fuente: SENAPRED — Puntos Críticos, Programa Invierno (temporada 2026)
+    | 
+    | Esto NO es información oficial ni un pronóstico.
+    | En emergencia: SENAPRED y tu municipio.
+== F-105: borde rebaja alto a medio cuando hay registros graves
+  puntos con borde: 401; de ellos con graves>=1 o >=3 en 300 m (alto sin la regla de borde): 58
+  ejemplo {"lon":-72.6922371709283,"lat":-37.78262106148973,"nivel":"alto","titulo":"Tu sector tiene registro de inundaciones","graves":1,"c300":1}
+== F-106: precisionPos tras consultar() (camino de las sugerencias)
+  precisionPos antes=80 despues de consultar()=null
+== F-110: gore calla en el resumen cuando hay un registro lejano
+  puntos nivel bajo con gore/mancha: 764; ejemplo con porQue que NO menciona modelo: null
+== F-114: dos láminas superpuestas con distinta incertidumbre/año
+  combinaciones distintas con >=2 láminas: 0; con incertidumbre distinta: 0; con año distinto: 0; ejemplo: null
+== F-117: incertidumbres declaradas > 10 m
+  laminas: declaran=120, max=7.7, >10: 0
+  areasRiesgo: declaran=0, max=n/a, >10: 0
+  sar: declaran=0, max=n/a, >10: 0
+  gore: declaran=0, max=n/a, >10: 0
+== F-120: veredicto en el mar dentro del bbox
+  (-73.6,-38.5) dentroDeRegion=true -> sindato: Sin registros en las fuentes consultadas
+  (-73.69,-37.4) dentroDeRegion=true -> sindato: Sin registros en las fuentes consultadas

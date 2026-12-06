@@ -1,0 +1,1 @@
+GEOIDE RECHAZADO: 11861 de 11861 vértices fuera del recuadro de la región [-73.7, -39.65, -70.9, -37.35]: la capa no está en WGS84 (la de GeoIDE viene en EPSG:32719)

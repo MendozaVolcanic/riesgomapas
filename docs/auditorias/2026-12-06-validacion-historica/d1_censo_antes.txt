@@ -1,0 +1,22 @@
+evaluados 17074 puntos, 1.003.546 personas, 300.4 s
+
+PERSONAS POR NIVEL: {"bajo":224343,"alto":73228,"medio":118482,"sindato":587493}
+
+POR CAPA QUE DECIDE (personas / unidades):
+  nada (sin dato)           381.703 / 6329
+  D puntos (bajo)           224.343 / 3938
+  C modelo (sin dato)       205.914 / 3256
+  D puntos (medio)          110.039 / 2105
+  D puntos (alto)            43.407 / 858
+  A normativo MINVU          28.796 / 459
+  banda de borde              8.132 / 110
+  A derivado                    723 / 11
+  B observado                   489 / 8
+
+DEFECTOS (personas / unidades / personas con agua de río):
+  D1 borde rebaja alto->medio: 475 / 12 / 0  [ANGOL 130, NUEVA IMPERIAL 128, VILLARRICA 96, TRAIGUÉN 84]
+     ejemplo: {"lon":-72.66807,"lat":-38.25632,"n":84,"comuna":"TRAIGUÉN","titulo":"Tu sector tiene registro de inundaciones","nivel":"alto"}
+  D3 campamento en AR sin nivel alto: 341 / 4 / 0  [TEMUCO 320, COLLIPULLI 21]
+     ejemplo: {"lon":-72.61061,"lat":-38.71712,"n":209,"comuna":"TEMUCO","titulo":"Estás justo en el borde de un área marcada como inundable","nivel":"medio"}
+  D5 «sí miró» en terreno que el radar excluye: 131.000 / 1792 / 4.326  [TEMUCO 32.349, PADRE LAS CASAS 11.490, VILLARRICA 10.838, CARAHUE 9.105]
+     ejemplo: {"lon":-73.1489,"lat":-38.71422,"n":1084,"comuna":"CARAHUE","titulo":"Sin registros observados ni norma, pero un modelo sí marca este punto","nivel":"sindato"}

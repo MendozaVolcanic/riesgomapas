@@ -20,16 +20,27 @@ const { cargar } = require('./fA_harness_evaluar.js');
 
 const MEDIAS = new Set(['Medio', 'Susceptibilidad media']);
 
+// Lee r.decide, la regla que puso el titular en evaluar(). Hasta el 6-dic-2026
+// se deducía de los campos (r.borde, el texto del título), y desde F-105 eso
+// mentía: un punto con registros graves Y borde cercano lo titula el registro,
+// pero el decisor decía «banda de borde» y D1 contaba 475 personas que no
+// existían. Una regla desconocida aborta: un decisor que adivina es un
+// instrumento muerto que se parece a un número.
+const DECISOR = {
+  observada: () => 'B observado',
+  normativa: () => 'A normativo MINVU',
+  derivada: () => 'A derivado',
+  borde: () => 'banda de borde',
+  registros: (r) => (r.nivel === 'alto' ? 'D puntos (alto)' : 'D puntos (medio)'),
+  lejanos: () => 'D puntos (bajo)',
+  campamento: () => 'campamento MINVU',
+  modelo: () => 'C modelo (sin dato)',
+  nada: () => 'nada (sin dato)',
+};
 function decisor(r) {
-  if (r.sar.length) return 'B observado';
-  if (r.areas.length) return 'A normativo MINVU';
-  if (r.laminas.length) return 'A derivado';
-  if (r.borde) return 'banda de borde';
-  if (/registro de inundaciones$/.test(r.titulo)) return 'D puntos (alto)';
-  if (/cerca$/.test(r.titulo)) return 'D puntos (medio)';
-  if (/cierta distancia$/.test(r.titulo)) return 'D puntos (bajo)';
-  if (/modelo/.test(r.titulo)) return 'C modelo (sin dato)';
-  return 'nada (sin dato)';
+  const f = DECISOR[r.decide];
+  if (!f) throw new Error('INSTRUMENTO MUERTO: evaluar() devolvió una regla desconocida: ' + r.decide);
+  return f(r);
 }
 
 function clasificar(h, r, p) {
@@ -105,7 +116,13 @@ async function control() {
          estado.puntos.features.push({type:'Feature',geometry:{type:'Point',coordinates:[${lon + d + 0.0012}, ${lat}]},properties:{nivel:'Alto',comuna:'X'}});`);
   const fuera = lon + d + 5 / (111320 * Math.cos(lat * Math.PI / 180));
   const r1 = h.evaluar(fuera, lat, null);
-  casos.push(['D1 detectado', clasificar(h, r1, { apto: true }).defectos.includes('D1 borde rebaja alto->medio')]);
+  // Desde el arreglo de F-105 (15-nov-2026) los registros graves van antes que
+  // la banda: el visor real pone «registros» aunque exista r.borde. Dos casos,
+  // como D2 y D3b: el detector ve el defecto en un resultado fabricado, y el
+  // visor real ya no lo produce. Antes del 6-dic el decisor leía r.borde y no
+  // r.decide, así que este segundo caso daba FALLA (475 personas falsas).
+  casos.push(['D1 detectado (resultado fabricado)', clasificar(h, { ...r1, nivel: 'medio', decide: 'borde' }, { apto: true }).defectos.includes('D1 borde rebaja alto->medio')]);
+  casos.push(['D1 ya no ocurre (F-105)', r1.decide === 'registros' && !!r1.borde && !clasificar(h, r1, { apto: true }).defectos.includes('D1 borde rebaja alto->medio')]);
   h.run('estado.areasRiesgo.features.pop(); estado.puntos.features.pop();');
 
   // D2: lámina sintética de clase Medio.
