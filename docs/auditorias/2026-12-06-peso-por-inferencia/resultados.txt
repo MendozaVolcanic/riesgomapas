@@ -1,0 +1,19 @@
+núcleo: 23 eventos en 12 conglomerados (comuna y año); bootstrap 2000 réplicas, semilla 20261206
+capa               obs  esperado   lift   IC 95 %           P(>= obs | capa que no sabe nada)
+  A_normativo        2     1.06   1.89  [0.00, 2.95]        0.2855
+  A_derivado         2     0.13  15.38  [0.00, 18.46]       0.0066
+  C_gore            17    11.03   1.54  [0.79, 2.03]        0.0085
+  C_gore_maxima     12     6.28   1.91  [0.54, 2.88]        0.0060
+  C_gore_media       5     4.75   1.05  [0.00, 2.27]        0.5351
+  C_jrc100           5     0.94   5.34  [0.00, 8.45]        0.0008
+  D_grave_300        5     0.64   7.76  [0.00, 14.03]       0.0002
+  D_cualquiera_500   9     3.99   2.26  [1.21, 3.05]        0.0095
+
+validación cruzada dejando fuera un conglomerado (12 pliegues): el titular de hoy acierta 9 de 23; con la regla, 9 de 23
+  capas que la regla eligió, en cuántos pliegues: {}
+
+con todos los eventos, capas de modelo con cota inferior > 1: ninguna
+costo en toda la región: 0 de 1003546 personas (0.0 %) pasarían de bajo o sin dato a medio
+  si se validara C_gore_maxima: 152545 personas (15.2 %) pasarían de bajo o sin dato a medio
+  si se validara C_jrc100: 10550 personas (1.1 %) pasarían de bajo o sin dato a medio
+  si se validara C_gore: 314493 personas (31.3 %) pasarían de bajo o sin dato a medio

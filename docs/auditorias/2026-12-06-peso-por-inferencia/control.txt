@@ -1,0 +1,11 @@
+  OK    capa total: lift 1
+  OK    capa total: cota inferior no supera 1
+  OK    capa oráculo: todos los eventos dentro
+  OK    capa oráculo: cota inferior > 1
+  OK    cola Poisson binomial exacta
+  OK    comuna sin censo: aborta
+  OK    visor: GORE máxima validada sube Villa Damas a medio
+  OK    visor: sin validar, no sube
+  OK    visor: sin archivo de pesos, no sube
+  OK    visor: con el archivo publicado, hoy no sube (ninguna cota > 1)
+CONTROL: el lift ve una capa que no sabe nada y una que lo sabe todo
