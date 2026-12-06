@@ -35,6 +35,7 @@ const DECISOR = {
   lejanos: () => 'D puntos (bajo)',
   campamento: () => 'campamento MINVU',
   modelo: () => 'C modelo (sin dato)',
+  modelo_validado: () => 'C modelo validado (medio)',
   nada: () => 'nada (sin dato)',
 };
 function decisor(r) {

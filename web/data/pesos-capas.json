@@ -1,0 +1,98 @@
+{
+ "fecha": "2026-12-06",
+ "eventos": 23,
+ "conglomerados": 12,
+ "metodo": "lift = aciertos / esperados por cobertura poblacional de la comuna (Censo 2024); IC 95 % por bootstrap de conglomerados comuna y año; una capa de modelo sube el nivel a medio sólo si la cota inferior supera 1",
+ "instrumento": "tools/auditoria/vH_inferencia_pesos.js",
+ "semilla": 20261206,
+ "capas": {
+  "A_normativo": {
+   "aciertos": 2,
+   "esperados": 1.056,
+   "lift": 1.894,
+   "ic95": [
+    0,
+    2.953
+   ],
+   "p_sin_saber_nada": 0.28552,
+   "validada": null
+  },
+  "A_derivado": {
+   "aciertos": 2,
+   "esperados": 0.13,
+   "lift": 15.382,
+   "ic95": [
+    0,
+    18.458
+   ],
+   "p_sin_saber_nada": 0.00665,
+   "validada": null
+  },
+  "C_gore": {
+   "aciertos": 17,
+   "esperados": 11.032,
+   "lift": 1.541,
+   "ic95": [
+    0.79,
+    2.031
+   ],
+   "p_sin_saber_nada": 0.00851,
+   "validada": false
+  },
+  "C_gore_maxima": {
+   "aciertos": 12,
+   "esperados": 6.28,
+   "lift": 1.911,
+   "ic95": [
+    0.545,
+    2.88
+   ],
+   "p_sin_saber_nada": 0.00604,
+   "validada": false
+  },
+  "C_gore_media": {
+   "aciertos": 5,
+   "esperados": 4.752,
+   "lift": 1.052,
+   "ic95": [
+    0,
+    2.271
+   ],
+   "p_sin_saber_nada": 0.53509,
+   "validada": false
+  },
+  "C_jrc100": {
+   "aciertos": 5,
+   "esperados": 0.936,
+   "lift": 5.34,
+   "ic95": [
+    0,
+    8.454
+   ],
+   "p_sin_saber_nada": 0.00077,
+   "validada": false
+  },
+  "D_grave_300": {
+   "aciertos": 5,
+   "esperados": 0.644,
+   "lift": 7.76,
+   "ic95": [
+    0,
+    14.028
+   ],
+   "p_sin_saber_nada": 0.00024,
+   "validada": null
+  },
+  "D_cualquiera_500": {
+   "aciertos": 9,
+   "esperados": 3.988,
+   "lift": 2.257,
+   "ic95": [
+    1.211,
+    3.055
+   ],
+   "p_sin_saber_nada": 0.00947,
+   "validada": null
+  }
+ }
+}

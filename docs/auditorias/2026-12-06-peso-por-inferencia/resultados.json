@@ -1,0 +1,711 @@
+{
+ "tabla": {
+  "A_normativo": {
+   "obs": 2,
+   "esp": 1.0561230467100313,
+   "lift": 1.8937187349809999,
+   "li": 0,
+   "ls": 2.9532158135899005,
+   "replicas": 2000,
+   "p": 0.2855216690655693
+  },
+  "A_derivado": {
+   "obs": 2,
+   "esp": 0.1300256629597947,
+   "lift": 15.381578947368421,
+   "li": 0,
+   "ls": 18.457894736842107,
+   "replicas": 1769,
+   "p": 0.006647164904061829
+  },
+  "C_gore": {
+   "obs": 17,
+   "esp": 11.032075272589468,
+   "lift": 1.5409612044833094,
+   "li": 0.7899884306802512,
+   "ls": 2.0313498648679773,
+   "replicas": 2000,
+   "p": 0.008508201648631752
+  },
+  "C_gore_maxima": {
+   "obs": 12,
+   "esp": 6.280435327607373,
+   "lift": 1.910695576666591,
+   "li": 0.5446854834608787,
+   "ls": 2.879909792110187,
+   "replicas": 2000,
+   "p": 0.006042342231657264
+  },
+  "C_gore_media": {
+   "obs": 5,
+   "esp": 4.751639944982094,
+   "lift": 1.0522682816656137,
+   "li": 0,
+   "ls": 2.27134845343389,
+   "replicas": 2000,
+   "p": 0.5350908956227131
+  },
+  "C_jrc100": {
+   "obs": 5,
+   "esp": 0.9363122771369192,
+   "lift": 5.340098727840175,
+   "li": 0,
+   "ls": 8.453679940727875,
+   "replicas": 1997,
+   "p": 0.0007684249925694804
+  },
+  "D_grave_300": {
+   "obs": 5,
+   "esp": 0.6443358959272977,
+   "lift": 7.759927751354342,
+   "li": 0,
+   "ls": 14.02846723659972,
+   "replicas": 2000,
+   "p": 0.00024065263344223893
+  },
+  "D_cualquiera_500": {
+   "obs": 9,
+   "esp": 3.9876403929168225,
+   "lift": 2.256973827426,
+   "li": 1.2111420844314464,
+   "ls": 3.0548099319634536,
+   "replicas": 2000,
+   "p": 0.009473610895324327
+  }
+ },
+ "vc": {
+  "n": 23,
+  "pliegues": 12,
+  "hoy": 9,
+  "regla": 9,
+  "elegidas": {}
+ },
+ "elegidasTodo": [],
+ "costo": {
+  "sube": 0,
+  "tot": 1003546
+ },
+ "eventos": [
+  {
+   "id": "2023-06-LQ-01",
+   "comuna": "LONQUIMAY",
+   "grupo": "LONQUIMAY 2023",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": false,
+    "C_gore_media": true,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.38649581074420897,
+    "C_gore_maxima": 0.08260226712666338,
+    "C_gore_media": 0.3038935436175456,
+    "C_jrc100": 0,
+    "D_grave_300": 0.0041399704287826515,
+    "D_cualquiera_500": 0.17417447018235585
+   },
+   "nivel": "sindato",
+   "decide": "modelo"
+  },
+  {
+   "id": "2023-06-LQ-02",
+   "comuna": "LONQUIMAY",
+   "grupo": "LONQUIMAY 2023",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": false,
+    "C_gore_media": true,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.38649581074420897,
+    "C_gore_maxima": 0.08260226712666338,
+    "C_gore_media": 0.3038935436175456,
+    "C_jrc100": 0,
+    "D_grave_300": 0.0041399704287826515,
+    "D_cualquiera_500": 0.17417447018235585
+   },
+   "nivel": "medio",
+   "decide": "registros"
+  },
+  {
+   "id": "2023-06-LQ-03",
+   "comuna": "LONQUIMAY",
+   "grupo": "LONQUIMAY 2023",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": false,
+    "C_gore_media": true,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.38649581074420897,
+    "C_gore_maxima": 0.08260226712666338,
+    "C_gore_media": 0.3038935436175456,
+    "C_jrc100": 0,
+    "D_grave_300": 0.0041399704287826515,
+    "D_cualquiera_500": 0.17417447018235585
+   },
+   "nivel": "medio",
+   "decide": "registros"
+  },
+  {
+   "id": "2023-06-AN-01",
+   "comuna": "ANGOL",
+   "grupo": "ANGOL 2023",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.12023571903811425,
+    "A_derivado": 0.021670943826632448,
+    "C_gore": 0.47493584260051325,
+    "C_gore_maxima": 0.31424769508601846,
+    "C_gore_media": 0.1606881475144948,
+    "C_jrc100": 0,
+    "D_grave_300": 0.032107214143142285,
+    "D_cualquiera_500": 0.16270316509837468
+   },
+   "nivel": "bajo",
+   "decide": "lejanos"
+  },
+  {
+   "id": "2026-ANG-01",
+   "comuna": "ANGOL",
+   "grupo": "ANGOL 2026",
+   "capas": {
+    "A_normativo": true,
+    "A_derivado": true,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": true,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0.12023571903811425,
+    "A_derivado": 0.021670943826632448,
+    "C_gore": 0.47493584260051325,
+    "C_gore_maxima": 0.31424769508601846,
+    "C_gore_media": 0.1606881475144948,
+    "C_jrc100": 0,
+    "D_grave_300": 0.032107214143142285,
+    "D_cualquiera_500": 0.16270316509837468
+   },
+   "nivel": "alto",
+   "decide": "normativa"
+  },
+  {
+   "id": "2026-ANG-02",
+   "comuna": "ANGOL",
+   "grupo": "ANGOL 2026",
+   "capas": {
+    "A_normativo": true,
+    "A_derivado": true,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": true,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0.12023571903811425,
+    "A_derivado": 0.021670943826632448,
+    "C_gore": 0.47493584260051325,
+    "C_gore_maxima": 0.31424769508601846,
+    "C_gore_media": 0.1606881475144948,
+    "C_jrc100": 0,
+    "D_grave_300": 0.032107214143142285,
+    "D_cualquiera_500": 0.16270316509837468
+   },
+   "nivel": "alto",
+   "decide": "normativa"
+  },
+  {
+   "id": "2026-ANG-03",
+   "comuna": "ANGOL",
+   "grupo": "ANGOL 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.12023571903811425,
+    "A_derivado": 0.021670943826632448,
+    "C_gore": 0.47493584260051325,
+    "C_gore_maxima": 0.31424769508601846,
+    "C_gore_media": 0.1606881475144948,
+    "C_jrc100": 0,
+    "D_grave_300": 0.032107214143142285,
+    "D_cualquiera_500": 0.16270316509837468
+   },
+   "nivel": "bajo",
+   "decide": "lejanos"
+  },
+  {
+   "id": "2026-ANG-04",
+   "comuna": "ANGOL",
+   "grupo": "ANGOL 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": true,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0.12023571903811425,
+    "A_derivado": 0.021670943826632448,
+    "C_gore": 0.47493584260051325,
+    "C_gore_maxima": 0.31424769508601846,
+    "C_gore_media": 0.1606881475144948,
+    "C_jrc100": 0,
+    "D_grave_300": 0.032107214143142285,
+    "D_cualquiera_500": 0.16270316509837468
+   },
+   "nivel": "alto",
+   "decide": "registros"
+  },
+  {
+   "id": "2026-ANG-05",
+   "comuna": "ANGOL",
+   "grupo": "ANGOL 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.12023571903811425,
+    "A_derivado": 0.021670943826632448,
+    "C_gore": 0.47493584260051325,
+    "C_gore_maxima": 0.31424769508601846,
+    "C_gore_media": 0.1606881475144948,
+    "C_jrc100": 0,
+    "D_grave_300": 0.032107214143142285,
+    "D_cualquiera_500": 0.16270316509837468
+   },
+   "nivel": "bajo",
+   "decide": "lejanos"
+  },
+  {
+   "id": "2026-CAR-01",
+   "comuna": "CARAHUE",
+   "grupo": "CARAHUE 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": true,
+    "D_grave_300": false,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0.025504867648242016,
+    "A_derivado": 0,
+    "C_gore": 0.698608093973771,
+    "C_gore_maxima": 0.4581623622173948,
+    "C_gore_media": 0.2404457317563762,
+    "C_jrc100": 0.10893877222624507,
+    "D_grave_300": 0.009131869016010942,
+    "D_cualquiera_500": 0.11066859763456433
+   },
+   "nivel": "medio",
+   "decide": "registros"
+  },
+  {
+   "id": "2026-CAR-02",
+   "comuna": "CARAHUE",
+   "grupo": "CARAHUE 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": true,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.025504867648242016,
+    "A_derivado": 0,
+    "C_gore": 0.698608093973771,
+    "C_gore_maxima": 0.4581623622173948,
+    "C_gore_media": 0.2404457317563762,
+    "C_jrc100": 0.10893877222624507,
+    "D_grave_300": 0.009131869016010942,
+    "D_cualquiera_500": 0.11066859763456433
+   },
+   "nivel": "sindato",
+   "decide": "modelo"
+  },
+  {
+   "id": "2026-CAR-04",
+   "comuna": "CARAHUE",
+   "grupo": "CARAHUE 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": true,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.025504867648242016,
+    "A_derivado": 0,
+    "C_gore": 0.698608093973771,
+    "C_gore_maxima": 0.4581623622173948,
+    "C_gore_media": 0.2404457317563762,
+    "C_jrc100": 0.10893877222624507,
+    "D_grave_300": 0.009131869016010942,
+    "D_cualquiera_500": 0.11066859763456433
+   },
+   "nivel": "bajo",
+   "decide": "lejanos"
+  },
+  {
+   "id": "2026-CAR-05",
+   "comuna": "CARAHUE",
+   "grupo": "CARAHUE 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": true,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.025504867648242016,
+    "A_derivado": 0,
+    "C_gore": 0.698608093973771,
+    "C_gore_maxima": 0.4581623622173948,
+    "C_gore_media": 0.2404457317563762,
+    "C_jrc100": 0.10893877222624507,
+    "D_grave_300": 0.009131869016010942,
+    "D_cualquiera_500": 0.11066859763456433
+   },
+   "nivel": "bajo",
+   "decide": "lejanos"
+  },
+  {
+   "id": "2026-LUM-01",
+   "comuna": "LUMACO",
+   "grupo": "LUMACO 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": false,
+    "C_gore_media": true,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.21659436008676788,
+    "C_gore_maxima": 0.1009761388286334,
+    "C_gore_media": 0.1156182212581345,
+    "C_jrc100": 0,
+    "D_grave_300": 0,
+    "D_cualquiera_500": 0.10054229934924078
+   },
+   "nivel": "bajo",
+   "decide": "lejanos"
+  },
+  {
+   "id": "2026-PUR-01",
+   "comuna": "PUREN",
+   "grupo": "PUREN 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.36842539159109644,
+    "C_gore_maxima": 0.05201978565539984,
+    "C_gore_media": 0.3164056059356966,
+    "C_jrc100": 0,
+    "D_grave_300": 0.023577906018136852,
+    "D_cualquiera_500": 0.2083264633140973
+   },
+   "nivel": "bajo",
+   "decide": "lejanos"
+  },
+  {
+   "id": "2026-PUR-02",
+   "comuna": "PUREN",
+   "grupo": "PUREN 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": true,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": true,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.36842539159109644,
+    "C_gore_maxima": 0.05201978565539984,
+    "C_gore_media": 0.3164056059356966,
+    "C_jrc100": 0,
+    "D_grave_300": 0.023577906018136852,
+    "D_cualquiera_500": 0.2083264633140973
+   },
+   "nivel": "alto",
+   "decide": "registros"
+  },
+  {
+   "id": "2026-PUR-03",
+   "comuna": "PUREN",
+   "grupo": "PUREN 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": true,
+    "C_gore_maxima": false,
+    "C_gore_media": true,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.36842539159109644,
+    "C_gore_maxima": 0.05201978565539984,
+    "C_gore_media": 0.3164056059356966,
+    "C_jrc100": 0,
+    "D_grave_300": 0.023577906018136852,
+    "D_cualquiera_500": 0.2083264633140973
+   },
+   "nivel": "sindato",
+   "decide": "modelo"
+  },
+  {
+   "id": "2026-TEM-01",
+   "comuna": "TEMUCO",
+   "grupo": "TEMUCO 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": false,
+    "C_gore_maxima": false,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.054692580015894804,
+    "A_derivado": 0,
+    "C_gore": 0.38914405441390487,
+    "C_gore_maxima": 0.17775002494314682,
+    "C_gore_media": 0.21139402947075803,
+    "C_jrc100": 0,
+    "D_grave_300": 0,
+    "D_cualquiera_500": 0.0107685585613481
+   },
+   "nivel": "sindato",
+   "decide": "nada"
+  },
+  {
+   "id": "2026-NIM-01",
+   "comuna": "NUEVA IMPERIAL",
+   "grupo": "NUEVA IMPERIAL 2026",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": false,
+    "C_gore_maxima": false,
+    "C_gore_media": false,
+    "C_jrc100": true,
+    "D_grave_300": false,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0.09583333333333334,
+    "A_derivado": 0,
+    "C_gore": 0.41796690307328604,
+    "C_gore_maxima": 0.35756501182033096,
+    "C_gore_media": 0.06040189125295508,
+    "C_jrc100": 0.1557033096926714,
+    "D_grave_300": 0.10635342789598108,
+    "D_cualquiera_500": 0.4379432624113475
+   },
+   "nivel": "medio",
+   "decide": "registros"
+  },
+  {
+   "id": "2024-FRE-01",
+   "comuna": "FREIRE",
+   "grupo": "FREIRE 2024",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": false,
+    "C_gore_maxima": false,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": true,
+    "D_cualquiera_500": true
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.4325613603139186,
+    "C_gore_maxima": 0.4074786489189813,
+    "C_gore_media": 0.025082711394937292,
+    "C_jrc100": 0.04270216203739324,
+    "D_grave_300": 0.06351465722859122,
+    "D_cualquiera_500": 0.2563668538893591
+   },
+   "nivel": "alto",
+   "decide": "registros"
+  },
+  {
+   "id": "2024-PIT-02",
+   "comuna": "PITRUFQUEN",
+   "grupo": "PITRUFQUEN 2024",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": false,
+    "C_gore_maxima": false,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0,
+    "A_derivado": 0,
+    "C_gore": 0.503650178784267,
+    "C_gore_maxima": 0.5018995828367103,
+    "C_gore_media": 0.001750595947556615,
+    "C_jrc100": 0.10265196662693683,
+    "D_grave_300": 0,
+    "D_cualquiera_500": 0.11702920143027414
+   },
+   "nivel": "sindato",
+   "decide": "nada"
+  },
+  {
+   "id": "2024-LON-01",
+   "comuna": "LONCOCHE",
+   "grupo": "LONCOCHE 2024",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": false,
+    "C_gore_maxima": false,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.010727630680220177,
+    "A_derivado": 0,
+    "C_gore": 0.4786050062276508,
+    "C_gore_maxima": 0.3598376792960746,
+    "C_gore_media": 0.1187673269315762,
+    "C_jrc100": 0,
+    "D_grave_300": 0.12242356060910442,
+    "D_cualquiera_500": 0.30069508618265095
+   },
+   "nivel": "bajo",
+   "decide": "lejanos"
+  },
+  {
+   "id": "2021-TOL-01",
+   "comuna": "TOLTEN",
+   "grupo": "TOLTEN 2021",
+   "capas": {
+    "A_normativo": false,
+    "A_derivado": false,
+    "C_gore": false,
+    "C_gore_maxima": false,
+    "C_gore_media": false,
+    "C_jrc100": false,
+    "D_grave_300": false,
+    "D_cualquiera_500": false
+   },
+   "base": {
+    "A_normativo": 0.07143571785892947,
+    "A_derivado": 0,
+    "C_gore": 0.6847423711855928,
+    "C_gore_maxima": 0.25292646323161583,
+    "C_gore_media": 0.431815907953977,
+    "C_jrc100": 0.19949974987493746,
+    "D_grave_300": 0.03971985992996498,
+    "D_cualquiera_500": 0.19789894947473738
+   },
+   "nivel": "sindato",
+   "decide": "nada"
+  }
+ ]
+}
