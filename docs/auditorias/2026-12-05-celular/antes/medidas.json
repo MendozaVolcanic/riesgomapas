@@ -1,0 +1,215 @@
+{
+ "hallazgos": [
+  "[portada] 14 controles bajo 44 px: summary «Capas del mapa y fondo» 351x36; label.chip «Calles» 80x40; label.chip «Satélite, color real» 149x40; label.chip «Láminas que vectorizamos derivad» 298x40; label.chip «Planos del Plan Regulador antepr» 321x40; label.chip «Huella observada por satélite» 236x40; label.chip «Modelo regional (~35 m)» 213x40; label.chip «Modelo global 100 años (~1 km)» 257x40",
+  "[portada] 16 textos bajo 12 px: p.eyebrow «Región de La Araucanía · prototi» 11.5px; p#base-titulo.capas-titulo «Mapa base» 11.5px; p.capas-titulo «Capas del mapa» 11.5px; span.sello «vigente» 9.4px; span.sello «derivado» 9.4px; span.sello «anteproyecto» 9.4px",
+  "[capas abiertas] 14 controles bajo 44 px: summary «Capas del mapa y fondo» 351x36; label.chip «Calles» 80x40; label.chip «Satélite, color real» 149x40; label.chip «Láminas que vectorizamos derivad» 298x40; label.chip «Planos del Plan Regulador antepr» 321x40; label.chip «Huella observada por satélite» 236x40; label.chip «Modelo regional (~35 m)» 213x40; label.chip «Modelo global 100 años (~1 km)» 257x40",
+  "[capas abiertas] 16 textos bajo 12 px: p.eyebrow «Región de La Araucanía · prototi» 11.5px; p#base-titulo.capas-titulo «Mapa base» 11.5px; p.capas-titulo «Capas del mapa» 11.5px; span.sello «vigente» 9.4px; span.sello «derivado» 9.4px; span.sello «anteproyecto» 9.4px",
+  "tras Buscar, el veredicto: #respuesta .veredicto queda fuera de la pantalla (arriba en 791 px, se ve 21 px)",
+  "[veredicto] 14 controles bajo 44 px: summary «Capas del mapa y fondo» 351x36; label.chip «Calles» 80x40; label.chip «Satélite, color real» 149x40; label.chip «Láminas que vectorizamos derivad» 298x40; label.chip «Planos del Plan Regulador antepr» 321x40; label.chip «Huella observada por satélite» 236x40; label.chip «Modelo regional (~35 m)» 213x40; label.chip «Modelo global 100 años (~1 km)» 257x40",
+  "[veredicto] 17 textos bajo 12 px: p.eyebrow «Región de La Araucanía · prototi» 11.5px; small «La Araucanía» 11.5px; p#base-titulo.capas-titulo «Mapa base» 11.5px; p.capas-titulo «Capas del mapa» 11.5px; span.sello «vigente» 9.4px; span.sello «derivado» 9.4px",
+  "[detalle] 1 controles bajo 44 px: summary «Por qué es un rango» 314x20",
+  "[detalle] 30 textos bajo 12 px: p.eyebrow «Región de La Araucanía · prototi» 11.5px; h3 «Plan Regulador Comunal A · NORMA» 11.5px; span.etiqueta «A · NORMATIVO» 9.9px; h3 «Huella de inundación observada p» 11.5px; span.etiqueta «B · OBSERVADO» 9.9px; h3 «Registro oficial de puntos críti» 11.5px",
+  "tras «Ver en el mapa», el mapa: #mapa queda fuera de la pantalla (arriba en 0 px, se ve 0 px)",
+  "tras tocar el mapa, el veredicto: #respuesta .veredicto queda fuera de la pantalla (arriba en -305 px, se ve 0 px)"
+ ],
+ "medidas": {
+  "portada": {
+   "viewport": [
+    375,
+    812
+   ],
+   "ancho_documento": 375,
+   "controles_chicos": [
+    "summary «Capas del mapa y fondo» 351x36",
+    "label.chip «Calles» 80x40",
+    "label.chip «Satélite, color real» 149x40",
+    "label.chip «Láminas que vectorizamos derivad» 298x40",
+    "label.chip «Planos del Plan Regulador antepr» 321x40",
+    "label.chip «Huella observada por satélite» 236x40",
+    "label.chip «Modelo regional (~35 m)» 213x40",
+    "label.chip «Modelo global 100 años (~1 km)» 257x40",
+    "label.chip «Puntos críticos SENAPRED» 218x40",
+    "label.chip «Campamentos en área de riesgo» 255x40",
+    "button.maplibregl-ctrl-zoom-in «Zoom in» 29x44",
+    "button.maplibregl-ctrl-zoom-out «Zoom out» 29x44",
+    "button.maplibregl-ctrl-compass «Reset bearing to north» 29x44",
+    "summary.maplibregl-ctrl-attrib-button «Toggle attribution» 24x24"
+   ],
+   "texto_chico": [
+    "p.eyebrow «Región de La Araucanía · prototi» 11.5px",
+    "p#base-titulo.capas-titulo «Mapa base» 11.5px",
+    "p.capas-titulo «Capas del mapa» 11.5px",
+    "span.sello «vigente» 9.4px",
+    "span.sello «derivado» 9.4px",
+    "span.sello «anteproyecto» 9.4px",
+    "div.maplibregl-ctrl «30 km» 10.0px",
+    "p «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "strong «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "p «Fuentes: MINVU (áreas de riesgo » 11.5px",
+    "strong «MINVU» 11.5px",
+    "strong «Gobierno Regional de La Araucaní» 11.5px",
+    "strong «SENAPRED» 11.5px",
+    "strong «INE» 11.5px",
+    "p «Este sitio no registra nada: la » 11.5px",
+    "p#sello-datos «440 puntos críticos de origen hí» 11.5px"
+   ],
+   "elementos_anchos": []
+  },
+  "mapa en portada": {
+   "existe": true,
+   "top": 824,
+   "alto": 422,
+   "visible_px": 0,
+   "fraccion": 0
+  },
+  "capas abiertas": {
+   "viewport": [
+    375,
+    812
+   ],
+   "ancho_documento": 375,
+   "controles_chicos": [
+    "summary «Capas del mapa y fondo» 351x36",
+    "label.chip «Calles» 80x40",
+    "label.chip «Satélite, color real» 149x40",
+    "label.chip «Láminas que vectorizamos derivad» 298x40",
+    "label.chip «Planos del Plan Regulador antepr» 321x40",
+    "label.chip «Huella observada por satélite» 236x40",
+    "label.chip «Modelo regional (~35 m)» 213x40",
+    "label.chip «Modelo global 100 años (~1 km)» 257x40",
+    "label.chip «Puntos críticos SENAPRED» 218x40",
+    "label.chip «Campamentos en área de riesgo» 255x40",
+    "button.maplibregl-ctrl-zoom-in «Zoom in» 29x44",
+    "button.maplibregl-ctrl-zoom-out «Zoom out» 29x44",
+    "button.maplibregl-ctrl-compass «Reset bearing to north» 29x44",
+    "summary.maplibregl-ctrl-attrib-button «Toggle attribution» 24x24"
+   ],
+   "texto_chico": [
+    "p.eyebrow «Región de La Araucanía · prototi» 11.5px",
+    "p#base-titulo.capas-titulo «Mapa base» 11.5px",
+    "p.capas-titulo «Capas del mapa» 11.5px",
+    "span.sello «vigente» 9.4px",
+    "span.sello «derivado» 9.4px",
+    "span.sello «anteproyecto» 9.4px",
+    "div.maplibregl-ctrl «30 km» 10.0px",
+    "p «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "strong «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "p «Fuentes: MINVU (áreas de riesgo » 11.5px",
+    "strong «MINVU» 11.5px",
+    "strong «Gobierno Regional de La Araucaní» 11.5px",
+    "strong «SENAPRED» 11.5px",
+    "strong «INE» 11.5px",
+    "p «Este sitio no registra nada: la » 11.5px",
+    "p#sello-datos «440 puntos críticos de origen hí» 11.5px"
+   ],
+   "elementos_anchos": []
+  },
+  "en_pantalla tras Buscar, el veredicto": {
+   "existe": true,
+   "top": 791,
+   "alto": 76,
+   "visible_px": 21,
+   "fraccion": 0.28
+  },
+  "veredicto": {
+   "viewport": [
+    375,
+    812
+   ],
+   "ancho_documento": 375,
+   "controles_chicos": [
+    "summary «Capas del mapa y fondo» 351x36",
+    "label.chip «Calles» 80x40",
+    "label.chip «Satélite, color real» 149x40",
+    "label.chip «Láminas que vectorizamos derivad» 298x40",
+    "label.chip «Planos del Plan Regulador antepr» 321x40",
+    "label.chip «Huella observada por satélite» 236x40",
+    "label.chip «Modelo regional (~35 m)» 213x40",
+    "label.chip «Modelo global 100 años (~1 km)» 257x40",
+    "label.chip «Puntos críticos SENAPRED» 218x40",
+    "label.chip «Campamentos en área de riesgo» 255x40",
+    "button.maplibregl-ctrl-zoom-in «Zoom in» 29x44",
+    "button.maplibregl-ctrl-zoom-out «Zoom out» 29x44",
+    "button.maplibregl-ctrl-compass «Reset bearing to north» 29x44",
+    "summary.maplibregl-ctrl-attrib-button «Toggle attribution» 24x24"
+   ],
+   "texto_chico": [
+    "p.eyebrow «Región de La Araucanía · prototi» 11.5px",
+    "small «La Araucanía» 11.5px",
+    "p#base-titulo.capas-titulo «Mapa base» 11.5px",
+    "p.capas-titulo «Capas del mapa» 11.5px",
+    "span.sello «vigente» 9.4px",
+    "span.sello «derivado» 9.4px",
+    "span.sello «anteproyecto» 9.4px",
+    "div.maplibregl-ctrl «300 m» 10.0px",
+    "p «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "strong «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "p «Fuentes: MINVU (áreas de riesgo » 11.5px",
+    "strong «MINVU» 11.5px",
+    "strong «Gobierno Regional de La Araucaní» 11.5px",
+    "strong «SENAPRED» 11.5px",
+    "strong «INE» 11.5px",
+    "p «Este sitio no registra nada: la » 11.5px",
+    "p#sello-datos «440 puntos críticos de origen hí» 11.5px"
+   ],
+   "elementos_anchos": []
+  },
+  "detalle": {
+   "viewport": [
+    375,
+    812
+   ],
+   "ancho_documento": 375,
+   "controles_chicos": [
+    "summary «Por qué es un rango» 314x20"
+   ],
+   "texto_chico": [
+    "p.eyebrow «Región de La Araucanía · prototi» 11.5px",
+    "h3 «Plan Regulador Comunal A · NORMA» 11.5px",
+    "span.etiqueta «A · NORMATIVO» 9.9px",
+    "h3 «Huella de inundación observada p» 11.5px",
+    "span.etiqueta «B · OBSERVADO» 9.9px",
+    "h3 «Registro oficial de puntos críti» 11.5px",
+    "span.etiqueta «D · OPERACIONAL» 9.9px",
+    "h3 «Modelo global de inundación C · » 11.5px",
+    "span.etiqueta «C · MODELADO» 9.9px",
+    "h3 «Con qué cuenta Padre Las Casas I» 11.5px",
+    "span.etiqueta «INVENTARIO» 9.9px",
+    "span.etiqueta «NORMATIVO» 9.9px",
+    "span.pill «25» 11.5px",
+    "span.pill «24» 11.5px",
+    "span.pill «21» 11.5px",
+    "span.pill «19» 11.5px",
+    "span.pill «18» 11.5px",
+    "span.pill «15» 11.5px",
+    "span.pill «12» 11.5px",
+    "span.pill «11» 11.5px",
+    "span.pill «10» 11.5px",
+    "p «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "strong «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "p «Fuentes: MINVU (áreas de riesgo » 11.5px",
+    "strong «MINVU» 11.5px",
+    "strong «Gobierno Regional de La Araucaní» 11.5px",
+    "strong «SENAPRED» 11.5px",
+    "strong «INE» 11.5px",
+    "p «Este sitio no registra nada: la » 11.5px",
+    "p#sello-datos «440 puntos críticos de origen hí» 11.5px"
+   ],
+   "elementos_anchos": []
+  },
+  "en_pantalla tras «Ver en el mapa», el mapa": {
+   "existe": true,
+   "top": 0,
+   "alto": 0,
+   "visible_px": 0,
+   "fraccion": 0
+  },
+  "en_pantalla tras tocar el mapa, el veredicto": {
+   "existe": true,
+   "top": -305,
+   "alto": 76,
+   "visible_px": 0,
+   "fraccion": 0
+  }
+ }
+}
