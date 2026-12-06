@@ -391,6 +391,7 @@ button[disabled] { opacity: .55; cursor: progress; }
 .m-jrc    { background: var(--agua); }
 .m-gore { background: #1d4f8c; }
 .m-sar    { background: var(--sar); }
+.m-doc    { background: rgba(31, 138, 112, .25); border: 2px solid #1f8a70; border-radius: 50%; }
 
 .capas-nota { margin: .55rem 0 0; font-size: var(--paso-2); color: var(--tinta-suave); }
 /* La nota de los planos se oculta con su capa apagada; la de la huella
@@ -398,6 +399,9 @@ button[disabled] { opacity: .55; cursor: progress; }
    decir. Por eso el selector apunta a la nota de los planos y no a todas. */
 .capas:has(#cap-planos:not(:checked)) .nota-planos { display: none; }
 .nota-sar:empty { display: none; }
+/* El rótulo de la capa E se oculta con su casilla apagada, como el de los
+   planos: encendida, dice que es un registro y no un mapa de amenaza. */
+.capas:has(#cap-doc:not(:checked)) .nota-doc { display: none; }
 
 /* -------------------------------------------------------------- mapa ---- */
 
