@@ -1,6 +1,102 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 6-dic-2026: deuda del 17-nov pagada en la rama `deuda-17nov`
+## Estado al 6-dic-2026, tarde: validación histórica (PR #4, sin unir)
+
+Sesión lateral pedida por Nicolás: poner el visor frente a inundaciones que sí ocurrieron.
+Rama `claude/validacion-historica-177d5c`, worktree `.claude/worktrees/validacion-historica-177d5c`.
+El estado se fijó sin trabajo en curso propio. **Ojo**: la sesión hermana «riesgomapas-reclamar»
+seguía trabajando al cerrar. Si también escribe este archivo, el segundo PR que se una resuelve el
+choque dejando los dos bloques.
+
+### a. Todo en una pantalla
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| D1 de `fA_veredicto_censo.js` corregido: `decisor()` lee `r.decide` | hecho, en la rama | `6191f23`; línea base roja en `d1_control_antes.txt`; en el censo, D1 pasa de 475 personas a 0 |
+| Instrumento `tools/auditoria/vH_validacion_historica.js` con `--control` | hecho, en la rama | `6d0296d`, `0b1bb90`; 11 casos OK; las 4 mutaciones caen por aserción |
+| Instrumento `tools/auditoria/vH_tasa_base_capas.js` con `--control` | hecho, en la rama | `0b1bb90`; 5 casos OK |
+| Informe con la tabla de los 46 eventos ubicados | hecho, en la rama | `docs/auditorias/2026-12-06-validacion-historica/INFORME.md` |
+| Resultado | de 23 eventos con agua confirmada, el titular da alto o medio en 9 (la tasa base predice 5,0; P = 0,043). Sólo 2 de 23 son estables en su círculo de error. GORE contiene 17 de 23 (base: 42,9 %) | `resultados.txt`, `tasa_base_capas.txt` |
+| Capa «inundaciones documentadas» | **propuesta, no publicada** | INFORME §9 |
+| PR | https://github.com/MendozaVolcanic/riesgomapas/pull/4, sin CI, MERGEABLE | `gh pr view 4` |
+| Pruebas | 95 verdes | `python -m pytest tests/ -q`, con el censo copiado al worktree |
+| main | `3444b8d`, sin tocar | `git ls-remote` |
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Opciones | Recomendación |
+|---|---|---|---|
+| 1 | ¿Unir el PR #4? | sí / pedir cambios | Sí: no toca el visor, sólo instrumentos e informe |
+| 2 | H-02: el modelo GORE estaba en 10 de las 14 omisiones del titular. ¿Sigue sin peso en el titular cuando es la única evidencia? | dejar la regla / que el titular nombre al modelo con un nivel propio | Decidirlo junto con F-104 (semáforo único), no antes. Y antes de decidir, medir los falsos positivos de GORE, porque esta auditoría sólo mide sensibilidad |
+| 3 | ¿Publicar la capa E «inundaciones documentadas»? Serían 25 eventos, dibujados como círculos del radio de su error y fuera de `evaluar()` | sí / no / después | Después: primero verificar las 38 fuentes que no tuvieron segundo lector y cambiar los centroides por polígonos de villa |
+| 4 | ¿Nombrar las villas en un mapa público como «se inundó»? | sí / sólo el sector | Sí, con la fuente enlazada: la prensa y la autoridad ya lo publicaron |
+
+### c. Lo aprendido
+
+- **Validar contra eventos exige una tasa base.** «GORE marcó 17 de 23» parece fuerte, y lo es
+  porque su base es 42,9 %. Pero el mismo número, en una capa que cubre a todos, no diría nada.
+  **Regla general del workspace**: todo acierto contra la realidad se compara con lo que daría un
+  instrumento que no sabe nada. Aquí es la tasa base por comuna, con la cola Poisson binomial exacta.
+  Debería ir a `GUIA_MAESTRA_AUDITORIAS.md` §3b.
+- **La ubicación que da la prensa no alcanza para juzgar punto a punto.** Con ±500 m a ±2 km, sólo 2
+  de 23 eventos dan el mismo titular en todo su círculo. Lo que sí se puede medir es en qué capa
+  estaba la evidencia.
+- **Una orden de evacuación no es una inundación.** Por eso el verificador con contexto limpio sacó
+  del núcleo 4 de los 10 eventos que revisó. Hay que separar «agua confirmada» de «evacuación» antes
+  de contar.
+- **La premisa del pedido puede ser falsa.** Junio de 2023 casi no tocó La Araucanía: unos 40
+  damnificados según SENAPRED. El pedido listaba el Cautín, el Toltén y el Imperial.
+- **El instrumento viejo se equivocaba en dos lugares a la vez.** Contaba 475 personas falsas en D1 y
+  124 personas de campamentos como «nada». Si la regla se deduce en vez de leerse, el error es
+  silencioso cada vez que la regla cambia.
+- **Python en Git Bash lee un heredoc en cp1252.** Con tildes da `SyntaxError`, y si el texto trae
+  `\U` lo toma como escape. Los textos largos se escriben con Write y Python los lee del archivo.
+  Regla general del workspace.
+- `fA_veredicto_censo.py --geoide` necesita un GeoJSON en WGS84. La capa cruda es Esri JSON en
+  EPSG:32719 y, sin reproyectar, D6 da 0 sin avisar.
+
+### d. Problemas abiertos
+
+- CONFIRMADO: `renderDetalle()` del arnés falla desde el PR #1 con `el.classList.contains is not a
+  function`, en `traerRespuesta()` (`web/app.js:1053`). Eso rompe `fA_detalle_sin_banda.js` y
+  `vA_sondas.js`. El arreglo es agregar `contains` al `classList` del elemento falso del arnés.
+- CONFIRMADO: en Angol 2026 el radar miró las cinco villas inundadas y no vio agua a menos de 500 m.
+  SOSPECHA sobre la causa: pasó 2 días después del máximo, y en zona construida hay rebote doble.
+- SOSPECHA: la capa D no es independiente de los eventos, porque el Programa Invierno se arma con
+  emergencias pasadas. El conjunto no trae la fecha de alta de cada punto.
+- CONFIRMADO: `fA_veredicto_censo.py --geoide` no valida el sistema de coordenadas de su entrada.
+- 38 de las 48 fuentes no tuvieron segundo lector.
+
+### e. Cerrado, no rehacer
+
+- Copernicus EMS no tuvo ninguna activación por inundación en La Araucanía (se revisaron las 1.071
+  activaciones).
+- Junio de 2023 en el Cautín bajo, el Imperial y el Toltén: no hay inundaciones documentadas. Se
+  buscó en el reporte de monitoreo de SENAPRED en Wayback (20 actualizaciones, del 22 al 29 de junio).
+- 2025, 2019, 2014, 2008 y las marejadas: no se encontró nada confirmable.
+- D1 sobre el censo da 0 personas tras el arreglo. El ejemplo de las 475 ya tenía nivel alto.
+
+### f. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica antes de creer: git status -sb; git ls-remote origin -h refs/heads/main
+   refs/heads/claude/validacion-historica-177d5c; gh pr view 4 --json state,mergedAt;
+   python -m pytest tests/ -q (en un worktree, copia antes data/processed/censo/ y
+   data/processed/sar/2026-07-30_sistema_frontal/terreno.tif del checkout principal).
+2. Lee CLAUDE.md, REGLAS.md, este bloque y
+   docs/auditorias/2026-12-06-validacion-historica/INFORME.md.
+3. Pregunta a Nicolás por el PR #4 y por las decisiones 2 y 3 de la tabla b. No unas sin su OK.
+4. Luego: arreglar classList.contains en tools/auditoria/fA_harness_evaluar.js y volver a correr
+   fA_detalle_sin_banda.js y vA_sondas.js; validar el CRS en fA_veredicto_censo.py --geoide;
+   si Nicolás aprueba la capa E, verificar las 38 fuentes sin segundo lector y medir con
+   polígonos de villa (H-04).
+5. Reglas: capas nunca se fusionan; ningún número sin error; auditar no es arreglar;
+   data/raw no se toca; sin guiones largos; español de Chile.
+6. Si no alcanza: /cierre por contexto.
+```
+
+## Histórico: estado al 6-dic-2026: deuda del 17-nov pagada en la rama `deuda-17nov`
 
 | Qué | Estado | Evidencia |
 |---|---|---|
