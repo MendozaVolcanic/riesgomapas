@@ -1144,15 +1144,6 @@ function globoDocumentadas(lista) {
     `El círculo es el error de ubicación, no hasta dónde llegó el agua.</span></div>`;
 }
 
-/** Con la capa E encendida y un círculo bajo el toque, su globo es el que se
- *  abre: el área de riesgo o el campamento de abajo abrían un segundo globo
- *  encima y los dos quedaban ilegibles. */
-function tocaDocumentada(m, e) {
-  const capas = ['doc-fill', 'doc-punto'].filter((c) => m.getLayer(c) &&
-    m.getLayoutProperty(c, 'visibility') === 'visible');
-  return capas.length > 0 &&
-    m.queryRenderedFeatures(e.point, { layers: capas }).length > 0;
-}
 
 /** Línea de atribución. Todo dato mostrado tiene que decir de dónde salió y de
  *  cuándo es: un área de riesgo de un plan regulador de 1978 no significa lo
@@ -2330,7 +2321,6 @@ function iniciarMapa() {
         paint: { 'line-color': '#e5484d', 'line-width': 1.2 },
       });
       m.on('click', 'ar-fill', (e) => {
-        if (tocaDocumentada(m, e)) return;
         const p = e.features[0].properties;
         new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(e.lngLat).setHTML(
           `<strong>${esc(p.clasificacion || 'Área de riesgo')}</strong><br>` +
@@ -2357,7 +2347,6 @@ function iniciarMapa() {
         paint: { 'line-color': '#6a3fa0', 'line-width': 1.5 },
       });
       m.on('click', 'camp-fill', (e) => {
-        if (tocaDocumentada(m, e)) return;
         const p = e.features[0].properties;
         new maplibregl.Popup({ maxWidth: '290px' }).setLngLat(e.lngLat).setHTML(
           `<strong>${esc(p.nombre)}</strong><br>` +
@@ -2408,6 +2397,11 @@ function iniciarMapa() {
           // solo globo aunque el toque caiga en el círculo y en su punto.
           if (capa === 'doc-fill' && m.queryRenderedFeatures(e.point,
             { layers: ['doc-punto'] }).length) return;
+          // El área de riesgo o el campamento de abajo abren su globo en el
+          // mismo toque (sus manejadores se registraron antes) y quedaban dos
+          // globos encimados e ilegibles. Con la capa E encendida y un círculo
+          // bajo el dedo, el globo que queda es el de la fuente documentada.
+          for (const el of m.getContainer().querySelectorAll('.maplibregl-popup')) el.remove();
           const vistos = new Map();
           for (const f of e.features) vistos.set(f.properties.id, f.properties);
           new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(e.lngLat)
