@@ -1,0 +1,175 @@
+{
+ "hallazgos": [],
+ "medidas": {
+  "portada": {
+   "viewport": [
+    1280,
+    860
+   ],
+   "ancho_documento": 1280,
+   "controles_chicos": [
+    "summary «Capas del mapa y fondo» 960x36",
+    "button.maplibregl-ctrl-zoom-in «Zoom in» 29x44",
+    "button.maplibregl-ctrl-zoom-out «Zoom out» 29x44",
+    "button.maplibregl-ctrl-compass «Reset bearing to north» 29x44",
+    "summary.maplibregl-ctrl-attrib-button «Toggle attribution» 24x24"
+   ],
+   "texto_chico": [
+    "p.eyebrow «Región de La Araucanía · prototi» 11.5px",
+    "p#base-titulo.capas-titulo «Mapa base» 11.5px",
+    "p.capas-titulo «Capas del mapa» 11.5px",
+    "span.sello «vigente» 10.6px",
+    "span.sello «derivado» 10.6px",
+    "span.sello «anteproyecto» 10.6px",
+    "div.maplibregl-ctrl «30 km» 10.0px",
+    "p «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "strong «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "p «Fuentes: MINVU (áreas de riesgo » 11.5px",
+    "strong «MINVU» 11.5px",
+    "strong «Gobierno Regional de La Araucaní» 11.5px",
+    "strong «SENAPRED» 11.5px",
+    "strong «INE» 11.5px",
+    "p «Este sitio no registra nada: la » 11.5px",
+    "p#sello-datos «440 puntos críticos de origen hí» 11.5px"
+   ],
+   "elementos_anchos": []
+  },
+  "mapa en portada": {
+   "existe": true,
+   "top": 683,
+   "alto": 516,
+   "visible_px": 177,
+   "fraccion": 0.34
+  },
+  "capas abiertas": {
+   "viewport": [
+    1280,
+    860
+   ],
+   "ancho_documento": 1280,
+   "controles_chicos": [
+    "summary «Capas del mapa y fondo» 960x36",
+    "button.maplibregl-ctrl-zoom-in «Zoom in» 29x44",
+    "button.maplibregl-ctrl-zoom-out «Zoom out» 29x44",
+    "button.maplibregl-ctrl-compass «Reset bearing to north» 29x44",
+    "summary.maplibregl-ctrl-attrib-button «Toggle attribution» 24x24"
+   ],
+   "texto_chico": [
+    "p.eyebrow «Región de La Araucanía · prototi» 11.5px",
+    "p#base-titulo.capas-titulo «Mapa base» 11.5px",
+    "p.capas-titulo «Capas del mapa» 11.5px",
+    "span.sello «vigente» 10.6px",
+    "span.sello «derivado» 10.6px",
+    "span.sello «anteproyecto» 10.6px",
+    "div.maplibregl-ctrl «30 km» 10.0px",
+    "p «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "strong «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "p «Fuentes: MINVU (áreas de riesgo » 11.5px",
+    "strong «MINVU» 11.5px",
+    "strong «Gobierno Regional de La Araucaní» 11.5px",
+    "strong «SENAPRED» 11.5px",
+    "strong «INE» 11.5px",
+    "p «Este sitio no registra nada: la » 11.5px",
+    "p#sello-datos «440 puntos críticos de origen hí» 11.5px"
+   ],
+   "elementos_anchos": []
+  },
+  "en_pantalla tras Buscar, el veredicto": {
+   "existe": true,
+   "top": 29,
+   "alto": 53,
+   "visible_px": 53,
+   "fraccion": 1
+  },
+  "veredicto": {
+   "viewport": [
+    1280,
+    860
+   ],
+   "ancho_documento": 1280,
+   "controles_chicos": [
+    "summary «Capas del mapa y fondo» 960x36",
+    "button.maplibregl-ctrl-zoom-in «Zoom in» 29x44",
+    "button.maplibregl-ctrl-zoom-out «Zoom out» 29x44",
+    "button.maplibregl-ctrl-compass «Reset bearing to north» 29x44",
+    "summary.maplibregl-ctrl-attrib-button «Toggle attribution» 24x24"
+   ],
+   "texto_chico": [
+    "p.eyebrow «Región de La Araucanía · prototi» 11.5px",
+    "p#base-titulo.capas-titulo «Mapa base» 11.5px",
+    "p.capas-titulo «Capas del mapa» 11.5px",
+    "span.sello «vigente» 10.6px",
+    "span.sello «derivado» 10.6px",
+    "span.sello «anteproyecto» 10.6px",
+    "div.maplibregl-ctrl «300 m» 10.0px",
+    "p «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "strong «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "p «Fuentes: MINVU (áreas de riesgo » 11.5px",
+    "strong «MINVU» 11.5px",
+    "strong «Gobierno Regional de La Araucaní» 11.5px",
+    "strong «SENAPRED» 11.5px",
+    "strong «INE» 11.5px",
+    "p «Este sitio no registra nada: la » 11.5px",
+    "p#sello-datos «440 puntos críticos de origen hí» 11.5px"
+   ],
+   "elementos_anchos": []
+  },
+  "detalle": {
+   "viewport": [
+    1280,
+    860
+   ],
+   "ancho_documento": 1280,
+   "controles_chicos": [
+    "summary «Por qué es un rango» 923x20"
+   ],
+   "texto_chico": [
+    "p.eyebrow «Región de La Araucanía · prototi» 11.5px",
+    "h3 «Plan Regulador Comunal A · NORMA» 11.5px",
+    "span.etiqueta «A · NORMATIVO» 9.9px",
+    "h3 «Huella de inundación observada p» 11.5px",
+    "span.etiqueta «B · OBSERVADO» 9.9px",
+    "h3 «Registro oficial de puntos críti» 11.5px",
+    "span.etiqueta «D · OPERACIONAL» 9.9px",
+    "h3 «Modelo global de inundación C · » 11.5px",
+    "span.etiqueta «C · MODELADO» 9.9px",
+    "h3 «Con qué cuenta Padre Las Casas I» 11.5px",
+    "span.etiqueta «INVENTARIO» 9.9px",
+    "span.etiqueta «NORMATIVO» 9.9px",
+    "span.pill «25» 11.5px",
+    "span.pill «24» 11.5px",
+    "span.pill «21» 11.5px",
+    "span.pill «19» 11.5px",
+    "span.pill «18» 11.5px",
+    "span.pill «15» 11.5px",
+    "span.pill «12» 11.5px",
+    "span.pill «11» 11.5px",
+    "span.pill «10» 11.5px",
+    "p «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "strong «Nicolás Mendoza y Roberto Laregl» 11.5px",
+    "p «Fuentes: MINVU (áreas de riesgo » 11.5px",
+    "strong «MINVU» 11.5px",
+    "strong «Gobierno Regional de La Araucaní» 11.5px",
+    "strong «SENAPRED» 11.5px",
+    "strong «INE» 11.5px",
+    "p «Este sitio no registra nada: la » 11.5px",
+    "p#sello-datos «440 puntos críticos de origen hí» 11.5px"
+   ],
+   "elementos_anchos": []
+  },
+  "en_pantalla tras «Ver en el mapa», el mapa": {
+   "existe": true,
+   "top": 88,
+   "alto": 516,
+   "visible_px": 516,
+   "fraccion": 1
+  },
+  "en_pantalla tras tocar el mapa, el veredicto": {
+   "existe": true,
+   "top": 29,
+   "alto": 53,
+   "visible_px": 53,
+   "fraccion": 1
+  }
+ }
+}
