@@ -50,9 +50,16 @@ function stub() {
 
 async function cargar() {
   const capturas = {};   // selector -> elemento que guarda lo escrito
+  // El elemento falso tiene que imitar todo lo que render() toca. Desde el PR #1
+  // (celular, 5-dic-2026) render() llama a traerRespuesta(), que pregunta
+  // classList.contains, closest y getBoundingClientRect; sin ellos renderDetalle()
+  // se caía y con él fA_detalle_sin_banda.js y vA_sondas.js (H-11, 6-dic-2026).
+  // La caja queda arriba y visible, así que traerRespuesta() no desplaza nada.
   const elemento = () => ({ _h: '', set innerHTML(v) { this._h = v; }, get innerHTML() { return this._h; },
-    textContent: '', classList: { add() {}, remove() {}, toggle() {} }, focus() {},
-    addEventListener() {}, setAttribute() {}, removeAttribute() {}, querySelectorAll: () => [] });
+    textContent: '', classList: { add() {}, remove() {}, toggle() {}, contains() { return false; } }, focus() {},
+    addEventListener() {}, setAttribute() {}, removeAttribute() {}, querySelectorAll: () => [],
+    closest: () => null, getBoundingClientRect: () => ({ top: 0, bottom: 0, left: 0, right: 0, width: 0, height: 0 }),
+    scrollIntoView() {} });
   const doc = {
     querySelector: (s) => capturas[s] || stub(),
     querySelectorAll: () => [],
@@ -69,7 +76,7 @@ async function cargar() {
     navigator: {},
     location: { protocol: 'file:', hash: '' },
     addEventListener() {}, history: { replaceState() {} },
-    matchMedia: () => ({ matches: false }),
+    matchMedia: () => ({ matches: false }), innerHeight: 800,
     setTimeout, clearTimeout,
     AbortController,
     Event: function () {},
