@@ -1,0 +1,33 @@
+
+1. Portada
+  [OK] [portada] sin desborde horizontal
+  [OK] [portada] todos los controles visibles miden 44 px o más
+  [OK] [portada] ningún texto bajo 12 px
+  [i] el mapa empieza a 988 px de la parte de arriba (pantalla de 812); se ve 0 px
+
+2. Capas abiertas
+  [OK] [capas abiertas] sin desborde horizontal
+  [OK] [capas abiertas] todos los controles visibles miden 44 px o más
+  [OK] [capas abiertas] ningún texto bajo 12 px
+
+3. Buscar una dirección con el botón
+  [OK] tras Buscar, el veredicto: #respuesta .veredicto en pantalla (100 %)
+  [OK] [veredicto] sin desborde horizontal
+  [OK] [veredicto] todos los controles visibles miden 44 px o más
+  [OK] [veredicto] ningún texto bajo 12 px
+
+4. Compartir
+  [OK] Compartir entrega la ficha (637 caracteres)
+
+5. Detalle y fuentes
+  [OK] [detalle] sin desborde horizontal
+  [OK] [detalle] todos los controles visibles miden 44 px o más
+  [OK] [detalle] ningún texto bajo 12 px
+
+6. «Ver en el mapa» desde el detalle
+  [OK] tras «Ver en el mapa», el mapa: #mapa en pantalla (100 %)
+
+7. Tocar el mapa
+  [OK] tras tocar el mapa, el veredicto: #respuesta .veredicto en pantalla (100 %)
+
+0 hallazgos

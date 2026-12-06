@@ -1,6 +1,74 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 6-dic-2026, tarde: validación histórica (PR #4, sin unir)
+## Estado al 6-dic-2026, noche: peso por inferencia (PR #7) y capa de documentadas (PR #6), ninguno unido
+
+Nicolás decidió: «lo que pese más debe ser una inferencia técnica y científica», y «sí» a la capa de
+inundaciones documentadas. El PR #4 (validación histórica) ya está en main (`434305c`).
+
+### a. Todo en una pantalla
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| Inferencia del peso de cada capa | hecha; informe en `docs/auditorias/2026-12-06-peso-por-inferencia/INFORME.md` | rama `claude/peso-por-inferencia`, `456da24` y el commit de este traspaso; https://github.com/MendozaVolcanic/riesgomapas/pull/7 |
+| Resultado | **ninguna capa de modelo tiene cota inferior del lift sobre 1** con 12 conglomerados (GORE máxima 1,91 [0,54; 2,88]; JRC 5,34 [0,00; 8,45]); sólo «punto crítico a 500 m» 2,26 [1,21; 3,05], que ya sube a medio | `resultados.txt` |
+| Sensibilidad | con eventos independientes GORE, GORE máxima y JRC pasarían, y 15 % a 31 % de la región subiría a medio | `sensibilidad_sin_conglomerados.txt` |
+| Implementado | `modeloValidado()` en `web/app.js` lee `web/data/pesos-capas.json`; hoy no valida nada y el visor responde igual (censo de 17.074 puntos y 46 eventos idénticos) | `censo_despues.txt`, `eventos_despues.txt` |
+| Pruebas PR #7 | pytest 112 verdes; e2e escritorio 212 OK y 0 hallazgos; móvil 108 OK y 0; `vM_visor_celular.py` 0 hallazgos | archivos `e2e_*.txt`, `vM_celular.txt` |
+| Capa «inundaciones documentadas» | publicada en su rama por un subagente | https://github.com/MendozaVolcanic/riesgomapas/pull/6, `45d1263`; 25 eventos; pytest 116, e2e 214 y 109 OK según su informe |
+| `sw.js` | PR #6 usa v32 y PR #7 usa v33 | el segundo en unirse resuelve el choque de líneas en `sw.js` y sube una versión más |
+| Línea base roja de la guarda `--geoide` (da0993b) | incluida en el PR #7 por cherry-pick (`6f8c574`) | |
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Opciones | Recomendación |
+|---|---|---|---|
+| 1 | ¿Unir los PR #6 y #7? | sí / pedir cambios | Sí, los dos: el #7 no cambia ninguna respuesta del visor y deja el mecanismo listo |
+| 2 | ¿Qué supuesto rige la inferencia? | conglomerados de comuna y año / eventos independientes | Conglomerados: cinco villas en el mismo desborde son un experimento, no cinco |
+| 3 | Capa E: ¿verificar las 19 fuentes de los 25 eventos que no tuvieron segundo lector? | ahora / después | Ahora, antes de difundir el visor: son nombres de villas en un mapa público |
+
+### c. Lo aprendido
+
+- **Una probabilidad chica no basta si supone independencia.** GORE máxima tiene P = 0,006 contra el azar, pero su
+  intervalo por conglomerados cruza 1. Regla general del workspace: en datos agrupados (villas del mismo río,
+  píxeles de la misma escena, eventos del mismo temporal), el intervalo se calcula por conglomerado y el
+  conglomerado se declara antes de correr.
+- **Cuando los datos no sostienen un peso, se construye el mecanismo y se deja vacío.** Así el peso cambia sin
+  tocar código y nadie lo escribe a mano.
+- **Una sesión no escribe en el worktree de otra.** El sistema lo bloquea: para una rama nueva desde la propia
+  sesión, se cambia la rama del worktree propio.
+- **`vA_sondas.js --control` era un verde vacío** (cerrado hoy en el PR #4): un instrumento que acepta argumentos
+  desconocidos sin quejarse puede no medir nada.
+
+### d. Problemas abiertos
+
+- CONFIRMADO: la capa E tiene 19 de 25 eventos sin segundo lector y usa centroides de villa, no polígonos.
+- CONFIRMADO, según el subagente: en el e2e móvil del PR #6, bloquear los globos de otras capas bajo un círculo
+  colgaba «Ver el plano» en 5 de 5 corridas. Lo reemplazó por cerrar los otros globos. No encontró la causa.
+- SOSPECHA: la muestra de eventos está sesgada hacia lo urbano (la prensa reporta villas). No se midió.
+- Las capturas PNG del PR #6 viven sólo en `.claude/worktrees/capa-documentadas/docs/auditorias/2026-12-06-capa-documentadas/`, porque el `.gitignore` las excluye.
+
+### e. Cerrado, no rehacer
+
+- Con 23 eventos en 12 conglomerados, ningún modelo se valida. No repetir la medición sin agregar eventos nuevos.
+- El cambio del PR #7 no altera ninguna respuesta del visor (comprobado sobre el censo y sobre los 46 eventos).
+
+### f. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica antes de creer: git ls-remote origin -h refs/heads/main refs/heads/claude/peso-por-inferencia
+   refs/heads/claude/capa-documentadas; gh pr view 6 y 7 (estado); python -m pytest tests/ -q.
+2. Lee CLAUDE.md, REGLAS.md, este bloque y docs/auditorias/2026-12-06-peso-por-inferencia/INFORME.md.
+3. Pregunta a Nicolás por las decisiones 1 a 3. No unas sin su OK. Si se unen los dos PR, el
+   segundo necesita resolver web/sw.js y subir VERSION.
+4. Luego: verificar con segundo lector las 19 fuentes de la capa E; reunir más eventos de otras
+   comunas y años y volver a correr tools/auditoria/vH_inferencia_pesos.js con --pesos
+   web/data/pesos-capas.json; quitar los worktrees de los PR ya unidos (git cherry en 0 antes).
+5. Reglas: capas nunca se fusionan; ningún número sin error; auditar no es arreglar; data/raw
+   no se toca; sin guiones largos; español de Chile.
+```
+
+## Histórico: estado al 6-dic-2026, tarde: validación histórica (PR #4, sin unir)
 
 Sesión lateral pedida por Nicolás: poner el visor frente a inundaciones que sí ocurrieron.
 Rama `claude/validacion-historica-177d5c`, worktree `.claude/worktrees/validacion-historica-177d5c`.

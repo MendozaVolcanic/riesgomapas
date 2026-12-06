@@ -1,0 +1,19 @@
+C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas\.claude\worktrees\validacion-historica-177d5c\tests\auditoria_e2e.py:97: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  return len(set(im.getdata()))
+  [OK] controles de 44 px o más [móvil]
+  [OK] ningún texto bajo 12 px [móvil]
+  [OK] contraste body [móvil] — 13.7:1
+  [OK] contraste .cifra-txt [móvil] — 6.3:1
+  [OK] contraste .incert [móvil] — 5.4:1
+  [OK] contraste .eyebrow [móvil] — 6.3:1
+  [OK] contraste .chip [móvil] — 12.7:1
+  [OK] contraste .capas-titulo [móvil] — 6.3:1
+  [OK] contraste .fila-comuna .cr [móvil] — 6.3:1
+  [OK] contraste .sub [móvil] — 6.3:1
+  [OK] sin errores de JavaScript [móvil]
+  [OK] todos los recursos cargan [móvil]
+
+========================================================================
+AUDITORÍA: 108 comprobaciones OK, 0 hallazgos
+
+capturas en C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas\.claude\worktrees\validacion-historica-177d5c\data\processed\auditoria
