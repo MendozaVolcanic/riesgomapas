@@ -6,7 +6,7 @@ Sesión lateral pedida por Nicolás: poner el visor frente a inundaciones que s�
 Rama `claude/validacion-historica-177d5c`, worktree `.claude/worktrees/validacion-historica-177d5c`.
 El estado se fijó sin trabajo en curso propio. **Ojo**: la sesión hermana «riesgomapas-reclamar»
 seguía trabajando al cerrar. Si también escribe este archivo, el segundo PR que se una resuelve el
-choque dejando los dos bloques.
+choque dejando los dos bloques. (Pasó: main trajo el PR #3 y el choque se resolvió así.)
 
 ### a. Todo en una pantalla
 
@@ -96,7 +96,64 @@ Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesg
 6. Si no alcanza: /cierre por contexto.
 ```
 
-## Histórico: estado al 6-dic-2026: deuda del 17-nov pagada en la rama `deuda-17nov`
+## Histórico: estado al 6-dic-2026, tarde: guía ciudadana «¿Y ahora qué hago?» (PR #3, sin unir)
+
+### a. Todo en una pantalla
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| `docs/GUIA_CIUDADANA.md`: antes, durante y después, y a quién reclamar | hecho, **en rama sin unir** | `5fbf108`; 25 fuentes (leyes en BCN y páginas oficiales), leídas el 6-dic |
+| `web/que-hacer.html`, sin JS ni recursos externos, enlazada desde la pestaña «¿Se inunda?» | hecho, en la rama | `995e7a7`; revisada en navegador de escritorio y a 375 px |
+| Service worker | **v31**, `que-hacer.html` en el `ARMAZON` | comprobado en navegador: la caché `riesgomapas-v31-app` la contiene |
+| `tests/test_guia_ciudadana.py` (enlaces oficiales, [Fn] con fuente y fecha, página offline, en el armazón; 3 controles que fabrican el defecto) | 12 verdes | `python -m pytest tests/test_guia_ciudadana.py -q` |
+| Suite completa | 106 verdes, 1 fallo previo | `test_reparto_coincide...`: falta el censo procesado en el worktree |
+| PR | https://github.com/MendozaVolcanic/riesgomapas/pull/3, mezclable, sin CI | rama `claude/guia-reclamar-5bfb5d` |
+| Trabajo en curso | ninguno | subagente terminado, servidor de vista previa detenido |
+
+### b. Decisiones que esperan a Nicolás
+
+| # | Pregunta | Opciones | Recomendación |
+|---|---|---|---|
+| 1 | ¿Unir el PR #3? | unir / pedir cambios | Unir después de leer la guía: es texto legal y lo firma el proyecto. Si `deuda-17nov` (PR #2) ya está en main, el conflicto en `sw.js` se resuelve subiendo a la versión siguiente. |
+| 2 | Las 5 afirmaciones PENDIENTES DE REVISIÓN HUMANA (al final de la guía) | consultarlas a un abogado / dejarlas fuera | Dejarlas fuera del visor como están; si se consigue una revisión legal, que sea de la guía entera. |
+| 3 | ¿Publicar la guía en el sitio también completa (no sólo el resumen)? | sí / no | No por ahora: el resumen apunta al repo; publicarla entera obliga a mantenerla al día cada temporada de lluvias. |
+
+### c. Lo aprendido
+
+- **El servicio XML de Ley Chile funciona sin clave**: `https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=N` (o `&idLey=N`) entrega el texto vigente; la búsqueda `opt=61&cadena=...` da el `idNorma`. A veces responde «Not Allowed» (1.536 bytes): reintentar con pausa de 8 s. La URL citable es `https://www.bcn.cl/leychile/navegar?idNorma=N`. Regla general del workspace: va a la guía maestra de investigación (propuesta).
+- **Cuatro supuestos del encargo eran falsos y la ley los corrigió**: la FIBE no la aplica el municipio (funcionarios acreditados por Desarrollo Social); el SAE está descrito para tsunamis, incendios, erupciones y aluviones, no crecidas; las defensas fluviales son del Director General de Obras Públicas por ley (DFL 850 art. 14 l), ejecutadas por la DOH; los 15 días del amparo corren para el ciudadano, no para el organismo.
+- El art. 42 de la Ley 18.575 (falta de servicio) **no rige para municipios**: el art. 21 los excluye del Título II, y la Ley 18.695 art. 152 tiene su propia norma.
+
+### d. Problemas abiertos e hipótesis
+
+- CONFIRMADO: `test_reparto_coincide_con_el_verificador_independiente` falla en el worktree por falta de `data/processed/censo/censo-2024-araucania.geojson` (no versionado). No es de este PR.
+- CONFIRMADO: `senapred.cl/alertas` y `portaltransparencia.cl` no se leen con curl (JavaScript y 403); la prueba no comprueba que los enlaces respondan, sólo que sean oficiales.
+- SOSPECHA: el Bono de Recuperación citado (sistema frontal de julio de 2026) caducará; la guía lo presenta como ejemplo, pero hay que revisarlo antes de la próxima temporada.
+- SOSPECHA: la guía y `docs/PROXIMA_SESION.md` pueden chocar con el PR #2 al unir (ambos tocan `sw.js`, `index.html` y este archivo).
+
+### e. Cerrado, no rehacer
+
+- Las 10 leyes citadas se leyeron en su texto vigente el 6-dic-2026 y los artículos citados se comprobaron uno por uno (copias en el scratchpad de la sesión, no versionadas).
+- Las 12 páginas oficiales se verificaron con código HTTP y cita textual; el URL `dga.mop.gob.cl/tramites/denunciar/fiscalizacion/` **no** sirve para denunciar (sólo estadísticas): se usa `como-puedo-realizar-una-denuncia/`. «Portal Contraloría y Tú» no existe.
+
+### f. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica antes de creer: gh pr list (¿PR #2 y #3 siguen abiertos?), git ls-remote origin
+   contra main, y la versión de web/sw.js en main.
+2. Lee CLAUDE.md, REGLAS.md y este traspaso (docs/PROXIMA_SESION.md).
+3. Si Nicolás aprobó el PR #3: únelo después del #2, resolviendo sw.js a la versión siguiente
+   a la mayor de las dos; corre python -m pytest tests/ -q.
+4. Pendientes de la guía: las 5 afirmaciones PENDIENTES (final de docs/GUIA_CIUDADANA.md)
+   sólo se resuelven con texto oficial o revisión legal, nunca de memoria.
+5. Sigue con lo abierto del bloque anterior (decisor() de fA_veredicto_censo.js, F-104).
+Reglas: capas sin fusionar, ningún número sin su error, sin guiones largos, español de Chile
+con tú, rutas absolutas, git add por archivo, no unir a main sin el OK de Nicolás.
+Si la sesión no alcanza: /cierre.
+```
+
+## Histórico: estado al 6-dic-2026, mañana: deuda del 17-nov pagada en la rama `deuda-17nov`
 
 | Qué | Estado | Evidencia |
 |---|---|---|

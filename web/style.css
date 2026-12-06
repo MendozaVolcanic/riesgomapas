@@ -709,3 +709,10 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 }
 .expuesta { padding-left: 1.1rem; margin: .4rem 0; }
 .expuesta li { margin: .45rem 0; line-height: 1.4; }
+
+/* Guía ciudadana (que-hacer.html). La fuente va chica pero visible: cada punto
+   tiene que poder comprobarse sin salir de la página. */
+.fuente { font-size: var(--paso-3); color: var(--tinta-suave); }
+.guia-numeros { font-size: var(--paso-5); }
+.guia-reclamos dt { font-weight: 700; margin-top: .9rem; }
+.guia-reclamos dd { margin: .2rem 0 0 0; }
