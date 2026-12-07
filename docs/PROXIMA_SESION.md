@@ -1,6 +1,79 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 6-dic-2026, noche: peso por inferencia (PR #7) y capa de documentadas (PR #6), ninguno unido
+## Estado al 7-dic-2026: los siete PR del 5 y 6-dic están en main
+
+### a. Todo en una pantalla
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| PR #1 visor en celular | unido | main |
+| PR #2 F-107, F-108, F-109, carrera del plano, inventario GeoIDE | unido | main |
+| PR #3 y #5 guía «¿Y ahora qué hago?» y puntos legales | unidos | main |
+| PR #4 validación histórica, D1 corregido | unido | main |
+| PR #6 capa E de inundaciones documentadas | unido, sw v33 | main |
+| PR #7 peso por inferencia | unido, sw v34 | main `a38b645`, verificado en GitHub |
+| Cuatro subpuntos legales | **en curso** en la sesión de la guía | rama y PR nuevos, sin unir |
+| Pruebas | 121 verdes | pytest sobre main, 6-dic |
+
+Al fijar este estado seguía trabajando la sesión de la guía (subpuntos legales). Su PR puede
+aterrizar después de este traspaso.
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Recomendación |
+|---|---|---|
+| 1 | F-104: el semáforo usa un solo color para evidencias distintas | Esperar a tener más eventos documentados: la inferencia del #7 ya es el mecanismo para decidir con datos y hoy no valida ningún modelo |
+| 2 | Unir el PR de los cuatro subpuntos legales cuando llegue | Sí, si cada afirmación nueva trae su texto oficial |
+
+### c. Lo aprendido
+
+- **Una validación contra eventos reales se cuenta por conglomerados, no por puntos.** Las cinco
+  villas de Angol son un solo desborde. Contadas como cinco, el modelo GORE parecía validarse;
+  contadas como uno, su intervalo incluye el azar. Está en la memoria `validacion-historica-tasa-base`.
+- **Dos PR que suben la misma versión del service worker se unen sin conflicto y sin efecto**: los
+  celulares no bajan lo nuevo. Al unir varios PR del visor, revisar `VERSION` aunque GitHub diga
+  que no hay conflicto. Regla para este proyecto.
+- **Un control que falla después de un arreglo no siempre es un instrumento roto**: si el visor
+  ya no puede producir el defecto, el control se parte en dos (detector sobre un resultado
+  fabricado, y el visor real que ya no lo produce).
+- «Sigue con todo» no basta para unir a main: el clasificador de permisos pide un sí explícito.
+
+### d. Problemas abiertos
+
+- CONFIRMADO: 19 de los 25 eventos de la capa documentadas no tuvieron segundo lector.
+- CONFIRMADO: quedan dos carpetas vacías en `.claude/worktrees/` (`guia-reclamar-5bfb5d`,
+  `validacion-historica-177d5c`) que Windows no deja borrar mientras esas sesiones estén abiertas.
+  Ya no son worktrees de git; se borran al cerrar las sesiones.
+- SOSPECHA: la carpeta principal del proyecto está en la rama vieja
+  `visor-simple-y-laminas-vectorizadas` (`70a9d6e`), muy atrás de main. No se cambió de rama
+  porque la sesión no debía hacerlo. La próxima sesión debería pasarla a main antes de trabajar.
+
+### e. Cerrado, no rehacer
+
+- Toda la deuda del 17-nov salvo F-104. Los instrumentos `fA_zoom_comuna.js` y
+  `vC_aldeas_doble_conteo.py` ya responden al estado corregido.
+- La validación histórica y la inferencia de pesos: repetir sólo cuando haya más eventos
+  independientes, no antes.
+- Los worktrees de los PR #1 a #7 están quitados; sus capturas quedaron en
+  `data/processed/auditoria/` (visor-celular, capa-documentadas, validacion-historica).
+
+### f. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica: git fetch; git ls-remote origin -h refs/heads/main (a38b645 o posterior);
+   gh pr list --repo MendozaVolcanic/riesgomapas --state open; python -m pytest tests/ -q.
+   La carpeta principal está en una rama vieja: pásala a main antes de trabajar.
+2. Lee docs/PROXIMA_SESION.md (bloque del 7-dic), REGLAS.md, README.md.
+3. Si hay un PR abierto de los cuatro subpuntos legales, revísalo y pide el OK de Nicolás.
+4. F-104 espera decisión de Nicolás; no lo rediseñes sin ella.
+5. Reglas: capas nunca se fusionan; ningún número sin error; auditar no es arreglar;
+   data/raw no se toca; sin guiones largos; español de Chile; al unir PR del visor revisa
+   la VERSION de web/sw.js aunque no haya conflicto.
+6. Cierra con /cierre al llegar al aviso de contexto.
+```
+
+## Histórico: estado al 6-dic-2026, noche: peso por inferencia (PR #7) y capa de documentadas (PR #6), ninguno unido
 
 Nicolás decidió: «lo que pese más debe ser una inferencia técnica y científica», y «sí» a la capa de
 inundaciones documentadas. El PR #4 (validación histórica) ya está en main (`434305c`).
