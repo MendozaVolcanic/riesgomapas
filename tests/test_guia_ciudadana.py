@@ -41,6 +41,9 @@ OFICIALES = (
     "minvu.cl",
     "diariooficial.interior.gob.cl",
     "pjud.cl",                 # Poder Judicial (sentencias de la Corte Suprema)
+    # Municipios: se agregan uno por uno, sólo los que la guía cita. Un dominio
+    # municipal no termina en gob.cl, así que no lo cubre la regla general.
+    "temuco.cl",
 )
 
 RE_URL = re.compile(r"https?://[^\s)\]>\"'<]+")
