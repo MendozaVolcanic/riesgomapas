@@ -109,11 +109,28 @@ Lo que sí existe son reglas generales que podrían aplicarse:
   y oportuna sobre las características relevantes de lo que se vende
   [F27, art. 3 letra b]. No rige para la venta entre particulares.
 
-**PENDIENTE DE REVISIÓN HUMANA:** si un tribunal considera que la
-inundabilidad de un terreno **es** un vicio redhibitorio o una «característica
-relevante». No se encontró una sentencia en una fuente oficial que lo diga, así
-que la guía sólo cita las normas y no afirma que se apliquen a tu caso. Por eso
-el consejo práctico sigue siendo el mismo: pide el certificado y pregunta
+**¿Cuenta la inundación como vicio redhibitorio? Depende del caso.** No hay una
+regla escrita; hay fallos, en ambos sentidos:
+
+- La Corte de Apelaciones de Santiago declaró resuelta la venta de un
+  departamento porque **«el vicio oculto existe y forma efectivamente parte de la
+  cosa misma y consiste en la inundación que cada cierto tiempo se produce del
+  inmueble comprado»** (eran aguas servidas) [F47].
+- La Corte de Apelaciones de Rancagua tuvo por vicio grave las inundaciones que
+  venían de un canal vecino, pero la acción redhibitoria ya había prescrito y
+  sólo concedió la rebaja del precio [F48]. **El plazo corto importa.**
+- En arriendo, la Corte Suprema reconoció a una arrendataria cuyas oficinas se
+  inundaron con el desborde del Mapocho de 2016 el derecho a terminar el
+  contrato por el art. 1932 [F49]. En cambio, la Corte de Apelaciones de
+  Santiago negó la indemnización a un arrendatario que **ya conocía** la causa
+  de las inundaciones [F50].
+
+No se encontró ningún fallo que trate como vicio que el terreno esté en una
+**zona inundable** o sobre una napa alta sin haberse inundado aún, ni fallos de
+la Corte de Apelaciones de Temuco sobre el tema (búsqueda del 7-dic-2026 en el
+buscador de jurisprudencia del Poder Judicial). La lección práctica de los
+fallos: **lo que conocías al firmar no lo puedes reclamar después**, y lo que te
+ocultaron hay que reclamarlo dentro del año. Pide el certificado y pregunta
 **por escrito**, para que la respuesta quede.
 
 ---
@@ -238,11 +255,22 @@ Municipalidades y en la jurisprudencia de la Contraloría. Lo que se encontró:
   y riberas de ríos es función municipal de aseo [F37]. Trata de cauces, no de
   sumideros.
 
-**PENDIENTE DE REVISIÓN HUMANA:** quién debe destapar una rejilla de sumidero
-llena de hojas o basura. No hay un dictamen que lo diga expresamente: separar
-«rejilla tapada es aseo municipal» de «colector es mantención del SERVIU» sería
-una inferencia, y la guía no la hace. En la práctica: **reclama por escrito al
-municipio y al MINVU a la vez**, y que ellos se deriven entre sí.
+**La rejilla tapada: el municipio.** La Contraloría consideró que la limpieza de
+sumideros para prevenir inundaciones es una labor **propia que el municipio debe
+efectuar habitualmente** por medio de su dirección de aseo, ornato y medio
+ambiente, en virtud del aseo y ornato de la comuna [F42] [F4, art. 3 letra f].
+Lo dijo al revisar unos programas de la Municipalidad de Pudahuel, no en un
+dictamen dedicado a repartir competencias con el SERVIU, pero es la única
+pronunciación oficial que nombra la limpieza de sumideros. La Municipalidad de
+Temuco, por ejemplo, incluye la limpieza de sumideros y canales en su Plan
+Invierno [F43].
+
+**El colector roto o embancado: el SERVIU (o el MOP si es red primaria).** La
+mantención de la red secundaria es del SERVIU [F7, art. 1] [F35], y el SERVIU
+también contrata limpieza de sumideros dentro de la mantención de sus sistemas
+[F44]. La ley no traza una línea exacta entre «limpiar la rejilla» y «mantener
+el sistema»: si no sabes cuál es tu caso, **reclama por escrito al municipio y
+al MINVU a la vez**.
 
 ### 3.3 El plan regulador: municipio y Seremi de Vivienda
 
@@ -328,11 +356,16 @@ las conocen en primera instancia los jueces de letras de las comunas asiento de
 Corte de Apelaciones [F34, art. 48]. Una municipalidad tiene personalidad
 jurídica propia y no es el Fisco [F4, art. 1].
 
-**PENDIENTE DE REVISIÓN HUMANA:** ante qué tribunal se demanda a una
-municipalidad. La regla general es el juez del domicilio del demandado
-[F34, art. 134], pero no se encontró una norma o sentencia que lo aplique
-expresamente a la falta de servicio municipal. Para un caso concreto, consulta a
-una abogada o un abogado.
+**Y a una municipalidad.** Ninguna norma fija un tribunal especial. Rige la
+regla general: es competente el juez del domicilio del demandado
+[F34, art. 134], que para una persona jurídica es el lugar donde tiene su
+asiento [F34, art. 142], y las causas civiles de más de 10 UTM las ven en
+primera instancia los jueces de letras [F34, art. 45]. En la práctica, así se
+han tramitado: un juicio por evacuación de aguas lluvias contra la
+Municipalidad de Temuco se siguió en el **3° Juzgado Civil de Temuco** y llegó a
+la Corte Suprema [F51]; una demanda contra la Municipalidad de Angol, en el
+Juzgado de Letras de Angol [F52]. No se encontró un fallo que discuta esta
+competencia: son ejemplos de la regla general, no una regla propia.
 
 Lo que sirve en cualquier caso: **guardar los reclamos escritos con fecha**,
 porque muestran que el organismo sabía del problema, y fotos o facturas de cada
@@ -374,11 +407,18 @@ daño, porque el daño se prueba en detalle.
   catástrofe [F40, art. 1]. El programa regular de mejoramiento de viviendas pide
   estar en el Registro Social de Hogares [F41].
 
-**PENDIENTE DE REVISIÓN HUMANA:** si hoy existe un llamado especial del MINVU
-para La Araucanía por esa catástrofe. Se revisaron resoluciones del MINVU de
-2026 en el Diario Oficial y no se encontró ninguno; tampoco se verificaron los
-textos vigentes del DS 27, el DS 49 ni el DS 255. Pregunta en el SERVIU
-Araucanía (sección 3.2 para el contacto del MINVU).
+**¿Hay hoy un llamado especial para La Araucanía?** Revisado el 7-dic-2026: **no
+se encontró** un llamado del MINVU para hogares damnificados por el sistema
+frontal de julio. Se buscó en Ley Chile, en el buscador y las noticias del
+SERVIU Araucanía y en las noticias del MINVU. La única medida del MINVU que
+invoca la declaración de catástrofe exime del aporte adicional a juntas de
+vecinos que postulen proyectos de **equipamiento comunitario**, no de vivienda
+[F45]. Lo que sí está abierto es un llamado **nacional** y ordinario, la
+**Tarjeta Banco de Materiales**, para mejoras menores: propietarios entre el
+40 % y el 90 % del Registro Social de Hogares, en localidades urbanas de más de
+5.000 habitantes, con postulación del 9 de noviembre al 9 de diciembre de 2026
+[F46]. No pide FIBE ni está ligado a la emergencia. Como esto cambia, pregunta
+en el SERVIU Araucanía antes de descartar una ayuda.
 
 ---
 
@@ -441,7 +481,7 @@ y respondieron con código 200, salvo donde se dice otra cosa.
 | F31 | Corte Suprema, Tercera Sala, Rol 1083-2010, 30-ene-2013 (inundación de viviendas por aguas lluvias, Pudahuel; considerando 34°). El buscador no da enlace permanente: buscar por rol | https://juris.pjud.cl/busqueda?Corte_Suprema | 2026-12-06 |
 | F32 | Corte Suprema, Rol 82-2021, 5-ago-2021 (Luchsinger Mackay con Fisco): qué debe acreditar quien demanda | https://www.pjud.cl/prensa-y-comunicaciones/getRulingNew/4170 | 2026-12-06 |
 | F33 | Corte Suprema, Tercera Sala, Rol 65.998-2021, 8-jun-2022 (Construcciones Taito con Fisco, Serviu y Municipalidad de Tucapel; considerando 8°): aplica el art. 2332 a la falta de servicio. Buscar por rol | https://juris.pjud.cl/busqueda?Corte_Suprema | 2026-12-06 |
-| F34 | Código Orgánico de Tribunales, arts. 48 y 134 | https://www.bcn.cl/leychile/navegar?idNorma=25563 | 2026-12-06 |
+| F34 | Código Orgánico de Tribunales, arts. 45, 48, 134 y 142 | https://www.bcn.cl/leychile/navegar?idNorma=25563 | 2026-12-06 |
 | F35 | Contraloría General de la República, dictamen E139914 de 2025 (20-ago-2025): la mantención de la red secundaria de aguas lluvias es competencia del SERVIU y no se traspasa al municipio | https://www.contraloria.cl/pdfbuscador/dictamenes/E139914N25/html | 2026-12-06 |
 | F36 | Contraloría General de la República, dictamen 11.600 de 2005 (7-mar-2005): limpieza de sumideros y empresas sanitarias | https://www.contraloria.cl/pdfbuscador/dictamenes/011600N05/html | 2026-12-06 |
 | F37 | Contraloría General de la República, dictamen 26.522 de 2017 (19-jul-2017), a la Municipalidad de Temuco: limpieza de riberas y cauces | https://www.contraloria.cl/pdfbuscador/dictamenes/026522N17/html | 2026-12-06 |
@@ -449,19 +489,30 @@ y respondieron con código 200, salvo donde se dice otra cosa.
 | F39 | DS 332 de 2000, MINVU, sistema de atención habitacional para situaciones de emergencia, art. 1 | https://www.bcn.cl/leychile/navegar?idNorma=181530 | 2026-12-06 |
 | F40 | DS 113 de 2026, Ministerio del Interior, declara zonas afectadas por catástrofe (incluye La Araucanía), art. 1 | https://www.bcn.cl/leychile/navegar?idNorma=1226225 | 2026-12-06 |
 | F41 | ChileAtiende, Programa de Mejoramiento de Viviendas y Barrios (ficha 5180) | https://www.chileatiende.gob.cl/fichas/5180/1/pdf | 2026-12-06 |
+| F42 | Contraloría General de la República, dictamen 29.616 de 2018 (Municipalidad de Pudahuel): la limpieza de sumideros para prevenir inundaciones es labor propia del municipio | https://www.contraloria.cl/pdfbuscador/dictamenes/029616N18/html | 2026-12-07 |
+| F43 | Municipalidad de Temuco, Plan Invierno 2025 (7-may-2025: limpieza de sumideros y canales) | https://www.temuco.cl/temuco-lanza-plan-accion-invierno-2025-para-enfrentar-emergencias-climaticas-de-forma-interinstitucional-y-con-enfoque-preventivo/ | 2026-12-07 |
+| F44 | Contraloría General de la República, dictamen 82.705 de 2014: licitación del SERVIU Metropolitano para mantener el sistema de aguas lluvias, con limpieza de sumideros | https://www.contraloria.cl/pdfbuscador/dictamenes/082705N14/html | 2026-12-07 |
+| F45 | Resolución exenta 1.701 de 2026 (V. y U.), 29-oct-2026: invoca el DS 113 para proyectos de equipamiento comunitario del DS 27 | https://www.bcn.cl/leychile/navegar?idNorma=1229843 | 2026-12-07 |
+| F46 | ChileAtiende, Tarjeta Banco de Materiales para casas y departamentos | https://www.chileatiende.gob.cl/fichas/146973-tarjeta-banco-de-materiales-para-casas-y-departamentos | 2026-12-07 |
+| F47 | Corte de Apelaciones de Santiago, Rol 7046-2004, 6-oct-2008 (departamento que se inundaba: vicio redhibitorio). Sin enlace permanente: buscar por rol | https://juris.pjud.cl/busqueda?Corte_de_Apelaciones | 2026-12-07 |
+| F48 | Corte de Apelaciones de Rancagua, Rol 752-2018, 18-abr-2019 (inundaciones desde un canal: vicio, acción prescrita, rebaja del precio). Buscar por rol | https://juris.pjud.cl/busqueda?Corte_de_Apelaciones | 2026-12-07 |
+| F49 | Corte Suprema, Cuarta Sala, Rol 15.050-2018, 17-dic-2018 (desborde del Mapocho, terminación del arriendo por el art. 1932). Buscar por rol | https://juris.pjud.cl/busqueda?Corte_Suprema | 2026-12-07 |
+| F50 | Corte de Apelaciones de Santiago, Rol 10.445-2016, 21-abr-2017 (arrendatario que conocía la causa de las inundaciones). Buscar por rol | https://juris.pjud.cl/busqueda?Corte_de_Apelaciones | 2026-12-07 |
+| F51 | Corte Suprema, Tercera Sala, Rol 125.647-2020, 23-ago-2021 (Roa Araneda con Municipalidad de Temuco, aguas lluvias; primera instancia en el 3° Juzgado Civil de Temuco, causa C-138-2019). Buscar por rol | https://juris.pjud.cl/busqueda?Corte_Suprema | 2026-12-07 |
+| F52 | Corte Suprema, Rol 8315-2015, 10-nov-2015 (causa del Juzgado de Letras de Angol contra la municipalidad). Buscar por rol | https://juris.pjud.cl/busqueda?Corte_Suprema | 2026-12-07 |
 
 ## Afirmaciones pendientes de revisión humana
 
-Los cinco puntos que la primera versión (6-dic-2026, mañana) dejó pendientes se
-investigaron el mismo día en la BCN, la jurisprudencia de la Contraloría, el
-buscador de sentencias del Poder Judicial y las páginas del CPLT, el MINVU y
-ChileAtiende. Lo que quedó anclado pasó al cuerpo de la guía y al visor. Lo que
-sigue sin texto oficial queda aquí, **fuera del visor**, con lo que se buscó:
+Los puntos que la primera versión (6-dic-2026) dejó pendientes se investigaron en
+dos vueltas, el 6 y el 7 de diciembre de 2026, en la BCN, la jurisprudencia de la
+Contraloría, el buscador de sentencias del Poder Judicial y las páginas del CPLT,
+el MINVU, el SERVIU Araucanía, ChileAtiende y la Municipalidad de Temuco. Lo
+anclado está en el cuerpo de la guía y en el visor. Quedan **sin texto oficial**,
+y por eso fuera del visor:
 
-| # | Punto | Qué quedó anclado | Qué sigue pendiente, y dónde se buscó |
+| # | Punto | Qué quedó anclado | Qué sigue sin anclar, y dónde se buscó |
 |---|---|---|---|
-| 1 | Informar que el inmueble se inunda (§1) | No hay deber expreso; rigen los vicios redhibitorios y el arriendo del Código Civil, y la Ley del Consumidor si vende una empresa | Si la inundabilidad **es** vicio redhibitorio o «característica relevante». Buscado en Código Civil, LGUC art. 18, Ley 19.496 y Ley 18.101; sin sentencia oficial que lo resuelva |
-| 2 | Sumideros (§3.2) | El SERVIU mantiene la red secundaria y no la traspasa al municipio; la sanitaria no responde salvo tarifa; el aseo de bienes de uso público es municipal | Quién destapa una rejilla tapada. Buscado en Ley 19.525, Ley 18.695 y jurisprudencia de la Contraloría (dictámenes E139914, 11.600, 26.522, 6.336 y D365); ninguno lo dice expresamente |
-| 3 | Falta de servicio (§3.6) | Definición y prueba según la Corte Suprema; cuatro años (art. 2332) aplicados por la Corte; causas contra el Fisco ante juez de letras de asiento de Corte | Tribunal competente para demandar a una municipalidad. Buscado en COT, Ley 18.695 y sentencias; sólo la regla general del domicilio, sin aplicación expresa |
-| 4 | FIBE y subsidios (§3.7) | Cierre del evento SISE por nivel (5, 8, 30, 40 días corridos) y reapertura si el hogar reclamó; llamados extraordinarios del MINVU tras zona de catástrofe; La Araucanía declarada | Si hay hoy un llamado especial del MINVU para La Araucanía. Buscado en resoluciones MINVU 2026 del Diario Oficial, SERVIU Araucanía y ChileAtiende; no se encontró. DS 27, 49 y 255 sin verificar en su texto vigente |
-| 5 | Plazo del amparo (§3.4) | **Resuelto:** 15 días hábiles, criterio del Consejo en sus decisiones y su boletín jurídico | Sin sentencia judicial que lo discuta, pero no hace falta: es el criterio de quien recibe el reclamo |
+| 1 | Inundabilidad como vicio (§1) | Fallos que tuvieron por vicio inundaciones repetidas (CA Santiago, CA Rancagua) y que permitieron terminar un arriendo por un desborde (Corte Suprema); y un fallo que lo negó porque el arrendatario lo sabía | Que estar en **zona inundable** o sobre napa alta, sin inundación previa, sea vicio. Buscado en juris.pjud.cl (Corte Suprema y Cortes de Apelaciones, incluida Temuco) |
+| 2 | Rejilla de sumidero (§3.2) | Limpieza de sumideros es labor propia del municipio (dictamen 29.616/2018); la red secundaria es del SERVIU (E139914/2025) | La línea exacta entre «limpiar la rejilla» y «mantener el sistema»: no hay dictamen dedicado. Buscado en Ley 8.946, Ley 19.525, jurisprudencia de la Contraloría y manuales del MINVU |
+| 3 | Tribunal contra un municipio (§3.6) | Regla general del COT (arts. 45, 134 y 142) y ejemplos: 3° Juzgado Civil de Temuco, Juzgado de Letras de Angol | Un fallo que discuta esa competencia: no encontrado en juris.pjud.cl |
+| 4 | Llamado especial del MINVU (§3.7) | No existe al 7-dic-2026 para vivienda; la única medida que invoca el DS 113 es para equipamiento comunitario; abierto el llamado nacional de la Tarjeta Banco de Materiales | El Diario Oficial no se recorrió día a día (no tiene buscador por texto accesible) |
