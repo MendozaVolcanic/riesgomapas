@@ -1,6 +1,6 @@
 /* vH_inferencia_pesos.js : ¿cuánto pesa cada capa, medido contra inundaciones reales?
  *
- * POR QUÉ. Nicolás decidió (6-dic-2026) que lo que pese en el titular salga de
+ * POR QUÉ. Nicolás decidió (6-dic-2026) que el peso en el titular salga de
  * una inferencia, no de una jerarquía escrita a mano. La pregunta física es:
  * dado que un lugar está dentro de la capa L, ¿cuánto más probable es que se
  * haya inundado que un lugar cualquiera de la misma comuna? Eso es el «lift»:

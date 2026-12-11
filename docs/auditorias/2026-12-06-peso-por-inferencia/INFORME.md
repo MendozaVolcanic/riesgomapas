@@ -1,7 +1,7 @@
 # Peso de cada capa por inferencia, no por jerarquía fija
 
-Informe del 6-dic-2026. Pedido de Nicolás: «lo que pese más debe ser una inferencia técnica y
-científica». Rama `claude/peso-por-inferencia`. Continúa la validación histórica
+Informe del 6-dic-2026. Decisión de Nicolás (6-dic-2026): el peso en el titular sale de la
+inferencia técnica y científica, no de una jerarquía escrita a mano. Rama `claude/peso-por-inferencia`. Continúa la validación histórica
 (`docs/auditorias/2026-12-06-validacion-historica/INFORME.md`, hallazgo H-02).
 
 ## 1. Conclusión en una pantalla
