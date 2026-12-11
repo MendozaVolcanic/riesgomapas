@@ -1,6 +1,6 @@
 # Familia 5: población expuesta en el visor
 
-Decisión de Nicolás (15-nov-2026): «Población al visor».
+Decisión de Nicolás (15-nov-2026): la población expuesta se publica en el visor.
 
 ## Qué faltaba
 

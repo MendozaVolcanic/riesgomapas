@@ -1,8 +1,8 @@
 """Qué tiene el visor, en pocas líneas: cuántos mapas, de cuántas comunas y con qué peso.
 
-Por qué existe. Nicolás lo pidió el 16-nov-2026: una sección que diga resumidamente
-qué tenemos en el visor, cuántos mapas o estudios oficiales y de cuántas comunas, y
-cuántos no están aprobados u oficializados. Sin eso, quien abre el visor no sabe si
+Por qué existe. Nicolás lo pidió el 16-nov-2026: una sección breve con lo que tiene
+el visor, cuántos mapas o estudios oficiales, de cuántas comunas y cuántos sin
+aprobar u oficializar. Sin eso, quien abre el visor no sabe si
 la falta de mancha en su comuna es «no se inunda» o «nadie la ha mapeado».
 
 Qué cuidado tiene:

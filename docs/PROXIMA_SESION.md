@@ -36,7 +36,7 @@ aterrizar después de este traspaso.
 - **Un control que falla después de un arreglo no siempre es un instrumento roto**: si el visor
   ya no puede producir el defecto, el control se parte en dos (detector sobre un resultado
   fabricado, y el visor real que ya no lo produce).
-- «Sigue con todo» no basta para unir a main: el clasificador de permisos pide un sí explícito.
+- Una instrucción general de seguir no basta para unir a main: el clasificador de permisos pide un sí explícito.
 
 ### d. Problemas abiertos
 
@@ -75,8 +75,9 @@ Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesg
 
 ## Histórico: estado al 6-dic-2026, noche: peso por inferencia (PR #7) y capa de documentadas (PR #6), ninguno unido
 
-Nicolás decidió: «lo que pese más debe ser una inferencia técnica y científica», y «sí» a la capa de
-inundaciones documentadas. El PR #4 (validación histórica) ya está en main (`434305c`).
+Decisión de Nicolás (6-dic-2026): el peso en el titular sale de la inferencia técnica y científica,
+no de una jerarquía escrita a mano, y se aprueba la capa de inundaciones documentadas.
+El PR #4 (validación histórica) ya está en main (`434305c`).
 
 ### a. Todo en una pantalla
 
@@ -460,7 +461,7 @@ Rama `visor-simple-y-laminas-vectorizadas`. Main está en `55b6d0e`; la rama va 
 
 - Familia 5 (población expuesta, capa A) en main; rótulo referencial de GeoIDE en main.
 - La solicitud por Transparencia ya distingue los dos casos (`prc_en_geoide`).
-- La pregunta «¿tiene sentido si existe GeoIDE?» está respondida: GeoIDE no tiene visor de
+- La pregunta de si el proyecto tiene sentido existiendo GeoIDE está respondida: GeoIDE no tiene visor de
   áreas de riesgo; el aporte es procedencia por capa, error declarado, gente expuesta con rango
   e inventario de lo que falta.
 
@@ -482,8 +483,8 @@ Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesg
 
 ## Histórico: estado al 16-nov-2026: el visor dice qué tiene y con qué peso legal
 
-A pedido de Nicolás («una sección que resumidamente diga qué tenemos en el visor,
-cuántos mapas o estudios oficiales de cuántas comunas, cuántos no aprobados»), la
+A pedido de Nicolás (16-nov-2026: una sección breve con lo que tiene el visor, cuántos
+mapas o estudios oficiales, de cuántas comunas y cuántos sin aprobar), la
 pestaña «Detalle y fuentes» tiene la sección **«Qué tenemos, y con qué peso»**, con una
 frase de resumen y una línea por fuente, sin sumarlas entre sí:
 
@@ -517,8 +518,8 @@ del navegador: sin el JSON, la sección no aparece y el resto de la página sigu
 
 ## Histórico: estado al 15-nov-2026, más tarde: familia 5 hecha, población expuesta en el visor
 
-La rama se unió a `main` (fast-forward a 12b8b96, con el OK de Nicolás). Después, a
-pedido suyo («Población al visor»), la familia 5. Medición en
+La rama se unió a `main` (fast-forward a 12b8b96, con el OK de Nicolás). Después, por
+decisión suya de llevar la población al visor, la familia 5. Medición en
 `docs/auditorias/2026-11-15/arreglos/familia-5/README.md`.
 
 ### Lo que se hizo
@@ -554,7 +555,7 @@ pedido suyo («Población al visor»), la familia 5. Medición en
 
 ## Histórico: estado al 15-nov-2026, cierre: familias 1 y 2 hechas, capa A hídrica desde GeoIDE en toda la región
 
-Nicolás pidió hacerlo regional («Sí, toda la región»), así que las familias 1 y 2 son
+Decisión de Nicolás (15-nov-2026): hacerlo para toda la región, así que las familias 1 y 2 son
 un solo importador. Mediciones en `docs/auditorias/2026-11-15/arreglos/familias-1-2/README.md`.
 
 ### Lo que se hizo
@@ -617,14 +618,14 @@ después de las familias 1 a 4, que ya están; falta su OK.
 
 ## Histórico: estado al 15-nov-2026, noche: familias 3 y 4 arregladas, Nicolás decidió las cinco
 
-### Decisiones de Nicolás (15-nov-2026, noche, opción elegida tal cual en el chat)
+### Decisiones de Nicolás (15-nov-2026, noche)
 
 | # | Pregunta | Decisión |
 |---|---|---|
-| 1 | Angol | «GeoIDE reemplaza, lámina de respaldo»: el vectorial oficial (AR-2a y AR-2b, Res. 40/2022) pasa a A normativo; la vectorizada queda trazable en `data/processed`, fuera del visor |
-| 2 y 3 | Censo y población al visor | «INE GPKG, por comuna»: fuente fija con sha256; población expuesta precalculada por comuna, con su rango |
-| 4 | Tsunami | «No por ahora, anotar»: hecho, `docs/INVENTARIO_FUENTES.md` §6a |
-| 5 | `main` | «Después de familias 1 a 4»: faltan la 1 y la 2 |
+| 1 | Angol | GeoIDE reemplaza y la lámina queda de respaldo: el vectorial oficial (AR-2a y AR-2b, Res. 40/2022) pasa a A normativo; la vectorizada queda trazable en `data/processed`, fuera del visor |
+| 2 y 3 | Censo y población al visor | GPKG del INE, población por comuna: fuente fija con sha256; población expuesta precalculada por comuna, con su rango |
+| 4 | Tsunami | No entra por ahora y queda anotado: hecho, `docs/INVENTARIO_FUENTES.md` §6a |
+| 5 | `main` | Unir después de las familias 1 a 4: faltan la 1 y la 2 |
 
 ### Lo que se hizo (commits en la rama, **sin push**)
 
@@ -745,13 +746,12 @@ Además, hecho hoy:
    costeras (F-208, F-280). riesgomapas es fluvial; ¿entra como capa aparte o no?
 5. **Publicar la rama**: sigue sin merge a `main`.
 
-**Decididas por Nicolás el 15-nov-2026, noche** (respuesta en el chat de la sesión de
-arreglos, opción elegida tal cual):
+**Decididas por Nicolás el 15-nov-2026, noche**, en la sesión de arreglos:
 
-1. Angol: «GeoIDE reemplaza, lámina de respaldo».
-2. y 3. Censo: «INE GPKG, por comuna».
-4. Tsunami: «No por ahora, anotar».
-5. `main`: «Después de familias 1 a 4».
+1. Angol: GeoIDE reemplaza y la lámina queda de respaldo.
+2. y 3. Censo: GPKG del INE, población por comuna.
+4. Tsunami: no entra por ahora y queda anotado.
+5. `main`: unir después de las familias 1 a 4.
 
 ### Prompt para abrir la próxima sesión
 
@@ -905,20 +905,17 @@ Copiar y pegar todo lo que sigue.
 
 > Estoy en `C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas`. Lee
 > `CLAUDE.md`, `REGLAS.md` y la primera sección de `docs/PROXIMA_SESION.md` (estado al
-> 15-nov-2026). Lo que te pedí en la sesión anterior, con mis palabras:
+> 15-nov-2026). Lo que te pedí en la sesión anterior:
 >
-> 1. «Revisa el estado de este proyecto, ¿hay sesiones de él que sean más nuevas?»
-> 2. «Realiza una auditoría sobre la lógica que tenemos y revisa si podemos mejorarla.»
-> 3. «También buscamos mejoras en el mismo dashboard. Dime cuáles crees que son los
->    objetivos.»
-> 4. «Analiza si hacemos todo esto en esta o en una nueva sesión.»
-> 5. «Acá hay una información que podría ayudar, agrégala: la población por manzana
->    censal del último censo»:
+> 1. Revisar el estado del proyecto y si hay sesiones más nuevas de él.
+> 2. Auditar la lógica del visor y ver si se puede mejorar.
+> 3. Buscar mejoras en el mismo dashboard y proponer cuáles son los objetivos.
+> 4. Analizar si todo esto se hace en esa sesión o en una nueva.
+> 5. Agregar la población por manzana censal del último censo:
 >    `https://storage.googleapis.com/bktdescargascenso2024/Cartografia/GPKG/Cartografia_censo2024_R09.zip`
-> 6. «Dejé un informe en Descargas, `C:\Users\nmend\Downloads\ANALISIS_MALLECO_FINAL.docx`,
->    del practicante que trabajó con nosotros para hacer algo similar pero solo para
->    Malleco.»
-> 7. «Continúa con todo de forma paralela si es posible.»
+> 6. Revisar el informe del practicante que trabajó con nosotros en algo similar, sólo
+>    para Malleco: `C:\Users\nmend\Downloads\ANALISIS_MALLECO_FINAL.docx`.
+> 7. Avanzar con todo en paralelo si es posible.
 >
 > Los puntos 1, 3 y 4 ya quedaron respondidos en el traspaso: no hay sesiones más nuevas,
 > los objetivos están escritos, y se decidió esta sesión nueva. Verifica que siga siendo

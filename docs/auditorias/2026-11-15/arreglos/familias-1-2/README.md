@@ -1,7 +1,7 @@
 # Familias 1 y 2: capa A hídrica desde GeoIDE, toda La Araucanía
 
-Decisión de Nicolás (15-nov-2026): «GeoIDE reemplaza, lámina de respaldo», y luego
-«Sí, toda la región». Las dos familias quedaron en un solo importador regional,
+Decisión de Nicolás (15-nov-2026): GeoIDE reemplaza y la lámina queda de respaldo, y
+luego, hacerlo para toda la región. Las dos familias quedaron en un solo importador regional,
 porque son el mismo servicio.
 
 ## Instrumento
