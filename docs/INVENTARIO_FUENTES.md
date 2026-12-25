@@ -159,7 +159,9 @@ defensas con UTM entre Cajón y Labranza (informado, sin volver a comprobar). Re
 U. de Chile, UC, UC Temuco, UFRO, USACH y U. Mayor (`sin_resultado_E.json`). No es ausencia.
 
 **Obras, Banco Integrado de Proyectos.** 221 registros de la región en `hallazgos_F.json`, con código, etapa y montos.
-Sin cotejar ficha por ficha. Las que más importan para un terreno: defensas en Loncoche (30101997), Cautín urbano
+Cotejados en la consulta pública los 14 que citan las solicitudes
+(`cotejo_bip.json`): existen y el nombre calza, pero 40002799 es de la Seremi de Vivienda y 40043587 y 50001079 de la
+Comisión Nacional de Riego. Los demás, sin cotejar. Las que más importan para un terreno: defensas en Loncoche (30101997), Cautín urbano
 (30106352), Cholchol en Nueva Imperial (30078294), Lumaco (30099413) y enrocado en Comuy (40073569). Una obra registrada
 no es una obra hecha: la etapa y el año son los de la última solicitud de fondos.
 

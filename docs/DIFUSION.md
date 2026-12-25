@@ -77,7 +77,8 @@ salidas y las dos sirven:
   con timbre y fecha. Eso es lo que se le muestra a un medio, a un concejo
   municipal o a un parlamentario, y ya no es opinión de dos geólogos.
 
-Solicitudes concretas que vale la pena hacer, una por organismo:
+Ya están redactadas, comuna por comuna, en
+[`SOLICITUDES_TRANSPARENCIA.md`](SOLICITUDES_TRANSPARENCIA.md) (25-dic-2026, ninguna enviada). El resumen:
 
 | A quién | Qué preguntar |
 |---|---|
