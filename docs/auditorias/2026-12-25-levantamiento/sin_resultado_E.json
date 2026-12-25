@@ -1,0 +1,151 @@
+[
+ {
+  "fuente": "repositorio.udec.cl (API DSpace)",
+  "consultas": [
+   "inundación Cautín",
+   "inundación Araucanía",
+   "inundación Temuco",
+   "inundación Toltén",
+   "inundación río Imperial",
+   "inundación Angol",
+   "inundación Pucón",
+   "Carahue inundación"
+  ],
+  "resultado": "Respondió. Solo Soto 2022 trata un río de la región. Rojas 2015 (11594/1773) es del río Andalién; b40bca73 (Alemania y Chile) no menciona Cautín ni Araucanía. No se abrieron todos los aciertos."
+ },
+ {
+  "fuente": "tesis.ucsc.cl (API DSpace)",
+  "consultas": [
+   "inundación Temuco",
+   "inundación Toltén",
+   "inundación río Imperial",
+   "inundación Angol",
+   "inundación Pucón",
+   "Carahue inundación"
+  ],
+  "resultado": "Sin tesis fluviales de La Araucanía (Caramávida es Los Álamos; Antuco, Laja)."
+ },
+ {
+  "fuente": "repositorio.usm.cl",
+  "consultas": [
+   "inundación Cautín",
+   "inundación Araucanía"
+  ],
+  "resultado": "'Conservación y recuperación de corredores biológicos al borde del Río Cautín' (2023, handle 123456789/73862): archivo 401, requiere autenticación. NO COMPROBADO."
+ },
+ {
+  "fuente": "repositorio.uchile.cl",
+  "consultas": [
+   "API DSpace (502)",
+   "descarga de cf-richard_jc.pdf, handle 2250/117073"
+  ],
+  "resultado": "Verificación anti-bot; no se sorteó. NO COMPROBADO: 2250/117073 (hidrología del Cautín, crecidas en Padre Las Casas), 2250/192686, 2250/167794. Por resumen de buscador son hidrológicos; abrir a mano."
+ },
+ {
+  "fuente": "repositorio.uc.cl",
+  "consultas": [
+   "inundación Cautín",
+   "inundación Araucanía"
+  ],
+  "resultado": "403. NO COMPROBADO."
+ },
+ {
+  "fuente": "repositoriodigital.uct.cl",
+  "consultas": [
+   "WebSearch"
+  ],
+  "resultado": "Anti-bot (informado en D); sin resultados en buscador. NO COMPROBADO."
+ },
+ {
+  "fuente": "bibliotecadigital.ufro.cl",
+  "consultas": [
+   "/server/api (404)",
+   "/api/items?fulltext_search= (404)",
+   "WebSearch Burgos/Chiguailaf Trancura"
+  ],
+  "resultado": "NO COMPROBADO. El buscador cita sin enlace: Chiguailaf 2019 (alerta temprana Trancura, Curarrehue) y Burgos 2021 (caudal en subcuenca del Trancura); no abiertos, existencia no confirmada. Buscar a mano en colección Tesis."
+ },
+ {
+  "fuente": "repositoriouach.cl, repositorio.usach.cl, repositorio.umayor.cl",
+  "consultas": [
+   "inundación Cautín",
+   "inundación Araucanía"
+  ],
+  "resultado": "UACh: DNS no resuelve; USACH: 404 en la API; U. Mayor: error de certificado SSL. NO COMPROBADO."
+ },
+ {
+  "fuente": "cybertesis.uach.cl",
+  "consultas": [
+   "WebSearch Toltén/Imperial/Loncoche HEC-RAS"
+  ],
+  "resultado": "Sin más tesis de la región. bmfcil736d (2015) es río Cruces; fcb322m y fcb544a son Chaitén."
+ },
+ {
+  "fuente": "digibuo.uniovi.es (TFM Padilla Turra, desbordes del Cautín)",
+  "consultas": [
+   "descarga directa 10651/75655"
+  ],
+  "resultado": "Verificación anti-bot; no se sorteó. NO COMPROBADO."
+ },
+ {
+  "fuente": "OpenAlex",
+  "consultas": [
+   "inundación Cautín/Toltén/Malleco Angol/Trancura Pucón/crecidas Villarrica",
+   "HEC-RAS Araucanía",
+   "zonas inundables Temuco",
+   "desborde río Cholchol",
+   "inundación Purén Lumaco",
+   "inundación río Imperial Carahue"
+  ],
+  "resultado": "Las respondidas no traen mapas fluviales pertinentes; Cholchol, Purén, HEC-RAS e Imperial dieron 429: NO COMPROBADO."
+ },
+ {
+  "fuente": "Crossref",
+  "consultas": [
+   "consultas en s2/oa.py"
+  ],
+  "resultado": "Cortado por tiempo antes de entregar resultados. NO COMPROBADO."
+ },
+ {
+  "fuente": "SciELO Chile",
+  "consultas": [
+   "search.scielo.org inundación Araucanía"
+  ],
+  "resultado": "Página de desafío anti-bot. NO COMPROBADO."
+ },
+ {
+  "fuente": "CIGIDEN, CR2",
+  "consultas": [
+   "WebSearch extended"
+  ],
+  "resultado": "Sin estudio de mancha de estos ríos en el buscador; sus sitios no se recorrieron."
+ },
+ {
+  "fuente": "IDB Risk Monitor nodo 197 (peligro probabilístico Carahue, modelo 1D, según buscador)",
+  "consultas": [
+   "GET de la página, búsqueda de enlaces PDF"
+  ],
+  "resultado": "Sin PDF ni autor en el HTML. No es tesis; rastrear el informe en publications.iadb.org."
+ },
+ {
+  "fuente": "TDX 10803/698134 (confluencia Toltén y Allipén, modelo físico)",
+  "consultas": [
+   "WebSearch"
+  ],
+  "resultado": "No abierta. Según resumen es modelo de laboratorio, sin mancha."
+ },
+ {
+  "fuente": "SOCHID Sepúlveda (ML caudales Cautín)",
+  "consultas": [
+   "PDF abierto"
+  ],
+  "resultado": "Sin mapa de inundación."
+ },
+ {
+  "fuente": "WebSearch Angol, Purén, Lumaco, Cholchol, Nueva Imperial, Pitrufquén, Saavedra, Teodoro Schmidt, Curarrehue",
+  "consultas": [
+   "tesis + comuna/río + inundación"
+  ],
+  "resultado": "Ninguna tesis con mapa hallada. No prueba que no existan."
+ }
+]

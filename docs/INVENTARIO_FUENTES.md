@@ -103,7 +103,7 @@ sin cuenta en `https://drive.google.com/embeddedfolderview?id=<id>#list` y se ba
   del 20-nov-2025; publicación en el Diario Oficial **no encontrada**. El plano rotula los mismos vértices del SIG.
 - Loncoche (1991): ZR-2A, inundación anual o cada dos años; ZR-2B, cada diez. Plano PR-08 escaneado, georreferenciable.
 - Carahue: Trovolhue tiene zona inundable del estero Centinela (plano PR-2). Nueva Imperial: estudio de riesgos y plano.
-- Ercilla, Los Sauces, Melipeuco y Perquenco: sólo límite urbano, sin zonas de riesgo.
+- Ercilla, Los Sauces, Melipeuco y Perquenco: sólo límite urbano, sin zonas de riesgo dibujadas.
 - La carpeta de Toltén trae un `.exe` ajeno al expediente. No abrirlo.
 
 Diez comunas no tienen plan regulador, sólo límite urbano. El estado de las 32 está en `config/planes.yaml`.
@@ -113,7 +113,7 @@ Diez comunas no tienen plan regulador, sólo límite urbano. El estado de las 32
 - **SEIA**: los anexos en `/archivos/` responden con una verificación contra robots. Hay que abrirlos a mano en el
   navegador. Los dos que más prometen: expediente 2132782863 (defensas del Cautín en Temuco y Padre Las Casas) y
   `seia.sea.gob.cl/archivos/2019/12/11/01_Hidraulica.rar` (Piedras Negras, Renaico).
-- **portalipt.minvu.cl**: fuente oficial del estado de los planes; dio 504 esa noche. Reintentar.
+- **portalipt.minvu.cl**: resuelto, ver §1.2e.
 - Repositorios de tesis (UFRO, UCT, UdeC, U. de Chile, UACh), CIGIDEN, CR2, SciELO, BIP, fichas de Mercado Público,
   Wayback, y memorias escaneadas de Cholchol, Melipeuco, Galvarino, Curacautín y Padre Las Casas (necesitan OCR).
 - Ribera Norte Villarrica y Pucón (DIRPLAN, 2016) sin abrir.
@@ -122,6 +122,46 @@ Diez comunas no tienen plan regulador, sólo límite urbano. El estado de las 32
   proyecto de defensas del Cautín urbano (DOH, 2016); los KMZ del plan de emergencia de Teodoro Schmidt.
 - Negativos: `riesgo_inundacion_IPTs_completo` del MINVU tiene 410 polígonos y ninguno en la región; la capa nueva
   `amenaza_desborde_caudal_dga` de SENAPRED sólo cubre Magallanes.
+
+### 1.2e Búsqueda del 25-dic-2026 (segunda parte)
+
+**Portal oficial de planes, `portalipt.minvu.cl`: funciona.** La página es una aplicación; los datos salen de una API
+pública sin clave: `https://portalipt-api.minvu.cl/instrumentos?paginated=true&page=1&perPage=10&region=09` (146
+registros de la región, 145 distintos). Con `perPage` alto o sin región da 504: pedir de a 10 y reintentar. Resumen en
+`docs/auditorias/2026-12-25-levantamiento/portalipt_araucania.json`. Cambió esto en `config/planes.yaml`:
+
+- **Freire**: figura una promulgación del 29-may-2025, pero el plan sigue «En Desarrollo» y no se encontró su
+  publicación. El respaldo pide cuenta del Ministerio: hay que pedirlo por transparencia.
+- **Teodoro Schmidt**: desistido el 11-jul-2024, porque el concejo rechazó el anteproyecto. **Saavedra**: desistido el
+  4-feb-2023. **Lonquimay**: actualización desistida, sin fecha. **Angol**: acto de inicio del 13-may-2026, comprobado
+  en el decreto.
+- **El portal también se equivoca.** El «acto de inicio 2026» de Saavedra enlaza un decreto que cita normas de 2010; a
+  Victoria le pone la misma fecha que a Traiguén y no calza con su Diario Oficial (3-oct-1992); a Toltén le pone el
+  29-may-2026 y la publicación es del 8. En esos casos se dejó la fecha leída en el Diario Oficial.
+- No reintentado: los PDF de `instrumentosdeplanificacion.minvu.cl` (la red cortó). Es la segunda copia oficial de los
+  planos que hoy enlazamos a Drive.
+
+**Memorias escaneadas, leídas con OCR (377 páginas).**
+
+- **Galvarino tiene zona inundable vigente y dibujada.** Su límite urbano (Diario Oficial del 13-feb-1995, artículo 3)
+  declara «zona potencialmente inundable» lo que está bajo la cota 96, y el plano a 1:2.000 la achura sobre calles con
+  nombre. No trae grilla UTM: se ubica con cruces de calles. **Falta pasarlo a polígono.** La cota es la del plano: no
+  se sabe su referencia, así que no se puede cruzar con un modelo de elevación sin comprobarla.
+- Cholchol, Cunco, Curarrehue y Melipeuco: su límite urbano prohíbe construir en zonas inundables sin decir dónde están.
+- Los Laureles (Cunco): la memoria nombra zonas inundables con restricción, sin dibujarlas.
+- Curacautín: el decreto nombra áreas inundables en general. Padre Las Casas (ordenanza de Temuco de 1983): protege las
+  riberas del Cautín graficadas en el plano, sin hablar de inundación.
+- El OCR usó el modelo de inglés, que es el instalado: puede haberse saltado palabras.
+
+**Tesis.** Ninguna trae una mancha de inundación ubicada. Jaramillo (UACh, 2013) modela el Cautín en el Tercer Puente
+de Temuco para 200 y 300 años, sin coordenadas (comprobado). Soto (UdeC, 2022) reúne cotas históricas y una tabla de
+defensas con UTM entre Cajón y Labranza (informado, sin volver a comprobar). Repositorios que no se pudieron consultar:
+U. de Chile, UC, UC Temuco, UFRO, USACH y U. Mayor (`sin_resultado_E.json`). No es ausencia.
+
+**Planos escaneados.** Loncoche PR-08 y Trovolhue PR-2 ya son polígonos: `scripts/28_planos_escaneados.py`. Los dos
+están en **PSAD56**, y ninguno lo dice. Curarrehue (estudio de 2022, página 30) trae **un solo rótulo por eje**
+(280000 E, 5640000 N, huso 19): la escala hay que sacarla del río o de las calles. Catripulli (página 33) ya está en el
+visor desde otra lámina.
 
 ### 1.2b Evaluación Ambiental Estratégica — la llave del expediente completo ✅ verificado
 

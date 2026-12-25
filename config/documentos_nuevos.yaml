@@ -86,7 +86,7 @@ documentos:
   archivo: loncoche_plano-pr08.jpg
   titulo: Plano PR-08 del plan regulador de Loncoche
   organismo: Ministerio de Vivienda y Urbanismo
-  anio: null
+  anio: '1988'
   paginas:
   - 1
   que_muestra: Dibuja las zonas de la ordenanza, incluida la inundable ZR-2A.
@@ -103,7 +103,7 @@ documentos:
   archivo: carahue_trovolhue-plano-pr2.jpg
   titulo: Plano PR-2 del plan regulador de Trovolhue
   organismo: Ministerio de Vivienda y Urbanismo
-  anio: null
+  anio: '1987'
   paginas:
   - 1
   que_muestra: Zonificación de Trovolhue, con sus áreas especiales de riesgo.
@@ -209,3 +209,32 @@ documentos:
   que_muestra: En febrero de 2026 terminaba la cuarta de siete etapas previas. Conviene preguntar si incluye
     un estudio de inundación.
   url: https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/02/12/termina-cuarta-de-siete-etapas-previas-al-proyecto-del-plan-maestro-del-rio-cautin.shtml
+- comuna: Galvarino
+  archivo: null
+  titulo: Plano del límite urbano de Galvarino, con su zona inundable
+  organismo: Ministerio de Vivienda y Urbanismo
+  anio: '1993'
+  paginas:
+  - 1
+  que_muestra: Achura las áreas de riesgo y restricción. Junto al río Quillén marca la zona potencialmente
+    inundable, bajo la cota 96, entre las calles Los Maitenes y Matta.
+  url: https://drive.google.com/file/d/1QN2vuXF81SRRUC0k9Fw-an48JBPku07U/view
+- comuna: Galvarino
+  archivo: null
+  titulo: Límite urbano de Galvarino
+  organismo: Diario Oficial
+  anio: '1995'
+  paginas:
+  - 2
+  que_muestra: El artículo 3 declara zona potencialmente inundable lo que está bajo la cota 96.
+  url: https://drive.google.com/file/d/159ySoTad8OgkRuN8rKYtPWK4fQkNQJ2-/view
+- comuna: Cunco
+  archivo: null
+  titulo: Memoria del límite urbano de Los Laureles
+  organismo: Gobierno Regional de La Araucanía
+  anio: null
+  paginas:
+  - 24
+  que_muestra: El artículo 3 propuesto nombra zonas inundables con restricción para edificar. No dice
+    dónde están.
+  url: https://drive.google.com/file/d/1yYSZf5YFpww-llzYtENkxyHN94W9H1Y9/view

@@ -1,0 +1,45 @@
+[
+ {
+  "formato": "pdf",
+  "estado": null,
+  "evidencia_estado": null,
+  "tipo": "tesis",
+  "comuna": "Temuco, Padre Las Casas",
+  "titulo": "Inundaciones históricas y medidas de mitigación estructural en cuencas andinas de Chile centro-sur: río Maule y río Cautín (Soto Muena)",
+  "organismo": "Universidad de Concepción",
+  "anio": "2022",
+  "url": "https://repositorio.udec.cl/server/api/core/bitstreams/3325a383-08f6-468f-8df4-d01ec9ea34b4/content",
+  "url_ficha": "https://repositorio.udec.cl/handle/11594/9884",
+  "bytes": 6715248,
+  "paginas_mapa": [
+   83,
+   99
+  ],
+  "que_muestra": "Cartografía puntual (no mancha) de cotas históricas con y sin desborde (p83) y defensas fluviales del Cautín entre Cajón y Labranza (p99).",
+  "sirve_para_inundacion_fluvial": true,
+  "verificado": true,
+  "nota": "Páginas del PDF (impresas 69 y 85). p98 trae tabla de defensas con coordenadas UTM. p73-76: encuestas de cotas (44) en Cajón, Temuco, Labranza y Padre Las Casas. Archivo local: udec_2022_soto_maule_cautin.pdf"
+ },
+ {
+  "formato": "pdf",
+  "estado": null,
+  "evidencia_estado": null,
+  "tipo": "tesis",
+  "comuna": "Temuco, Padre Las Casas",
+  "titulo": "Estudio de socavación en el Tercer Puente sobre el río Cautín en Temuco (Jaramillo Acuña)",
+  "organismo": "Universidad Austral de Chile",
+  "anio": "2013",
+  "url": "http://cybertesis.uach.cl/tesis/uach/2013/bmfcij.37e/doc/bmfcij.37e.pdf",
+  "url_ficha": null,
+  "bytes": 3835456,
+  "paginas_mapa": [
+   76,
+   130,
+   136
+  ],
+  "que_muestra": "Modelo 1D HEC-RAS local del puente, T=200 y 300 años: esquema de perfiles (p76) y vista isométrica del eje hidráulico (p130, p136); sin mapa georreferenciado.",
+  "sirve_para_inundacion_fluvial": true,
+  "verificado": true,
+  "nota": "p76 declara secciones no georreferenciadas. No sirve como capa. p136 ubicada por texto, no renderizada. Archivo local: uach_2013_socavacion_cautin.pdf"
+ }
+]

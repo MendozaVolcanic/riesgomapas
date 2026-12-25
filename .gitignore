@@ -62,3 +62,6 @@ data/processed/paquete_*.zip
 # instrumento (vB_angol_fondo_oscuro.py y similares), no fuente. Ninguna
 # auditoría anterior versionó imágenes.
 docs/auditorias/**/*.png
+
+# Planos con el contorno dibujado encima: se regeneran con scripts/28_planos_escaneados.py.
+data/processed/planos_escaneados/*.png
