@@ -23,13 +23,19 @@ import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import yaml
+
 RAIZ = Path(__file__).resolve().parent.parent
-WEB = RAIZ / "web" / "data" / "araucania"
-PROC = RAIZ / "data" / "processed" / "araucania"
+# `--region nuble` audita los datos de otra región. Los planos, lo que lee el visor y las
+# cifras de los documentos son de La Araucanía, y se revisan sólo ahí.
+REGION = sys.argv[sys.argv.index("--region") + 1] if "--region" in sys.argv else "araucania"
+CFG = yaml.safe_load((RAIZ / "config" / "regiones" / f"{REGION}.yaml").read_text(encoding="utf-8"))
+WEB = RAIZ / "web" / "data" / REGION
+PROC = RAIZ / "data" / "processed" / REGION
 
 # La región, con holgura. Una coordenada fuera de acá es un error de proyección o
 # de signo, no un dato válido.
-BBOX = (-74.2, -40.2, -70.5, -37.0)
+BBOX = tuple(v + d for v, d in zip(CFG["vista"], (-.2, -.25, .1, .05)))
 
 hallazgos: list[tuple[str, str, str]] = []
 ok_n = 0
@@ -388,7 +394,7 @@ def auditar_alcance_regional() -> None:
     El bbox es el mismo de config/regiones/araucania.yaml y de `REGION` en web/app.js.
     Las tres copias tienen que coincidir; ésta es la que avisa si se separan.
     """
-    O, S, E, N = -73.70, -39.65, -70.80, -37.35
+    O, S, E, N = CFG["region"]["bbox"]
     TOL = 0.01          # margen por redondeo de coordenadas
     revisados = 0
     for ruta in sorted(WEB.rglob("*.geojson")) + sorted(WEB.rglob("*.json")):
@@ -409,7 +415,7 @@ def auditar_alcance_regional() -> None:
         if (min(xs) < O - TOL or max(xs) > E + TOL
                 or min(ys) < S - TOL or max(ys) > N + TOL):
             falla(f"alcance regional — {rel}",
-                  f"geometría fuera de La Araucanía: lon {min(xs):.2f}..{max(xs):.2f}, "
+                  f"geometría fuera de {CFG['region']['titulo']}: lon {min(xs):.2f}..{max(xs):.2f}, "
                   f"lat {min(ys):.2f}..{max(ys):.2f}; el recuadro es "
                   f"{O}..{E} / {S}..{N}")
         else:
@@ -423,9 +429,10 @@ def main() -> int:
     auditar_geojson()
     auditar_alcance_regional()
     auditar_cifras()
-    auditar_planos()
-    auditar_publicacion()
-    auditar_cifras_en_documentos()
+    if REGION == "araucania":
+        auditar_planos()
+        auditar_publicacion()
+        auditar_cifras_en_documentos()
 
     print("\n" + "=" * 72)
     altas = [h for h in hallazgos if h[0] == "alta"]

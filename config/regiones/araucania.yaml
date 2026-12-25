@@ -97,6 +97,11 @@ eventos_validacion:
       post_desde: "2026-08-03"
       post_hasta: "2026-08-05"
 
+# Va en la incertidumbre de la huella satelital (script 14).
+nota_sar_costa: >-
+  El 16 % de la huella publicada está a menos de 2 m de altitud, casi toda en el
+  estuario del Imperial.
+
 # Año del instrumento de planificación vigente, por comuna.
 # MINVU no lo publica en su capa de áreas de riesgo. Lo levantó el Atlas del
 # Riesgo de Desastre (Magdalena Vicuña y Simón Guzmán, CIGIDEN / Instituto de

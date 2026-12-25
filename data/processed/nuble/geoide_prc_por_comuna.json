@@ -1,0 +1,23 @@
+{
+ "fuente": "https://geoide.minvu.cl/server/rest/services/IPT/PRC_Nuble/FeatureServer",
+ "consultado": "2026-12-25T20:51:38+00:00",
+ "comunas_con_prc": [
+  "Bulnes",
+  "Chillán",
+  "Chillán Viejo",
+  "Cobquecura",
+  "Coelemu",
+  "El Carmen",
+  "Ninhue",
+  "Pemuco",
+  "Portezuelo",
+  "Quillón",
+  "Quirihue",
+  "Ránquil",
+  "San Carlos",
+  "San Fabián",
+  "San Ignacio",
+  "Yungay",
+  "Ñiquén"
+ ]
+}

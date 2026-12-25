@@ -245,6 +245,16 @@ def main() -> None:
     if resueltos or sin_resolver:
         log(f"  comunas por código DPA: {resueltos} resueltas, {sin_resolver} sin resolver")
 
+    # La tabla de códigos de SENAPRED escribe «Treguaco» y sus puntos «TREHUACO»: sin
+    # esto la comuna se parte en dos y ninguna de las dos mitades cuadra.
+    corr = {_norm(a): b.upper() for a, b in (cfg.get("correcciones_nombre_comuna") or {}).items()}
+    for feats in todas.values():
+        for f in feats:
+            c = f["properties"].get("comuna") or ""
+            if _norm(c) in corr:
+                f["properties"]["comuna_fuente"] = c
+                f["properties"]["comuna"] = corr[_norm(c)]
+
     actual = todas[SERIE_REFERENCIA]
 
     # --- Reincidencia: cuántas temporadas aparece cada punto -----------------

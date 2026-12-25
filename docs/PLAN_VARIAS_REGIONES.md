@@ -1,6 +1,6 @@
 # Plan: de una región a varias, partiendo por Ñuble
 
-Escrito el 25-dic-2026. **Estado: propuesto, espera aprobación.** No se ha tocado el visor ni los scripts.
+Escrito el 25-dic-2026. **Aprobado por Nicolás el 25-dic-2026.** Etapas 1 y 2 hechas; falta la 3.
 
 ## 1. Qué cambia para quien decide sobre un terreno
 
@@ -105,7 +105,7 @@ Si hay que cortar, se corta entre etapas: cada una deja el sitio funcionando.
 | Riesgo | Qué se hace |
 |---|---|
 | Quien tiene el visor guardado se queda sin datos al actualizar | Prueba propia: instalar la v41, actualizar, cortar la señal y consultar |
-| Un nombre de comuna escrito distinto deja a la comuna muda. Ya hay uno: SENAPRED escribe «Trehuaco» | El script se detiene si un nombre no está en la lista del INE; la corrección queda anotada |
+| Un nombre de comuna escrito distinto deja a la comuna muda. El INE y SENAPRED escriben «Trehuaco»; otras fuentes, «Treguaco» | El script se detiene si un nombre no está en la lista del INE; la corrección queda anotada |
 | 34 puntos de SENAPRED en Ñuble traen código en vez de nombre | Ya lo resuelve el script 01; se cuenta que no se pierda ninguno |
 | Ñuble queda con más «sin dato» y se lee como «no se inunda» | La ficha dice qué capa falta en esa región y a quién pedirla |
 | Enlaces a archivos viejos de `web/data/` | Los enlaces de descarga conservan su dirección |
@@ -117,3 +117,49 @@ Si hay que cortar, se corta entre etapas: cada una deja el sitio funcionando.
 | 1 | ¿Se aprueba este orden de etapas? | Sí |
 | 2 | ¿Un visor con selector, bajando sólo la región elegida? | Sí: unos 3 MB en Ñuble en vez de cerca de 11 MB por las tres |
 | 3 | La primera vez, ¿preguntar la región o abrir en La Araucanía? | Preguntar: abrir en otra región confunde a quien busca un terreno en Ñuble |
+
+## 8. Etapa 3: diseño listo para escribir
+
+Pensado el 25-dic-2026 con el código a la vista. `scripts/30_regiones.py` ya está escrito: genera `web/regiones.js` con
+nombre, recuadro, comunas y lista de archivos de cada región. No se ha corrido ni lo lee nadie todavía.
+
+**`web/region.js`**, nuevo, cargado antes de `fondo.js`, `app.js` y `catalogo.js`:
+- Región elegida: `?region=` primero, después `localStorage` (`riesgomapas.region`). Define `REGION`, `REGION_ID` y `DATOS`
+  (`data/<region>/`), que hoy están fijos en `app.js`, `fondo.js` y `catalogo.js`.
+- Sin región elegida, mirar `caches.keys()`: si hay `riesgomapas-v<42 o menos>-app`, esa persona ya usaba el visor y sigue en
+  La Araucanía. Si no hay nada, preguntar: botones, campo de comuna o ubicación.
+- Cambiar de región recarga la página: evita que queden datos de la anterior. Lo que se estaba consultando viaja en
+  `sessionStorage` y se borra al leerlo. **Nunca en la dirección**: quedaría en los registros del servidor (REGLAS §7.5).
+
+**`web/sw.js`**:
+- El armazón va en la caché con versión. Los datos, en `riesgomapas-region-<id>`, sin versión en el nombre: al actualizar se
+  vuelve a pedir cada archivo y sólo se reemplaza el que llegó bien.
+- Al instalar: renovar las regiones que ya tienen caché. Si hay una caché de la versión 42 o anterior, crear la de La Araucanía
+  y copiar de la vieja (`data/X` a `data/araucania/X`) lo que no se pueda bajar.
+- La página avisa su región con `postMessage` y el service worker baja lo que falte. Al leer datos de una región sin caché
+  propia, no crearla: mirar un borde no es elegirla.
+- Las navegaciones se guardan y se buscan sin `?region=`.
+
+**`web/app.js`**:
+- `renderFuera`: probar el punto contra los límites de las otras regiones y ofrecer «Ver este punto en Ñuble». Los recuadros se
+  traslapan, así que decide el límite del INE.
+- `buscar` y las sugerencias: reconocer las comunas de otras regiones antes de preguntar al geocodificador.
+- Capas que la región no tiene: esconder su casilla (planos, láminas, modelo regional, documentadas, campamentos), y que
+  «Encender todo» las salte.
+- Satélite: `sar/indice.json` trae `eventos` cuando hay más de una crecida. Una cifra, una nota y un tono por crecida; en la
+  ficha, decir en cuál vio agua y en cuál pasó y no vio. El caso de Angol sólo se cuenta en La Araucanía.
+- `laminas_buscadas: false`: decir «falta abrir los documentos», nunca «no encontramos láminas».
+- Agregar a la configuración cómo se nombra la región en una frase: «de La Araucanía», «de Ñuble», «del Biobío».
+
+**Otros**: `documentos.html` sin planes ni originales en Ñuble; `que-hacer.html` es una página sin JavaScript a propósito, así que
+sus párrafos de La Araucanía se rotulan con texto; `29_descargas.py --region nuble` escribe en `web/descargas/nuble/`; las zonas
+guardadas llevan su región, y las antiguas son de La Araucanía; el arnés `tools/auditoria/fA_harness_evaluar.js` tiene que
+cargar también `regiones.js` y `region.js`.
+
+**Prueba que no puede faltar**: instalar la versión publicada, guardar una zona, actualizar, cortar la señal y consultar.
+
+## 9. Después de la etapa 3
+
+- Digitalizar el plano PRICH-R de Chillán y Chillán Viejo (INVENTARIO §1.2f): es norma vigente y el MINVU no la publica.
+- Año de cada plan de Ñuble: el servicio `PRC_NUBLE` lleva la fecha en el nombre de cada capa y `Limite_urbano` de GeoIDE trae
+  la resolución. Hoy los polígonos de Ñuble dicen «no declarado por la fuente».

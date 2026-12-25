@@ -140,8 +140,12 @@ def main() -> None:
     areas = requerido(WEB_DATA / "areas-riesgo-inundacion.geojson", "06_areas_riesgo_prc.py")
     con_area = Counter(norm(f["properties"].get("comuna")) for f in areas["features"])
 
+    # Donde nadie ha abierto los documentos buscando mapas no hay planos, y no se
+    # puede decir «no encontramos»: se dice que falta buscar.
+    buscadas = cfg["laminas_buscadas"]
     planos = requerido(WEB_DATA / "planos" / "indice.json",
-                       "10_exportar_superposiciones.py (que a su vez necesita 08)").get("planos", [])
+                       "10_exportar_superposiciones.py (que a su vez necesita 08)"
+                       ).get("planos", []) if buscadas else []
     # El estado de tramitación importa: un anteproyecto no rige sobre nadie.
     planos_por_comuna: dict[str, Counter] = {}
     sin_comuna = []
@@ -256,12 +260,21 @@ def main() -> None:
         if not con_area.get(k):
             faltas.append("no tiene su área de riesgo por inundación en el "
                           "vectorial público del MINVU")
-        if not dc["laminas"]:
+        if not buscadas and dc["documentos"]:
+            faltas.append(f"tiene {dc['documentos']} documentos de planificación en el "
+                          "registro ambiental que todavía no abrimos para buscar mapas "
+                          "de inundación")
+        elif buscadas and not dc["laminas"]:
             faltas.append("no le encontramos ninguna lámina de cartografía de "
                           "inundación en documentos públicos")
         if not dc["documentos"]:
             faltas.append("no publica ningún documento de planificación "
-                          "territorial que hayamos podido cosechar")
+                          "territorial que hayamos podido cosechar" if buscadas else
+                          "no tiene documentos en el registro ambiental de planes, y "
+                          "todavía no revisamos el sitio de su municipio")
+        # Lo que falta en toda la región se dice en cada comuna: sin eso, quien viene
+        # de mirar otra región cree que el modelo no marca nada acá.
+        faltas += [f"no encontramos {x}" for x in cfg.get("no_disponible") or []]
 
         salida.append({
             "comuna": c.title(),
@@ -275,7 +288,7 @@ def main() -> None:
             "poligonos_area_riesgo": con_area.get(k, 0),
             "prc_en_geoide": k in prc_en_geoide,
             "documentos": dc["documentos"],
-            "laminas_localizadas": dc["laminas"],
+            "laminas_localizadas": dc["laminas"] if buscadas else None,
             "planos_georreferenciados": sum(pl.values()),
             "planos_por_estado": dict(pl),
             "poligonos_vectorizados_por_nosotros": vect.get(k, 0),

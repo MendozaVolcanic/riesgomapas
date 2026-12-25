@@ -257,7 +257,8 @@ def comunas_con_prc_en_geoide(nombres: list[str]) -> list[str]:
 
 # Palabras que obligan a que una zona esté en una de las dos tablas.
 PALABRAS_HIDRICAS = ("INUND", "ANEGA", "NAPA", "TSUNAMI", "TSUANAMI", "QUEBRAD",
-                     "CANAL", "CAUCE", "CAUSE", "ALVEO", "CURSO", "VERTIENTE")
+                     "CANAL", "CAUCE", "CAUSE", "ALVEO", "CURSO", "VERTIENTE",
+                     *getattr(_T, "PALABRAS_EXTRA", ()))
 
 
 def _k(s: str | None) -> str:

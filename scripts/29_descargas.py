@@ -66,6 +66,9 @@ def main() -> None:
     (SALIDA / GPKG).unlink(missing_ok=True)
     procedencias, indice = [], []
     for capa, (archivo, titulo, evidencia, nombre) in CAPAS.items():
+        if not (WEB_DATA / archivo).exists():
+            log(f"  {capa}: la región no tiene esta capa")
+            continue
         g, p = leer(archivo)
         fila = {"capa": capa, "titulo": titulo, "evidencia": evidencia,
                 **{k: p.get(k) for k in ("fuente", "url", "metodo", "incertidumbre", "fecha_dato")}}

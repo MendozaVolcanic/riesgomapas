@@ -32,7 +32,7 @@ import unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 
-from comun import WEB_DATA, log, procedencia
+from comun import WEB_DATA, cargar_config, log, procedencia
 
 WEB = WEB_DATA
 SALIDA = WEB / "inventario.json"
@@ -91,20 +91,24 @@ def con_tildes(nombre: str, conocidos: set[str]) -> str:
     return nombre
 
 
-def _j(rel: str):
+def _j(rel: str, vacio=None):
+    """Un archivo del visor. Con `vacio`, la capa puede no existir en la región."""
+    if vacio is not None and not (WEB / rel).exists():
+        return vacio
     return json.loads((WEB / rel).read_text(encoding="utf-8"))
 
 
 def main() -> None:
     comunas = _j("estado-comunas.json")["comunas"]
     areas = _j("areas-riesgo-inundacion.geojson")["features"]
-    laminas = _j("laminas/vectorizadas.geojson")["features"]
-    planos = _j("planos/indice.json")["planos"]
+    laminas = _j("laminas/vectorizadas.geojson", {"features": []})["features"]
+    planos = _j("planos/indice.json", {"planos": []})["planos"]
     catalogo = _j("catalogo-documentos.json")["comunas"]
     puntos = _j("puntos-criticos-inundacion.geojson")["features"]
     camp = _j("campamentos-inundacion.geojson")["features"]
-    gore = _j("gore/amenaza-inundacion.geojson")["features"]
-    sar = _j("sar/indice.json")
+    gore = _j("gore/amenaza-inundacion.geojson", {"features": []})["features"]
+    sar = _j("sar/indice.json", {})
+    cfg = cargar_config()
 
     # A normativo: por comuna, con la resolución si el dato la trae.
     por_comuna: dict[str, dict] = {}
@@ -166,6 +170,7 @@ def main() -> None:
         "comunas_con_lamina": sum(1 for c in catalogo
                                   if any(d.get("laminas") for d in c["documentos"])),
         "por_estado": por_estado,
+        "laminas_buscadas": cfg["laminas_buscadas"],
     }
 
     nombres = ({f["properties"]["comuna"].title() for f in puntos}
@@ -198,7 +203,12 @@ def main() -> None:
                             "hogares": sum(f["properties"].get("hogares") or 0 for f in camp)},
             "sar": {"hectareas_con_agua": resumen_sar.get("hectareas"),
                     "km2_observados": resumen_sar.get("km2_observados"),
-                    "evento": (sar.get("evento") or {}).get("nombre")},
+                    "evento": (sar.get("evento") or {}).get("nombre"),
+                    # Cada crecida por separado: sus hectáreas no se suman.
+                    "eventos": [{"evento": e["evento"]["nombre"],
+                                 "hectareas_con_agua": e["resumen"]["hectareas"],
+                                 "km2_observados": e["resumen"]["km2_observados"]}
+                                for e in sar.get("eventos") or []]},
             "gore": {"poligonos": len(gore)},
             "jrc": {"periodos_de_retorno": len(list((WEB / "jrc").glob("rp*.geojson")))},
         },

@@ -216,10 +216,11 @@ def main() -> None:
         log(f"A_normativo {tipo}: {len(res)} comunas, reparto "
             f"{sum(r['reparto'] for r in res.values()):.0f}")
 
-    v = _leer(LAMINAS)
-    proc_v = json.loads(LAMINAS.read_text(encoding="utf-8"))["procedencia"]
-    v = v.to_crs(CRS_M)
-    for origen in sorted(set(v["origen_lamina"])):
+    # No toda región tiene láminas trazadas por nosotros.
+    hay = LAMINAS.exists()
+    v = _leer(LAMINAS).to_crs(CRS_M) if hay else None
+    proc_v = json.loads(LAMINAS.read_text(encoding="utf-8"))["procedencia"] if hay else None
+    for origen in sorted(set(v["origen_lamina"])) if hay else []:
         sel = v[v["origen_lamina"] == origen]
         err = sel["incertidumbre_borde_m"].astype(float)
         if (err <= 0).any() or err.isna().any():

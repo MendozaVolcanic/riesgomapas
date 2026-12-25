@@ -1,0 +1,1612 @@
+[
+ {
+  "file_id": 65,
+  "codigo": "A42",
+  "nombre": "PRC Chillán",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_3er_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_3er_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_3er_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_3er_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_3er_IA_PRC_Chillan.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_3er_IA_PRC_Chillan.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_Decreto_Aprueba_PRC_Chillán.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Decreto_Aprueba_PRC_Chillán.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Diguillín",
+  "comunas": "Chillán",
+  "instrumento": "PRC",
+  "fecha_ingreso": "29/11/2011",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 63,
+  "codigo": "A41",
+  "nombre": "PRC Chillán Viejo",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_PRC_Chillan_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_Decreto_Aprobación_PRC_Chillán_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Decreto_Aprobación_PRC_Chillán_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Diguillín",
+  "comunas": "Chillán Viejo",
+  "instrumento": "PRC",
+  "fecha_ingreso": "05/12/2011",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 331,
+  "codigo": "D70",
+  "nombre": "PRI Chillán-Chillán Viejo",
+  "tipo": "Plan Regulador Intercomunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRI_Chillan-Chillan_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRI_Chillan-Chillan_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRI_Chillan-Chillan_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRI_Chillan-Chillan_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusion_Inicio_PRI_Chillan-Chillan_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusion_Inicio_PRI_Chillan-Chillan_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRI_Chillán-Chillán Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRI_Chillán-Chillán Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Memoria_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Ordenanza_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Ordenanza_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexo_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexo_PRI_Chillán-Chillán Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRI_Chillán_Chillán VIejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRI_Chillán_Chillán VIejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRI_Chillán_Chillán VIejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRI_Chillán_Chillán VIejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Chillán_Chillán Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Chillán_Chillán Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto-Memoria_PRI_Chillán_Chillán VIejo_v2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRI_Chillán_Chillán VIejo_v2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexo_PRI_Chillán_Chillán VIejo_v2.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexo_PRI_Chillán_Chillán VIejo_v2.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ing-Anexo_Anteproyecto_Final_PRI_Chillán-Chillán_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ing-Anexo_Anteproyecto_Final_PRI_Chillán-Chillán_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ing_Anteproyecto_Final_PRI_Chillán-Chillán_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ing_Anteproyecto_Final_PRI_Chillán-Chillán_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_Anteproyecto_Final_PRI_Chillán-Chillán_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_Anteproyecto_Final_PRI_Chillán-Chillán_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Final-Memoria_PRI_Chillán-Chillán_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Final-Memoria_PRI_Chillán-Chillán_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Final-Ordenanza_PRI_Chillán-Chillán_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Final-Ordenanza_PRI_Chillán-Chillán_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Final-Planos_PRI_Chillán-Chillán_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Final-Planos_PRI_Chillán-Chillán_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Final-Anexos_PRI_Chillán-Chillán_Viejo.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Final-Anexos_PRI_Chillán-Chillán_Viejo.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Resolución_Término_EAE_PRI_Chillán-Chillán_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Término_EAE_PRI_Chillán-Chillán_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Resolución_Término_EAE_PRI_Chillán-Chillán_Viejo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Resolución_Término_EAE_PRI_Chillán-Chillán_Viejo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Promulgación_PRI_Chillán-Chillán_Viejo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Promulgación_PRI_Chillán-Chillán_Viejo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Diguillín",
+  "comunas": "Chillán, Chillán Viejo",
+  "instrumento": "PRI",
+  "fecha_ingreso": "03/05/2018",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 173,
+  "codigo": "C24",
+  "nombre": "Micro ZBC Cobquecura",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_3er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_3er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_3er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_3er_IA_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_3er_IA_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_3er_IA_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Plano_Micro_ZBC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_Micro_ZBC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Ñuble.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Ñuble.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Término_por_Desisitimiento_Micros_ZBC_Ñuble.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Término_por_Desisitimiento_Micros_ZBC_Ñuble.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Itata",
+  "comunas": "Cobquecura",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 119,
+  "codigo": "B35",
+  "nombre": "PRC Cobquecura",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Término_por_Desistimiento_PRC_Cobquecura.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Término_por_Desistimiento_PRC_Cobquecura.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Itata",
+  "comunas": "Cobquecura",
+  "instrumento": "PRC",
+  "fecha_ingreso": "12/04/2013",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 168,
+  "codigo": "C22",
+  "nombre": "Micro ZBC Coelemu",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Ñuble.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Ñuble.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Término_por_Desistimiento_Micros_ZBC_Ñuble.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Término_por_Desistimiento_Micros_ZBC_Ñuble.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Itata",
+  "comunas": "Coelemu",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 140,
+  "codigo": "B80",
+  "nombre": "PRC Coelemu",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Coelemu_1.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Coelemu_1.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_PRC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_PRC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do_IA_PRC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_PRC_Coelemu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_PRC_Coelemu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Coelemu_2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Coelemu_2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_Resolucion_Aprueba_PRC_Coelemu.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Resolucion_Aprueba_PRC_Coelemu.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Itata",
+  "comunas": "Coelemu",
+  "instrumento": "PRC",
+  "fecha_ingreso": "18/10/2013",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 405,
+  "codigo": "E41",
+  "nombre": "PRC Pinto",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso-Incompleto_EAE_PRC_Pinto.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso-Incompleto_EAE_PRC_Pinto.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing-Incompleto_PRC_Pinto.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing-Incompleto_PRC_Pinto.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_EAE_PRC_Pinto.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_EAE_PRC_Pinto.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso-Completo_PRC_Pinto.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso-Completo_PRC_Pinto.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing-Completo_PRC_Pinto.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing-Completo_PRC_Pinto.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexos1_PRC_Pinto.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexos1_PRC_Pinto.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexos2_PRC_Pinto.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexos2_PRC_Pinto.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Memoria_Explicativa_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Memoria_Explicativa_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Ordenanza_Local_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Ordenanza_Local_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Planos_PRC_Pinto.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos_PRC_Pinto.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "05_Solicitud_Plazo_IA_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/05_Solicitud_Plazo_IA_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "06_Rpt_Plazo_IA_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/06_Rpt_Plazo_IA_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_Factibilidad_Sanitaria_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Factibilidad_Sanitaria_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Estudios_Especiales_PRC_Pinto.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Especiales_PRC_Pinto.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Decreto_Término_EAE_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Término_EAE_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_PInto_Dic_2023.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_PInto_Dic_2023.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Minuta_IAC_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Minuta_IAC_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_Memoria_Explicativa_Dic_2023_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Memoria_Explicativa_Dic_2023_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Ordenanza_Dic_2023_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Ordenanza_Dic_2023_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Planos_Dic_2023_PRC_Pinto.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos_Dic_2023_PRC_Pinto.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Estudios_Técnicos_I_Dic_2023_PRC_Pinto.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_I_Dic_2023_PRC_Pinto.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_Decreto_Término_EAE_PRC_Pinto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_Decreto_Término_EAE_PRC_Pinto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Diguillín",
+  "comunas": "Pinto",
+  "instrumento": "PRC",
+  "fecha_ingreso": "16/11/2020",
+  "estado": "Resolución de Término de la EAE"
+ },
+ {
+  "file_id": 479,
+  "codigo": "F14",
+  "nombre": "PRC Quillón",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE PRC Quillón.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE PRC Quillón.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Resp_Ingreso EAE PRC Quillón.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Resp_Ingreso EAE PRC Quillón.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_EAE_PRC_Quillón.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_EAE_PRC_Quillón.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Estudios tecnicos_PRC Quillón.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios tecnicos_PRC Quillón.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Ordenanza_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Ordenanza_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Memoria_Explicativa_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Memoria_Explicativa_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_Ingreso_IA_PRC Quillón_faltan antecedentes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_Ingreso_IA_PRC Quillón_faltan antecedentes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Planos_PRC Quillón.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos_PRC Quillón.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC Quillón_completa antecedentes faltantes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC Quillón_completa antecedentes faltantes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_Obs_IA_Solicitud extensión plazo_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_Obs_IA_Solicitud extensión plazo_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_Solicitud extensión plazo_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_Solicitud extensión plazo_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_Memoria_PRC_Quillón_v2.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Memoria_PRC_Quillón_v2.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Planos 1_PRC_Quillón_v2.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos 1_PRC_Quillón_v2.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Planos 2_PRC_Quillón_v2.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos 2_PRC_Quillón_v2.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexos_PRC_Quillón_v2.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexos_PRC_Quillón_v2.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Res_Término_PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Res_Término_PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Res_Término PRC Quillón.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Res_Término PRC Quillón.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Diguillín",
+  "comunas": "Quillón",
+  "instrumento": "PRC",
+  "fecha_ingreso": "11/04/2023",
+  "estado": "Versión Final del Anteproyecto"
+ },
+ {
+  "file_id": 402,
+  "codigo": "E38",
+  "nombre": "PRC Quirihue",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_PRC_Quirihue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_PRC_Quirihue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_EAE_PRC_Quirihue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_EAE_PRC_Quirihue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Reingreso_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Reingreso_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Reingreso_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Reingreso_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Memoria_Explicativa_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Memoria_Explicativa_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Ordenanza_Local_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Ordenanza_Local_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Plano_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Plano_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_Vialidad_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Vialidad_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Quirihue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Quirihue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Res_Término_PRC_Quirihue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Res_Término_PRC_Quirihue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Versión final Anteproyecto_Estudios técnicos_PRC Quirihue.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Versión final Anteproyecto_Estudios técnicos_PRC Quirihue.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Versión final Anteproyecto_Memoria Explicativa_PRC Quirihue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Versión final Anteproyecto_Memoria Explicativa_PRC Quirihue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Versión final Anteproyecto_Ordenanza Local_PRC Quirihue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Versión final Anteproyecto_Ordenanza Local_PRC Quirihue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Versión final Anteproyecto_Plano_PRC Quirihue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Versión final Anteproyecto_Plano_PRC Quirihue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_Rpt_Resolución Término.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Resolución Término.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Itata",
+  "comunas": "Quirihue",
+  "instrumento": "PRC",
+  "fecha_ingreso": "01/07/2020",
+  "estado": "Resolución de Término de la EAE"
+ },
+ {
+  "file_id": 520,
+  "codigo": "F53",
+  "nombre": "EDF Digüeñes - Nueva Pichirropulli",
+  "tipo": "Estudio de Franjas de Transmisión Eléctrica",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Desacumula_Procedimiento_EDF_.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Desacumula_Procedimiento_EDF_.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío La Araucanía Los Ríos Ñuble",
+  "provincia": "Todas",
+  "comunas": "Todas",
+  "instrumento": "EDF",
+  "fecha_ingreso": "06/07/2021",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 428,
+  "codigo": "E63",
+  "nombre": "EDF Entre Ríos - Digüeñes",
+  "tipo": "Estudio de Franjas de Transmisión Eléctrica",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Desacumula_Procedimiento_EDF.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Desacumula_Procedimiento_EDF.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA-Anexos_EDF_Entre Rios-Digüeñes.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Anexos_EDF_Entre Rios-Digüeñes.zip",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte1.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte1.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte2.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte2.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte3.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte3.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Solicitud extensión plazo IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Solicitud extensión plazo IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt extensión plazo IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt extensión plazo IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_EDF_Entre Rios-Digüeñes.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_EDF_Entre Rios-Digüeñes.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC-Anexo-Respuestas_EDF_Entre Rios-Digüeñes.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC-Anexo-Respuestas_EDF_Entre Rios-Digüeñes.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC-Anexos_EDF_Entre Rios-Digüeñes.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC-Anexos_EDF_Entre Rios-Digüeñes.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_EDF_Entre Rios-Digüeñes_v2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_EDF_Entre Rios-Digüeñes_v2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_v2.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_v2.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IACr_EDF_Entre_Ríos-Digüeñes.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IACr_EDF_Entre_Ríos-Digüeñes.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IACr_EDF_Entre_Ríos-Digüeñes.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IACr_EDF_Entre_Ríos-Digüeñes.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_EDF_Entre_Ríos-Digüeñes_vf.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_EDF_Entre_Ríos-Digüeñes_vf.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexo-Participación_EDF_Entre_Ríos-Digüeñes_vf.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexo-Participación_EDF_Entre_Ríos-Digüeñes_vf.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IACr_EDF_Entre_Ríos-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IACr_EDF_Entre_Ríos-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío Ñuble",
+  "provincia": "Todas",
+  "comunas": "Todas",
+  "instrumento": "EDF",
+  "fecha_ingreso": "06/07/2021",
+  "estado": "Informe Ambiental Corregido"
+ },
+ {
+  "file_id": 172,
+  "codigo": "C23",
+  "nombre": "Micro ZBC Trehuaco",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Trehuaco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Trehuaco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Trehuaco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Trehuaco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Trehuaco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Trehuaco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Trehuaco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Trehuaco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Trehuaco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Trehuaco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Ñuble.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Ñuble.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Término_por_Desistimiento_Micros_ZBC_Ñuble.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Término_por_Desistimiento_Micros_ZBC_Ñuble.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Itata",
+  "comunas": "Trehuaco",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 80,
+  "codigo": "B08",
+  "nombre": "PRC Yungay",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Decreto_Desistimiento_EAE_PRC_Yungay.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Desistimiento_EAE_PRC_Yungay.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Diguillín",
+  "comunas": "Yungay",
+  "instrumento": "PRC",
+  "fecha_ingreso": "06/11/2012",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 122,
+  "codigo": "B38",
+  "nombre": "PRC Yungay",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Yungay2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Yungay2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Yungay2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Yungay2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Yungay2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Yungay2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Yungay2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Yungay2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Yungay2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Yungay2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_PRC_Yungay2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_PRC_Yungay2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do_IA_PRC_Yungay2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Yungay2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_PRC_Yungay2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_PRC_Yungay2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Yungay2_2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Yungay2_2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Decreto_Desistimiento_EAE_PRC_Yungay.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Desistimiento_EAE_PRC_Yungay.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Diguillín",
+  "comunas": "Yungay",
+  "instrumento": "PRC",
+  "fecha_ingreso": "12/04/2013",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 424,
+  "codigo": "E59",
+  "nombre": "PRC Yungay",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Yungay.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Yungay.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Yungay.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Yungay.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Factibilidad_Sanitaria_PRC Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Factibilidad_Sanitaria_PRC Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Memoria_Explicativa_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Memoria_Explicativa_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Ordenanza_Local_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Ordenanza_Local_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Planos_PRC_Yungay.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos_PRC_Yungay.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo_Riesgos_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo_Riesgos_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": true,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo_Capacidad_Vial_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo_Capacidad_Vial_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo_1A_PRC_Yungay.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo_1A_PRC_Yungay.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo_1B_PRC_Yungay.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo_1B_PRC_Yungay.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo_2_PRC_Yungay.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo_2_PRC_Yungay.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo_3_PRC_Yungay.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo_3_PRC_Yungay.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo1_Participación_PRC_Yungay.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo1_Participación_PRC_Yungay.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo2_Paticipación_PRC_Yungay.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo2_Paticipación_PRC_Yungay.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Anexo3_Participación_PRC_Yungay.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Anexo3_Participación_PRC_Yungay.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Estudios_Técnicos_PRC_Yungay.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_PRC_Yungay.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Planos_PRC_Yungay.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos_PRC_Yungay.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Factibilidad_Sanitaria _PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Factibilidad_Sanitaria _PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Memoria_Explicativo _PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Memoria_Explicativo _PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Yungay.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Yungay.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_VFAnteproyecto_Memoria_Explicativa_PRC_Yungay.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_VFAnteproyecto_Memoria_Explicativa_PRC_Yungay.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_VFAnteproyecto_Ordenanza_Local_PRC_Yungay.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_VFAnteproyecto_Ordenanza_Local_PRC_Yungay.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_VFAnteproyecto_Planos_PRC_Yungay.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_VFAnteproyecto_Planos_PRC_Yungay.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_VFAnteproyecto_Estudios_Técnicos_PRC_Yungay.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_VFAnteproyecto_Estudios_Técnicos_PRC_Yungay.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_VFAnteproyecto_Anexos_Participación_PRC_Yungay.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_VFAnteproyecto_Anexos_Participación_PRC_Yungay.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Resolucion_Termino_EAE_PRC_Yungay.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolucion_Termino_EAE_PRC_Yungay.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Ñuble",
+  "provincia": "Diguillín",
+  "comunas": "Yungay",
+  "instrumento": "PRC",
+  "fecha_ingreso": "20/04/2021",
+  "estado": "Resolución de Término de la EAE"
+ }
+]

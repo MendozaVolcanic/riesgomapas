@@ -1,0 +1,26 @@
+{
+ "procedencia": {
+  "fuente": "OpenStreetMap, vía Protomaps (ODbL)",
+  "url": "https://build.protomaps.com/20261224.pmtiles",
+  "metodo": "Recorte de Ñuble sin las capas landuse, landcover ni pois.",
+  "capa_evidencia": "inventario",
+  "incertidumbre": "Fondo para ubicarse, levantado por voluntarios: puede faltar una calle o un nombre. No dice nada sobre inundación.",
+  "escala_original": null,
+  "fecha_dato": "2026-12-24",
+  "generado": "2026-12-25T20:52:05+00:00"
+ },
+ "base": {
+  "archivo": "base-20261224.pmtiles",
+  "bytes": 1606758,
+  "zmin": 0,
+  "zmax": 11,
+  "teselas": 314
+ },
+ "detalle": {
+  "archivo": "detalle-20261224.pmtiles",
+  "bytes": 7028597,
+  "zmin": 12,
+  "zmax": 14,
+  "teselas": 5122
+ }
+}
