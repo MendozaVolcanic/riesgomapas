@@ -34,7 +34,8 @@ condiciones están en `sar.py`, que es donde vive la lógica probable sin red.
 Emparejar por órbita relativa y no por fecha no es un detalle: dos pasadas de
 geometría de vista distinta difieren por el terreno, no por el agua.
 
-Requiere: nada para calcular la huella — opcional: 01_senapred_puntos_criticos.py
+Requiere: 24_territorio.py (web/data/territorio/comunas.geojson), el límite del INE
+  con que se recorta a la región — opcional: 01_senapred_puntos_criticos.py
   (web/data/puntos-criticos-inundacion.geojson), sólo si se usa --verificar,
   para contrastar contra los puntos críticos; si falta, la verificación se omite.
 
@@ -66,7 +67,7 @@ import numpy as np
 import rasterio
 from rasterio.control import GroundControlPoint
 from rasterio.enums import Resampling
-from rasterio.features import shapes
+from rasterio.features import geometry_mask, shapes
 from rasterio.transform import from_origin
 from rasterio.warp import reproject
 from rasterio.windows import Window
@@ -499,8 +500,26 @@ def mosaico_dem(rejilla: Rejilla, cfg_sar: dict, destino: Path, forzar: bool) ->
     return destino
 
 
+def mascara_region(rejilla: Rejilla, ruta: Path | None = None) -> np.ndarray:
+    """Píxeles cuyo centro cae dentro de La Araucanía, según el límite del INE.
+
+    El área de trabajo es un rectángulo y la región no: sin esto, 184 de 1.075
+    manchas publicadas eran de Biobío, Los Ríos y Argentina, y sumaban al total que
+    se anuncia como de La Araucanía (medido el 25-dic-2026).
+    """
+    ruta = ruta or WEB_DATA / "territorio" / "comunas.geojson"
+    if not ruta.exists():
+        raise SystemExit(f"Falta {ruta}: corre antes scripts/24_territorio.py")
+    comunas = json.loads(ruta.read_text(encoding="utf-8"))["features"]
+    if len(comunas) != 32:
+        raise SystemExit(f"El límite trae {len(comunas)} comunas, se esperaban 32")
+    return geometry_mask([c["geometry"] for c in comunas], invert=True,
+                         out_shape=(rejilla.alto, rejilla.ancho),
+                         transform=rejilla.transform)
+
+
 def detectar_track(par: dict, ruta_post: Path, ruta_pre: Path, ruta_terreno: Path,
-                   rejilla: Rejilla, cfg_sar: dict) -> dict:
+                   rejilla: Rejilla, cfg_sar: dict, region: np.ndarray) -> dict:
     """Aplica el criterio de agua y devuelve máscaras y diagnóstico del track."""
     with rasterio.open(ruta_post) as f:
         post = f.read(1)
@@ -541,13 +560,18 @@ def detectar_track(par: dict, ruta_post: Path, ruta_pre: Path, ruta_terreno: Pat
 
     cobertura = np.isfinite(post) & (n_pre >= int(cfg_sar["min_pre"])) & apto
     descartado = int(sin_terreno.sum() - agua.sum())
+    # La región se aplica al final y no a `apto`: el umbral se deriva del agua
+    # permanente de toda la escena, y recortarla antes lo cambiaría.
+    fuera = int((agua & ~region).sum())
+    agua &= region
+    cobertura &= region
     log(f"    cobertura {int(cobertura.sum()):,} px · agua nueva "
         f"{int(agua.sum()):,} px · descartados por terreno {descartado:,} "
         f"({100 * descartado / max(1, int(sin_terreno.sum())):.0f} %)")
     return {"agua": agua, "cobertura": cobertura, "umbral_db": umbral,
             "umbral_crudo_db": crudo, "px_permanente": n_perm,
             "px_cobertura": int(cobertura.sum()), "px_agua": int(agua.sum()),
-            "px_descartados_terreno": descartado}
+            "px_descartados_terreno": descartado, "px_fuera_region": fuera}
 
 
 # ------------------------------------------------------------- vectorización
@@ -748,6 +772,7 @@ def main() -> None:
     log("modelo de elevación Copernicus GLO-30 (anónimo, COG por Range)…")
     ruta_terreno = mosaico_dem(rejilla, cfg_sar, raiz / "terreno.tif", args.forzar)
 
+    region = mascara_region(rejilla)
     huella_feats: list[dict] = []
     cobertura_feats: list[dict] = []
     diagnostico: list[dict] = []
@@ -787,7 +812,7 @@ def main() -> None:
                 log(f"    borradas {len(rutas_pre)} pasadas de referencia "
                     f"(ya resumidas; --conservar-fechas las mantiene)")
 
-        res = detectar_track(par, ruta_post, ruta_pre, ruta_terreno, rejilla, cfg_sar)
+        res = detectar_track(par, ruta_post, ruta_pre, ruta_terreno, rejilla, cfg_sar, region)
 
         props = {
             **sello(f"Sentinel-1 {par['plataforma'].upper()} GRD "
@@ -828,6 +853,7 @@ def main() -> None:
             "px_cobertura": res["px_cobertura"],
             "px_agua_nueva": res["px_agua"],
             "px_descartados_por_terreno": res["px_descartados_terreno"],
+            "px_agua_fuera_de_la_region": res["px_fuera_region"],
             "poligonos": len(feats),
             "km2": round(area_m2 / 1e6, 2),
         })
@@ -857,7 +883,8 @@ def main() -> None:
             f"con pendiente > {cfg_sar['pendiente_max_grados']}° o sobre "
             f"{cfg_sar['altitud_max_m']:.0f} m (Copernicus GLO-30): es la máscara que separa "
             "la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el "
-            "agua y ningún umbral radiométrico distingue."
+            "agua y ningún umbral radiométrico distingue. Se recorta al límite regional "
+            "del INE (Censo 2024)."
         ),
         capa_evidencia="B_observado",
         incertidumbre=(
@@ -868,7 +895,7 @@ def main() -> None:
             "así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza "
             "y tampoco se detecta. En la costa y en los estuarios el radar tampoco "
             "distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, "
-            "y esta capa no consulta tablas de marea — el 15 % de la huella publicada "
+            "y esta capa no consulta tablas de marea — el 16 % de la huella publicada "
             "está a menos de 2 m de altitud, casi toda en el estuario del Imperial. "
             "Por el otro lado, la NIEVE HÚMEDA es radiométricamente "
             "indistinguible del agua, y sólo se descarta por geomorfología: se excluye "
@@ -924,6 +951,9 @@ def main() -> None:
             "km2_observados": round(
                 float(cobertura_union.sum())
                 * sar.area_pixel_m2(rejilla.res, (rejilla.sur + rejilla.norte) / 2) / 1e6, 1),
+            "total_es": ("unión de las tres órbitas, dentro del límite regional del INE; "
+                         "la suma por track cuenta dos y tres veces el territorio donde "
+                         "se solapan"),
         },
         "procedencia": meta,
     }

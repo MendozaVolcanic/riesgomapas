@@ -2023,9 +2023,7 @@ async function consultar(lon, lat, etiqueta, precision = null) {
   // Fuera del alcance no se evalúa. Si se dejara pasar, `evaluar` devolvería
   // «SIN DATO» —que es una afirmación sobre La Araucanía— para un punto de
   // Antofagasta, y la ficha se leería como que ahí no se inunda.
-  // Salvo que el satélite haya medido agua ahí: 181 de las 1.075 huellas caen
-  // pasado el límite regional, se dibujan en el mapa, y «acá no hay dato» sería falso.
-  if (!dentroDeRegion(lon, lat) && !poligonosQueContienen(lon, lat, estado.sar).length) {
+  if (!dentroDeRegion(lon, lat)) {
     renderFuera(etiqueta, lon, lat);
     return;
   }

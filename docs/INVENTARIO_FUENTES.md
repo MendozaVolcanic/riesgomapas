@@ -713,13 +713,18 @@ sola imagen, que es lo que evita confundir suelo mojado con inundación, y una
 
 ### Resultado y los dos falsos positivos que hay que conocer
 
-**5.082 ha** de huella observada sobre 17.382 km² mirados. Por órbita: 16,2 km²
-(83 desc.), 15,4 (156 desc.) y 26,2 (164 asc.). Tres geometrías, dos plataformas y
+**4.303 ha** de huella observada dentro de La Araucanía, sobre 11.318 km² mirados. Por órbita:
+12,4 km² (83 desc.), 12,9 (156 desc.) y 24,4 (164 asc.). Tres geometrías, dos plataformas y
 dos fechas convergiendo en el mismo orden de magnitud.
 
-Las tres órbitas **se solapan**, así que el total no es su suma —57,8 km²— sino su
-unión: 50,8. Las 6,9 km² de diferencia son territorio que la misma agua ocupa en
+Las tres órbitas **se solapan**, así que el total no es su suma, 49,7 km², sino su
+unión: 43,0. Los 6,7 km² de diferencia son territorio que la misma agua ocupa en
 dos y hasta tres pasadas.
+
+Hasta el 25-dic-2026 decía 5.082 ha: 184 de 1.075 manchas eran de Biobío, Los Ríos o Argentina.
+Se recorta con el límite del INE (`24_territorio.py`). El radar no se volvió a bajar: se usaron los
+rásteres guardados en agosto, que llegan a la longitud 70,90° O. La región llega a 70,83° O: esa franja de
+cordillera no se miró. Una corrida normal del script 14 tiene que bajar todo de nuevo por eso.
 
 ⚠️ **Nieve húmeda.** En banda C la nieve mojada absorbe casi toda la señal y es
 **radiométricamente indistinguible del agua**. Sin filtro geomorfológico aportaba

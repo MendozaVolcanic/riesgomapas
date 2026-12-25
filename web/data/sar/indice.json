@@ -11,7 +11,7 @@
    "Toltén"
   ]
  },
- "generado": "2026-08-12T16:45:19+00:00",
+ "generado": "2026-12-25T17:13:07+00:00",
  "resolucion_m": 50,
  "tracks": [
   {
@@ -27,11 +27,12 @@
    "umbral_agua_db": -20.11,
    "umbral_crudo_db": -20.11,
    "px_agua_permanente": 190219,
-   "px_cobertura": 7307265,
-   "px_agua_nueva": 12651,
+   "px_cobertura": 5089142,
+   "px_agua_nueva": 9853,
    "px_descartados_por_terreno": 167529,
-   "poligonos": 350,
-   "km2": 16.21
+   "px_agua_fuera_de_la_region": 2798,
+   "poligonos": 296,
+   "km2": 12.44
   },
   {
    "track": "156D",
@@ -46,11 +47,12 @@
    "umbral_agua_db": -21.99,
    "umbral_crudo_db": -21.99,
    "px_agua_permanente": 40958,
-   "px_cobertura": 7292935,
-   "px_agua_nueva": 9734,
+   "px_cobertura": 4710096,
+   "px_agua_nueva": 7874,
    "px_descartados_por_terreno": 8216,
-   "poligonos": 298,
-   "km2": 15.37
+   "px_agua_fuera_de_la_region": 1860,
+   "poligonos": 219,
+   "km2": 12.89
   },
   {
    "track": "164A",
@@ -65,29 +67,30 @@
    "umbral_agua_db": -22.0,
    "umbral_crudo_db": -24.34,
    "px_agua_permanente": 259249,
-   "px_cobertura": 7590244,
-   "px_agua_nueva": 16513,
+   "px_cobertura": 5473550,
+   "px_agua_nueva": 14898,
    "px_descartados_por_terreno": 447443,
-   "poligonos": 427,
-   "km2": 26.18
+   "px_agua_fuera_de_la_region": 1615,
+   "poligonos": 375,
+   "km2": 24.39
   }
  ],
  "resumen": {
   "tracks": 3,
-  "poligonos": 1075,
-  "km2": 50.82,
-  "hectareas": 5082.0,
-  "km2_observados": 17381.5,
-  "total_es": "unión de la huella; la suma por track cuenta dos y tres veces el territorio donde se solapan las órbitas"
+  "poligonos": 890,
+  "km2": 43.03,
+  "hectareas": 4303.0,
+  "km2_observados": 11318.0,
+  "total_es": "unión de las tres órbitas, dentro del límite regional del INE; la suma por track cuenta dos y tres veces el territorio donde se solapan"
  },
  "procedencia": {
   "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
   "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
-  "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue.",
+  "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024).",
   "capa_evidencia": "B_observado",
-  "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+  "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea — el 16 % de la huella publicada está a menos de 2 m de altitud, casi toda en el estuario del Imperial. Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
   "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
   "fecha_dato": "Sistema frontal 30-jul a 4-ago 2026 — pasadas 2026-08-04, 2026-08-03, 2026-08-03",
-  "generado": "2026-08-12T16:45:19+00:00"
+  "generado": "2026-12-25T17:13:07+00:00"
  }
 }

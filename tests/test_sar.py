@@ -589,3 +589,32 @@ def test_area_de_pixel_encoge_con_la_latitud():
     araucania = sar.area_pixel_m2(0.0004, -38.75)
     assert araucania < ecuador
     assert araucania / ecuador == pytest.approx(math.cos(math.radians(38.75)), rel=1e-9)
+
+
+# --------------------------------------------------------------------- región
+
+def _dentro_y_fuera(feats: list[dict]) -> tuple[int, int]:
+    """Cuántas manchas tocan La Araucanía y cuántas quedan enteras afuera."""
+    import json
+
+    import shapely
+    from shapely.geometry import shape
+    com = json.loads((RAIZ / "web/data/territorio/comunas.geojson").read_text(encoding="utf-8"))
+    region = shapely.unary_union([shape(f["geometry"]) for f in com["features"]])
+    shapely.prepare(region)
+    toca = [region.intersects(shapely.make_valid(shape(f["geometry"]))) for f in feats]
+    return sum(toca), len(toca) - sum(toca)
+
+
+def test_la_huella_publicada_es_toda_de_la_region():
+    import json
+    h = json.loads((RAIZ / "web/data/sar/huella-observada.geojson").read_text(encoding="utf-8"))
+    dentro, fuera = _dentro_y_fuera(h["features"])
+    assert dentro > 0 and fuera == 0
+
+
+def test_control_una_mancha_de_los_rios_se_denuncia():
+    """Los Ríos: dentro del rectángulo de trabajo, fuera de La Araucanía."""
+    x, y = -73.0, -39.6
+    cuadro = {"type": "Polygon", "coordinates": [[[x, y], [x + .01, y], [x + .01, y + .01], [x, y]]]}
+    assert _dentro_y_fuera([{"geometry": cuadro}]) == (0, 1)

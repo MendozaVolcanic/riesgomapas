@@ -51,7 +51,7 @@ declara su error. Nunca las fusiona en un número único.
 | Capa | Qué es | Estado |
 |---|---|---|
 | **A · Normativo** | Área de riesgo del Plan Regulador. Tiene efecto legal. | ✅ 171 polígonos en 14 comunas (118 de río) |
-| **B · Observado** | Huella real de inundación por satélite, con fecha. | ✅ 5.082 ha, 3 órbitas, ago-2026 |
+| **B · Observado** | Huella real de inundación por satélite, con fecha. | ✅ 4.303 ha dentro de la región, 3 órbitas, ago-2026 |
 | **C · Modelado** | Qué dice un modelo que podría pasar, y cada cuánto. | ✅ 6 escenarios globales (JRC) + amenaza regional a 35 m |
 | **D · Operacional** | Puntos críticos municipales, nivel de río, pronóstico. | ✅ 440 puntos fluviales, 4 temporadas |
 
@@ -112,16 +112,17 @@ Obras Hidráulicas y sus Planes Maestros de Aguas Lluvias.
 
 La distinción no es de vocabulario: **mezclarlos diluye la evidencia**, y se puede
 medir. Contrastando los puntos críticos de SENAPRED contra la huella satelital,
-con el mismo método para los dos grupos:
+con el mismo método para los dos grupos (medido el 25-dic-2026, dentro de la región):
 
-| Grupo de puntos | Enriquecimiento sobre el azar |
-|---|---:|
-| Desborde de cauce y quebradas | **×2,1** |
-| Colectores y anegamiento de caminos | **×1,0**: azar puro |
+| Grupo de puntos | A menos de 300 m de la huella | Enriquecimiento sobre el azar |
+|---|---:|---:|
+| Desborde de cauce y quebradas | 55 de 371 | **×2,5** |
+| Colectores y anegamiento de caminos | 19 de 423 | **×0,8**: no se distingue del azar |
 
-Los puntos de drenaje **no muestran ninguna señal**, y es lo que predice la
+Los puntos de drenaje **no muestran señal a esa distancia**, y es lo que predice la
 física: el radar ve una lámina de agua libre sobre terreno abierto y no ve un
-colector colapsado bajo una calle. Contarlos juntos sólo agregaba ruido.
+colector colapsado bajo una calle. A 1 km sí suben, a ×1,4: están en pueblos, y los
+pueblos están junto a los ríos. Contarlos juntos sólo agregaba ruido.
 
 De los 1.374 puntos de SENAPRED en la región, **440 son fluviales**: 434 por
 desborde de cauce y 6 por activación de quebradas. Los otros 934 se conservan en
@@ -156,16 +157,20 @@ respecto de cómo se veía ese mismo píxel antes**, comparando sólo pasadas de
 de radar y el relieve son estáticos y se cancelan, y el agua permanente es oscura
 en las dos fechas, así que el río no se marca como inundación.
 
-**Resultado sobre el sistema frontal del 30-jul al 4-ago-2026: 5.082 ha** de agua
-observada, sobre 17.382 km² efectivamente mirados. Las tres órbitas se solapan, así
-que el total es la **unión** de sus huellas y no su suma: sumarlas daría 5.776 ha,
-contando dos y hasta tres veces la misma agua.
+**Resultado sobre el sistema frontal del 30-jul al 4-ago-2026: 4.303 ha** de agua
+observada dentro de La Araucanía, sobre 11.318 km² efectivamente mirados. Las tres órbitas
+se solapan, así que el total es la **unión** de sus huellas y no su suma: sumarlas daría
+4.972 ha, contando dos y hasta tres veces la misma agua.
+
+Hasta el 25-dic-2026 aquí decía 5.082 ha: 779 estaban fuera de la región, porque la zona de
+trabajo es un rectángulo. Ahora se recorta con el límite del INE, que se mueve hasta 141 m
+por la simplificación. Con el límite sin simplificar el total es el mismo, 4.304 ha.
 
 | Órbita | Plataforma | Pasada | Referencia | Huella |
 |---|---|---|---|---:|
-| 83 desc. | Sentinel-1D | 4-ago | 4 pasadas, 11-jul a 29-jul | 16,2 km² |
-| 156 desc. | Sentinel-1C | 3-ago | 4 pasadas, 10-jul a 28-jul | 15,4 km² |
-| 164 asc. | Sentinel-1C | 3-ago | 4 pasadas, 10-jul a 28-jul | 26,2 km² |
+| 83 desc. | Sentinel-1D | 4-ago | 4 pasadas, 11-jul a 29-jul | 12,4 km² |
+| 156 desc. | Sentinel-1C | 3-ago | 4 pasadas, 10-jul a 28-jul | 12,9 km² |
+| 164 asc. | Sentinel-1C | 3-ago | 4 pasadas, 10-jul a 28-jul | 24,4 km² |
 
 Que tres órbitas con geometría, hora y plataforma distintas converjan en el mismo
 orden de magnitud es la señal de que se está midiendo algo real.
@@ -209,11 +214,12 @@ observado (porque una huella grande acierta por tamaño):
 | | dentro de 300 m de la huella |
 |---|---:|
 | Puntos fluviales de SENAPRED | 55 de 371 (14,8 %) |
-| Puntos al azar, misma cobertura | 390 de 7.420 (5,3 %) |
+| Puntos al azar, misma cobertura | 426 de 7.420 (5,7 %) |
 
-**Enriquecimiento ×2,8**, con un exceso de ~8 σ. Sube a **×3,0** exigiendo
-coincidencia exacta y baja a ×2,0 al ampliar el radio a 1 km, que es el
-comportamiento esperable de una señal real.
+**Enriquecimiento ×2,6**, con un exceso de ~7,5 σ (×2,5 si en vez de una muestra al azar se usa
+todo el territorio mirado). Baja a ×2,0 al ampliar el radio a 1 km, que es el comportamiento
+esperable de una señal real. Con coincidencia exacta son sólo 4 puntos: no alcanza para
+sacar una cifra. Era ×2,8 antes de recortar a la región.
 
 Esta cifra era **×1,7** hasta que se depuró el alcance: los puntos de drenaje
 urbano, que el radar no puede ver, estaban diluyendo la verificación de la propia

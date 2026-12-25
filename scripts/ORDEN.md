@@ -20,7 +20,7 @@
 | 23 | `23_inundaciones_documentadas.py` | capa E: agua registrada por prensa o autoridad, círculo del error | nada (lee la copia del insumo en processed/documentadas/) |
 | 02 | `02_jrc_amenaza_modelada.py` | capa C global | — |
 | 15 | `15_gore_amenaza.py` | capa C regional a 35 m | — |
-| 14 | `14_sar_huella_observada.py` | capa B: huella por Sentinel-1 | 01 (para verificar) |
+| 14 | `14_sar_huella_observada.py` | capa B: huella por Sentinel-1, recortada a la región | 24 (límite); 01 (para verificar) |
 | 16 | `16_censo_2024.py` | población por manzana y entidad | — |
 | 17 | `17_arclim_desbordes.py` | sitios de desborde de ARClim | — |
 | 18 | `18_vectorizar_laminas.py` | láminas impresas → polígonos | 07 |
