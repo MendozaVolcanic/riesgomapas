@@ -1,6 +1,92 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 25-dic-2026, segundo cierre: PR #14 abierto, sin unir
+## Estado al 25-dic-2026, tercer cierre: solicitudes y huella listas, dos planos nuevos; PR #14 abierto, sin unir
+
+Rama `claude/objetivo-originales-solicitudes`. Main sigue en `c7132e4` y el sitio en v38. Nada quedó corriendo.
+
+### a. Todo en una pantalla
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| Solicitudes por Ley 20.285 | **terminado, ninguna enviada** | `docs/SOLICITUDES_TRANSPARENCIA.md`: 6 organismos, 32 municipios y el encargo para universidades |
+| Códigos del Banco de Proyectos | los 14 que se citan, cotejados uno por uno; los otros de `hallazgos_F.json`, no | `cotejo_bip.json` |
+| Huella del satélite | **terminado: 4.303 ha**; era 5.082 | `scripts/14_sar_huella_observada.py`; todo el repo corregido |
+| Galvarino | ubicado con 12 cruces de calles, error 1,7 m más 1,9 m de borde | `config/planos_escaneados.yaml` |
+| Curarrehue, página 30 | ubicado, error 23 m más 10 m de borde: al límite de lo que se acepta (25 m) | igual |
+| Vista previa de los planos | lista, **sin publicar** | `python tools/vista_previa_planos.py --servir` |
+| Pruebas | pytest 176; navegador 214 y 109 sin hallazgos; celular 0; `auditoria_datos.py` 158 OK y 1 aviso medio de antes | corridas del 25-dic, tarde |
+| Service worker | v40 | `web/sw.js` |
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Opciones | Recomendación |
+|---|---|---|---|
+| 1 | ¿Unir el PR #14? Vuelve a publicar el sitio | sí / esperar | Unir: corrige una cifra inflada y el estado de cinco planes, y activa los enlaces a las 92 copias |
+| 2 | ¿Publicar Galvarino y Curarrehue? | los dos / sólo Galvarino / ninguno | Los dos, después de mirar la vista previa: hoy no hay polígonos para esos pueblos |
+| 3 | ¿Publicar Loncoche y Trovolhue? | sí / no | **No. Cambió la recomendación**: el Ministerio ya los publica y el visor ya los muestra |
+| 4 | ¿Quién firma y envía las solicitudes? | una persona / estudiantes | Partir por Freire, con alguien que no trabaje en un organismo público |
+| 5 | F-104, semáforo único | esperar / rediseñar | Esperar más eventos documentados |
+
+### c. Lo aprendido
+
+Del proyecto:
+- **Antes de digitalizar un plano, ver si la capa oficial ya lo trae.** Loncoche y Trovolhue ya estaban. Sirvió de
+  comprobación: Trovolhue coincide en 94 % con lo del Ministerio. Loncoche se aparta entre 15 y 72 m (mediana, según el
+  polígono), más de lo que declaramos. No se sabe cuál de los dos dibujos está corrido.
+- **En Galvarino, el texto y el dibujo no dicen lo mismo.** La norma habla de lo que está bajo la cota 96: 20,6 ha. El
+  achurado cubre 12,3 y deja afuera la plaza y varias manzanas. Van las dos zonas, separadas.
+- Una lámina de SIG con un solo rótulo por eje se puede ubicar: norte arriba, una escala, y las calles dan el resto.
+- El fondo de mapa propio se lee con GDAL (`pyogrio`), sin instalar nada.
+- Tres códigos del Banco de Proyectos estaban anotados al organismo equivocado.
+
+Reglas generales del workspace (propuesta para `GUIA_MAESTRA_AUDITORIAS.md`):
+- Ampliar la zona de trabajo de un script invalida su caché sin avisar. El 14 empezó a bajar todo de nuevo por 0,1° de
+  cordillera agregados el 24-dic; se detuvo antes de pisar nada.
+- Una prueba que «termina bien» puede no haber corrido: el pytest con `-n 3` falló al partir y la tarea salió en 0.
+
+### d. Problemas abiertos
+
+- CONFIRMADO: la figura 13 de Curarrehue mide 100 ha de susceptibilidad alta y el texto del estudio dice 146,3. La escala
+  calza con el río, las calles y la laguna, así que no se tocó. Puede que el texto cuente un tramo más largo.
+- CONFIRMADO: el mapa pinta igual la clase alta y la media de una lámina derivada. En Curarrehue se nota.
+- CONFIRMADO: el radar no miró la franja entre 70,90° y 70,83° O. Una corrida normal del script 14 baja todo de nuevo.
+- CONFIRMADO: los puntos de drenaje sí se concentran a 1 km de la huella (×1,4), no a 300 m (×0,8). El README ya lo dice.
+- CONFIRMADO: la tabla «Comunas con más puntos críticos» del README no calza con `estado-comunas.json` (Temuco 72 contra 0,
+  Purén 64 contra 10). Parece ser de antes de acotar a lo fluvial. No se tocó.
+- CONFIRMADO: el visor llama 171 «áreas de inundación» a polígonos que son 118 de río, 32 de napa, 19 de anegamiento y 2
+  de costa. El README ya lo separa.
+- SOSPECHA: que el plan nuevo de Freire esté vigente. Es la primera solicitud a enviar.
+- SOSPECHA: cómo figura cada organismo en el Portal de Transparencia. No se comprobó.
+- SOSPECHA: Safari en iPhone, y el token de GitHub en `settings.json`. No se miraron.
+- `ang.html` sigue en la raíz; borrarla necesita el sí de Nicolás.
+
+### e. Cerrado, no rehacer
+
+- Datum de Loncoche y Trovolhue: PSAD56. Galvarino y Curarrehue van directo contra las calles.
+- Diario Oficial de Galvarino: el artículo 3 dice sólo «Zona potencialmente Inundable, bajo la cota 96». La memoria (40 páginas) no se releyó.
+- El límite del INE simplificado y el original dan la misma superficie de huella: 4.305 y 4.304 ha.
+
+### f. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica antes de creer: git status -sb; git ls-remote origin -h refs/heads/main
+   refs/heads/claude/objetivo-originales-solicitudes; gh pr list; pytest repartido en 3 procesos (no hay xdist).
+2. Lee CLAUDE.md, REGLAS.md, este bloque y docs/SOLICITUDES_TRANSPARENCIA.md.
+3. Según lo que Nicolás haya decidido en la tabla b:
+   a) Publicar Galvarino y Curarrehue: pasar los campos de tools/vista_previa_planos.py al script 19, que escribe
+      web/data/laminas/vectorizadas.geojson; correr 21 y 22; distinguir por color la clase alta de la media.
+   b) README: tabla de comunas con más puntos críticos, contra estado-comunas.json.
+   c) Si se enviaron solicitudes: anotar las respuestas como dice la sección 5 del documento, sin nombres.
+4. Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se toca; sin guiones largos; español de
+   Chile con tú; git add por archivo; subir VERSION en web/sw.js; auditoria_datos.py al tocar datos; no unir a main sin
+   el sí de Nicolás; no enviar solicitudes ni mensajes.
+5. Si no alcanza: corta entre dos ítems y haz /cierre.
+```
+
+---
+
+## Histórico. Estado al 25-dic-2026, segundo cierre: PR #14 abierto, sin unir
 
 Rama `claude/objetivo-originales-solicitudes`, que parte de `cierre-25dic`. Main sigue en `c7132e4` y el sitio en v38.
 Nada quedó corriendo. Las obras del Banco de Proyectos se consultan por código en
