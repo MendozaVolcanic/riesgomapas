@@ -1,15 +1,16 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 25-dic-2026, sesión 3: Galvarino y Curarrehue publicables, descargas, y Biobío y Ñuble medidos
+## Estado al 25-dic-2026, cierre de la sesión 3: Galvarino y Curarrehue publicados, descargas, y Biobío y Ñuble medidos
 
-El PR #14 está unido (aprobado por Nicolás el 25-dic-2026): main `0de2063`, sitio en v40. Lo de abajo va en la rama
-`claude/publicar-planos-y-descarga`, con pull request.
+El PR #14 está unido (aprobado por Nicolás el 25-dic-2026): main `0de2063`, sitio en v40. Lo de abajo va en el PR #15
+(rama `claude/publicar-planos-y-descarga`), unido en este cierre (aprobado por Nicolás el 25-dic-2026): sitio en v41.
+Sigue la sesión «4 Riesgomapas: Ñuble y Biobío». La sesión 3 no trabaja más.
 
 ### a. Todo en una pantalla
 
 | Ítem | Estado | Evidencia |
 |---|---|---|
-| Galvarino y Curarrehue en el visor | hecho en la rama | `publicar` en `config/planos_escaneados.yaml`; 140 polígonos derivados |
+| Galvarino y Curarrehue en el visor | hecho | `publicar` en `config/planos_escaneados.yaml`; 140 polígonos derivados |
 | Clase alta y media, distinto tono | hecho | `web/app.js`, capa `lam-fill` |
 | Descarga de polígonos | hecho | `scripts/29_descargas.py`, `tests/test_descargas.py`, página de documentos |
 | Tabla de comunas del README | recontada sobre lo fluvial | README |
@@ -23,6 +24,12 @@ El PR #14 está unido (aprobado por Nicolás el 25-dic-2026): main `0de2063`, si
 | 1 | ¿Partir por Biobío o por Ñuble? | Ñuble: 21 comunas y un tercio menos de datos que ordenar. Sirve para probar el visor con dos regiones |
 | 2 | ¿Un visor con selector de región, o un sitio por región? | Uno solo con selector: cada persona baja sólo su región |
 | 3 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
+
+Pendiente que no depende de una decisión, por si la sesión 4 tiene un hueco:
+- El visor llama «áreas de inundación» a 171 polígonos que son 118 de río, 32 de napa, 19 de anegamiento y 2 de costa.
+- Leer los informes del MOP 2015-2025 de Biobío y Ñuble, y buscar el de La Araucanía, que da 404 con ese nombre.
+- `ang.html` en la raíz: borrarlo necesita el sí de Nicolás. Safari en iPhone: sin probar.
+- Avisarle a Nicolás del token de GitHub en `settings.json`: no se revisó en esta sesión.
 
 ### c. Lo aprendido
 
