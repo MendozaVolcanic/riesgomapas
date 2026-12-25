@@ -116,6 +116,9 @@ def main() -> None:
         d["instrumento"] = d["instrumento"] or p.get("instrumento")
     normativo = {
         "poligonos": len(areas),
+        # Río, napa, drenaje y mar son fenómenos distintos (REGLAS §1.4).
+        "por_fenomeno": dict(Counter(
+            f["properties"]["tipo_hidrico"] for f in areas).most_common()),
         "comunas": len(por_comuna),
         "con_resolucion": sorted((d for d in por_comuna.values() if d["instrumento"]),
                                  key=lambda d: d["comuna"]),
