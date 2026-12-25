@@ -274,7 +274,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     aud.ok(f"mapa carga [{etq}]")
 
     capas = page.evaluate("() => estado.mapa.getStyle().layers.map(l => l.id)")
-    for esperada in ["osm", "pc-circ", "ar-fill", "huellas-fill", "camp-fill",
+    for esperada in ["fondo-lienzo", "pc-circ", "ar-fill", "huellas-fill", "camp-fill",
                      "sar-fill", "sar-line", "gore-fill"]:
         if esperada in capas:
             aud.ok(f"capa {esperada} [{etq}]")
@@ -479,7 +479,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # cero. Tras volver a mostrarlo hay que dejar que se reasiente: si no,
     # `getBounds()` devuelve la vista vieja, `planosEnVista()` no encuentra
     # ninguno y la comprobación siguiente se queda sin nada que mirar.
-    page.evaluate("() => estado.mapa.resize()")
+    # Con llaves: devolver el mapa hace que Playwright lo copie entero y no termina.
+    page.evaluate("() => { estado.mapa.resize(); }")
     page.wait_for_timeout(800)
     # Hay que ACERCARSE primero: los planos sólo se cargan desde zoom 11, así que
     # comprobar la liberación a escala regional pasaría sin haber cargado ninguno
@@ -896,7 +897,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # que el cambio ocurra en el MAPA —visibilidad de la capa ráster— y no sólo
     # que el control se marque, que es lo que un botón roto también hace.
     vis = page.evaluate(
-        "() => ({osm: estado.mapa.getLayoutProperty('osm','visibility'),"
+        "() => ({osm: estado.mapa.getLayoutProperty('fondo-detalle-via','visibility'),"
         " sat: estado.mapa.getLayoutProperty('sat','visibility')})")
     if vis["osm"] == "visible" and vis["sat"] == "none":
         aud.ok(f"parte con el mapa base de calles [{etq}]")
@@ -906,7 +907,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.locator("#base-satelite").click(timeout=3000)
     page.wait_for_timeout(300)
     vis = page.evaluate(
-        "() => ({osm: estado.mapa.getLayoutProperty('osm','visibility'),"
+        "() => ({osm: estado.mapa.getLayoutProperty('fondo-detalle-via','visibility'),"
         " sat: estado.mapa.getLayoutProperty('sat','visibility'),"
         " clase: document.body.classList.contains('base-satelite')})")
     if vis["sat"] == "visible" and vis["osm"] == "none":
@@ -1232,8 +1233,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     else:
         aud.ok(f"sin errores de JavaScript [{etq}]")
 
-    # Los tiles que se cancelan al mover el mapa (ERR_ABORTED sobre
-    # tile.openstreetmap.org) son comportamiento normal de MapLibre, no un fallo:
+    # Las teselas que se cancelan al mover el mapa (ERR_ABORTED) son
+    # comportamiento normal de MapLibre, no un fallo:
     # aborta las peticiones de teselas que dejaron de ser visibles.
     reales = [f for f in fallos_red
               if "favicon" not in f.lower() and "ERR_ABORTED" not in f]

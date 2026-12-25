@@ -2269,20 +2269,15 @@ function enlazarPestanas() {
  * un área de riesgo, ver el suelo real cambia la lectura más que cualquier
  * leyenda.
  *
- * ⚠️ Las dos fuentes son de terceros y ninguna admite tráfico de producción bajo
- * su política de uso: OSM lo dice explícitamente y Esri exige atribución y
- * limita el uso. Para publicar hay que montar teselas propias. Está anotado
- * también en docs/PROXIMA_SESION.md.
+ * El de calles es propio (ver fondo.js). ⚠️ El satelital sigue siendo de Esri,
+ * que exige atribución y limita el uso: no se guarda por adelantado.
  */
 const BASES = {
   calles: {
-    id: 'osm',
-    tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-    atribucion: '© OpenStreetMap',
-    maxzoom: 19,
+    capas: ESTILO_FONDO.layers.map((c) => c.id),
   },
   satelite: {
-    id: 'sat',
+    capas: ['sat'],
     // El esquema de Esri invierte el orden {y}/{x} respecto del de OSM.
     tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/'
             + 'World_Imagery/MapServer/tile/{z}/{y}/{x}'],
@@ -2293,17 +2288,21 @@ const BASES = {
 
 const ESTILO = {
   version: 8,
-  sources: Object.fromEntries(Object.values(BASES).map((b) => [b.id, {
-    type: 'raster', tiles: b.tiles, tileSize: 256,
-    attribution: b.atribucion, maxzoom: b.maxzoom,
-  }])),
+  glyphs: ESTILO_FONDO.glyphs,
+  sources: {
+    ...ESTILO_FONDO.sources,
+    sat: {
+      type: 'raster', tiles: BASES.satelite.tiles, tileSize: 256,
+      attribution: BASES.satelite.atribucion, maxzoom: BASES.satelite.maxzoom,
+    },
+  },
   // Los dos van en el estilo desde el principio y se alternan por visibilidad,
   // no agregando y quitando capas: así las capas de datos —que se agregan
   // después y por tanto quedan encima— no se pierden al cambiar de base.
-  layers: Object.values(BASES).map((b) => ({
-    id: b.id, type: 'raster', source: b.id,
-    layout: { visibility: b.id === 'osm' ? 'visible' : 'none' },
-  })),
+  layers: [
+    ...ESTILO_FONDO.layers,
+    { id: 'sat', type: 'raster', source: 'sat', layout: { visibility: 'none' } },
+  ],
 };
 
 /** Cuál de los dos mapas base está activo. Se recuerda entre visitas. */
@@ -2318,8 +2317,9 @@ function aplicarBase(cual) {
   const m = estado.mapa;
   if (!m || !BASES[cual]) return;
   for (const [nombre, b] of Object.entries(BASES)) {
-    if (!m.getLayer(b.id)) continue;
-    m.setLayoutProperty(b.id, 'visibility', nombre === cual ? 'visible' : 'none');
+    for (const id of b.capas) {
+      if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', nombre === cual ? 'visible' : 'none');
+    }
   }
   estado.base = cual;
   try { localStorage.setItem('riesgomapas.base', cual); } catch { /* modo privado */ }
@@ -2340,6 +2340,7 @@ function ponerMarcador(lon, lat) {
 }
 
 function iniciarMapa() {
+  registrarFondo();
   const m = new maplibregl.Map({
     container: 'mapa', style: ESTILO,
     center: [-72.6, -38.75], zoom: 7.2, attributionControl: true,
@@ -2382,19 +2383,9 @@ function iniciarMapa() {
     // error y con las casillas ofreciendo encender lo que no existe. Que la
     // capa base ya esté en el estilo sí es una condición sobre contenido, y es
     // suficiente para agregar: el flag de más abajo evita repetirlo.
-    if (capasPuestas || !(m.getLayer('osm') || m.isStyleLoaded())) return;
+    if (capasPuestas || !(m.getLayer('fondo-lienzo') || m.isStyleLoaded())) return;
     capasPuestas = true;
 
-    // En tema oscuro el mapa base de OSM queda como un rectángulo blanco dentro
-    // de una interfaz oscura. Se atenúa la CAPA DE TESELAS, no el contenedor:
-    // un filtro CSS sobre el canvas apagaría también los colores de amenaza, que
-    // son justamente lo que tiene que resaltar.
-    if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches
-        && m.getLayer('osm')) {
-      m.setPaintProperty('osm', 'raster-brightness-max', 0.72);
-      m.setPaintProperty('osm', 'raster-saturation', -0.35);
-      m.setPaintProperty('osm', 'raster-contrast', -0.08);
-    }
     if (estado.jrc) {
       m.addSource('jrc', { type: 'geojson', data: estado.jrc });
       m.addLayer({
@@ -3100,6 +3091,8 @@ async function inicio() {
       '<p class="nota">El mapa no se puede mostrar en este dispositivo, pero la ' +
       'consulta por dirección y por ubicación funciona igual.</p>';
   }
+  iniciarZonas({ mapa: estado.mapa, limites: estado.limites,
+                 localidades: estado.localidades, region: REGION });
   renderCifras();
   renderInventario();
   renderComunas();

@@ -91,7 +91,7 @@
        escala, que va abajo a la izquierda con z-index 2) y tapaban las últimas
        casillas: eran invisibles y no se dejaban tocar. Además, en un celular una
        leyenda flotante se come media pantalla de mapa. -->
-  <details class="capas-plegable">
+  <details class="plegable capas-plegable">
   <summary>Capas del mapa y fondo</summary>
   <section class="capas" aria-label="Capas del mapa">
     <p class="capas-titulo" id="base-titulo">Mapa base</p>
@@ -191,6 +191,31 @@
        sobre las comunas que tienen uno. Toca un recuadro para verlo sobre el mapa.</p>
   </section>
 
+  </details>
+
+  <!-- La persona elige qué zona guardar y ve el peso ANTES de gastar sus datos.
+       Parte oculto: fondo.js lo muestra si el aparato puede guardar. -->
+  <details class="plegable" id="sin-senal" hidden>
+  <summary>Guardar el mapa para verlo sin señal</summary>
+  <section class="capas" aria-label="Guardar el mapa para verlo sin señal">
+    <p class="capas-nota">En una inundación se cortan la luz y la señal. La región
+       a grandes rasgos se guarda sola. Para tener además las calles y los nombres,
+       guarda tus zonas ahora, de preferencia con wifi.</p>
+    <div class="zona-fila">
+      <label>Comuna
+        <select id="zona-comuna"><option value="">Elige una comuna</option></select></label>
+      <label>Localidad
+        <select id="zona-localidad" disabled><option value="">Toda la comuna</option></select></label>
+      <button type="button" class="secundario" id="btn-zona-vista">O lo que muestra el mapa ahora</button>
+    </div>
+    <p class="zona-peso" id="zona-peso" role="status" aria-live="polite"></p>
+    <button type="button" id="btn-zona-guardar" disabled>Guardar en este aparato</button>
+    <p class="capas-titulo" id="zonas-titulo" hidden>Zonas guardadas</p>
+    <ul class="zonas" id="zonas-guardadas"></ul>
+    <p class="capas-nota">Se guarda el fondo de calles, no la imagen satelital. En
+       iPhone, agrega este sitio a la pantalla de inicio: si no, Safari puede borrar
+       lo guardado cuando pasan varios días sin abrirlo.</p>
+  </section>
   </details>
 
   <section class="mapa-envoltorio">
@@ -327,17 +352,20 @@
      <strong>INE</strong> (Censo 2024, límites comunales y localidades) ·
      JRC European Commission (Global River Flood Hazard, CC BY 4.0) ·
      Copernicus / ESA Sentinel-1 GRD, vía Microsoft Planetary Computer ·
-     OpenStreetMap · imágenes satelitales © Esri, Maxar, Earthstar Geographics.</p>
+     <a href="https://www.openstreetmap.org/copyright">© colaboradores de
+     OpenStreetMap</a> (fondo del mapa, ODbL, vía Protomaps) · imágenes satelitales © Esri, Maxar, Earthstar Geographics.</p>
   <p>Este sitio no registra nada: la consulta ocurre en tu dispositivo, no se
      guarda tu dirección ni tu ubicación, y no hay analítica ni cookies. Dos cosas
      sí salen de tu aparato: si buscas una <strong>dirección</strong>, ese texto
      va al buscador de OpenStreetMap (los nombres de comunas y localidades no), y
-     el fondo del mapa se baja de OpenStreetMap o de Esri, que ven qué zona
-     miras.</p>
+     si eliges la vista <strong>satelital</strong>, las imágenes se bajan de Esri,
+     que ve qué zona miras. El mapa de calles sale de este mismo sitio.</p>
   <p id="sello-datos"></p>
 </footer>
 
 <script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/pmtiles.js"></script>
+<script src="fondo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
