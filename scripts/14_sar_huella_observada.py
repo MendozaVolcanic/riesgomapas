@@ -189,7 +189,9 @@ def elegir_pares(grupos: dict, ev: dict, cfg_sar: dict) -> list[dict]:
         post = sorted(f for f in por_fecha if s["post_desde"] <= f <= s["post_hasta"])
         # Referencia: estrictamente anterior al inicio del evento. Una pasada del
         # mismo día en que empezó a llover ya no es «antes».
-        pre = sorted((f for f in por_fecha if s["pre_desde"] <= f < ev["fecha_inicio"]),
+        # `pre_excluir`: pasadas que vieron OTRA inundación y ensuciarían la referencia.
+        pre = sorted((f for f in por_fecha if s["pre_desde"] <= f < ev["fecha_inicio"]
+                      and f not in (s.get("pre_excluir") or [])),
                      reverse=True)[: int(cfg_sar["max_pre"])]
         if not post:
             continue
@@ -930,8 +932,8 @@ def main() -> None:
     # carpeta aparte; la corrida normal (sin --bbox) no cambia.
     if args.bbox:
         salida = WEB_DATA / "sar_prueba_bbox"
-        log(f"  --bbox activo: se escribe en web/data/<region>/sar_prueba_bbox/, "
-            "NO en web/data/<region>/sar/ (para no pisar la capa B publicada)")
+        log(f"  --bbox activo: se escribe en web/data/{WEB_DATA.name}/sar_prueba_bbox/, "
+            f"NO en web/data/{WEB_DATA.name}/sar/ (para no pisar la capa B publicada)")
     else:
         salida = WEB_DATA / "sar"
     # Una región puede tener varias crecidas. Van en el mismo archivo, cada polígono con
@@ -988,7 +990,7 @@ def main() -> None:
         indice = {**todos[0], "eventos": todos}
     ruta_indice.write_text(
         json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"  escrito web/data/<region>/{salida.name}/indice.json")
+    log(f"  escrito web/data/{WEB_DATA.name}/{salida.name}/indice.json")
 
     log("")
     log(f"TOTAL: {len(huella_feats)} polígonos · {area_total:.1f} km² "

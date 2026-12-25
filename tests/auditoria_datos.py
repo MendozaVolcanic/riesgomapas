@@ -209,8 +209,9 @@ def auditar_cifras() -> None:
     huella = cargar(WEB / "sar" / "huella-observada.geojson")
     if idx and huella:
         r = idx.get("resumen", {})
-        if r.get("poligonos") != len(huella["features"]):
-            falla("capa B", f"el índice dice {r.get('poligonos')} polígonos y el "
+        n = sum(e["resumen"]["poligonos"] for e in idx.get("eventos") or [idx])
+        if n != len(huella["features"]):
+            falla("capa B", f"el índice dice {n} polígonos y el "
                             f"archivo tiene {len(huella['features'])}")
         else:
             ok("capa B", f"{r.get('poligonos')} polígonos, {r.get('hectareas'):,} ha")

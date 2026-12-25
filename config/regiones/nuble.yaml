@@ -76,8 +76,11 @@ eventos_validacion:
     rios: ["Itata", "Ñuble"]
     fuente: "Decretos 218 y 219 de 2023 (Interior) y prensa, ago-2023"
     sar:
-      # Empieza después de la crecida de junio, para que no entre en la referencia.
-      pre_desde: "2023-07-05"
+      # Al catálogo le faltan las pasadas de la órbita 91 del 1 y del 13 de agosto. Para
+      # tener referencia se retrocede a junio, sin la pasada del 26: ese día la región
+      # estaba inundada por la crecida anterior.
+      pre_desde: "2023-06-01"
+      pre_excluir: ["2023-06-26"]
       post_desde: "2023-08-22"
       post_hasta: "2023-08-25"
   - id: "2023-06-20_sistema_frontal"

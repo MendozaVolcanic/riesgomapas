@@ -45,6 +45,7 @@ Las personas son manzanas más entidades, sin sumar las aldeas, que ya vienen en
 Cómo se estimó: se midió el peso de las teselas en Protomaps para cada región y se aplicó la reducción real de La Araucanía al
 quitar capas que no usamos (queda 27 % de la base y 68 % del detalle). El error puede ser de 20 a 30 %: Biobío es más urbano.
 El número exacto sale al generar el archivo.
+**Ya generado para Ñuble: 1,6 MB de base y 7,0 MB de detalle.**
 
 La carpeta publicada pasa de 49 MB a unos 90 MB con las tres regiones. GitHub Pages admite 1 GB.
 

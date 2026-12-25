@@ -235,7 +235,7 @@ def main() -> None:
             "type": "FeatureCollection", "features": derivados},
             ensure_ascii=False), encoding="utf-8")
         log(f"  láminas vectorizadas publicadas: {len(derivados)} polígonos "
-            f"→ web/data/<region>/laminas/vectorizadas.geojson")
+            f"→ web/data/{WEB_DATA.name}/laminas/vectorizadas.geojson")
 
 
     # Comunas cuyo plan regulador está en GeoIDE aunque no traiga área de riesgo

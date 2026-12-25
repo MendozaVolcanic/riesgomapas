@@ -1,6 +1,82 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 25-dic-2026, cierre de la sesión 3: Galvarino y Curarrehue publicados, descargas, y Biobío y Ñuble medidos
+## Estado al 25-dic-2026, sesión 4: plan aprobado, archivos por región y datos de Ñuble; falta el selector
+
+Rama `claude/varias-regiones`, con pull request **sin unir**. Main en `bf1488c`, sitio en v41. El plan para varias regiones
+([`PLAN_VARIAS_REGIONES.md`](PLAN_VARIAS_REGIONES.md)) fue aprobado por Nicolás el 25-dic-2026.
+
+### a. Todo en una pantalla
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| Etapa 1: configuración y carpetas por región | hecha | los archivos de datos de La Araucanía se movieron con la misma huella; `config/regiones/`, `scripts/comun.py` |
+| Etapa 2: Ñuble, límites y censo | hecha | 21 comunas, 508.206 personas |
+| Etapa 2: Ñuble, planes reguladores | hecha | 116 zonas en 7 comunas (74 de anegamiento, 42 de desborde), `scripts/geoide_nuble.py` |
+| Etapa 2: Ñuble, puntos críticos | hecha | 379 de desborde |
+| Etapa 2: Ñuble, mapa de calles | hecha | 1,6 MB de base y 7,0 MB de detalle |
+| Etapa 2: Ñuble, satélite | hecha: 920 ha el 26-jun-2023 y 103 ha el 25-ago-2023, por separado | `web/data/nuble/sar/` |
+| Etapa 3: selector y descarga sin señal por región | **diseñada, sin escribir** | `PLAN_VARIAS_REGIONES.md` §8 |
+| Cuatro fuentes sin abrir | abiertas | INVENTARIO §1.2f |
+| Áreas de riesgo por fenómeno en la portada | hecho | 118 de río, 32 de napa, 19 de anegamiento y 2 de mar; v42 |
+| Pruebas | navegador 216 en computador y 110 en celular, sin hallazgos; pytest 197; `auditoria_datos.py` 158 OK y 1 aviso medio de antes | corridas del 25-dic |
+
+**El visor todavía no ofrece Ñuble.** Los datos están publicables, pero nadie los lee hasta la etapa 3.
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Recomendación |
+|---|---|---|
+| 1 | ¿Unir la rama ahora o con el selector? | Unir ahora: no cambia nada de lo que se ve, salvo el desglose por fenómeno, y evita que la rama se aleje de main |
+| 2 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
+
+### c. Al unir, una vez
+
+Los archivos que no van en git siguen en la copia principal con la ruta antigua. Hay que moverlos, no borrarlos:
+`data/processed/censo/censo-2024-araucania.geojson` a `data/processed/araucania/censo/censo-2024.geojson`; `sar/` y `gore/` a
+`data/processed/araucania/`; `jrc/araucania_rp<N>.tif` a `araucania/jrc/rp<N>.tif`; y los `.tif` de `georreferenciado/`. Sin eso, el
+script 14 baja todo de nuevo.
+
+### d. Lo aprendido
+
+- SENAPRED escribe «Trehuaco» en los puntos y «Treguaco» en su tabla de códigos: la comuna quedaba partida en dos, sin error. Lo
+  cazó una prueba que compara las comunas entre fuentes (`tests/test_regiones.py`).
+- «193 polígonos de riesgo» no son 193 de inundación: 78 eran de incendio forestal. Mirar la clase antes de anotar un conteo.
+- En un worktree falta `data/raw`: se apunta con `RIESGOMAPAS_RAW`. Las pruebas de navegador necesitan `PYTHONIOENCODING=utf-8`
+  si la salida va a un archivo; sin eso se caen a mitad de camino.
+- Una huella casi vacía puede ser falta de pasadas y no falta de agua: agosto daba 3 ha porque al catálogo le faltan dos fechas de
+  la órbita 91. Con `pre_excluir` se usa referencia más antigua sin la pasada de la crecida anterior.
+- El arnés `fA_harness_evaluar.js` no cargaba desde que existe `fondo.js`. Arreglado.
+
+### e. Problemas abiertos
+
+- CONFIRMADO: los polígonos de Ñuble no traen año. Hay de dónde sacarlo: PLAN §9.
+- CONFIRMADO: `scripts/10_exportar_superposiciones.py` usa dos nombres que no define (`destino_dir`, `reportes`) y se caería al
+  correr. Viene de antes; no se tocó.
+- CONFIRMADO: al volver a correr el 06 en La Araucanía, los 35 polígonos de Lumaco ganan su dato de trámite ambiental.
+- CONFIRMADO: la foto de agosto es del 25 y las evacuaciones fueron el 20 y 21. Esas 103 ha son un mínimo, no la crecida.
+- SOSPECHA: que en Cobquecura la zona ZRI sea de río y no de mar. Está en desembocaduras y el plan no lo dice; se siguió la clase
+  del MINVU.
+- El token de GitHub sigue en `settings.json` y en seis copias. Sólo Nicolás puede revocarlo.
+- `ang.html` en la raíz: borrarlo necesita el sí de Nicolás. Safari en iPhone: sin probar.
+
+### f. Prompt para la próxima sesión
+
+```
+Título: 5 Riesgomapas: selector de región
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica: git status -sb; git fetch; git ls-remote origin -h refs/heads/main refs/heads/claude/varias-regiones; gh pr list;
+   pytest repartido en 3 procesos.
+2. Lee CLAUDE.md, REGLAS.md, este bloque y docs/PLAN_VARIAS_REGIONES.md, sobre todo §4 y §8.
+3. Si la rama se unió: mover los archivos fuera de git como dice el punto c, y partir desde main. Si no, seguir en ella.
+4. Etapa 3: selector y descarga sin señal por región, según §8. Correr 29 y 30. La prueba que no puede faltar: instalar la
+   versión publicada, guardar una zona, actualizar, cortar la señal y consultar.
+5. Después: año de los planes de Ñuble (§9), digitalizar PRICH-R (INVENTARIO §1.2f) y Biobío en otro pull request.
+6. Reglas: las de siempre en este traspaso. No unir a main sin el sí de Nicolás. No enviar solicitudes.
+```
+
+---
+
+## Histórico. Estado al 25-dic-2026, cierre de la sesión 3: Galvarino y Curarrehue publicados, descargas, y Biobío y Ñuble medidos
 
 El PR #14 está unido (aprobado por Nicolás el 25-dic-2026): main `0de2063`, sitio en v40. Lo de abajo va en el PR #15
 (rama `claude/publicar-planos-y-descarga`), unido en este cierre (aprobado por Nicolás el 25-dic-2026): sitio en v41.
