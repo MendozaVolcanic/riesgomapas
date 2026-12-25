@@ -158,6 +158,11 @@ de Temuco para 200 y 300 años, sin coordenadas (comprobado). Soto (UdeC, 2022) 
 defensas con UTM entre Cajón y Labranza (informado, sin volver a comprobar). Repositorios que no se pudieron consultar:
 U. de Chile, UC, UC Temuco, UFRO, USACH y U. Mayor (`sin_resultado_E.json`). No es ausencia.
 
+**Obras, Banco Integrado de Proyectos.** 221 registros de la región en `hallazgos_F.json`, con código, etapa y montos.
+Sin cotejar ficha por ficha. Las que más importan para un terreno: defensas en Loncoche (30101997), Cautín urbano
+(30106352), Cholchol en Nueva Imperial (30078294), Lumaco (30099413) y enrocado en Comuy (40073569). Una obra registrada
+no es una obra hecha: la etapa y el año son los de la última solicitud de fondos.
+
 **Planos escaneados.** Loncoche PR-08 y Trovolhue PR-2 ya son polígonos: `scripts/28_planos_escaneados.py`. Los dos
 están en **PSAD56**, y ninguno lo dice. Curarrehue (estudio de 2022, página 30) trae **un solo rótulo por eje**
 (280000 E, 5640000 N, huso 19): la escala hay que sacarla del río o de las calles. Catripulli (página 33) ya está en el
