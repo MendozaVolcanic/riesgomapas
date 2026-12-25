@@ -3,7 +3,9 @@
 ## Estado al 25-dic-2026, segundo cierre: PR #14 abierto, sin unir
 
 Rama `claude/objetivo-originales-solicitudes`, que parte de `cierre-25dic`. Main sigue en `c7132e4` y el sitio en v38.
-Al cerrar seguía vivo un agente que buscaba obras: su archivo ya está copiado y revisado en parte.
+Nada quedó corriendo. Las obras del Banco de Proyectos se consultan por código en
+`https://bip.ministeriodesarrollosocial.gob.cl/bip2-consulta/`, sin clave; montos en miles de pesos, sin año de moneda.
+Mercado Público no se leyó.
 
 ### a. Todo en una pantalla
 
