@@ -145,7 +145,7 @@ registros de la región, 145 distintos). Con `perPage` alto o sin región da 504
 
 - **Galvarino tiene zona inundable vigente y dibujada.** Su límite urbano (Diario Oficial del 13-feb-1995, artículo 3)
   declara «zona potencialmente inundable» lo que está bajo la cota 96, y el plano a 1:2.000 la achura sobre calles con
-  nombre. No trae grilla UTM: se ubica con cruces de calles. **Falta pasarlo a polígono.** La cota es la del plano: no
+  nombre. No trae grilla UTM: se ubicó con cruces de calles (abajo). La cota es la del plano: no
   se sabe su referencia, así que no se puede cruzar con un modelo de elevación sin comprobarla.
 - Cholchol, Cunco, Curarrehue y Melipeuco: su límite urbano prohíbe construir en zonas inundables sin decir dónde están.
 - Los Laureles (Cunco): la memoria nombra zonas inundables con restricción, sin dibujarlas.
@@ -165,9 +165,19 @@ Comisión Nacional de Riego. Los demás, sin cotejar. Las que más importan para
 (30106352), Cholchol en Nueva Imperial (30078294), Lumaco (30099413) y enrocado en Comuy (40073569). Una obra registrada
 no es una obra hecha: la etapa y el año son los de la última solicitud de fondos.
 
-**Planos escaneados.** Loncoche PR-08 y Trovolhue PR-2 ya son polígonos: `scripts/28_planos_escaneados.py`. Los dos
-están en **PSAD56**, y ninguno lo dice. Curarrehue (estudio de 2022, página 30) trae **un solo rótulo por eje**
-(280000 E, 5640000 N, huso 19): la escala hay que sacarla del río o de las calles. Catripulli (página 33) ya está en el
+**Planos escaneados**, `scripts/28_planos_escaneados.py`. Ninguno está publicado; se miran con
+`tools/vista_previa_planos.py`.
+
+| Plano | Hectáreas | Error de ubicación | Error del borde, estimado | ¿Aporta? |
+|---|---|---:|---:|---|
+| Galvarino, 1:2.000 | 20,6 bajo la cota 96; 12,3 achuradas | 1,7 m | 1,9 m | Sí: no hay otro polígono |
+| Curarrehue, estudio de 2022, p. 30 | 100 alta; 306 media | 23 m | 10 m | Sí: el visor sólo tiene Catripulli |
+| Loncoche PR-08 | 19,6 | 3,4 m | 6,0 m | No: el MINVU ya publica esas zonas |
+| Trovolhue PR-2 | 66,5 | 9,0 m | 4,7 m | No: ya publicado, coincide en 94 % |
+
+El error de ubicación es contra las calles de OpenStreetMap, que tienen el suyo y no lo declaran. Loncoche y Trovolhue
+están en **PSAD56** y no lo dicen. En Galvarino la norma habla de la cota 96 y el achurado cubre menos: van las dos.
+La figura de Curarrehue mide 100 ha de clase alta y el texto dice 146,3: no se sabe por qué. Catripulli (página 33) ya está en el
 visor desde otra lámina.
 
 ### 1.2b Evaluación Ambiental Estratégica — la llave del expediente completo ✅ verificado

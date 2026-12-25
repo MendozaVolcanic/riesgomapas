@@ -470,6 +470,11 @@ function listaEnEspanol(xs) {
 
 /* ------------------------------------------------------------- evaluación */
 
+/** Qué norma es la lámina con efecto legal. No siempre es un plan regulador: hay
+ *  comunas que sólo tienen límite urbano, y ese también declara zonas inundables. */
+const instrumentoDe = (laminas) =>
+  laminas.find((f) => f.properties.efecto_legal)?.properties.instrumento || 'plan regulador';
+
 /** Clase alta o con efecto legal de una lámina derivada (F-107). */
 function laminaAlta(f) {
   const p = f.properties || {};
@@ -591,7 +596,7 @@ function evaluar(lon, lat) {
     // el área de riesgo de un plan regulador aprobado —traen `efecto_legal`— y
     // el resto son levantamientos de riesgo sin efecto normativo propio.
     titulo = laminas.some((f) => f.properties.efecto_legal)
-      ? 'Estás en un área de riesgo por inundación del plan regulador'
+      ? `Estás en un área de riesgo por inundación del ${instrumentoDe(laminas)}`
       : altas.length
         ? 'Estás dentro de la zona que el estudio de riesgo de tu comuna marcó como inundable'
         : 'Estás en una zona que el estudio de riesgo de tu comuna marcó con peligro medio';
@@ -1008,7 +1013,7 @@ function porQueBase(res) {
       const p = (res.laminas.find(laminaAlta) || res.laminas[0]).properties;
       const norma = res.laminas.some((f) => f.properties.efecto_legal);
       return `${norma
-        ? `El plano del plan regulador de tu comuna raya esta zona como
+        ? `El plano del ${esc(instrumentoDe(res.laminas))} de tu comuna marca esta zona como
            <strong>área de riesgo por inundación</strong>`
         : `El estudio de riesgo de tu comuna (${esc(p.anio)}) marcó esta zona como
            <strong>${esc(String(p.clase).toLowerCase())}</strong>`}.
@@ -1424,7 +1429,7 @@ function render(res, etiqueta, lon, lat) {
     html += `</ul>
       <p class="incert"><strong>Qué es nuestro y qué no.</strong> El contenido es
       del documento de tu comuna, con su año y su método${norma
-        ? `, y su efecto legal rige: es el plano de un plan regulador aprobado`
+        ? `, y su efecto legal rige: es el plano de un ${esc(instrumentoDe(res.laminas))} aprobado`
         : `; es un levantamiento de riesgo, no una norma`}. Lo que construimos
       nosotros es el <strong>trazado</strong>: esa cartografía existe sólo como
       figura impresa, así que la georreferenciamos y la convertimos en geometría.
@@ -1806,7 +1811,7 @@ function textoFicha() {
     // regulador y el estudio de 2013, y no dicen lo mismo.
     for (const f of res.laminas) {
       const q = f.properties;
-      l.push(`• ${q.clase}${q.efecto_legal ? ' (plan regulador, con efecto legal)'
+      l.push(`• ${q.clase}${q.efecto_legal ? ` (${instrumentoDe([f])}, con efecto legal)`
                                             : ' (estudio de riesgo, sin efecto legal)'}`,
              `  Fuente: ${q.fuente} (año: ${q.anio || 'no declarado'})`);
     }

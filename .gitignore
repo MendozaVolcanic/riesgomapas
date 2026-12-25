@@ -65,3 +65,6 @@ docs/auditorias/**/*.png
 
 # Planos con el contorno dibujado encima: se regeneran con scripts/28_planos_escaneados.py.
 data/processed/planos_escaneados/*.png
+
+# Copia del visor con los planos sin publicar: se regenera con tools/vista_previa_planos.py.
+data/processed/vista_previa_planos/

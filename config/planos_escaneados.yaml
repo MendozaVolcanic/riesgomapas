@@ -1,4 +1,4 @@
-# Planos reguladores antiguos, escaneados, con grilla UTM impresa. Los usa
+# Planos y láminas con zonas inundables, con grilla UTM impresa o sin ella. Los usa
 # scripts/28_planos_escaneados.py. Todo en píxeles del JPG original.
 #
 # Por qué PSAD56 (EPSG:24878): ninguno de los dos planos dice su datum. Se comprobó
@@ -76,3 +76,85 @@ planos:
     - [[1040, 345], [1060, 350], [1090, 360], [1110, 390], [1140, 395], [1210, 360], [1220, 297], [1330, 315],
       [1400, 315], [1415, 350], [1380, 362], [1380, 535], [1320, 550], [1308, 540], [1145, 573], [1135, 590],
       [1125, 540], [1100, 470], [1020, 478], [1030, 430], [1022, 360]]
+- id: galvarino-limite-urbano-1995
+  comuna: Galvarino
+  archivo: galvarino_plano-limite-urbano.jpg
+  titulo: Plano del límite urbano de Galvarino, 1:2.000
+  anio: 1993
+  estado: vigente desde el 13 de febrero de 1995 (límite urbano, la comuna no tiene plan regulador)
+  url: https://drive.google.com/file/d/1QN2vuXF81SRRUC0k9Fw-an48JBPku07U/view
+  epsg: 32718
+  metodo: Sin coordenadas impresas. Ubicado con 12 cruces de calles de OpenStreetMap. Borde de cada zona dibujado a mano.
+  # Centro de cada cruce, leído entre las líneas de las manzanas: [x, y, lon, lat].
+  cruces: [[1055, 787, -72.783346, -38.411607], [1631, 774, -72.779245, -38.411828], [1818, 771, -72.777939, -38.411899],
+    [2041, 767, -72.776388, -38.411966], [1055, 962, -72.783438, -38.412621], [1631, 957, -72.779342, -38.412852],
+    [1818, 955, -72.778033, -38.412925], [1055, 1147, -72.783531, -38.413668], [1631, 1137, -72.77944, -38.413884],
+    [1818, 1131, -72.778128, -38.413952], [1055, 1330, -72.783625, -38.414708], [1631, 1317, -72.779538, -38.414915]]
+  # La norma (artículo 3, letra b) dice «zona potencialmente inundable, bajo la cota 96». El achurado del plano
+  # cubre menos que eso en las manzanas al oriente de Manuel Rodríguez. Van las dos, sin fundir: manda el texto.
+  # El achurado de la ladera sur es la letra a, restricción por pendiente: no es inundación y no se dibuja.
+  zonas:
+  - clase: Bajo la cota 96
+    significado: Zona potencialmente inundable según el artículo 3, dibujada siguiendo la curva 96 del plano dentro del límite urbano
+    anillos:
+    - [[572, 304], [608, 325], [652, 351], [688, 378], [720, 408], [761, 446], [796, 466], [849, 496], [885, 514],
+      [908, 516], [955, 534], [1008, 558], [1058, 569], [1102, 571], [1144, 566], [1191, 558], [1226, 543],
+      [1262, 525], [1320, 520], [1312, 521], [1354, 516], [1387, 514], [1396, 518], [1387, 526], [1376, 543],
+      [1371, 557], [1381, 579], [1389, 607], [1399, 641], [1406, 685], [1418, 710], [1427, 741], [1431, 776],
+      [1422, 794], [1400, 802], [1362, 806], [1325, 804], [1269, 796], [1247, 794], [1224, 805], [1209, 829],
+      [1199, 860], [1189, 898], [1181, 944], [1169, 985], [1158, 1035], [1151, 1091], [1144, 1129], [1131, 1159],
+      [1106, 1179], [1072, 1192], [1000, 1191], [922, 1184], [883, 1194], [844, 1190], [800, 1182], [772, 1167],
+      [722, 1164], [664, 1168], [653, 1162], [636, 1160], [600, 1169], [581, 1179], [567, 1183], [539, 1175],
+      [500, 1158], [461, 1136], [439, 1108], [417, 1088], [389, 1083], [369, 1076], [581, 1074]]
+    - [[1640, 511], [1700, 515], [1735, 522], [1770, 534], [1825, 556], [1850, 572], [1875, 598], [1910, 622],
+      [1940, 645], [1975, 675], [2002, 704], [2012, 704], [2040, 694], [2062, 688], [2100, 675], [2125, 669],
+      [2170, 660], [2200, 652], [2230, 638], [2255, 628], [2282, 620], [2300, 619], [2285, 622], [2255, 632],
+      [2230, 641], [2200, 656], [2170, 668], [2125, 679], [2100, 688], [2085, 690], [2072, 692], [2055, 708],
+      [2040, 719], [2010, 730], [1980, 739], [1968, 745], [1950, 748], [1910, 744], [1875, 736], [1848, 724],
+      [1825, 700], [1802, 678], [1788, 652], [1775, 630], [1760, 608], [1752, 582], [1740, 560], [1720, 540],
+      [1700, 522]]
+  - clase: Achurado del plano
+    significado: Área de riesgo y restricción que el plano dibuja junto al río. Cubre menos que la cota 96
+    anillos:
+    - [[573, 324], [608, 326], [652, 351], [691, 384], [732, 422], [773, 475], [779, 505], [794, 534], [826, 552],
+      [831, 772], [835, 887], [841, 1137], [528, 1136], [492, 1128], [444, 1100], [428, 1078], [581, 1074]]
+    - [[881, 619], [1039, 618], [1041, 773], [883, 776]]
+    - [[1062, 615], [1224, 608], [1196, 638], [1178, 662], [1161, 690], [1145, 715], [1130, 746], [1113, 771],
+      [1065, 773]]
+    - [[884, 801], [1041, 798], [1043, 950], [886, 952]]
+    - [[1065, 798], [1096, 797], [1103, 812], [1089, 846], [1077, 877], [1066, 864]]
+    - [[887, 975], [1044, 974], [1019, 1002], [1000, 1025], [979, 1046], [959, 1066], [936, 1082], [914, 1096],
+      [892, 1112], [889, 1111]]
+    - [[873, 514], [904, 514], [951, 540], [1007, 559], [1046, 571], [1096, 572], [1140, 565], [1196, 551],
+      [1237, 537], [1262, 523], [1312, 521], [1354, 516], [1396, 513], [1422, 514], [1422, 534], [1415, 543],
+      [1415, 557], [1404, 563], [1246, 568], [1162, 583], [1084, 589], [1051, 590], [1001, 581], [879, 580]]
+    - [[1437, 516], [1473, 514], [1557, 508], [1640, 511], [1673, 514], [1729, 521], [1779, 534], [1822, 554],
+      [1822, 559], [1454, 563], [1446, 557], [1446, 541], [1436, 534]]
+    - [[2064, 688], [2100, 675], [2125, 669], [2170, 660], [2200, 652], [2230, 638], [2255, 628], [2282, 620],
+      [2320, 620], [2355, 621], [2355, 634], [2320, 632], [2292, 638], [2240, 652], [2210, 662], [2180, 670],
+      [2125, 686], [2095, 692], [2070, 696]]
+- id: curarrehue-inundacion-2022
+  comuna: Curarrehue
+  archivo: curarrehue_estudio-riesgos-prc_2022.pdf
+  pagina: 30
+  titulo: Figura 13 del estudio de riesgos del plan regulador de Curarrehue
+  anio: 2022
+  estado: estudio de un plan en trámite, no rige
+  url: https://curarrehue.cl/on/wp-content/uploads/2026/10/Estudio-de-Riesgos-PRC_Curarrehue.pdf
+  epsg: 32719
+  metodo: La figura trae un solo rótulo por eje. La escala se midió con las calles y la laguna de OpenStreetMap. Zonas separadas por su color.
+  # [x, y, lon, lat] de seis puntos: cuatro bloques de calles (desplazamiento que mejor las calza sobre la foto),
+  # el centro de la laguna al oriente del pueblo y los dos rótulos (280000 E, 5640000 N). Quedó fuera el camino
+  # del sur: señal débil. Una sola escala y norte arriba, porque es una lámina de SIG.
+  norte_arriba: true
+  borde_px: 2
+  cruces: [[608.8, 332.6, -71.587967, -39.357656], [661.8, 425.3, -71.584889, -39.361995],
+    [401.4, 145.8, -71.600377, -39.348726], [932.5, 407.8, -71.568560, -39.361357],
+    [852.7, 423.2, -71.573831, -39.362081], [1187.0, 399.0, -71.553535, -39.361462]]
+  colores:
+  - clase: Susceptibilidad alta
+    significado: Susceptibilidad alta de inundación por desborde, según el estudio
+    rojo: [0, 66]
+  - clase: Susceptibilidad media
+    significado: Susceptibilidad media de inundación por desborde, según el estudio
+    rojo: [66, 255]
