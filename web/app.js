@@ -816,6 +816,8 @@ function bloqueComuna(c) {
       ? `<p><strong>Qué falta:</strong></p><ul class="falta"><li>${
           c.le_falta.map(esc).join('</li><li>')}</li></ul>`
       : '<p>No detectamos vacíos en las fuentes que revisamos.</p>'}
+    <p><a href="documentos.html#${esc(normalizaTexto(c.comuna).replace(/ /g, '-'))}">En qué está el
+       plan regulador de ${esc(c.comuna)} y dónde están los originales</a></p>
     <div class="acciones">
       <button type="button" class="secundario" id="btn-compartir-comuna">
         Compartir el estado de ${esc(c.comuna)}</button>
@@ -997,7 +999,10 @@ function porQueBase(res) {
       const t = res.areas[0].properties.tipo_hidrico;
       return `El plan regulador de tu comuna declaró esta zona <strong>área de riesgo
               por ${esc(t && t !== 'fluvial' ? (FENOMENO_CORTO[t] || t) : 'inundación')}</strong>.
-              Es la única fuente con efecto legal.`;
+              ${res.areas[0].properties.estado_plan
+                ? `Ese plan está ${esc(res.areas[0].properties.estado_plan)}: pregunta en la
+                   Dirección de Obras si ya rige.`
+                : 'Es la única fuente con efecto legal.'}`;
     }
     case 'derivada': {
       const p = (res.laminas.find(laminaAlta) || res.laminas[0]).properties;

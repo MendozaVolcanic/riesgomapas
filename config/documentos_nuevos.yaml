@@ -1,0 +1,211 @@
+# Documentos encontrados fuera del registro ambiental, levantamiento del 25-dic-2026.
+# Cada página de mapa se abrió y se miró antes de anotarla. `archivo` es el nombre en
+# data/raw/levantamiento_2026-12/. `anio: null`: el documento no lo declara a la vista.
+documentos:
+- comuna: Perquenco
+  archivo: perquenco_plan-emergencia_2025.pdf
+  titulo: Plan Comunal de Emergencia y anexos por amenaza
+  organismo: Municipalidad de Perquenco
+  anio: '2025'
+  paginas:
+  - 8
+  que_muestra: Mapa de incendios forestales y de zonas de desborde de ríos. La zona de desborde es una
+    franja fija a cada lado del cauce, no un cálculo de hasta dónde llega el agua.
+  url: https://www.perquenco.cl/files/2026/plan%20de%20emergencia/Plan%20de%20emergencia%20comunal.pdf
+- comuna: Perquenco
+  archivo: perquenco_paccc.pdf
+  titulo: Plan de Acción Comunal de Cambio Climático
+  organismo: Municipalidad de Perquenco
+  anio: null
+  paginas:
+  - 26
+  que_muestra: Mapa con puntos de riesgo climático, entre ellos inundación cerca de ríos y esteros.
+  url: https://www.perquenco.cl/files/2025/Transparencia/medio%20ambiente/Decreto%20Aprueba%20Plan%20de%20Accion%20Comunal%20Cambio%20Climatico%20PERQUENCO.pdf
+- comuna: Teodoro Schmidt
+  archivo: teodoro-schmidt_plan-emergencia-inundacion_2025.pdf
+  titulo: 'Plan de Emergencia: anexo por inundación y anegamiento'
+  organismo: Municipalidad de Teodoro Schmidt
+  anio: '2025'
+  paginas:
+  - 9
+  - 12
+  que_muestra: 'Mapas comunales de riesgo de inundación y de puntos críticos. El plan dice que existen
+    en formato digital: se pueden pedir.'
+  url: https://muniteodoro.cl/portal/wp-content/uploads/2026/09/PLAN-COMUNAL-DE-EMERGENCIAS-ANEXOS-INUNDACION-ANEGAMIENTO.pdf
+- comuna: Curarrehue
+  archivo: curarrehue_estudio-riesgos-prc_2022.pdf
+  titulo: Estudio de Riesgos y Protección Ambiental del plan regulador en trámite
+  organismo: Municipalidad de Curarrehue
+  anio: '2022'
+  paginas:
+  - 30
+  - 33
+  que_muestra: Zonas de susceptibilidad alta y media de inundación en Curarrehue y Catripulli.
+  url: https://curarrehue.cl/on/wp-content/uploads/2026/10/Estudio-de-Riesgos-PRC_Curarrehue.pdf
+- comuna: Nueva Imperial
+  archivo: nueva-imperial_estudio-riesgos.pdf
+  titulo: Estudio de Riesgos del plan regulador
+  organismo: Municipalidad de Nueva Imperial
+  anio: null
+  paginas:
+  - 9
+  - 11
+  - 15
+  - 22
+  que_muestra: Áreas amenazadas por el río Cholchol y por el estero Coilaco, con las construcciones expuestas.
+  url: https://drive.google.com/file/d/1RlR7R6dLyBtcpytH259l6UlSZAwahLVT/view
+- comuna: Nueva Imperial
+  archivo: nueva-imperial_plano-prc.pdf
+  titulo: Plano del plan regulador, Nueva Imperial
+  organismo: Municipalidad de Nueva Imperial
+  anio: null
+  paginas:
+  - 1
+  que_muestra: Zonificación de la ciudad, con las áreas de riesgo achuradas.
+  url: https://drive.google.com/file/d/1vWWH9Zu5tD_TGI9Qv8sarxu_rLc2OuZ9/view
+- comuna: Toltén
+  archivo: tolten_memoria-prc_2024.pdf
+  titulo: Memoria del plan regulador de Nueva Toltén y Villa Los Boldos
+  organismo: Municipalidad de Toltén
+  anio: '2024'
+  paginas:
+  - 85
+  que_muestra: Áreas afectas a inundación en Villa Los Boldos, sobre imagen satelital.
+  url: https://drive.google.com/file/d/1_x_uWUVzpreJsl1lYlJr9lTSq6cLqX_S/view
+- comuna: Loncoche
+  archivo: loncoche_ordenanza-prc_1991.pdf
+  titulo: Ordenanza del plan regulador de Loncoche
+  organismo: Diario Oficial
+  anio: '1991'
+  paginas:
+  - 5
+  que_muestra: 'Define dos zonas inundables junto a ríos y esteros: la que se inunda cada uno o dos años
+    y la que se inunda cada diez.'
+  url: https://drive.google.com/file/d/1Ak93HU0hh1zYd9SNMylz_-zdV81dNwpY/view
+- comuna: Loncoche
+  archivo: loncoche_plano-pr08.jpg
+  titulo: Plano PR-08 del plan regulador de Loncoche
+  organismo: Ministerio de Vivienda y Urbanismo
+  anio: null
+  paginas:
+  - 1
+  que_muestra: Dibuja las zonas de la ordenanza, incluida la inundable ZR-2A.
+  url: https://drive.google.com/file/d/1ZNuNRR_M9fmCns5FUY2rt3QNXacSIPdc/view
+- comuna: Carahue
+  archivo: carahue_trovolhue-ordenanza-prc.pdf
+  titulo: Ordenanza del plan regulador de Trovolhue
+  organismo: Diario Oficial
+  anio: '1989'
+  paginas: []
+  que_muestra: Define una zona inundable por crecidas del estero Centinela.
+  url: https://drive.google.com/file/d/1SuF8EFwOrdyCb63LqtHSnF0fKYaQmAyQ/view
+- comuna: Carahue
+  archivo: carahue_trovolhue-plano-pr2.jpg
+  titulo: Plano PR-2 del plan regulador de Trovolhue
+  organismo: Ministerio de Vivienda y Urbanismo
+  anio: null
+  paginas:
+  - 1
+  que_muestra: Zonificación de Trovolhue, con sus áreas especiales de riesgo.
+  url: https://drive.google.com/file/d/1N0RsRSKfKj30niwzgvmqBMYMMIOHvJe8/view
+- comuna: Carahue
+  archivo: dga_alerta-crecidas-etapa1_1986.pdf
+  titulo: Sistemas de alerta de crecidas fluviales, etapa I
+  organismo: Dirección General de Aguas
+  anio: '1986'
+  paginas:
+  - 66
+  que_muestra: Plano de las zonas potenciales de inundación de Carahue por el río Imperial. Es un esquema
+    de hace cuarenta años.
+  url: https://snia.mop.gob.cl/PIA/server/api/core/bitstreams/c58f3840-d90a-40c5-907a-3415e0401cbe/content
+- comuna: Nueva Imperial
+  archivo: dga_alerta-crecidas-etapa1_1986.pdf
+  titulo: Sistemas de alerta de crecidas fluviales, etapa I
+  organismo: Dirección General de Aguas
+  anio: '1986'
+  paginas:
+  - 68
+  que_muestra: Plano de las zonas potenciales de inundación de Nueva Imperial. Es un esquema de hace cuarenta
+    años.
+  url: https://snia.mop.gob.cl/PIA/server/api/core/bitstreams/c58f3840-d90a-40c5-907a-3415e0401cbe/content
+- comuna: Cunco
+  archivo: cunco_rio-trafampulli-dga_2022.pdf
+  titulo: Estudio hidráulico y modelación del río Trafampulli
+  organismo: Dirección General de Aguas
+  anio: '2022'
+  paginas:
+  - 48
+  - 56
+  - 57
+  - 58
+  - 59
+  - 62
+  que_muestra: Profundidad del agua calculada para distintas crecidas, en un tramo de unos 800 metros
+    cerca del lago Caburgua.
+  url: https://snia.mop.gob.cl/PIA/server/api/core/bitstreams/c263a776-87f6-4ee3-b8c8-df2fb3924de1/content
+- comuna: Victoria
+  archivo: victoria_ordenanza-prc_1992.pdf
+  titulo: Ordenanza del plan regulador de Victoria
+  organismo: Diario Oficial
+  anio: '1992'
+  paginas: []
+  que_muestra: Define una zona de protección junto al río Traiguén. No dice hasta dónde se inunda.
+  url: https://drive.google.com/file/d/1c42xt6QSpYoMBOeYQtubjAEGVXul9j_E/view
+- comuna: Padre Las Casas
+  archivo: padre-las-casas_informe-fundado-prc_2026.pdf
+  titulo: Informe para actualizar el plan regulador
+  organismo: Municipalidad de Padre Las Casas
+  anio: '2026'
+  paginas: []
+  que_muestra: Reconoce que las áreas de riesgo del plan vigente no se ajustan a la norma actual. No trae
+    mapa.
+  url: http://www.padrelascasas.cl/planregulador/2026/20260707%20%20PLC%20SEREMI%20MINVU%20Informe%20Fundado%20para%20ser%20evaluado.pdf
+- comuna: Lumaco
+  archivo: null
+  titulo: Expediente del plan regulador de Lumaco, con su mapa digital
+  organismo: Gobierno Regional de La Araucanía
+  anio: '2024'
+  paginas: []
+  que_muestra: Estudio de riesgo, ordenanza, planos y shapefiles de las zonas inundables. Es la fuente
+    de Lumaco en este visor.
+  url: https://drive.google.com/drive/folders/1eVpc0vrpnMFJjbgHbzgvC-4_V5yrry2Q
+- comuna: Temuco
+  archivo: temuco_cautin-iber-hecras-sochid.pdf
+  titulo: 'Comparación de modelos hidráulicos: río Cautín en Temuco'
+  organismo: Congreso de la Sociedad Chilena de Ingeniería Hidráulica
+  anio: null
+  paginas:
+  - 9
+  que_muestra: Profundidad del agua calculada en el Cautín urbano. Sin defensas se inundan entre 104 y
+    111 hectáreas, según el modelo; con ellas, entre 69 y 70. La página no dice para qué crecida.
+  url: https://www.sochid.cl/download/congreso_xxvii/oh15/FrailePablo_TrabajoSOCHID_revfinal.pdf
+- comuna: Curarrehue
+  archivo: curarrehue_conexion-vial-trancura_2013.pdf
+  titulo: Conexión vial en los puentes Pitrahue y El Piano, prefactibilidad
+  organismo: Dirección de Vialidad, MOP
+  anio: '2013'
+  paginas:
+  - 144
+  - 145
+  - 146
+  que_muestra: Tres versiones del área de inundación del río Trancura, tomadas de otros estudios. El propio
+    informe dice que la calidad de la primera es baja.
+  url: https://repositoriodirplan.mop.gob.cl/biblioteca/server/api/core/bitstreams/4f26da8d-c2ca-4607-9a11-acd6d690c5aa/content
+- comuna: Pitrufquén
+  archivo: null
+  titulo: 'Proyecto en curso: enrocado de la ribera del Toltén en Villa Comuy'
+  organismo: Dirección de Obras Hidráulicas, según prensa local
+  anio: '2026'
+  paginas: []
+  que_muestra: En agosto de 2026 se anunció el inicio de la licitación para reparar un socavón de la ribera.
+    No comprobamos en qué quedó.
+  url: https://temucodiario.cl/2026/08/17/un-respiro-para-villa-comuy-en-pitrufquen-inician-licitacion-para-obras-de-enrocamiento-en-ribera-del-rio-tolten/
+- comuna: Temuco
+  archivo: null
+  titulo: 'Proyecto en curso: Plan Maestro del río Cautín y sus bordes'
+  organismo: Ministerio de Vivienda y Urbanismo, según prensa
+  anio: '2026'
+  paginas: []
+  que_muestra: En febrero de 2026 terminaba la cuarta de siete etapas previas. Conviene preguntar si incluye
+    un estudio de inundación.
+  url: https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/02/12/termina-cuarta-de-siete-etapas-previas-al-proyecto-del-plan-maestro-del-rio-cautin.shtml

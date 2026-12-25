@@ -1092,7 +1092,11 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     btn = page.locator("#btn-plano")
     if btn.count():
         try:
-            btn.click(timeout=4000)
+            # 20 s y no 4: el clic se ejecuta, pero Playwright espera a que el hilo
+            # principal quede libre, y dibujar el plano sin GPU lo ocupa más de 4 s.
+            t_clic = time.time()
+            btn.click(timeout=20000)
+            print(f"  (clic en «Ver el plano»: {time.time() - t_clic:.1f} s)")
             # Por contenido, no por tiempo (REGLAS §4.4): en móvil el fitBounds
             # y la carga de teselas a veces pasaban de los 3,5 s fijos.
             try:
@@ -1110,7 +1114,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
                 aud.falla(f"plano sobre el mapa [{etq}]",
                           "se pulsó el botón y no se agregó ninguna capa de imagen")
         except Exception as exc:
-            aud.falla(f"botón ver plano [{etq}]", str(exc).splitlines()[0][:110])
+            # Entero: «Timeout exceeded» a secas no dice quién tapa el botón.
+            aud.falla(f"botón ver plano [{etq}]", " ".join(str(exc).split())[:700])
     else:
         aud.falla(f"botón ver plano [{etq}]",
                   "no apareció aunque el punto cae dentro de un plano",

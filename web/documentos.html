@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dónde está el mapa de riesgo de tu comuna — La Araucanía</title>
-<meta name="description" content="Índice de los documentos oficiales de planificación territorial de La Araucanía, con la página exacta donde está la cartografía de inundación.">
+<title>Plan regulador, mapas y documentos de tu comuna: La Araucanía</title>
+<meta name="description" content="En qué está el plan regulador de cada comuna de La Araucanía, en qué página está el mapa de inundación y dónde buscar los documentos originales.">
 <meta name="theme-color" content="#0f2830">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
@@ -14,25 +14,20 @@
 <header class="cabecera">
   <div class="cabecera-interior">
     <p class="eyebrow">Región de La Araucanía · índice de documentos oficiales</p>
-    <h1>¿Dónde está el mapa de riesgo de mi comuna?</h1>
-    <p class="sub">La página exacta de cada informe donde está la cartografía de
-       inundación, con enlace directo al PDF oficial.</p>
+    <h1>¿Qué hay en mi comuna y dónde está?</h1>
+    <p class="sub">En qué está el plan regulador, en qué página de cada informe
+       está el mapa de inundación, y dónde buscar el original.</p>
     <div class="linea-agua" aria-hidden="true"></div>
   </div>
 </header>
 
 <main>
   <p class="intro">
-    La cartografía de inundación de cada comuna <strong>ya es pública</strong>: está
-    dentro de los expedientes de los planes reguladores, en el registro de
-    Evaluación Ambiental Estratégica del Ministerio del Medio Ambiente. El problema
-    es que está en la página 84 de un informe de 300 páginas que nadie abre.
+    Buena parte de los mapas de inundación <strong>ya es pública</strong>, pero está
+    en la página 84 de un informe de 300 que nadie abre. Acá está el índice, comuna
+    por comuna, para que puedas comparar lo que muestra el visor con su fuente.
   </p>
-  <p class="intro">
-    Acá está el índice que faltaba: por comuna, qué documentos hay y
-    <strong>en qué página está el mapa</strong>. Los enlaces van al PDF oficial,
-    sin modificar.
-  </p>
+  <p class="intro" id="resumen-planes"></p>
 
   <section class="buscador">
     <label for="q">Busca tu comuna</label>
@@ -44,24 +39,36 @@
 
   <div id="lista"></div>
 
+  <section class="fuentes" aria-labelledby="fuentes-titulo">
+    <h2 id="fuentes-titulo">Dónde se encuentran estas cosas</h2>
+    <p class="nota">Los sitios que revisamos, qué tiene cada uno y cómo buscar ahí.</p>
+    <div id="fuentes"></div>
+  </section>
+
   <section class="advertencia">
     <h2>Cómo leer esto</h2>
+    <p><strong>El plan vigente es el que obliga.</strong> Uno en trámite puede cambiar
+       antes de aprobarse. No decimos que un trámite esté detenido: damos la fecha del
+       último movimiento que encontramos.</p>
+    <p><strong>Copia guardada</strong> es el mismo archivo que bajamos del sitio
+       oficial, por si el enlace se cae. Su huella SHA-256 permite comprobar que nadie
+       lo cambió.</p>
     <p><strong>Las páginas marcadas son candidatas detectadas automáticamente.</strong>
        El programa abre cada PDF y busca páginas que hablen de inundación o
        anegamiento y que además sean una lámina cartográfica. Puede equivocarse:
        si abres la página y no es un mapa, es un falso positivo.</p>
     <p><strong>La fuente de verdad es el PDF oficial</strong>, no este índice. Por eso
        todos los enlaces apuntan al documento original en el servidor del Estado.</p>
-    <p>Que una comuna no aparezca no significa que no tenga riesgo de inundación:
-       significa que su plan regulador no ha pasado por este registro o que sus
-       documentos no traen cartografía detectable.</p>
+    <p>Que una comuna no tenga mapas acá no significa que no se inunde: significa que
+       no los encontramos.</p>
     <p><a href="./">← Volver al visor</a></p>
   </section>
 </main>
 
 <footer>
-  <p>Fuente: Registro de Evaluación Ambiental Estratégica, Ministerio del Medio
-     Ambiente de Chile. Documentos de los municipios y sus consultores.</p>
+  <p>Fuentes: Ministerio del Medio Ambiente, Gobierno Regional de La Araucanía,
+     Diario Oficial, municipios y sus consultores. Proyecto personal de Nicolás
+     Mendoza y Roberto Laregla, sin respaldo institucional.</p>
   <p id="sello-datos"></p>
 </footer>
 

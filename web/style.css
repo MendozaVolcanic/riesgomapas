@@ -494,6 +494,10 @@ details.comuna > summary:hover { background: var(--panel-alto); }
 .doc-meta { margin: .25rem 0 .4rem; font-size: var(--paso-1); color: var(--tinta-suave); }
 .doc-hallazgo { margin: .45rem 0 .3rem; font-size: var(--paso-3); }
 
+.plan { border-top: 1px solid var(--linea); padding: .8rem 1rem; font-size: var(--paso-3); line-height: 1.45; }
+.plan p { margin: 0 0 .5rem; }
+.fuentes h3 { margin: 1.2rem 0 .3rem; font-size: var(--paso-4); }
+.huella { font-variant-numeric: tabular-nums; }
 ul.laminas { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
 li.lamina {
   display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline;

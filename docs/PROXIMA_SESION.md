@@ -1,6 +1,47 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 24-dic-2026: revisión de objetivos; comuna, buscador y pasos, en rama sin unir
+## Estado al 25-dic-2026: planes de las 32 comunas, fuentes y originales, en rama sin unir
+
+### a. Todo en una pantalla
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| Rama `claude/fuentes-y-originales` | con PR; **incluye el PR #11** | unir ésta basta |
+| `documentos.html`: estado del plan de las 32 comunas, documentos y dónde buscar | hecho | `config/planes.yaml`, `config/fuentes.yaml`, `config/documentos_nuevos.yaml`, script 26 |
+| Lumaco en la capa normativa (35 polígonos) | hecho | script 25; el visor dice que falta comprobar el Diario Oficial |
+| Copias de los originales | **preparadas, sin publicar** | 113 archivos, 851 MB: `python scripts/26_fuentes_y_originales.py --preparar CARPETA`, subir a la release `originales` y volver a correr el script |
+| Mapa sin señal con descarga por zona | en otra sesión | también cambia `web/sw.js`: esta rama está en v37 |
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Recomendación |
+|---|---|---|
+| 1 | Unir el PR de `claude/fuentes-y-originales` | Sí |
+| 2 | Publicar las 113 copias en una release pública | Sí, tras mirar los 10 con páginas escaneadas que el filtro de datos personales no puede leer |
+
+### c. Lo aprendido
+
+- **Una búsqueda delegada se verifica mirando la página, no el resumen.** Una de las páginas era un mapa de
+  cuencas y no de inundación, y un plan dado por observado estaba calificado favorable.
+- **Una caída de red no es un 404**: el script 26 se detiene antes que borrar enlaces a copias que existen.
+- Un `Timeout` en un clic no dice que el botón falle: leer el registro completo antes de acusar al visor.
+
+### d. Siguiente
+
+Lo de INVENTARIO §1.2d, y georreferenciar Curarrehue (estudio de 2022), Loncoche PR-08 y Trovolhue PR-2.
+
+### e. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas. 1) git fetch; gh pr list; python -m pytest tests/ -q.
+2) Lee REGLAS.md, este bloque y docs/INVENTARIO_FUENTES.md §1.2c y §1.2d.
+3) Pregunta por las decisiones de la tabla b. No publiques copias sin el sí.
+4) Sigue con lo no revisado de §1.2d y con las tres láminas por georreferenciar.
+5) Reglas: capas sin fusionar, ningún número sin error, data/raw no se toca, sin guiones largos,
+   subir VERSION en web/sw.js y revisar el choque con la rama del mapa sin señal.
+```
+
+## Histórico: estado al 24-dic-2026: revisión de objetivos; comuna, buscador y pasos, en rama sin unir
 
 ### a. Todo en una pantalla
 

@@ -627,6 +627,12 @@ def main() -> None:
     log(f"  {len(retiradas)} polígonos hídricos del agregado quedan de respaldo, "
         "reemplazados por GeoIDE")
 
+    # Lumaco no está en ningún servicio del MINVU: sale del expediente que publica
+    # el Gobierno Regional (script 25). Sin esto, regenerar la capa lo borraría.
+    lumaco = DATA_PROC / "areas_riesgo_lumaco.geojson"
+    if lumaco.exists():
+        feats += json.loads(lumaco.read_text(encoding="utf-8"))["features"]
+
     eae = fechas_eae_por_comuna()
     for f in feats:
         info = eae.get(norm(f["properties"]["comuna"]))
