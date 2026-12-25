@@ -1,22 +1,42 @@
-# riesgomapas — ¿se inunda donde vivo?
+# riesgomapas: ¿se inunda donde vivo?
 
 Visor abierto de exposición a inundaciones. **Prototipo: Región de La Araucanía.**
 
 Chile no tiene un mapa nacional de inundaciones. El Visor Chile Preparado cubre
-volcanes, tsunami e incendios, pero no inundación — y no por descuido: no existe
+volcanes, tsunami e incendios, pero no inundación, y no por descuido: no existe
 la capa que mostraría. Lo que hay está repartido en PDFs de planes reguladores,
 informes de la DOH y estudios comunales, casi siempre como imagen sin coordenadas.
 
 Este proyecto reúne lo que sí es consultable, lo etiqueta por calidad de
 evidencia, y construye lo que falta.
 
+## Para qué sirve
+
+**Primero: ayudar a quien tiene que decidir sobre un terreno.** Quien compra,
+arrienda, construye o divide un predio casi siempre lo visita seco. Un río ocupa su
+llanura de inundación de vez en cuando, y varios años tranquilos no dicen nada sobre
+la próxima crecida. El visor le junta en un solo lugar lo que hoy está repartido: qué
+dice el plan regulador, si el satélite vio agua ahí, qué calcula un modelo y qué
+reportó el municipio, cada cosa con su fuente, su año y su error. También le muestra
+el documento original y qué preguntar antes de firmar.
+
+**Lo que no hace:** no dice si conviene comprar. No reemplaza el Certificado de
+Informaciones Previas de la Dirección de Obras Municipales ni el estudio de un
+especialista. Los pasos están en la [guía ciudadana](docs/GUIA_CIUDADANA.md).
+
+**Segundo: que el Estado haga el mapa.** De las 32 comunas, 10 no tienen plan
+regulador, sólo límite urbano, y de 18 no encontramos ningún polígono de inundación
+en las capas normativas que publica el visor. Ese vacío le quita información
+justamente a quien tiene que decidir. Por eso el sitio lo muestra comuna por comuna y
+ayuda a pedir por escrito lo que falta.
+
 > ⚠️ **Esto no es información oficial del Estado.** Es un proyecto abierto y
 > personal de **Nicolás Mendoza y Roberto Laregla**, geólogos, hecho a título
 > personal y sin respaldo institucional. No reemplaza al Plan Regulador de tu
 > comuna ni a las instrucciones de SENAPRED durante una emergencia.
 >
-> **Y el objetivo es dejar de hacer falta.** Si algún día existe un visor oficial
-> de inundaciones y este repositorio se puede archivar, el proyecto cumplió.
+> **Esperamos dejar de hacer falta.** Si algún día un visor oficial le responde a
+> quien decide sobre un terreno, este repositorio se puede archivar.
 
 📄 [**Reglas del proyecto**](REGLAS.md) · [Orden de ejecución](scripts/ORDEN.md) · [Inventario de fuentes](docs/INVENTARIO_FUENTES.md) · [Propuesta y arquitectura](docs/PROPUESTA.md) · [Cómo publicarlo y difundirlo](docs/DIFUSION.md) · [Cómo continuar](docs/PROXIMA_SESION.md)
 
@@ -30,20 +50,20 @@ declara su error. Nunca las fusiona en un número único.
 
 | Capa | Qué es | Estado |
 |---|---|---|
-| **A · Normativo** | Área de riesgo del Plan Regulador. Tiene efecto legal. | ✅ 63 polígonos de inundación, 12 comunas |
+| **A · Normativo** | Área de riesgo del Plan Regulador. Tiene efecto legal. | ✅ 171 polígonos en 14 comunas (118 de río) |
 | **B · Observado** | Huella real de inundación por satélite, con fecha. | ✅ 5.082 ha, 3 órbitas, ago-2026 |
 | **C · Modelado** | Qué dice un modelo que podría pasar, y cada cuánto. | ✅ 6 escenarios globales (JRC) + amenaza regional a 35 m |
 | **D · Operacional** | Puntos críticos municipales, nivel de río, pronóstico. | ✅ 440 puntos fluviales, 4 temporadas |
 
 ## Qué funciona hoy
 
-- **Áreas de riesgo del Plan Regulador en vectorial**: 124 polígonos de la región,
-  **63 por amenaza hídrica**, con el texto legal de usos prohibidos y enlace a la
-  ordenanza. Es la única capa con efecto jurídico, y resultó estar publicada como
-  servicio ArcGIS abierto — no encerrada en PDFs, como suponíamos.
+- **Áreas de riesgo del Plan Regulador en vectorial**: **171 polígonos en 14
+  comunas**: 118 por desborde de cauce, 32 por napa, 19 por anegamiento y 2 litorales, con los usos prohibidos cuando la fuente los trae. Representan el
+  único instrumento con efecto jurídico, pero el dibujo digital es una interpretación
+  referencial: lo que obliga es el plano y la ordenanza.
 - **1.374 puntos críticos** de La Araucanía descargados de SENAPRED, de los
-  cuales **440 son de inundación fluvial** —desborde de cauce y activación de
-  quebradas— y **211 de ésos son crónicos** (aparecen en 3 o más temporadas del
+  cuales **440 son de inundación fluvial** (desborde de cauce y activación de
+  quebradas) y **211 de ésos son crónicos** (aparecen en 3 o más temporadas del
   Programa Invierno: no son eventos aislados). El resto se conserva etiquetado
   pero no cuenta como inundación; ver «Qué cuenta como inundación» más abajo.
 - **6 capas de amenaza modelada** del JRC recortadas a la región.
@@ -82,12 +102,12 @@ declara su error. Nunca las fusiona en un número único.
 
 ## Qué cuenta como inundación acá
 
-El alcance es la **inundación fluvial**: agua que se sale de un cauce —río,
-estero, quebrada, canal— y ocupa terreno que normalmente está seco.
+El alcance es la **inundación fluvial**: agua que se sale de un cauce (río,
+estero, quebrada, canal) y ocupa terreno que normalmente está seco.
 
 **No** es alcance el **anegamiento urbano por drenaje insuficiente**: un colector
 que colapsa, un paso bajo nivel que se llena. Suena parecido y es otro fenómeno,
-con otra física, otra mitigación y otro servicio responsable — la Dirección de
+con otra física, otra mitigación y otro servicio responsable: la Dirección de
 Obras Hidráulicas y sus Planes Maestros de Aguas Lluvias.
 
 La distinción no es de vocabulario: **mezclarlos diluye la evidencia**, y se puede
@@ -97,7 +117,7 @@ con el mismo método para los dos grupos:
 | Grupo de puntos | Enriquecimiento sobre el azar |
 |---|---:|
 | Desborde de cauce y quebradas | **×2,1** |
-| Colectores y anegamiento de caminos | **×1,0** — azar puro |
+| Colectores y anegamiento de caminos | **×1,0**: azar puro |
 
 Los puntos de drenaje **no muestran ninguna señal**, y es lo que predice la
 física: el radar ve una lámina de agua libre sobre terreno abierto y no ve un
@@ -105,14 +125,14 @@ colector colapsado bajo una calle. Contarlos juntos sólo agregaba ruido.
 
 De los 1.374 puntos de SENAPRED en la región, **440 son fluviales**: 434 por
 desborde de cauce y 6 por activación de quebradas. Los otros 934 se conservan en
-`data/processed/` con su etiqueta —quien quiera estudiarlos puede— pero no cuentan
+`data/processed/` con su etiqueta (quien quiera estudiarlos puede) pero no cuentan
 como inundación. La lista de causas dentro y fuera de alcance vive en
 `config/araucania.yaml`, y **el pipeline se cae si la fuente trae una causa que
 nadie clasificó**: al aplicar esta regla aparecieron cinco causas que se estaban
 yendo en silencio al grupo equivocado.
 
-Vale la pena notar que la fuente que usamos para la amenaza modelada regional —el
-estudio del Gobierno Regional de 2016— **ya hacía esta distinción**: publica
+Vale la pena notar que la fuente que usamos para la amenaza modelada regional (el
+estudio del Gobierno Regional de 2016) **ya hacía esta distinción**: publica
 «Amenaza de inundación» separada de «Riesgo de anegamiento». Los que las
 mezclábamos éramos nosotros.
 
@@ -153,8 +173,8 @@ orden de magnitud es la señal de que se está midiendo algo real.
 **Y se obtiene sin ninguna cuenta.** Estaba anotado como bloqueado por
 credenciales de Copernicus Data Space, y era cierto de ese proveedor y falso del
 dato: el catálogo STAC de Microsoft Planetary Computer y su firma SAS son
-anónimos, los assets son COG —un `Range: bytes=…` trae una ventana en vez de la
-escena de 1 GB— y en el mismo contenedor está la anotación SAFE completa, con la
+anónimos, los assets son COG (un `Range: bytes=…` trae una ventana en vez de la
+escena de 1 GB) y en el mismo contenedor está la anotación SAFE completa, con la
 tabla de calibración que permite llegar a σ⁰ físico. Ver §5b del inventario.
 
 ### Los dos falsos positivos que casi se publican
@@ -163,7 +183,7 @@ Ninguno de los dos se detecta mirando el número: los dos se detectaron mirando
 **dónde** estaban las detecciones.
 
 **Nieve húmeda.** La primera corrida declaró 1.252 km². El 74,7 % de las
-detecciones caía en la franja cordillerana, con una tasa de 8,9 % contra 0,1–1 %
+detecciones caía en la franja cordillerana, con una tasa de 8,9 % contra 0,1 a 1 %
 en el resto. No era agua: el frente cálido derritió la nieve andina, y en banda C
 la nieve mojada absorbe casi toda la señal y se ve **exactamente igual de oscura
 que una lámina de agua**. Ningún umbral radiométrico las separa. Lo que las
@@ -174,7 +194,7 @@ acumula en altura y en pendiente.
 detecciones tenían altitud mediana **0 m** y el 98 % estaba a menos de 1 km de
 agua permanente. Era el océano: liso en la pasada vespertina, picado por viento en
 las referencias matinales. Radiométricamente «apareció agua», y es verdad que
-apareció agua lisa — sólo que ahí el agua siempre estuvo. El mar aportaba **871
+apareció agua lisa, sólo que ahí el agua siempre estuvo. El mar aportaba **871
 de esos 903 km²**.
 
 Los dos se descartan con el DEM **Copernicus GLO-30**, que resultó ser accesible
@@ -184,7 +204,7 @@ igual que Sentinel-1: COG público, sin credenciales, leído por `Range`.
 
 Contra los puntos críticos de origen hídrico de SENAPRED, que no participaron en
 ningún paso de la derivación, y contra puntos al azar sobre el mismo territorio
-observado —porque una huella grande acierta por tamaño—:
+observado (porque una huella grande acierta por tamaño):
 
 | | dentro de 300 m de la huella |
 |---|---:|
@@ -212,8 +232,8 @@ ni en zona urbana densa**.
 
 ## Los planos sepultados, georreferenciados solos
 
-El plano de zonificación de un plan regulador —el que dibuja el área de riesgo por
-inundación con efecto legal— vive como PDF dentro de un expediente ambiental que
+El plano de zonificación de un plan regulador (el que dibuja el área de riesgo por
+inundación con efecto legal) vive como PDF dentro de un expediente ambiental que
 nadie abre. Pero esos planos se dibujan en formato de plóter **con la retícula de
 coordenadas UTM rotulada en los márgenes**, y esos rótulos no son una imagen: son
 texto vectorial con posición exacta dentro del PDF.
@@ -226,10 +246,10 @@ todos con error de ubicación por debajo de 2 metros y la mayoría bajo 20 cm.
 
 | Comuna | Planos | Error típico |
 |---|---:|---|
-| Vilcún | 5 | 0,02 – 0,09 m |
-| Teodoro Schmidt | 6 | 0,15 – 0,20 m |
-| Pitrufquén | 4 | 0,03 – 0,04 m |
-| Pucón | 4 | 1,3 – 1,8 m |
+| Vilcún | 5 | 0,02 a 0,09 m |
+| Teodoro Schmidt | 6 | 0,15 a 0,20 m |
+| Pitrufquén | 4 | 0,03 a 0,04 m |
+| Pucón | 4 | 1,3 a 1,8 m |
 | Galvarino | 3 | 0,11 m |
 | Traiguén | 1 | 0,19 m |
 
@@ -240,11 +260,11 @@ publicarlo mal ubicado sería peor que no publicarlo.
 La causa está verificada: en el PRC de Purén los rótulos de la grilla **están
 vectorizados**, no son texto. El plano los muestra al renderizarlo, pero la capa
 de texto del PDF sólo contiene `1976`, `1992` y `2026`. Recuperar esos casos
-requiere OCR sobre los márgenes renderizados — está pendiente.
+requiere OCR sobre los márgenes renderizados, y está pendiente.
 
 Verificación independiente sobre Vilcún: el plano aterriza en −38,667 / −72,216
 (la localidad), con huella de 4,00 × 1,50 km, y los puntos críticos que SENAPRED
-registra ahí —un dataset que no participó en la georreferenciación— caen sobre las
+registra ahí (un dataset que no participó en la georreferenciación) caen sobre las
 calles y sobre el cauce dibujados en el plano.
 
 ## El hallazgo que reorientó el proyecto
@@ -367,7 +387,7 @@ python scripts/03_descargar_documentos.py
 ```
 
 Eso baja los PDFs y renderiza las láminas candidatas a 400 dpi en
-`data/raw/laminas/`. Después hay que poner los puntos de control a mano — no hay
+`data/raw/laminas/`. Después hay que poner los puntos de control a mano: no hay
 forma seria de automatizarlo:
 
 ```bash
@@ -386,7 +406,7 @@ El script reporta el **RMSE leave-one-out** y clasifica el resultado:
 | RMSE LOO | Aptitud | Uso |
 |---|---|---|
 | < 10 m | `predial` | consulta sobre una propiedad concreta |
-| 10–25 m | `manzana` | referencial a nivel de manzana |
+| 10 a 25 m | `manzana` | referencial a nivel de manzana |
 | > 25 m | `contexto` | sólo contexto; el frontend debe difuminarlo |
 
 Se usa el leave-one-out y no el RMSE del ajuste porque el segundo reparte el
@@ -410,7 +430,7 @@ que levanta Chromium, ejerce cada funcionalidad y deja capturas:
 python tests/auditoria_e2e.py
 ```
 
-Audita tres perfiles —escritorio claro, escritorio oscuro y celular— y comprueba,
+Audita tres perfiles (escritorio claro, escritorio oscuro y celular) y comprueba,
 entre otras cosas: que MapLibre cargue y **dibuje** (midiendo colores sobre una
 captura del elemento, no con `readPixels`, que devuelve un lienzo vacío y da un
 falso negativo); que cada control de capa acepte el clic (Playwright falla si el
@@ -433,19 +453,19 @@ riesgomapas/
 ├── config/araucania.yaml      # comunas, husos UTM, causas de inundación, eventos
 ├── scripts/
 │   ├── comun.py               # descarga, paginación ArcGIS, procedencia
-│   ├── 01_senapred_...py      # capa D — puntos críticos
-│   ├── 02_jrc_...py           # capa C — amenaza modelada
-│   ├── 03_descargar_docs.py   # capa A — PDFs municipales y láminas
-│   ├── 04_georreferenciar.py  # capa A — GCP, RMSE, GeoTIFF
+│   ├── 01_senapred_...py      # capa D: puntos críticos
+│   ├── 02_jrc_...py           # capa C: amenaza modelada
+│   ├── 03_descargar_docs.py   # capa A: PDFs municipales y láminas
+│   ├── 04_georreferenciar.py  # capa A: GCP, RMSE, GeoTIFF
 │   ├── georref.py             # núcleo: ajuste, RMSE leave-one-out, remuestreo
-│   ├── 05_eae_documentos.py   # capa A — índice del registro EAE nacional
-│   ├── 06_areas_riesgo_prc.py # capa A — polígonos normativos MINVU
-│   ├── 07_buscar_laminas...py # capa A — dónde está el mapa dentro del informe
-│   ├── 08_georreferenciar_grilla.py  # capa A — georref. auto por grilla UTM
+│   ├── 05_eae_documentos.py   # capa A: índice del registro EAE nacional
+│   ├── 06_areas_riesgo_prc.py # capa A: polígonos normativos MINVU
+│   ├── 07_buscar_laminas...py # capa A: dónde está el mapa dentro del informe
+│   ├── 08_georreferenciar_grilla.py  # capa A: georref. auto por grilla UTM
 │   ├── 09_exportar_catalogo.py       # catálogo público por comuna
 │   ├── 10_exportar_superposiciones.py # planos como capa del visor
 │   ├── sar.py                 # núcleo capa B: calibración, criterio, vectorizado
-│   └── 14_sar_huella_...py    # capa B — huella observada Sentinel-1
+│   └── 14_sar_huella_...py    # capa B: huella observada Sentinel-1
 ├── web/                       # sitio estático + PWA offline
 │   ├── index.html             # visor: respuesta por dirección o ubicación
 │   └── documentos.html        # catálogo: dónde está el mapa de cada comuna
@@ -476,8 +496,8 @@ riesgomapas/
 5. **Ausencia de dato ≠ ausencia de riesgo.** El frontend lo dice explícitamente.
 6. **Tiene que funcionar sin señal.** Es el requisito de diseño principal: en una
    inundación se corta la luz y con ella la conexión.
-7. **Ningún control puede quedarse mudo.** Si una capa no se puede mostrar —zoom
-   insuficiente, nada en la vista, mapa todavía cargando— el visor lo dice y
+7. **Ningún control puede quedarse mudo.** Si una capa no se puede mostrar (zoom
+   insuficiente, nada en la vista, mapa todavía cargando) el visor lo dice y
    explica qué hacer. Un control que parece no funcionar mientras descarga 19 MB
    en silencio es el peor de los dos mundos, y fue un bug real de este proyecto.
 8. **Los controles no van flotando sobre el mapa.** MapLibre pone los suyos
@@ -500,7 +520,7 @@ riesgomapas/
     de un proveedor, no del dato. El mismo error, con otra forma, había hecho
     concluir que no existía capa nacional de áreas de riesgo.
 12. **Un resultado inverosímil se investiga mirando DÓNDE está, no cuánto es.**
-    Los dos falsos positivos grandes de la capa B —nieve húmeda y océano— eran
+    Los dos falsos positivos grandes de la capa B (nieve húmeda y océano) eran
     invisibles en el total y evidentes en la distribución espacial.
 13. **Una caché se valida, no se supone.** Con el disco lleno quedó un GeoTIFF
     truncado pero presente, y la corrida siguiente lo dio por bueno y reventó
@@ -511,7 +531,7 @@ riesgomapas/
 Anclado en el tema, no en una plantilla:
 
 - **Color**: papel frío con sesgo azul-verde (`#e9eef0` claro / `#0e171b` oscuro)
-  — un gris neutro puro se lee como no elegido. Acento *río* petróleo
+  porque un gris neutro puro se lee como no elegido. Acento *río* petróleo
   (`#0b6478` / `#4fc3dc`). La escala de amenaza es una **leyenda cartográfica**
   (granate, ámbar quemado, ocre, musgo) y se mantiene **separada del acento**,
   para que «esto es grave» nunca dependa del mismo tono que «esto es un enlace».
@@ -522,7 +542,7 @@ Anclado en el tema, no en una plantilla:
 - **Motivo propio**: el achurado diagonal con que los planes reguladores marcan
   las áreas de riesgo, usado sólo en el veredicto grave para que signifique algo.
 - **Información antes que decoración**: la portada abre con las cifras del acervo
-  —calculadas de los datos, nunca escritas a mano— y las comunas llevan barra de
+  (calculadas de los datos, nunca escritas a mano) y las comunas llevan barra de
   magnitud además del número, porque un panel se opera de un vistazo.
 - Ambos temas se diseñan y **ambos se auditan**: el contraste se comprueba en
   claro y en oscuro, y en oscuro el mapa base se atenúa por capa
@@ -532,7 +552,7 @@ Anclado en el tema, no en una plantilla:
 ## Pendientes
 
 - **OCR de márgenes** para recuperar los planos cuya grilla está vectorizada
-  (Purén, Collipulli, PRI Villarrica–Pucón). Son 8 láminas de 4 comunas.
+  (Purén, Collipulli, PRI Villarrica y Pucón). Son 8 láminas de 4 comunas.
 - **Georreferenciar las figuras rasterizadas** de las memorias explicativas: 95 de
   las 144 láminas detectadas son figuras dentro de informes, sin grilla. Requieren
   puntos de control a mano (`scripts/04_georreferenciar.py`). La más valiosa es el
@@ -540,7 +560,7 @@ Anclado en el tema, no en una plantilla:
 - **Servir los GeoJSON comprimidos**: la carga inicial son 1,9 MB en crudo pero
   397 KB con gzip. Hay que asegurarse de que el hosting lo aplique.
 
-- **Capa B — más eventos.** El pipeline está hecho y es reutilizable: basta
+- **Capa B: más eventos.** El pipeline está hecho y es reutilizable: basta
   agregar el evento a `config/araucania.yaml`. Los candidatos naturales son jun-2023
   y jul-2006, que darían huellas comparables y permitirían ver qué sectores se
   repiten.
@@ -559,11 +579,11 @@ Anclado en el tema, no en una plantilla:
 
 ## Fuentes y licencias
 
-- SENAPRED — Puntos Críticos Programa Invierno (ArcGIS Online público).
-- JRC / Comisión Europea — Global River Flood Hazard Maps, **CC BY 4.0**.
-- Municipalidad de Temuco — Estudio Fundado de Riesgos y Estudio de Aguas Lluvias
+- SENAPRED: Puntos Críticos Programa Invierno (ArcGIS Online público).
+- JRC / Comisión Europea: Global River Flood Hazard Maps, **CC BY 4.0**.
+- Municipalidad de Temuco: Estudio Fundado de Riesgos y Estudio de Aguas Lluvias
   del PRC (2022).
-- Copernicus / ESA — **Sentinel-1 GRD**, distribuido por Microsoft Planetary
+- Copernicus / ESA: **Sentinel-1 GRD**, distribuido por Microsoft Planetary
   Computer. Datos Copernicus, uso libre con atribución.
-- Copernicus / ESA — **DEM GLO-30**, vía AWS Open Data.
+- Copernicus / ESA: **DEM GLO-30**, vía AWS Open Data.
 - OpenStreetMap: mapa base (vía Protomaps) y geocodificación, **ODbL**.
