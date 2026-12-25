@@ -1,0 +1,51 @@
+[
+ {
+  "fuente": "portalipt.minvu.cl (API portalipt-api.minvu.cl)",
+  "consultas": [
+   "GET /regiones (200)",
+   "GET /comunas",
+   "GET /instrumentos?page=1",
+   "GET /instrumentos?page=1&per-page=10&clasificacion=Instrumento de origen"
+  ],
+  "resultado": "504 y timeouts; no cerrada. Ruta buena a reintentar: /instrumentos?paginated=true&page=1&perPage=50&region=...&clasificacion=Instrumento de origen (&format=csv)."
+ },
+ {
+  "fuente": "instrumentosdeplanificacion.minvu.cl",
+  "consultas": [
+   "GET /"
+  ],
+  "resultado": "HTTP 500"
+ },
+ {
+  "fuente": "Mercado Público",
+  "consultas": [
+   "solo vía agregador andeschileong y buscador"
+  ],
+  "resultado": "fichas oficiales no abiertas"
+ },
+ {
+  "fuente": "BIP bancointegrado",
+  "consultas": [],
+  "resultado": "no revisado"
+ },
+ {
+  "fuente": "Buscador web",
+  "consultas": [
+   "MINVU Araucanía estado planes reguladores 2025 2026",
+   "Padre Las Casas primer plan regulador 2025 2026 licitación",
+   "PRI Villarrica Pucón anteproyecto 2026; PRI Temuco Padre Las Casas",
+   "plan regulador 2026 Lautaro Loncoche Victoria Curacautín",
+   "Gorbea Toltén Lumaco Galvarino Cholchol Ercilla plan regulador 2025 2026",
+   "Cunco Purén T. Schmidt Vilcún Traiguén Renaico Pitrufquén Freire promulgado",
+   "promulga PRC Pitrufquén Cunco Freire Traiguén Purén 2023-2026"
+  ],
+  "resultado": "sin PRI Temuco-PLC; sin novedades 2023-2026 para Cunco, Freire, Melipeuco, Perquenco"
+ },
+ {
+  "fuente": "tiempo21.cl, sites.google.com/view/prc-carahue, munivillarrica.cl, munilautaro.cl, araucanianoticias.cl",
+  "consultas": [
+   "curl y WebFetch"
+  ],
+  "resultado": "sin conexión desde este equipo"
+ }
+]

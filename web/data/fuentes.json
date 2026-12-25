@@ -7,7 +7,7 @@
   "incertidumbre": "Es lo que encontramos, no todo lo que existe. Lo marcado sin confirmar viene de un escaneo imperfecto o de una fuente secundaria.",
   "escala_original": null,
   "fecha_dato": "2026-12-25",
-  "generado": "2026-12-25T04:27:06+00:00"
+  "generado": "2026-12-25T09:39:11+00:00"
  },
  "revisado": "2026-12-25",
  "planes": [
@@ -18,6 +18,13 @@
     "desde": "2022-10-14",
     "texto": "Plan regulador publicado en 2022.",
     "url": "https://drive.google.com/file/d/1Ban-sRpJNus_HCPpMQzvBGosSndOLBaM/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Modificación: el municipio dictó el acto de inicio en mayo de 2026.",
+    "inicio": "2026-05-13",
+    "ultimo_movimiento": "2026-05-13",
+    "url": "https://angol.cl/images/planregulador/ACTO_INICIO.pdf",
     "confirmado": true
    }
   },
@@ -43,7 +50,7 @@
    "vigente": {
     "tipo": "limite",
     "desde": "1992-11-14",
-    "texto": "Sólo tiene límite urbano, de 1992.",
+    "texto": "Sólo tiene límite urbano, de 1992. Prohíbe construir en zonas inundables, pero no dice dónde están.",
     "url": "https://drive.google.com/file/d/1byxKJdwy_RBloupbhEzFFBLk04SaF88E/view?usp=drive_web",
     "confirmado": true
    }
@@ -70,7 +77,7 @@
    "vigente": {
     "tipo": "limite",
     "desde": "1992-08-24",
-    "texto": "Sólo tiene límite urbano, de 1992.",
+    "texto": "Sólo tiene límite urbano, de 1992. Prohíbe construir en zonas inundables, pero no dice dónde están.",
     "url": "https://drive.google.com/file/d/1_xgG9IsJiHyFsJdrWTtp2-Qy13c3jY4l/view?usp=drive_web",
     "confirmado": true
    },
@@ -104,7 +111,7 @@
    "vigente": {
     "tipo": "limite",
     "desde": "1992-08-20",
-    "texto": "Sólo tiene límite urbano, de 1992.",
+    "texto": "Sólo tiene límite urbano, de 1992. Prohíbe construir en zonas inundables, pero no dice dónde están.",
     "url": "https://drive.google.com/file/d/1xgQVizTqFJ3fd_PLch_jv59rgfk9Emx5/view?usp=drive_web",
     "confirmado": true
    },
@@ -120,10 +127,10 @@
    "comuna": "Ercilla",
    "vigente": {
     "tipo": "limite",
-    "desde": "1941",
-    "texto": "Sólo tiene límite urbano, de alrededor de 1941.",
+    "desde": "1941-04-09",
+    "texto": "Sólo tiene límite urbano, de 1941.",
     "url": "https://drive.google.com/file/d/1Udeotu8BgZF93kWEmCRZtEMmvKnpJw2d/view?usp=drive_web",
-    "confirmado": false
+    "confirmado": true
    }
   },
   {
@@ -133,14 +140,14 @@
     "desde": "1966-10-18",
     "texto": "Plan regulador de 1966.",
     "url": "https://drive.google.com/file/d/1IwF0tLBNebmgpE6GzENLhZjnAfuhWpjE/view?usp=drive_web",
-    "confirmado": false
+    "confirmado": true
    },
    "tramite": {
-    "texto": "Actualización: terminó su evaluación ambiental, pero no encontramos que se haya aprobado.",
+    "texto": "Actualización: el portal del Ministerio de Vivienda anota su promulgación en mayo de 2025, pero todavía la muestra en desarrollo. No encontramos la publicación.",
     "inicio": "2011-12-13",
-    "ultimo_movimiento": "2021-01-26",
-    "url": "https://eae.mma.gob.cl/file/73",
-    "confirmado": true
+    "ultimo_movimiento": "2025-05-29",
+    "url": "https://portalipt.minvu.cl/instrumentos/1168",
+    "confirmado": false
    }
   },
   {
@@ -148,9 +155,9 @@
    "vigente": {
     "tipo": "limite",
     "desde": "1995-02-13",
-    "texto": "Sólo tiene límite urbano, de 1995.",
+    "texto": "Sólo tiene límite urbano, de 1995. Declara zona potencialmente inundable lo que está bajo la cota 96, y el plano la dibuja.",
     "url": "https://drive.google.com/file/d/159ySoTad8OgkRuN8rKYtPWK4fQkNQJ2-/view?usp=drive_web",
-    "confirmado": false
+    "confirmado": true
    },
    "tramite": {
     "texto": "Primer plan regulador: llegó al cuarto informe ambiental.",
@@ -215,16 +222,16 @@
    "comuna": "Lonquimay",
    "vigente": {
     "tipo": "plan",
-    "desde": "1978",
-    "texto": "Plan de 1978 para Villa Portales. No confirmamos cuál rige en la ciudad.",
+    "desde": "1978-09-13",
+    "texto": "Plan regulador de 1978, a nombre de Villa Portales, como se llamaba la ciudad. Tiene enmiendas de 2016 y 2021.",
     "url": "https://drive.google.com/file/d/1LR-8AXQSkhv-WV0VqrgawR8JW2vqKhG1/view?usp=drive_web",
-    "confirmado": false
+    "confirmado": true
    },
    "tramite": {
-    "texto": "Actualización: llegó al informe ambiental complementario.",
+    "texto": "Actualización: llegó al informe ambiental complementario. El portal del Ministerio de Vivienda la da por desistida, sin fecha.",
     "inicio": "2015-05-11",
     "ultimo_movimiento": "2019-03-20",
-    "url": "https://eae.mma.gob.cl/file/243",
+    "url": "https://portalipt.minvu.cl/instrumentos/1179",
     "confirmado": true
    }
   },
@@ -233,9 +240,9 @@
    "vigente": {
     "tipo": "limite",
     "desde": "1966-06-08",
-    "texto": "Sólo tiene límite urbano, de alrededor de 1966.",
+    "texto": "Sólo tiene límite urbano, de 1966.",
     "url": "https://drive.google.com/file/d/1Re5IT10Muj_9xGYDa1_UQtUMASPQycbo/view?usp=drive_web",
-    "confirmado": false
+    "confirmado": true
    }
   },
   {
@@ -246,6 +253,13 @@
     "texto": "Plan regulador promulgado en 2025, con visto bueno de Contraloría en noviembre de ese año. No encontramos su publicación en el Diario Oficial.",
     "url": "https://drive.google.com/file/d/1tPg9DZYmO4odkT9_38JqohkXTO7GXjKY/view",
     "confirmado": true
+   },
+   "tramite": {
+    "texto": "El portal del Ministerio de Vivienda todavía lo muestra en desarrollo.",
+    "inicio": "2021-12-17",
+    "ultimo_movimiento": "2025-11-20",
+    "url": "https://portalipt.minvu.cl/instrumentos/1163",
+    "confirmado": true
    }
   },
   {
@@ -253,7 +267,7 @@
    "vigente": {
     "tipo": "limite",
     "desde": "1992-08-07",
-    "texto": "Sólo tiene límite urbano, de 1992.",
+    "texto": "Sólo tiene límite urbano, de 1992. Prohíbe construir en zonas inundables, pero no dice dónde están.",
     "url": "https://drive.google.com/file/d/1M0b9QntykViZpfz6IFN4HDMmeENizCOj/view?usp=drive_web",
     "confirmado": true
    }
@@ -366,10 +380,10 @@
     "confirmado": true
    },
    "tramite": {
-    "texto": "Actualización: llegó al tercer informe ambiental.",
+    "texto": "Actualización: el concejo municipal desistió en febrero de 2023. No comprobamos que haya un proceso nuevo.",
     "inicio": "2012-08-27",
-    "ultimo_movimiento": "2013-08-09",
-    "url": "https://eae.mma.gob.cl/file/57",
+    "ultimo_movimiento": "2023-02-04",
+    "url": "https://portalipt.minvu.cl/instrumentos/1177",
     "confirmado": true
    }
   },
@@ -394,16 +408,16 @@
    "comuna": "Teodoro Schmidt",
    "vigente": {
     "tipo": "limite",
-    "desde": "1992",
-    "texto": "Sólo tiene límites urbanos, de alrededor de 1992.",
+    "desde": "1970-02-26",
+    "texto": "Sólo tiene límites urbanos: Teodoro Schmidt de 1970, Barros Arana y Hualpín de 1992.",
     "url": "https://drive.google.com/file/d/13Ht7CA5BFlukOyr7UtMYd8l_Xb_OxSFY/view?usp=drive_web",
-    "confirmado": false
+    "confirmado": true
    },
    "tramite": {
-    "texto": "Primer plan regulador: llegó al informe ambiental complementario.",
+    "texto": "Primer plan regulador: el concejo municipal rechazó el anteproyecto y el proceso se desistió en julio de 2024.",
     "inicio": "2017-07-03",
-    "ultimo_movimiento": "2022-06-10",
-    "url": "https://eae.mma.gob.cl/file/267",
+    "ultimo_movimiento": "2024-07-11",
+    "url": "https://portalipt.minvu.cl/instrumentos/1173",
     "confirmado": true
    }
   },
@@ -672,7 +686,7 @@
    "archivo": "loncoche_plano-pr08.jpg",
    "titulo": "Plano PR-08 del plan regulador de Loncoche",
    "organismo": "Ministerio de Vivienda y Urbanismo",
-   "anio": null,
+   "anio": "1988",
    "paginas": [
     1
    ],
@@ -694,7 +708,7 @@
    "archivo": "carahue_trovolhue-plano-pr2.jpg",
    "titulo": "Plano PR-2 del plan regulador de Trovolhue",
    "organismo": "Ministerio de Vivienda y Urbanismo",
-   "anio": null,
+   "anio": "1987",
    "paginas": [
     1
    ],
@@ -817,6 +831,42 @@
    "paginas": [],
    "que_muestra": "En febrero de 2026 terminaba la cuarta de siete etapas previas. Conviene preguntar si incluye un estudio de inundación.",
    "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/02/12/termina-cuarta-de-siete-etapas-previas-al-proyecto-del-plan-maestro-del-rio-cautin.shtml"
+  },
+  {
+   "comuna": "Galvarino",
+   "archivo": null,
+   "titulo": "Plano del límite urbano de Galvarino, con su zona inundable",
+   "organismo": "Ministerio de Vivienda y Urbanismo",
+   "anio": "1993",
+   "paginas": [
+    1
+   ],
+   "que_muestra": "Achura las áreas de riesgo y restricción. Junto al río Quillén marca la zona potencialmente inundable, bajo la cota 96, entre las calles Los Maitenes y Matta.",
+   "url": "https://drive.google.com/file/d/1QN2vuXF81SRRUC0k9Fw-an48JBPku07U/view"
+  },
+  {
+   "comuna": "Galvarino",
+   "archivo": null,
+   "titulo": "Límite urbano de Galvarino",
+   "organismo": "Diario Oficial",
+   "anio": "1995",
+   "paginas": [
+    2
+   ],
+   "que_muestra": "El artículo 3 declara zona potencialmente inundable lo que está bajo la cota 96.",
+   "url": "https://drive.google.com/file/d/159ySoTad8OgkRuN8rKYtPWK4fQkNQJ2-/view"
+  },
+  {
+   "comuna": "Cunco",
+   "archivo": null,
+   "titulo": "Memoria del límite urbano de Los Laureles",
+   "organismo": "Gobierno Regional de La Araucanía",
+   "anio": null,
+   "paginas": [
+    24
+   ],
+   "que_muestra": "El artículo 3 propuesto nombra zonas inundables con restricción para edificar. No dice dónde están.",
+   "url": "https://drive.google.com/file/d/1yYSZf5YFpww-llzYtENkxyHN94W9H1Y9/view"
   }
  ]
 }

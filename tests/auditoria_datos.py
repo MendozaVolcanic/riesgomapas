@@ -209,7 +209,9 @@ def auditar_cifras() -> None:
         else:
             ok("capa B", f"{r.get('poligonos')} polígonos, {r.get('hectareas'):,} ha")
         suma_km2 = round(sum(t["km2"] for t in idx.get("tracks", [])), 1)
-        if abs(suma_km2 - r.get("km2", 0)) > 0.5:
+        # El total es la unión de las órbitas: menor que la suma, nunca menor que la mayor.
+        mayor = max((t["km2"] for t in idx.get("tracks", [])), default=0)
+        if not mayor - 0.1 <= r.get("km2", 0) <= suma_km2 + 0.1:
             falla("capa B", f"los tracks suman {suma_km2} km² y el resumen dice "
                             f"{r.get('km2')}", "media")
         else:
@@ -347,14 +349,19 @@ def auditar_cifras_en_documentos() -> None:
     obsoletas = {
         r"\b992\b": "puntos «hídricos» antes de acotar el alcance a lo fluvial",
         r"×1,7": "enriquecimiento antes de separar drenaje de desborde",
+        r"\b5\.082\b": "hectáreas de huella antes de recortar a la región",
         r"\b24 planos publicados": "sólo se publican 20; 24 es lo georreferenciado",
     }
     # Una cifra vieja citada a propósito —«esta cifra era X hasta que…»— es
     # historia, no divergencia. Se reconoce por el contexto de la misma línea.
-    historico = re.compile(r"\b(era|fue|hasta que|antes de|antes del|en vez de)\b", re.I)
+    historico = re.compile(r"\b(era|fue|decía|hasta que|antes de|antes del|en vez de)\b", re.I)
     sucios = []
     for d in docs:
-        for i, linea in enumerate(d.read_text(encoding="utf-8").splitlines(), 1):
+        # Del traspaso sólo cuenta el bloque vigente: los anteriores son histórico.
+        texto = d.read_text(encoding="utf-8")
+        if d.name == "PROXIMA_SESION.md":
+            texto = texto.split("\n## Histórico", 1)[0]
+        for i, linea in enumerate(texto.splitlines(), 1):
             if historico.search(linea):
                 continue
             for patron, motivo in obsoletas.items():

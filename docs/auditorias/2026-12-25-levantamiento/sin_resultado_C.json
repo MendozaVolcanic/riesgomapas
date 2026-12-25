@@ -1,0 +1,54 @@
+[
+ {
+  "fuente": "WordPress media API municipal (32 dominios de config/municipios.yaml)",
+  "consultas": [
+   "/wp-json/wp/v2/media?search={riesgo,inundacion,anegamiento,emergencia,reduccion,RRD,cambio climatico,PACCC,pladeco,regulador,desborde,defensa fluvial,cauce,estero,rio,drenaje,aguas lluvias,desastre,crecida} (comunas prioridad 1 y 2)",
+   "/wp-json/wp/v2/media?after=2026-08-01&media_type=application"
+  ],
+  "resultado": "Sin API en la base listada: Angol, Carahue, Cholchol, Curacautin, Curarrehue, Ercilla, Gorbea, Los Sauces, Lumaco, Nueva Imperial, Padre Las Casas, Puren (523), Teodoro Schmidt, Tolten, Traiguen, Victoria, Vilcun; varias responden en otra base (curarrehue.cl/on, muniteodoro.cl/portal, www.vilcun.cl/web, home.municipalidadgorbea.cl, padrelascasas.cl/newplc). En padrelascasas y gorbea las búsquedas por término fallaron por timeout: NO quedaron cubiertas."
+ },
+ {
+  "fuente": "Sitios municipales Ercilla, Los Sauces, Nueva Imperial (no WordPress)",
+  "consultas": [
+   "portada, buscando enlaces plan|regulador|riesgo|emergencia|.pdf"
+  ],
+  "resultado": "Sin enlaces a documentos en el HTML servido (parecen cargar por JavaScript); no se recorrieron con navegador."
+ },
+ {
+  "fuente": "Victoria, Curacautin, Traiguen",
+  "consultas": [
+   "https://victoria.cl/ (Index of vacio)",
+   "https://www.mcuracautin.cl/ (app JS)",
+   "https://traiguen.cl/ (redirige a /login)"
+  ],
+  "resultado": "Sitio municipal no explorable por esta via."
+ },
+ {
+  "fuente": "Drive GORE: Ercilla, Los Sauces, Melipeuco",
+  "consultas": [
+   "recorrido completo de 1eVpc0vrpnMFJjbgHbzgvC-4_V5yrry2Q"
+  ],
+  "resultado": "Solo limites urbanos; no hay estudio de riesgo."
+ },
+ {
+  "fuente": "Drive GORE: memorias escaneadas (Cholchol, Melipeuco, Galvarino, Curacautin, Perquenco)",
+  "consultas": [
+   "extraccion de texto"
+  ],
+  "resultado": "Sin capa de texto y sin OCR disponible: contenido no revisado. La carpeta Cholchol contiene el limite urbano de Almagro (Nueva Imperial) al menos en el Plano 1."
+ },
+ {
+  "fuente": "gorearaucania.cl",
+  "consultas": [
+   "/wp-json/wp/v2/media?search=amenaza|inundacion (no es WordPress)",
+   "/instrumentos-planificacion-regional",
+   "/instrumentos-planificacion-comunal"
+  ],
+  "resultado": "No aparecen PROT ni informe metodologico del modelo de amenaza 2016."
+ },
+ {
+  "fuente": "Sin revisar",
+  "consultas": [],
+  "resultado": "SENAPRED planes por comuna/regional, portaltransparencia.cl, Wayback de dominios antiguos, buscador con site:, PRI Villarrica-Pucon (descarga fallida)."
+ }
+]

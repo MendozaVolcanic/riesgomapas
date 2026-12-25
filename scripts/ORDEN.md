@@ -20,7 +20,7 @@
 | 23 | `23_inundaciones_documentadas.py` | capa E: agua registrada por prensa o autoridad, círculo del error | nada (lee la copia del insumo en processed/documentadas/) |
 | 02 | `02_jrc_amenaza_modelada.py` | capa C global | — |
 | 15 | `15_gore_amenaza.py` | capa C regional a 35 m | — |
-| 14 | `14_sar_huella_observada.py` | capa B: huella por Sentinel-1 | 01 (para verificar) |
+| 14 | `14_sar_huella_observada.py` | capa B: huella por Sentinel-1, recortada a la región | 24 (límite); 01 (para verificar) |
 | 16 | `16_censo_2024.py` | población por manzana y entidad | — |
 | 17 | `17_arclim_desbordes.py` | sitios de desborde de ARClim | — |
 | 18 | `18_vectorizar_laminas.py` | láminas impresas → polígonos | 07 |
@@ -33,6 +33,7 @@
 | 25 | `25_areas_plan_lumaco.py` | áreas de riesgo del plan de Lumaco, desde su SIG | shapefiles del Drive del GORE; 06 las conserva |
 | 24 | `24_territorio.py` | límite de cada comuna y nombres de localidad para el buscador | 16, 19 |
 | 27 | `27_fondo_mapa.py` | fondo de calles propio: base y detalle en PMTiles, desde Protomaps | 24; conexión. Al cambiar la fecha, actualizar `web/sw.js` |
+| 28 | `28_planos_escaneados.py` | zonas inundables de planos escaneados (Loncoche, Trovolhue, Galvarino, Curarrehue); no se publica aún, ver `tools/vista_previa_planos.py` | config/planos_escaneados.yaml; JPG y PDF de data/raw/ |
 | 22 | `22_inventario_visor.py` | qué tiene el visor: capas, comunas y peso legal | 19 |
 | 04 | `04_georreferenciar.py` | planos a mano, con .points de QGIS | cuando 08 rechaza uno |
 

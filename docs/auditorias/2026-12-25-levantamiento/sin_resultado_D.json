@@ -1,0 +1,57 @@
+[
+ {
+  "fuente": "SEIA anexos (/archivos/ y expediente.php)",
+  "consultas": [
+   "GET /archivos/2019/12/11/01_Hidraulica.rar",
+   "GET /expediente/expediente.php?id_expediente=2132782863"
+  ],
+  "resultado": "Desafío JavaScript anti-bot o 302. No se sorteó. Ningún anexo del SEIA quedó abierto. La búsqueda JSON buscarProyectoResumenAction.php sí responde: 780 de 1.095 proyectos de la región en seia_r9.json (parámetro offset = página de 10; faltan páginas que dieron timeout)."
+ },
+ {
+  "fuente": "MINVU services3 riesgo_inundacion_IPTs_completo",
+  "consultas": [
+   "returnCountOnly total",
+   "returnCountOnly con envolvente -73.6,-39.65,-70.8,-37.55"
+  ],
+  "resultado": "410 polígonos en total, 0 en La Araucanía. 'inundación_contingente' no alcanzó a consultarse."
+ },
+ {
+  "fuente": "SENAPRED services5 amenaza_desborde_caudal_dga (creada 2026-09-02)",
+  "consultas": [
+   "capas 0 y 1 con envolvente de La Araucanía"
+  ],
+  "resultado": "Solo Magallanes (47 estaciones, 132 tramos), 0 en Araucanía. El método (umbrales y T con datos DGA) es replicable."
+ },
+ {
+  "fuente": "OpenAlex",
+  "consultas": [
+   "inundación Cautín",
+   "inundación Temuco río",
+   "inundación Toltén",
+   "HEC-RAS río Cautín",
+   "inundación Angol Malleco"
+  ],
+  "resultado": "429 en la mayoría; las dos que respondieron no traen nada útil. Crossref y SciELO no se consultaron."
+ },
+ {
+  "fuente": "repositorio.udec.cl, uct, uc, usm, uach, cigiden, ufro, uchile (API DSpace)",
+  "consultas": [
+   "discover/search/objects?query=inundación Cautín"
+  ],
+  "resultado": "udec respondió 29 aciertos y luego timeouts; repositoriodigital.uct.cl pide prueba anti-bot (no se sorteó); ufro y uchile 404 en /server/api; los demás no conectaron. No revisados."
+ },
+ {
+  "fuente": "WebSearch tesis",
+  "consultas": [
+   "tesis modelación hidráulica HEC-RAS inundación río Cautín Temuco repositorio",
+   "tesis mapa de inundación río Toltén OR río Imperial OR Carahue OR Pucón río Trancura ...",
+   "Universidad de La Frontera OR UC Temuco tesis inundaciones río Cautín ..."
+  ],
+  "resultado": "Sin tesis chilena. Aparece un TFM de U. de Oviedo sobre desbordes del Cautín (digibuo.uniovi.es/dspace/bitstream/handle/10651/75655/TFM_DarioIsaacPadillaTurra.pdf), descarga de 7 kB, no verificado."
+ },
+ {
+  "fuente": "Sin revisar",
+  "consultas": [],
+  "resultado": "IDE Chile, IDE regional, GeoIDE MINVU, CONAF, Bienes Nacionales, SERNAGEOMIN, ARClim, Atlas CIGIDEN, CR2, revistas de geografía."
+ }
+]

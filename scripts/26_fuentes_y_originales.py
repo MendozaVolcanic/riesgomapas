@@ -7,9 +7,12 @@ con mapa se publica su huella SHA-256, y el enlace a la copia guardada si existe
 la release de GitHub: la huella permite comprobar que la copia es el original.
 
 La copia NO se declara por suposición: se consulta qué archivos tiene la release.
-Un documento con RUT o correo personal en su texto no se copia.
+Un documento con RUT o correo personal en su texto no se copia. Eso no basta: las
+listas de asistencia van como imagen y el filtro no las lee. Por eso sólo se copia lo
+que una persona miró y anotó en config/originales_revision.yaml.
 
-Requiere: 09 (catálogo), config/planes.yaml, config/fuentes.yaml; los PDF de data/raw/
+Requiere: 09 (catálogo), config/planes.yaml, config/fuentes.yaml,
+          config/originales_revision.yaml; los PDF de data/raw/
 Salida: web/data/fuentes.json, web/data/originales.json
         (con --preparar CARPETA, además deja ahí las copias listas para subir)
 """
@@ -18,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -57,6 +61,13 @@ def datos_personales(texto: str) -> bool:
     return bool(RUT.search(texto) or CORREO.search(texto))
 
 
+def se_puede_copiar(archivo: str, sha256: str, revision: dict) -> bool:
+    """Sólo lo revisado a mano, y sólo la misma versión que se revisó. Ante la duda,
+    no: una copia publicada no se puede recoger."""
+    return (archivo not in revision["retenidos"]
+            and revision["aptos"].get(archivo) == sha256[:8])
+
+
 def leer(p: Path) -> dict:
     import pypdfium2 as pdfium
     crudo = p.read_bytes()
@@ -76,15 +87,18 @@ def leer(p: Path) -> dict:
 def copias_publicadas() -> dict[str, str]:
     """Archivos que la release tiene de verdad. Sólo un 404 significa «no hay
     release»; un corte de red detiene el script, porque seguir borraría del sitio
-    los enlaces a copias que sí existen (REGLAS §2)."""
+    los enlaces a copias que sí existen (REGLAS §2). Sin cuenta, GitHub acepta 60
+    consultas por hora y después responde 403: con GITHUB_TOKEN alcanza."""
+    clave = os.environ.get("GITHUB_TOKEN")
+    cab = {"Authorization": f"Bearer {clave}"} if clave else {}
     copias, pagina = {}, 1
     base = f"https://api.github.com/repos/{REPO}/releases"
-    r = requests.get(f"{base}/tags/{ETIQUETA}", timeout=30)
+    r = requests.get(f"{base}/tags/{ETIQUETA}", timeout=30, headers=cab)
     if r.status_code == 404:
         return {}
     r.raise_for_status()
     while True:                       # la API entrega los archivos de a 100
-        lote = requests.get(f"{base}/{r.json()['id']}/assets", timeout=30,
+        lote = requests.get(f"{base}/{r.json()['id']}/assets", timeout=30, headers=cab,
                             params={"per_page": 100, "page": pagina})
         lote.raise_for_status()
         copias.update({x["name"]: x["browser_download_url"] for x in lote.json()})
@@ -106,8 +120,11 @@ def main() -> None:
     nuevos = RAIZ / "config/documentos_nuevos.yaml"
     docs = yaml.safe_load(nuevos.read_text(encoding="utf-8"))["documentos"] if nuevos.exists() else []
 
-    publicadas, orig, retenidos, sin_revisar = copias_publicadas(), {}, [], 0
+    revision = yaml.safe_load((RAIZ / "config/originales_revision.yaml").read_text(encoding="utf-8"))
+
+    publicadas, orig, retenidos, sin_revisar = copias_publicadas(), {}, [], []
     en_disco: dict[str, Path] = {}
+    copiar: dict[str, tuple[Path, str]] = {}
     for p in sorted([*DATA_RAW.rglob("*.pdf"),
                      *(DATA_RAW / "levantamiento_2026-12").glob("*.jpg")]):
         en_disco.setdefault(p.name.lower(), p)
@@ -122,11 +139,16 @@ def main() -> None:
         if x.pop("personales"):
             retenidos.append(archivo)
             continue
-        sin_revisar += x["paginas_con_texto"] < x["paginas"]
+        copiable = se_puede_copiar(archivo, x["sha256"], revision)
+        if not copiable:
+            (retenidos if archivo in revision["retenidos"] else sin_revisar).append(archivo)
         nombre = f"{slug(comuna)}__{slug(re.sub(r'(?i)(.pdf)+$', '', archivo))[:90]}_{x['sha256'][:8]}{p.suffix.lower()}"
-        orig[archivo] = {**x, "nombre": nombre, "url": url, "copia": publicadas.get(nombre)}
-        if a.preparar:
-            a.preparar.mkdir(parents=True, exist_ok=True)
+        orig[archivo] = {**x, "nombre": nombre, "url": url, "copia": publicadas.get(nombre) if copiable else None}
+        if copiable:
+            copiar[archivo] = (p, nombre)
+    if a.preparar:       # al final: un documento de dos comunas se copia una sola vez
+        a.preparar.mkdir(parents=True, exist_ok=True)
+        for p, nombre in copiar.values():
             if not (a.preparar / nombre).exists():
                 shutil.copyfile(p, a.preparar / nombre)
 
@@ -146,8 +168,8 @@ def main() -> None:
         "originales": orig}, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"  {len(orig)} originales con mapa, {sum(o['bytes'] for o in orig.values()) / 1e6:.0f} MB, "
         f"{sum(bool(o['copia']) for o in orig.values())} con copia publicada")
-    log(f"  retenidos por datos personales: {retenidos}")
-    log(f"  con páginas escaneadas que nadie pudo revisar por texto: {sin_revisar}")
+    log(f"  retenidos por datos personales: {sorted(set(retenidos))}")
+    log(f"  sin copia porque nadie los ha revisado a mano: {sin_revisar}")
 
 
 if __name__ == "__main__":

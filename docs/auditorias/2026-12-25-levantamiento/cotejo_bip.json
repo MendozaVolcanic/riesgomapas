@@ -1,0 +1,254 @@
+{
+ "consultado": "2026-12-25",
+ "fuente": "https://bip.ministeriodesarrollosocial.gob.cl/bip2-consulta/ , búsqueda por código BIP",
+ "que_es": "Los 14 códigos que cita docs/SOLICITUDES_TRANSPARENCIA.md, leídos uno por uno en la consulta pública. No se abrió la ficha en PDF. RS, FI y OT son las siglas que muestra la consulta. Montos sin año de moneda.",
+ "proyectos": [
+  {
+   "codigo": "30101997",
+   "nombre": "CONSTRUCCION OBRAS FLUVIALES RIO CRUCES Y ESTERO LONCOCHE URBANO",
+   "postulaciones": [
+    "2011 diseño",
+    "2012 diseño",
+    "2013 diseño",
+    "2015 ejecucion",
+    "2016 ejecucion",
+    "2022 ejecucion",
+    "2023 ejecucion",
+    "2024 ejecucion",
+    "2025 ejecucion",
+    "2026 ejecucion",
+    "2027 ejecucion"
+   ],
+   "ultima_postulacion": "2027",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "ejecucion",
+   "resultado_revision": "RS",
+   "costo_total_miles_de_pesos": "7.702.121",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS MOP",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP REGION DE LA ARAUCANIA"
+  },
+  {
+   "codigo": "30106352",
+   "nombre": "CONSTRUCCION DEF FLUVIALES RIO CAUTIN URBANO DE TEMUCO Y P LAS CASAS",
+   "postulaciones": [
+    "2012 diseño",
+    "2012 prefactibilidad",
+    "2013 diseño",
+    "2014 diseño",
+    "2015 diseño",
+    "2016 diseño",
+    "2017 diseño",
+    "2018 diseño",
+    "2018 ejecucion",
+    "2019 ejecucion",
+    "2020 ejecucion"
+   ],
+   "ultima_postulacion": "2020",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "ejecucion",
+   "resultado_revision": "RS",
+   "costo_total_miles_de_pesos": "3.982.767",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP REGION DE LA ARAUCANIA"
+  },
+  {
+   "codigo": "20178162",
+   "nombre": "CONSTRUCCION DEFENSAS FLUVIALES EN RÍO CAUTÍN SECTOR URBANO DE TEMUCO Y LABRANZA",
+   "postulaciones": [
+    "2002 ejecucion",
+    "2025 prefactibilidad"
+   ],
+   "ultima_postulacion": "2025",
+   "etapa_solicitada": "prefactibilidad",
+   "etapa_actual": "perfil",
+   "resultado_revision": "RS",
+   "costo_total_miles_de_pesos": "236.894",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS MOP",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP REGION DE LA ARAUCANIA"
+  },
+  {
+   "codigo": "30370369",
+   "nombre": "CONSTRUCCION DEFENSAS FLUVIALES RÍO CAUTÍN EN LABRANZA, TEMUCO",
+   "postulaciones": [
+    "2026 diseño",
+    "2027 diseño"
+   ],
+   "ultima_postulacion": "2027",
+   "etapa_solicitada": "diseño",
+   "etapa_actual": "perfil",
+   "resultado_revision": null,
+   "costo_total_miles_de_pesos": "303.736",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS MOP",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP REGION DE LA ARAUCANIA"
+  },
+  {
+   "codigo": "30078294",
+   "nombre": "CONSTRUCCION DEFENSAS FLUVIALES RIO CHOL-CHOL (URBANO), N. IMPERIAL",
+   "postulaciones": [
+    "2011 diseño",
+    "2012 diseño",
+    "2013 diseño",
+    "2015 ejecucion",
+    "2022 ejecucion",
+    "2026 ejecucion"
+   ],
+   "ultima_postulacion": "2026",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "diseño",
+   "resultado_revision": null,
+   "costo_total_miles_de_pesos": "3.733.079",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS MOP",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP REGION DE LA ARAUCANIA"
+  },
+  {
+   "codigo": "30099413",
+   "nombre": "CONSTRUCCION OBRAS FLUVIALES RÍO LUMACO - LUMACO",
+   "postulaciones": [
+    "2011 diseño",
+    "2012 diseño",
+    "2013 diseño",
+    "2017 diseño",
+    "2021 diseño",
+    "2022 diseño",
+    "2023 diseño",
+    "2024 diseño",
+    "2025 diseño",
+    "2026 diseño"
+   ],
+   "ultima_postulacion": "2026",
+   "etapa_solicitada": "diseño",
+   "etapa_actual": "diseño",
+   "resultado_revision": "RS",
+   "costo_total_miles_de_pesos": "519.246",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS MOP",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP REGION DE LA ARAUCANIA"
+  },
+  {
+   "codigo": "30101720",
+   "nombre": "DIAGNOSTICO PLAN MAESTRO RIOS PUREN Y LUMACO",
+   "postulaciones": [
+    "2011 ejecucion",
+    "2012 ejecucion",
+    "2013 ejecucion",
+    "2026 ejecucion"
+   ],
+   "ultima_postulacion": "2026",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "perfil",
+   "resultado_revision": null,
+   "costo_total_miles_de_pesos": "446.432",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS MOP",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP REGION DE LA ARAUCANIA"
+  },
+  {
+   "codigo": "30099387",
+   "nombre": "CONSTRUCCION DEFENSA FLUVIAL RÍO CAUTIN-ESTERO TRAITRACO, IMPERIAL",
+   "postulaciones": [
+    "2011 diseño",
+    "2012 diseño",
+    "2013 diseño",
+    "2015 ejecucion"
+   ],
+   "ultima_postulacion": "2015",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "diseño",
+   "resultado_revision": "FI",
+   "costo_total_miles_de_pesos": "5.287.200",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP IX REGION"
+  },
+  {
+   "codigo": "40073569",
+   "nombre": "CONSERVACION DE RIBERAS CON ENROCADO EN RÍO TOLTÉN SECTOR COMUY, COMUNA DE PITRUFQUÉN",
+   "postulaciones": [
+    "2025 ejecucion",
+    "2026 ejecucion"
+   ],
+   "ultima_postulacion": "2026",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "perfil",
+   "resultado_revision": null,
+   "costo_total_miles_de_pesos": "309.299",
+   "financia": "DIRECCION DE OBRAS HIDRAULICAS MOP",
+   "formula": "DIRECCION DE OBRAS HIDRAULICAS MOP"
+  },
+  {
+   "codigo": "40002799",
+   "nombre": "ANALISIS PLAN MAESTRO RIO CAUTIN Y SUS BORDES,TEMUCO, PADRE LAS CASAS Y VILCUN",
+   "postulaciones": [
+    "2018 ejecucion",
+    "2019 ejecucion",
+    "2020 ejecucion",
+    "2021 ejecucion",
+    "2022 ejecucion",
+    "2023 ejecucion",
+    "2024 ejecucion",
+    "2025 ejecucion",
+    "2026 ejecucion"
+   ],
+   "ultima_postulacion": "2026",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "ejecucion",
+   "resultado_revision": "RS",
+   "costo_total_miles_de_pesos": "625.189",
+   "financia": "SUBSECRETARIA VIVIENDA Y URBANISMO",
+   "formula": "SEREMI VIVIENDA REGION DE LA ARAUCANIA"
+  },
+  {
+   "codigo": "40043587",
+   "nombre": "DIAGNOSTICO INTEGRAL CUENCA DEL RÍO IMPERIAL",
+   "postulaciones": [
+    "2026 ejecucion"
+   ],
+   "ultima_postulacion": "2026",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "perfil",
+   "resultado_revision": null,
+   "costo_total_miles_de_pesos": "590.974",
+   "financia": "COMISION NACIONAL DE RIEGO",
+   "formula": "COMISION NACIONAL DE RIEGO"
+  },
+  {
+   "codigo": "50001079",
+   "nombre": "DIAGNOSTICO INTEGRAL CUENCA DEL RÍO IMPERIAL",
+   "postulaciones": [
+    "2027 ejecucion"
+   ],
+   "ultima_postulacion": "2027",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "perfil",
+   "resultado_revision": "FI",
+   "costo_total_miles_de_pesos": "1.203.330",
+   "financia": "COMISION NACIONAL DE RIEGO",
+   "formula": "COMISION NACIONAL DE RIEGO"
+  },
+  {
+   "codigo": "20094228",
+   "nombre": "DIAGNOSTICO Y LEVANTAM. CARTA DE RIESGO INUNDAC. E INCEDIOS FOREST.",
+   "postulaciones": [
+    "1997 ejecucion"
+   ],
+   "ultima_postulacion": "1997",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "perfil",
+   "resultado_revision": "RS",
+   "costo_total_miles_de_pesos": "11.595",
+   "financia": "GOBIERNO REGIONAL - REGION IX LA ARAUCANIA",
+   "formula": "GOBIERNO REGIONAL - REGION IX LA ARAUCANIA"
+  },
+  {
+   "codigo": "20132924",
+   "nombre": "CATASTRO SECTORES SUSCEP. DE INUNDACION LOC. LABRANZA, TEMUCO",
+   "postulaciones": [
+    "1998 ejecucion"
+   ],
+   "ultima_postulacion": "1998",
+   "etapa_solicitada": "ejecucion",
+   "etapa_actual": "perfil",
+   "resultado_revision": "FI",
+   "costo_total_miles_de_pesos": "5.500",
+   "financia": "MUNICIPALIDAD DE TEMUCO - MUNICIPALIDAD COMUNAL",
+   "formula": "MUNICIPALIDAD DE TEMUCO"
+  }
+ ]
+}

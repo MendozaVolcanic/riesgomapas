@@ -1,0 +1,55 @@
+[
+ {
+  "fuente": "BIP consulta pública, región Araucanía",
+  "consultas": [
+   "manejo de cauces",
+   "rio",
+   "socavacion",
+   "desborde"
+  ],
+  "resultado": "Sin tabla de resultados. No prueba ausencia (puede ser límite o error del buscador): no comprobado."
+ },
+ {
+  "fuente": "BIP: ficha IDI individual",
+  "consultas": [
+   "no abierta"
+  ],
+  "resultado": "Solo se leyó la tabla de resultados; comuna, fecha del RATE y detalle por ficha no comprobados."
+ },
+ {
+  "fuente": "BIP: búsquedas por comuna o subsector",
+  "consultas": [
+   "no hechas"
+  ],
+  "resultado": "Proyectos cuyo nombre no contiene las palabras buscadas pueden faltar. No comprobado."
+ },
+ {
+  "fuente": "datos.gob.cl, ejecución DIPRES 2021-2026",
+  "consultas": [
+   "CSV diciembre 2021-2025 y octubre 2026"
+  ],
+  "resultado": "Los archivos servidos traen solo encabezado y una fila (658-730 bytes): no comprobado. El de 2020 se bajó y no se cruzó."
+ },
+ {
+  "fuente": "Mercado Público / ChileCompra",
+  "consultas": [
+   "api.mercadopublico.cl (conexión cortada)",
+   "web: licitación DOH Araucanía defensas fluviales plan maestro 2023-2026"
+  ],
+  "resultado": "Ninguna ficha leída: no comprobado."
+ },
+ {
+  "fuente": "Geoportal de iniciativas de inversión, ChileIndica, bidat",
+  "consultas": [
+   "portadas responden 200"
+  ],
+  "resultado": "No explorados."
+ },
+ {
+  "fuente": "MOP respaldos ST31 2015 y 2017, inversión histórica 2011-2020",
+  "consultas": [
+   "descargados"
+  ],
+  "resultado": "No revisados."
+ }
+]
