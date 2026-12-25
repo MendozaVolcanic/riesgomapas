@@ -752,3 +752,6 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 .guia-numeros { font-size: var(--paso-5); }
 .guia-reclamos dt { font-weight: 700; margin-top: .9rem; }
 .guia-reclamos dd { margin: .2rem 0 0 0; }
+
+/* Descargas: enlaces cortos, con el alto y ancho que pide un dedo. */
+#descargas-lista a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }

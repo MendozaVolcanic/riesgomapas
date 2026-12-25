@@ -2446,7 +2446,9 @@ function iniciarMapa() {
       m.addLayer({
         id: 'lam-fill', type: 'fill', source: 'lam',
         layout: { visibility: 'none' },
-        paint: { 'fill-color': '#c98a1e', 'fill-opacity': 0.28 },
+        // Lo legal y la clase alta, más cargado: es la misma distinción del veredicto.
+        paint: { 'fill-color': '#c98a1e', 'fill-opacity': ['case',
+          ['any', ['has', 'efecto_legal'], ['in', 'alt', ['downcase', ['get', 'clase']]]], 0.38, 0.18] },
       });
       m.addLayer({
         id: 'lam-line', type: 'line', source: 'lam',

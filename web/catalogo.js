@@ -194,6 +194,16 @@ function render(filtro = '') {
     </details>`).join('');
 }
 
+/** Los archivos los escribe scripts/29_descargas.py, con su peso medido. */
+function renderDescargas(d) {
+  const peso = (kb) => kb < 1000 ? `${kb} KB` : `${(kb / 1000).toLocaleString('es-CL', { maximumFractionDigits: 1 })} MB`;
+  $('#descargas-lista').innerHTML =
+    `<p><a href="${esc(d.gpkg)}" download>Todas las capas, GeoPackage</a> (${peso(d.gpkg_kb)})</p><ul>${
+      d.capas.map((c) => `<li><strong>${esc(c.titulo)}</strong> (evidencia ${esc(c.evidencia)};
+        ${c.elementos} elementos): <a href="${esc(c.kml)}" download>KML</a> (${peso(c.kml_kb)}) o
+        <a href="${esc(c.geojson)}" download>GeoJSON</a></li>`).join('')}</ul>`;
+}
+
 async function inicio() {
   try {
     const r = await fetch('data/catalogo-documentos.json');
@@ -207,6 +217,7 @@ async function inicio() {
   try { FUENTES = await (await fetch('data/fuentes.json')).json(); } catch { /* sin planes */ }
   try { ORIGINALES = (await (await fetch('data/originales.json')).json()).originales; } catch { /* sin copias */ }
   renderFuentes();
+  try { renderDescargas(await (await fetch('descargas/indice.json')).json()); } catch { /* sin archivos */ }
   const p = CATALOGO.procedencia || {};
   $('#sello-datos').textContent =
     `${p.fuente || ''} · índice generado ${(p.generado || '').slice(0, 10)}`;

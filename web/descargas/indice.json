@@ -1,0 +1,43 @@
+{
+ "gpkg": "descargas/riesgomapas-la-araucania.gpkg",
+ "gpkg_kb": 2176,
+ "sha256": "852b6c86179b397834e942fb9737470c5132458ffa4467e2ccf6935ab65cea6b",
+ "capas": [
+  {
+   "capa": "a_plan_regulador",
+   "titulo": "Áreas de riesgo de los planes reguladores",
+   "evidencia": "A, normativo",
+   "elementos": 171,
+   "geojson": "data/areas-riesgo-inundacion.geojson",
+   "kml": "descargas/a_plan_regulador.kml",
+   "kml_kb": 1590
+  },
+  {
+   "capa": "a_trazado_nuestro",
+   "titulo": "Zonas que dibujamos nosotros desde láminas impresas",
+   "evidencia": "A, derivado",
+   "elementos": 140,
+   "geojson": "data/laminas/vectorizadas.geojson",
+   "kml": "descargas/a_trazado_nuestro.kml",
+   "kml_kb": 1281
+  },
+  {
+   "capa": "b_huella_satelite",
+   "titulo": "Agua vista por satélite, 3 y 4 de agosto de 2026",
+   "evidencia": "B, observado",
+   "elementos": 890,
+   "geojson": "data/sar/huella-observada.geojson",
+   "kml": "descargas/b_huella_satelite.kml",
+   "kml_kb": 2906
+  },
+  {
+   "capa": "d_puntos_criticos",
+   "titulo": "Puntos críticos de desborde de SENAPRED",
+   "evidencia": "D, operacional",
+   "elementos": 440,
+   "geojson": "data/puntos-criticos-inundacion.geojson",
+   "kml": "descargas/d_puntos_criticos.kml",
+   "kml_kb": 445
+  }
+ ]
+}

@@ -1,6 +1,66 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 25-dic-2026, tercer cierre: solicitudes y huella listas, dos planos nuevos; PR #14 abierto, sin unir
+## Estado al 25-dic-2026, cierre de la sesión 3: Galvarino y Curarrehue publicados, descargas, y Biobío y Ñuble medidos
+
+El PR #14 está unido (aprobado por Nicolás el 25-dic-2026): main `0de2063`, sitio en v40. Lo de abajo va en el PR #15
+(rama `claude/publicar-planos-y-descarga`), unido en este cierre (aprobado por Nicolás el 25-dic-2026): sitio en v41.
+Sigue la sesión «4 Riesgomapas: Ñuble y Biobío». La sesión 3 no trabaja más.
+
+### a. Todo en una pantalla
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| Galvarino y Curarrehue en el visor | hecho | `publicar` en `config/planos_escaneados.yaml`; 140 polígonos derivados |
+| Clase alta y media, distinto tono | hecho | `web/app.js`, capa `lam-fill` |
+| Descarga de polígonos | hecho | `scripts/29_descargas.py`, `tests/test_descargas.py`, página de documentos |
+| Tabla de comunas del README | recontada sobre lo fluvial | README |
+| Biobío y Ñuble | **sólo medido** | INVENTARIO §1.2f |
+| Pruebas | pytest 186; navegador 216 en computador y 110 en celular, sin hallazgos; `auditoria_datos.py` 158 OK y 1 aviso medio de antes | corridas del 25-dic |
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Recomendación |
+|---|---|---|
+| 1 | ¿Partir por Biobío o por Ñuble? | Ñuble: 21 comunas y un tercio menos de datos que ordenar. Sirve para probar el visor con dos regiones |
+| 2 | ¿Un visor con selector de región, o un sitio por región? | Uno solo con selector: cada persona baja sólo su región |
+| 3 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
+
+Pendiente que no depende de una decisión, por si la sesión 4 tiene un hueco:
+- El visor llama «áreas de inundación» a 171 polígonos que son 118 de río, 32 de napa, 19 de anegamiento y 2 de costa.
+- Leer los informes del MOP 2015-2025 de Biobío y Ñuble, y buscar el de La Araucanía, que da 404 con ese nombre.
+- `ang.html` en la raíz: borrarlo necesita el sí de Nicolás. Safari en iPhone: sin probar.
+- Avisarle a Nicolás del token de GitHub en `settings.json`: no se revisó en esta sesión.
+
+### c. Lo aprendido
+
+- El escritor de KML corre los valores de columna si la tabla trae más campos que nombre y descripción, y no falla: sólo
+  avisa. Contar elementos y superficie no lo detecta; hay que comparar atributos.
+- Antes de crear una rama después de unir, volver a traer `origin/main`: la copia local quedó un paso atrás.
+
+### d. Problemas abiertos
+
+- CONFIRMADO: los scripts tienen `araucania` escrito en nombres de archivo y límites. Es el primer trabajo para sumar otra región.
+- CONFIRMADO: la capa del Gobierno Regional de 2016 no declara licencia. Se muestra, pero no se ofrece para descargar.
+- Siguen abiertos los del punto d del bloque anterior, salvo la tabla del README y el tono de las clases.
+
+### e. Prompt para la próxima sesión
+
+```
+Título: 4 Riesgomapas: Ñuble y Biobío
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica: git status -sb; git ls-remote origin -h refs/heads/main; gh pr list; pytest repartido en 3 procesos.
+2. Lee CLAUDE.md, REGLAS.md, este bloque y docs/INVENTARIO_FUENTES.md §1.2f.
+3. Escribe primero el plan para varias regiones: configuración por región, nombres de archivo, límites, fondo de mapa
+   (cuánto pesa), selector en el visor y qué baja cada celular. Espera el sí de Nicolás antes de tocar el visor.
+4. Después, Ñuble: scripts 16 y 24 (censo y límites), 01, 05, 06, 27 y 14 con las crecidas de junio y agosto de 2023.
+   Cada capa con su procedencia; lo que falte se dice, no se rellena.
+5. Abre las fuentes sin abrir de §1.2f y anota las que no rindan.
+6. Reglas: las de siempre en este traspaso. No unir a main sin el sí de Nicolás. No enviar solicitudes.
+```
+
+---
+
+## Histórico. Estado al 25-dic-2026, tercer cierre: solicitudes y huella listas, dos planos nuevos; PR #14 abierto, sin unir
 
 Rama `claude/objetivo-originales-solicitudes`. Main sigue en `c7132e4` y el sitio en v38. Nada quedó corriendo.
 
