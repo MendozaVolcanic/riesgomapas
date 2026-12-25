@@ -1,0 +1,119 @@
+# Plan: de una región a varias, partiendo por Ñuble
+
+Escrito el 25-dic-2026. **Estado: propuesto, espera aprobación.** No se ha tocado el visor ni los scripts.
+
+## 1. Qué cambia para quien decide sobre un terreno
+
+Hoy, quien consulta un terreno en Chillán recibe «fuera del alcance». Con este plan escribe el lugar o usa su ubicación, el
+visor reconoce la región y baja sólo los datos de esa. Las capas siguen separadas y cada región dice qué le falta: Ñuble no
+tendrá el modelo a 35 m que tiene La Araucanía, y eso va escrito en la ficha.
+
+## 2. Qué hay en cada región (medido hoy en los servicios)
+
+| | La Araucanía | Ñuble | Biobío |
+|---|---:|---:|---:|
+| Comunas (INE) | 32 | 21 | 33 |
+| Personas, Censo 2024 | 1.003.546 | 508.206 | 1.606.060 |
+| Puntos SENAPRED 2026, desborde y quebradas | en el visor | 379 | 532 |
+| Polígonos del MINVU, todas las amenazas (capa nacional) | 122 | 193 | 1.199 |
+| De esos, los que nombran inundación, anegamiento, quebradas o napas | | **111** | **531** |
+| Modelo regional a 35 m | sí | no | no |
+
+Las personas son manzanas más entidades, sin sumar las aldeas, que ya vienen en las manzanas.
+
+- **Ñuble es más chico de lo que parecía.** De sus 193 polígonos, 78 son de incendio forestal, 4 de pendientes o de incendio
+  con remoción y 111 de agua: 73 de anegamiento, 1 de anegamiento con remoción y 37 de inundación. El anegamiento es otro
+  fenómeno y va con su etiqueta.
+- En Biobío, 82 de los 531 son de inundación litoral (mar, no río) y 134 mezclan inundación con otra amenaza.
+- GeoIDE, la fuente que manda desde noviembre, tiene servicio propio para las dos regiones. En Ñuble, una búsqueda por texto
+  da cerca de 112 zonas de agua en 6 comunas: Bulnes, Chillán, Chillán Viejo, Cobquecura, Coelemu y Pemuco. Chillán Viejo
+  aparece en dos capas y puede haber repetidas. El número final sale de revisar zona por zona, como se hizo en La Araucanía.
+- El plan intercomunal de Chillán y Chillán Viejo está en vectorial, pero ninguna de sus 100 zonas nombra inundación.
+- Sentinel-1 pasó sobre **el 100 % de Ñuble el 26-jun-2023 y el 25-ago-2023** (órbita 91), con referencias de la misma
+  órbita antes de cada fecha. Falta confirmar con reportes cuántos días después del máximo fueron esas pasadas.
+
+## 3. Cuánto baja cada celular
+
+| | Medido o estimado | La Araucanía | Ñuble | Biobío |
+|---|---|---:|---:|---:|
+| Programa y tipografías, comunes a todas | medido | 0,4 MB | 0,4 MB | 0,4 MB |
+| Mapa de calles base, se baja solo | La Araucanía medido, el resto estimado | 2,6 MB | 1,8 MB | 2,3 MB |
+| Datos de la región | La Araucanía medido, el resto estimado | 1,3 MB | 0,5 a 1 MB | 1 a 2 MB |
+| **Primera visita** | | **4,3 MB** | **cerca de 3 MB** | **4 a 5 MB** |
+| Detalle de calles completo (en el servidor; cada persona guarda su zona) | igual | 13,9 MB | 8,7 MB | 17,6 MB |
+
+Cómo se estimó: se midió el peso de las teselas en Protomaps para cada región y se aplicó la reducción real de La Araucanía al
+quitar capas que no usamos (queda 27 % de la base y 68 % del detalle). El error puede ser de 20 a 30 %: Biobío es más urbano.
+El número exacto sale al generar el archivo.
+
+La carpeta publicada pasa de 49 MB a unos 90 MB con las tres regiones. GitHub Pages admite 1 GB.
+
+**Por qué no un solo mapa para las tres:** cada persona bajaría 6,7 MB de mapa base en vez de unos 2 MB, justo quien puede tener
+mala señal.
+
+## 4. Cómo se ordena
+
+### Configuración
+
+- `config/regiones/araucania.yaml`, `nuble.yaml` y `biobio.yaml`: nombre, código, recuadro, husos UTM, provincias, crecidas,
+  años de los planes, correcciones de nombres y las tablas de zonas de GeoIDE (hoy están dentro del script 06).
+- `config/comun.yaml`: lo que no depende de la región, como las causas de SENAPRED y los umbrales del radar.
+- `comun.py` entrega las rutas de cada región. Los scripts reciben `--region`; sin ella, La Araucanía, para que los comandos
+  que ya están documentados sigan sirviendo. La primera línea de cada corrida dice qué región es.
+
+### Archivos
+
+| Hoy | Después |
+|---|---|
+| `data/processed/..._araucania.geojson` y carpetas sin región | `data/processed/<region>/...` |
+| `data/processed/sar/<evento>/` | `data/processed/<region>/sar/<evento>/` |
+| `web/data/...` | `web/data/<region>/...`, más `web/data/regiones.json` |
+
+La carpeta por región evita el peor error posible: que una corrida de Ñuble pise un archivo de La Araucanía sin avisar. También
+resuelve la caché del radar, que se invalida al cambiar el recuadro.
+
+Se adaptan los scripts que Ñuble usa: 01, 02, 05, 06, 14, 16, 19, 21, 22, 24, 27 y 29. Los hechos a mano para La Araucanía
+(04, 08, 10, 11, 15, 18, 20, 23, 25 y 28) sólo cambian de ruta y rechazan otra región con un mensaje.
+
+### Visor
+
+- **Selector con texto** en la cabecera: «Región: La Araucanía / Ñuble». También entra por enlace (`?region=nuble`), para
+  compartir una ficha.
+- **La primera vez** pregunta la región, o la deduce del lugar escrito o de la ubicación, sin enviar nada afuera.
+- **Una comuna de otra región** no da «fuera del alcance»: ofrece cambiar de región. En el borde manda el límite del INE.
+- **Quien ya usa el visor** sigue en La Araucanía, con sus zonas guardadas intactas. El programa sin señal recuerda qué
+  regiones bajó cada persona y, al actualizar, renueva sólo esas. Si una descarga falla, conserva la copia anterior.
+- **Cada crecida va aparte, con su fecha.** Las de junio y agosto de 2023 no se unen en una mancha.
+- **Los modelos no suben el nivel en Ñuble.** Los pesos por capa se midieron con inundaciones de La Araucanía y no se
+  trasladan. Se muestran, y la ficha dice que ahí no están comprobados.
+- `que-hacer.html` tiene párrafos propios de La Araucanía (catástrofe declarada, subsidios): se marcan por región.
+
+## 5. Etapas
+
+| # | Etapa | Toca el visor publicado | Cómo se comprueba |
+|---|---|---|---|
+| 1 | Separar configuración y rutas; La Araucanía se muda sin cambiar ningún dato | sí, sólo rutas | huella (sha256) de cada archivo de datos igual antes y después; suite completa |
+| 2 | Datos de Ñuble: 16, 24, 01, 05, 06, 27, y después 14 | no | suite de datos por región; cada conteo contra el servicio; zonas de GeoIDE leídas una por una |
+| 3 | Selector y descarga sin señal por región | sí | navegador en computador y celular; actualizar desde la v41 y seguir sin señal |
+| 4 | Pull request sin unir, con lo que falta en Ñuble por escrito | no | revisión de Nicolás |
+| 5 | Biobío, en otro pull request, con el mismo camino | sí | lo mismo |
+
+Si hay que cortar, se corta entre etapas: cada una deja el sitio funcionando.
+
+## 6. Riesgos
+
+| Riesgo | Qué se hace |
+|---|---|
+| Quien tiene el visor guardado se queda sin datos al actualizar | Prueba propia: instalar la v41, actualizar, cortar la señal y consultar |
+| Un nombre de comuna escrito distinto deja a la comuna muda. Ya hay uno: SENAPRED escribe «Trehuaco» | El script se detiene si un nombre no está en la lista del INE; la corrección queda anotada |
+| 34 puntos de SENAPRED en Ñuble traen código en vez de nombre | Ya lo resuelve el script 01; se cuenta que no se pierda ninguno |
+| Ñuble queda con más «sin dato» y se lee como «no se inunda» | La ficha dice qué capa falta en esa región y a quién pedirla |
+| Enlaces a archivos viejos de `web/data/` | Los enlaces de descarga conservan su dirección |
+
+## 7. Decisiones
+
+| # | Pregunta | Recomendación |
+|---|---|---|
+| 1 | ¿Se aprueba este orden de etapas? | Sí |
+| 2 | ¿Un visor con selector, bajando sólo la región elegida? | Sí: unos 3 MB en Ñuble en vez de cerca de 11 MB por las tres |
+| 3 | La primera vez, ¿preguntar la región o abrir en La Araucanía? | Preguntar: abrir en otra región confunde a quien busca un terreno en Ñuble |
