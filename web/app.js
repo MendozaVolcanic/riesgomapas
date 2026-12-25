@@ -1182,6 +1182,18 @@ const FENOMENO = {
   napa_freatica: 'afloramiento de napa',
   litoral: 'inundación litoral (marejada), no fluvial',
 };
+/** El desglose de las áreas de riesgo por fenómeno. Un número solo se lee como
+ *  «inundación», y casi un tercio es napa, drenaje o mar (REGLAS §1.4). Un tipo
+ *  sin nombre acá se muestra tal cual: esconderlo haría que la suma no cuadre. */
+const FENOMENO_AREAS = {
+  fluvial: 'de desborde de cauces',
+  napa_freatica: 'de afloramiento de napa',
+  anegamiento: 'de anegamiento por drenaje',
+  litoral: 'de inundación desde el mar',
+};
+const desgloseFenomeno = (cuenta) => listaEnEspanol(Object.entries(cuenta)
+  .sort((a, b) => b[1] - a[1])
+  .map(([t, k]) => `${k.toLocaleString('es-CL')} ${FENOMENO_AREAS[t] || t}`));
 const CLASE_NIVEL = {
   'Muy Alto': 'p-muyalto', 'Alto': 'p-alto', 'Medio': 'p-medio', 'Bajo': 'p-bajo',
 };
@@ -2815,6 +2827,11 @@ function renderCifras() {
   const cronicos = estado.puntos.features.filter((f) => f.properties.cronico).length;
   const comunasConArea = new Set(
     (estado.areasRiesgo?.features || []).map((f) => f.properties.comuna)).size;
+  const porFenomeno = {};
+  for (const f of estado.areasRiesgo?.features || []) {
+    const t = f.properties.tipo_hidrico || 'sin fenómeno declarado';
+    porFenomeno[t] = (porFenomeno[t] || 0) + 1;
+  }
   const camp = estado.campamentos?.features || [];
   const hogares = camp.reduce((a, f) => a + (f.properties.hogares || 0), 0);
   const datos = [
@@ -2822,7 +2839,8 @@ function renderCifras() {
       t: 'puntos críticos de inundación registrados por SENAPRED' },
     { n: cronicos, t: 'de ellos son crónicos: se repiten temporada tras temporada' },
     { n: estado.areasRiesgo?.features.length || 0,
-      t: `áreas de riesgo de planes reguladores publicadas por el MINVU, en ${comunasConArea} comunas` },
+      t: `áreas de riesgo de planes reguladores publicadas por el MINVU, en ${comunasConArea} comunas`
+        + (comunasConArea ? `: ${desgloseFenomeno(porFenomeno)}` : '') },
     { n: estado.planos?.length || 0,
       t: 'planos de plan regulador ubicados sobre el mapa' },
   ];
@@ -2865,7 +2883,8 @@ function renderInventario() {
   const filas = [];
   filas.push(`<li><strong>Área de riesgo de plan regulador, publicada por el MINVU</strong>
     (su dibujo de los planos oficiales, que el MINVU declara información referencial)<strong>:</strong>
-    ${n(norm.poligonos)} polígonos en ${n(norm.comunas)} comunas.
+    ${n(norm.poligonos)} polígonos en ${n(norm.comunas)} comunas${
+      norm.por_fenomeno ? `: ${esc(desgloseFenomeno(norm.por_fenomeno))}` : ''}.
     ${conRes.length ? `En ${conRes.length} el dato trae la resolución publicada en el
     Diario Oficial: ${listaEnEspanol(conRes)}.` : ''}
     ${norm.sin_resolucion_declarada.length ? `En las otras ${norm.sin_resolucion_declarada.length}

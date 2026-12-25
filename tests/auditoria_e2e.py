@@ -373,6 +373,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
             f"{n['poligonos']} polígonos en {n['comunas']} comunas",
             f"{inv['planos']['planos']} planos de {inv['planos']['comunas']} comunas",
             f"{len(inv['sin_cartografia'])} comunas sin ningún mapa",
+            # Cuántas son de río y cuántas de napa, drenaje o mar.
+            *[f"{k} de" for k in n["por_fenomeno"].values()],
             *[d["comuna"] for d in n["con_resolucion"]],
             *inv["sin_cartografia"],
         ]
