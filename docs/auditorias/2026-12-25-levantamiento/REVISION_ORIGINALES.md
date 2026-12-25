@@ -1,12 +1,13 @@
 # Revisión de las 113 copias de originales
 
-Hecha el 25-dic-2026. **Decisión pendiente de Nicolás: si se publican.** Nada se ha publicado.
+Hecha el 25-dic-2026. **Las 92 aptas se publicaron ese día**, aprobado por
+Nicolás el 25-dic-2026: https://github.com/MendozaVolcanic/riesgomapas/releases/tag/originales
 
 ## Resultado
 
 | Grupo | Documentos | MB | Qué se propone |
 |---|---:|---:|---|
-| Aptos | 92 | 675 | Publicar en una release de GitHub, con su huella |
+| Aptos | 92 | 675 | Publicados en una release de GitHub, con su huella |
 | Retenidos | 21 | 175 | No copiar. El visor sigue enlazando al sitio oficial |
 
 El encargo era mirar las 10 copias con páginas escaneadas (son 9 archivos; el de la DGA de 1986 aparece en
@@ -40,9 +41,9 @@ Para preparar la carpeta (no publica nada):
 python scripts/26_fuentes_y_originales.py --preparar C:\ruta\de\la\carpeta
 ```
 
-## Lo que hay que decidir
+## Lo que se decidió, y lo que falta
 
-1. ¿Se publican los 92 aptos? Recomendación: sí. Son documentos que organismos públicos ya publicaron, y varios
+1. Se publican los 92 aptos. Son documentos que organismos públicos ya publicaron, y varios
    enlaces oficiales se caen.
 2. ¿Qué se hace con los 21 retenidos? Recomendación: dejarlos sólo con enlace. La alternativa es una copia sin
    esas páginas, pero deja de ser el original y su huella ya no lo demuestra.

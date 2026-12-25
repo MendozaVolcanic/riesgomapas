@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import sys
@@ -86,15 +87,18 @@ def leer(p: Path) -> dict:
 def copias_publicadas() -> dict[str, str]:
     """Archivos que la release tiene de verdad. Sólo un 404 significa «no hay
     release»; un corte de red detiene el script, porque seguir borraría del sitio
-    los enlaces a copias que sí existen (REGLAS §2)."""
+    los enlaces a copias que sí existen (REGLAS §2). Sin cuenta, GitHub acepta 60
+    consultas por hora y después responde 403: con GITHUB_TOKEN alcanza."""
+    clave = os.environ.get("GITHUB_TOKEN")
+    cab = {"Authorization": f"Bearer {clave}"} if clave else {}
     copias, pagina = {}, 1
     base = f"https://api.github.com/repos/{REPO}/releases"
-    r = requests.get(f"{base}/tags/{ETIQUETA}", timeout=30)
+    r = requests.get(f"{base}/tags/{ETIQUETA}", timeout=30, headers=cab)
     if r.status_code == 404:
         return {}
     r.raise_for_status()
     while True:                       # la API entrega los archivos de a 100
-        lote = requests.get(f"{base}/{r.json()['id']}/assets", timeout=30,
+        lote = requests.get(f"{base}/{r.json()['id']}/assets", timeout=30, headers=cab,
                             params={"per_page": 100, "page": pagina})
         lote.raise_for_status()
         copias.update({x["name"]: x["browser_download_url"] for x in lote.json()})

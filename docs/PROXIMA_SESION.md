@@ -24,7 +24,7 @@ Mercado Público no se leyó.
 
 | # | Pregunta | Opciones | Recomendación |
 |---|---|---|---|
-| 1 | ¿Publicar copias en una release de GitHub? | las 92 aptas / ninguna | Las 92. Las 21 retenidas quedan con enlace al sitio oficial: traen RUT, celulares o firmas |
+| 1 | Publicar copias: **resuelto** | aprobado por Nicolás el 25-dic-2026 | 92 publicadas en la release `originales`, huellas comprobadas. Las 21 retenidas, sólo con enlace. Los enlaces salen en el visor al unir el PR #14 |
 | 2 | ¿Unir el PR #14? Vuelve a publicar el sitio | sí / esperar a d), e) y f) | Unir: corrige el estado del plan de cinco comunas y no publica copias ni polígonos nuevos |
 | 3 | ¿Publicar los polígonos de Loncoche y Trovolhue? | sí / no | Sí, cuando alguien mire los dos PNG: el borde está dibujado a mano |
 | 4 | F-104, semáforo único | esperar / rediseñar | Esperar más eventos documentados |
@@ -94,7 +94,7 @@ Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesg
       encargo para estudiantes. Antes, cotejar cada código del Banco de Proyectos en su ficha.
    b) f del encargo: recortar la huella al límite regional del INE y corregir el README, la guía y el inventario.
    c) Curarrehue p. 30 (un rótulo por eje: escala desde el río) y Galvarino (cruces de calles, plano 1:2.000).
-   d) Con el sí de Nicolás: publicar los polígonos de planos escaneados y las 92 copias.
+   d) Con el sí de Nicolás: publicar los polígonos de planos escaneados.
 4. Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se toca; sin guiones largos; español de
    Chile con tú; git add por archivo; subir VERSION en web/sw.js; auditoria_datos.py al tocar datos; no unir a main ni
    publicar copias sin el sí de Nicolás; no enviar solicitudes ni mensajes; lo que pide cuenta o verificación humana no

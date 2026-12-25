@@ -7,7 +7,7 @@
   "incertidumbre": "La copia es la versión que bajamos; el organismo pudo cambiarla después.",
   "escala_original": null,
   "fecha_dato": "según el documento",
-  "generado": "2026-12-25T08:16:47+00:00"
+  "generado": "2026-12-25T09:39:11+00:00"
  },
  "originales": {
   "04_Anteproyecto_PRC_Teodoro_Schimdt_1.pdf": {
@@ -17,7 +17,7 @@
    "paginas_con_texto": 328,
    "nombre": "teodoro-schmidt__04_anteproyecto_prc_teodoro_schimdt_1_4c8a3b0f.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Teodoro_Schimdt_1.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/teodoro-schmidt__04_anteproyecto_prc_teodoro_schimdt_1_4c8a3b0f.pdf"
   },
   "04_Anteproyecto_PRC_Teodoro_Schmidt_2.pdf": {
    "sha256": "29e3f43d09df8face13787cbf94074647f67c07aa6619e52c740ae3e9477ac78",
@@ -26,7 +26,7 @@
    "paginas_con_texto": 328,
    "nombre": "teodoro-schmidt__04_anteproyecto_prc_teodoro_schmidt_2_29e3f43d.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Teodoro_Schmidt_2.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/teodoro-schmidt__04_anteproyecto_prc_teodoro_schmidt_2_29e3f43d.pdf"
   },
   "estudio_riesgos_prc.pdf": {
    "sha256": "9133adbe346b23a8566e77eaf3e92cd470e236d437f250a5910bd07a07c48bae",
@@ -35,7 +35,7 @@
    "paginas_con_texto": 75,
    "nombre": "teodoro-schmidt__estudio_riesgos_prc_9133adbe.pdf",
    "url": "https://muniteodoro.cl/portal/wp-content/uploads/2023/05/Estudio-Riesgos-PRCTS-E5.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/teodoro-schmidt__estudio_riesgos_prc_9133adbe.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1.pdf": {
    "sha256": "5a38d45748b515269cb164bd02e6516ef1dbf33cfd6bcf13d184bc5a5ba01375",
@@ -44,7 +44,7 @@
    "paginas_con_texto": 3,
    "nombre": "teodoro-schmidt__04_anteproyecto-planos_prc_teodoro_schimdt_1_5a38d457.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/teodoro-schmidt__04_anteproyecto-planos_prc_teodoro_schimdt_1_5a38d457.pdf"
   },
   "04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf": {
    "sha256": "2c99463b399ce3c8ece659208447d4360335ffe9e23b0cc286fab8b3ee7b0143",
@@ -53,7 +53,7 @@
    "paginas_con_texto": 3,
    "nombre": "teodoro-schmidt__04_anteproyecto_planos_prc_teodoro_schmidt_v2_2c99463b.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/teodoro-schmidt__04_anteproyecto_planos_prc_teodoro_schmidt_v2_2c99463b.pdf"
   },
   "02_IA-Completo_PRC_Teodoro_Schmidt.pdf": {
    "sha256": "bfd38afb3d0f087e534c996f9442538a9b69d5b4dc32f7c21ae5bc49daa7d92e",
@@ -80,7 +80,7 @@
    "paginas_con_texto": 39,
    "nombre": "puren__estudio-de-riesgos_-puren_2024_98908501.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2024/04/ESTUDIO-DE-RIESGOS_-PUREN_2024.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__estudio-de-riesgos_-puren_2024_98908501.pdf"
   },
   "04_Anteproyecto-Estrudio-Riesgos_PRC_Purén_VF.pdf.pdf": {
    "sha256": "b1794f2884f1175a4891b7f3e5adeda9197693ad330a815e7f4370d7fc46c4b6",
@@ -89,7 +89,7 @@
    "paginas_con_texto": 36,
    "nombre": "puren__04_anteproyecto-estrudio-riesgos_prc_puren_vf_b1794f28.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Estrudio-Riesgos_PRC_Purén_VF.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__04_anteproyecto-estrudio-riesgos_prc_puren_vf_b1794f28.pdf"
   },
   "ESTUDIO-DE-RIESGOS_-PUREN_OCTUBRE_2025.pdf": {
    "sha256": "7045fbd2def8b8a1422b076d54a31e89d84d70b92598fc7878604ae9a777237a",
@@ -98,7 +98,7 @@
    "paginas_con_texto": 36,
    "nombre": "puren__estudio-de-riesgos_-puren_octubre_2025_7045fbd2.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2025/10/ESTUDIO-DE-RIESGOS_-PUREN_OCTUBRE_2025.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__estudio-de-riesgos_-puren_octubre_2025_7045fbd2.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Purén_VF.pdf.pdf": {
    "sha256": "e7953ebbd1e7eb054799d98caa10a6fb897658228f786a10250165a4c7beb9c2",
@@ -107,7 +107,7 @@
    "paginas_con_texto": 2,
    "nombre": "puren__04_anteproyecto-planos_prc_puren_vf_e7953ebb.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Purén_VF.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__04_anteproyecto-planos_prc_puren_vf_e7953ebb.pdf"
   },
   "02_2do_IA_PRC_Puren.pdf.pdf": {
    "sha256": "043d82ab1c03b4e0a05c71c348a582d9e90c8cbf19e5583d7250f958867d3997",
@@ -116,7 +116,7 @@
    "paginas_con_texto": 127,
    "nombre": "puren__02_2do_ia_prc_puren_043d82ab.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Puren.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__02_2do_ia_prc_puren_043d82ab.pdf"
   },
   "04_Anteproyecto-Memoria_PRC_Purén_VF.pdf.pdf": {
    "sha256": "221e0fd0ae75b975a155ad5ec12922a79e2386bb075bd30ccb09b68fa3232b30",
@@ -125,7 +125,7 @@
    "paginas_con_texto": 104,
    "nombre": "puren__04_anteproyecto-memoria_prc_puren_vf_221e0fd0.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Purén_VF.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__04_anteproyecto-memoria_prc_puren_vf_221e0fd0.pdf"
   },
   "MEMORIA-EXPLICATIVA-PUREN_OCTUBRE-2025.pdf": {
    "sha256": "c852d3430003bf8d2b36e910394a9a77cf45a43098e02ebde53d2999b2e62fa9",
@@ -134,7 +134,7 @@
    "paginas_con_texto": 106,
    "nombre": "puren__memoria-explicativa-puren_octubre-2025_c852d343.pdf",
    "url": "",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__memoria-explicativa-puren_octubre-2025_c852d343.pdf"
   },
   "PRC-P-09208-01-Puren-GIS_31_mayo.pdf": {
    "sha256": "1442ec3e49b40852a2484a78f0f9a89474a1be04946efcceeb0e4d745e146573",
@@ -143,7 +143,7 @@
    "paginas_con_texto": 1,
    "nombre": "puren__prc-p-09208-01-puren-gis_31_mayo_1442ec3e.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2023/09/PRC-P-09208-01-Puren-GIS_31_mayo.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__prc-p-09208-01-puren-gis_31_mayo_1442ec3e.pdf"
   },
   "Plano-PRC-Caupolican-2024-1.pdf": {
    "sha256": "162446e8fee6fdc1733a7733da0a87af758f57a858eec4dfb92d2963fbedeb2f",
@@ -152,7 +152,7 @@
    "paginas_con_texto": 1,
    "nombre": "puren__plano-prc-caupolican-2024-1_162446e8.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2024/03/Plano-PRC-Caupolican-2024-1.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__plano-prc-caupolican-2024-1_162446e8.pdf"
   },
   "Plano-PRC-Caupolican-2024.pdf": {
    "sha256": "162446e8fee6fdc1733a7733da0a87af758f57a858eec4dfb92d2963fbedeb2f",
@@ -161,7 +161,7 @@
    "paginas_con_texto": 1,
    "nombre": "puren__plano-prc-caupolican-2024_162446e8.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2024/03/Plano-PRC-Caupolican-2024.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__plano-prc-caupolican-2024_162446e8.pdf"
   },
   "Plano-PRC-Ciudad-de-Puren_octubre_-2025.pdf": {
    "sha256": "1ec37a551627a37b62a1ca1b3f2d65f001111640ee07afc375e95f05475f3a1e",
@@ -170,7 +170,7 @@
    "paginas_con_texto": 1,
    "nombre": "puren__plano-prc-ciudad-de-puren_octubre_-2025_1ec37a55.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2025/10/Plano-PRC-Ciudad-de-Puren_octubre_-2025.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__plano-prc-ciudad-de-puren_octubre_-2025_1ec37a55.pdf"
   },
   "Plano-PRC-Localidad-Caupolican_octubre_-2025.pdf": {
    "sha256": "05bc5443719b89059525c5ded193c8f3dba3ed8866b1ce1534f1ecabbfea9842",
@@ -179,7 +179,7 @@
    "paginas_con_texto": 1,
    "nombre": "puren__plano-prc-localidad-caupolican_octubre_-2025_05bc5443.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2025/10/Plano-PRC-Localidad-Caupolican_octubre_-2025.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__plano-prc-localidad-caupolican_octubre_-2025_05bc5443.pdf"
   },
   "Plano-PRC-Puren-2024-1.pdf": {
    "sha256": "e38075864b7116b4fcf6836281e3e1a339d59163d670cb56687d1467edf6ef67",
@@ -188,7 +188,7 @@
    "paginas_con_texto": 1,
    "nombre": "puren__plano-prc-puren-2024-1_e3807586.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2024/03/Plano-PRC-Puren-2024-1.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__plano-prc-puren-2024-1_e3807586.pdf"
   },
   "Plano-PRC-Puren-2024.pdf": {
    "sha256": "e38075864b7116b4fcf6836281e3e1a339d59163d670cb56687d1467edf6ef67",
@@ -197,7 +197,7 @@
    "paginas_con_texto": 1,
    "nombre": "puren__plano-prc-puren-2024_e3807586.pdf",
    "url": "https://munipuren.cl/wp-content/uploads/2024/03/Plano-PRC-Puren-2024.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/puren__plano-prc-puren-2024_e3807586.pdf"
   },
   "04_Anteproyecto_PRC_Pucon-2.pdf.pdf": {
    "sha256": "1f0b85dcf8dd8bb3fd0d2dadbb934475c62d5b7ab707c3bc6e2b2a13090f81fd",
@@ -206,7 +206,7 @@
    "paginas_con_texto": 353,
    "nombre": "pucon__04_anteproyecto_prc_pucon-2_1f0b85dc.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Pucon-2.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pucon__04_anteproyecto_prc_pucon-2_1f0b85dc.pdf"
   },
   "04_Anteproyecto_PRC_Pucon.pdf.pdf": {
    "sha256": "a7788a4a82a1070cb4fe38c399f309102ff3580136a02650f4977c1bf90ef891",
@@ -215,7 +215,7 @@
    "paginas_con_texto": 325,
    "nombre": "pucon__04_anteproyecto_prc_pucon_a7788a4a.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Pucon.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pucon__04_anteproyecto_prc_pucon_a7788a4a.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Pucón_v3.pdf.pdf": {
    "sha256": "97af252f3bbe89248db6650539181fe5f55ec9579bc2b26c20ba853b6076284b",
@@ -224,7 +224,7 @@
    "paginas_con_texto": 3,
    "nombre": "pucon__04_anteproyecto-planos_prc_pucon_v3_97af252f.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Pucón_v3.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pucon__04_anteproyecto-planos_prc_pucon_v3_97af252f.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Pucón_v4.pdf.pdf": {
    "sha256": "a46451b85213540ae081c24389f3e04fcba8ecf8547f7b50eb61bac06c2cf797",
@@ -233,7 +233,7 @@
    "paginas_con_texto": 3,
    "nombre": "pucon__04_anteproyecto-planos_prc_pucon_v4_a46451b8.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Pucón_v4.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pucon__04_anteproyecto-planos_prc_pucon_v4_a46451b8.pdf"
   },
   "estudio_fundado_riesgos.pdf": {
    "sha256": "0cc5d204f3376e3ee4f1450835a1b2899b3942a7a750543e9a653901ec058d63",
@@ -242,7 +242,7 @@
    "paginas_con_texto": 98,
    "nombre": "pucon__estudio_fundado_riesgos_0cc5d204.pdf",
    "url": "https://www.sustentapucon.cl/wp-content/uploads/2022/02/Estudio_Fundado_Riesgos_Proteccion_Ambiental-3.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pucon__estudio_fundado_riesgos_0cc5d204.pdf"
   },
   "02_1er_IA_PRI_Villarrica-Pucon.pdf.pdf": {
    "sha256": "8b8ef6283d0edea0c477d3cafdbb6da02c59b6f536dcb9d4eb05c57d9c94beb5",
@@ -260,7 +260,7 @@
    "paginas_con_texto": 90,
    "nombre": "pucon__02_2do_ia_prc_pucon_18e5fb30.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Pucon.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pucon__02_2do_ia_prc_pucon_18e5fb30.pdf"
   },
   "02_2do_IA_PRI_Villarrica-Pucon.pdf.pdf": {
    "sha256": "9ac14fa16bbe58fa7f71ab0338bc8c124a2cdc711c038a03b4d51063eda21562",
@@ -287,7 +287,7 @@
    "paginas_con_texto": 65,
    "nombre": "pucon__04_anteproyecto-memoria_prc_pucon_v3_cb558b7a.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Pucón_v3.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pucon__04_anteproyecto-memoria_prc_pucon_v3_cb558b7a.pdf"
   },
   "04_Anteproyecto-Memoria_PRC_Pucón_v4.pdf.pdf": {
    "sha256": "df2ca506799796bc515bf9ecb506ab0b2ed495eb3c8558d6561e204ec6785941",
@@ -296,7 +296,7 @@
    "paginas_con_texto": 68,
    "nombre": "pucon__04_anteproyecto-memoria_prc_pucon_v4_df2ca506.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Pucón_v4.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pucon__04_anteproyecto-memoria_prc_pucon_v4_df2ca506.pdf"
   },
   "04_Anteproyecto-Planos_PRI_Villarrica-Pucon_2.pdf.pdf": {
    "sha256": "abf964c970aac16da6bbc94daf5386530a90f1c91ab50cb74b3647c9934f34b8",
@@ -305,7 +305,7 @@
    "paginas_con_texto": 1,
    "nombre": "villarrica__04_anteproyecto-planos_pri_villarrica-pucon_2_abf964c9.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRI_Villarrica-Pucon_2.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/villarrica__04_anteproyecto-planos_pri_villarrica-pucon_2_abf964c9.pdf"
   },
   "04_Anteproyecto-Planos_PRI_Villarrica-Pucon_3.pdf.pdf": {
    "sha256": "321c6079763b1f9cb8eb5317ab12b7c0f8e23e85ff00c71903c56f0528282dfe",
@@ -314,7 +314,7 @@
    "paginas_con_texto": 1,
    "nombre": "villarrica__04_anteproyecto-planos_pri_villarrica-pucon_3_321c6079.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRI_Villarrica-Pucon_3.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/villarrica__04_anteproyecto-planos_pri_villarrica-pucon_3_321c6079.pdf"
   },
   "04_Anteproyecto_PRC_Tolten_1.pdf.pdf": {
    "sha256": "2053fb5b809bb8dca21638a6730ef17a195864503769c9035ba25e3ab22dc920",
@@ -323,7 +323,7 @@
    "paginas_con_texto": 144,
    "nombre": "tolten__04_anteproyecto_prc_tolten_1_2053fb5b.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Tolten_1.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/tolten__04_anteproyecto_prc_tolten_1_2053fb5b.pdf"
   },
   "04_Anteproyecto_PRC_Tolten_2.pdf.pdf": {
    "sha256": "285af3f6bb7872f0c8955e284cab7c5cf725f1b8718dc88d1cf6c904a4380bb3",
@@ -332,7 +332,7 @@
    "paginas_con_texto": 149,
    "nombre": "tolten__04_anteproyecto_prc_tolten_2_285af3f6.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Tolten_2.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/tolten__04_anteproyecto_prc_tolten_2_285af3f6.pdf"
   },
   "02_1er_IA_PRC_Tolten.pdf.pdf": {
    "sha256": "a848d0c9af65b38a4e493909ca60bf7204680f1a0a68616da339779119244b1e",
@@ -350,7 +350,7 @@
    "paginas_con_texto": 24,
    "nombre": "temuco__cap9-2-estudio-aguas-lluvias_49e4c865.pdf",
    "url": "https://www.temuco.cl/wp-content/uploads/2022/04/Cap9-2-Estudio-Aguas-Lluvias.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/temuco__cap9-2-estudio-aguas-lluvias_49e4c865.pdf"
   },
   "estudio_aguas_lluvias.pdf": {
    "sha256": "49e4c865fbe27415f0c3af6e0f53ad5351e0c4bbc1d5f44b3351d59fb92ecb0f",
@@ -359,7 +359,7 @@
    "paginas_con_texto": 24,
    "nombre": "temuco__estudio_aguas_lluvias_49e4c865.pdf",
    "url": "https://www.temuco.cl/wp-content/uploads/2022/04/Cap9-2-Estudio-Aguas-Lluvias.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/temuco__estudio_aguas_lluvias_49e4c865.pdf"
   },
   "Cap9-5-Estudio-Fundado-Riesgos.pdf": {
    "sha256": "de0d7b0c1dbf74100d470b61caf5f3021c74f10d28fb37b5fbb9909c706f72a1",
@@ -368,7 +368,7 @@
    "paginas_con_texto": 113,
    "nombre": "temuco__cap9-5-estudio-fundado-riesgos_de0d7b0c.pdf",
    "url": "https://www.temuco.cl/wp-content/uploads/2022/04/Cap9-5-Estudio-Fundado-Riesgos.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/temuco__cap9-5-estudio-fundado-riesgos_de0d7b0c.pdf"
   },
   "prc_estudio_riesgos.pdf": {
    "sha256": "de0d7b0c1dbf74100d470b61caf5f3021c74f10d28fb37b5fbb9909c706f72a1",
@@ -377,7 +377,7 @@
    "paginas_con_texto": 113,
    "nombre": "temuco__prc_estudio_riesgos_de0d7b0c.pdf",
    "url": "https://www.temuco.cl/wp-content/uploads/2022/04/Cap9-5-Estudio-Fundado-Riesgos.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/temuco__prc_estudio_riesgos_de0d7b0c.pdf"
   },
   "PRC01.pdf": {
    "sha256": "7634647477e19c4c298be39d5117162d08f180e28233eae47273e3e5764e0d72",
@@ -386,7 +386,7 @@
    "paginas_con_texto": 1,
    "nombre": "temuco__prc01_76346474.pdf",
    "url": "https://www.temuco.cl/wp-content/uploads/2022/04/PRC01.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/temuco__prc01_76346474.pdf"
   },
   "PRC02.pdf": {
    "sha256": "5b806a68632eec199802e5ef858264347e280f6de10cca8e6b2f23495775cf44",
@@ -395,7 +395,7 @@
    "paginas_con_texto": 1,
    "nombre": "temuco__prc02_5b806a68.pdf",
    "url": "https://www.temuco.cl/wp-content/uploads/2022/04/PRC02.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/temuco__prc02_5b806a68.pdf"
   },
   "PRC03.pdf": {
    "sha256": "fa1aa1f01d57bc10294c17e24f8aa5d10f3cc2d2051337ea5473162bd0ffa882",
@@ -404,7 +404,7 @@
    "paginas_con_texto": 1,
    "nombre": "temuco__prc03_fa1aa1f0.pdf",
    "url": "https://www.temuco.cl/wp-content/uploads/2022/04/PRC03.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/temuco__prc03_fa1aa1f0.pdf"
   },
   "planregulador_Antecedentes-inicio-EAE.pdf": {
    "sha256": "9d20372eb2f1228102da6e556dd279cd09c969be12c2d5a458b52ff757aee71e",
@@ -413,7 +413,7 @@
    "paginas_con_texto": 40,
    "nombre": "temuco__planregulador_antecedentes-inicio-eae_9d20372e.pdf",
    "url": "https://www.temuco.cl/wp-content/uploads/2022/04/planregulador_Antecedentes-inicio-EAE.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/temuco__planregulador_antecedentes-inicio-eae_9d20372e.pdf"
   },
   "3_PPT_IO_PRC_CATRIPULLI_04_08_21.pdf": {
    "sha256": "8763fc81117173060c40c6bd600e06f0d0cee3d3df8d08976e813709c0b86249",
@@ -422,7 +422,7 @@
    "paginas_con_texto": 19,
    "nombre": "curarrehue__3_ppt_io_prc_catripulli_04_08_21_8763fc81.pdf",
    "url": "https://curarrehue.cl/on/wp-content/uploads/2021/10/3_PPT_IO_PRC_CATRIPULLI_04_08_21.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/curarrehue__3_ppt_io_prc_catripulli_04_08_21_8763fc81.pdf"
   },
   "4_PPT_IO_PRC_REIGOLIL_05_08_21.pdf": {
    "sha256": "aaeca2b546d50bd0fcf06468312cc952ec92c75ee815a4ecf65f4d26040efe13",
@@ -431,7 +431,7 @@
    "paginas_con_texto": 19,
    "nombre": "curarrehue__4_ppt_io_prc_reigolil_05_08_21_aaeca2b5.pdf",
    "url": "https://curarrehue.cl/on/wp-content/uploads/2021/10/4_PPT_IO_PRC_REIGOLIL_05_08_21.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/curarrehue__4_ppt_io_prc_reigolil_05_08_21_aaeca2b5.pdf"
   },
   "Resumen_IO_PRC-Curarrehue_Nov_2021_compressed-1.pdf": {
    "sha256": "6e952ecde74481da6da823b710fb0448e7fbad4e45fec5623cf4a244bdbb0bbc",
@@ -440,7 +440,7 @@
    "paginas_con_texto": 17,
    "nombre": "curarrehue__resumen_io_prc-curarrehue_nov_2021_compressed-1_6e952ecd.pdf",
    "url": "https://curarrehue.cl/on/wp-content/uploads/2021/11/Resumen_IO_PRC-Curarrehue_Nov_2021_compressed-1.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/curarrehue__resumen_io_prc-curarrehue_nov_2021_compressed-1_6e952ecd.pdf"
   },
   "5_Resumen_IO_PRC-Curarrehue_final.pdf": {
    "sha256": "543efda8b30ffe777d6ffca5c1773d5596e3c859bd8968e51d783ae179b24984",
@@ -449,7 +449,7 @@
    "paginas_con_texto": 14,
    "nombre": "curarrehue__5_resumen_io_prc-curarrehue_final_543efda8.pdf",
    "url": "https://curarrehue.cl/on/wp-content/uploads/2022/03/5_Resumen_IO_PRC-Curarrehue_final.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/curarrehue__5_resumen_io_prc-curarrehue_final_543efda8.pdf"
   },
   "02_IA-Completo_Actualizacion_PRC_Traiguén.pdf.pdf": {
    "sha256": "f540f4d6a54fb073a13b7680acf7ddb476cbdec18cc73bf4ca2cb4163645972a",
@@ -476,7 +476,7 @@
    "paginas_con_texto": 57,
    "nombre": "traiguen__04_anteproyecto-memoria_actualizacion_prc_traiguen_25bfea7e.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_Actualizacion_PRC_Traiguén.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/traiguen__04_anteproyecto-memoria_actualizacion_prc_traiguen_25bfea7e.pdf"
   },
   "04_Anteproyecto_Memoria_Explicativa_PRC_Traiguén.pdf.pdf": {
    "sha256": "25bfea7e1d2544afa365a0a8081ba40efd9475bf6543f244dc05a55caebc22d5",
@@ -485,7 +485,7 @@
    "paginas_con_texto": 57,
    "nombre": "traiguen__04_anteproyecto_memoria_explicativa_prc_traiguen_25bfea7e.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Memoria_Explicativa_PRC_Traiguén.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/traiguen__04_anteproyecto_memoria_explicativa_prc_traiguen_25bfea7e.pdf"
   },
   "04_Anteproyecto-Plano_Actualizacion_PRC_Traiguén.pdf.pdf": {
    "sha256": "4a6af55885b2b2bc910fdf3ea8e69768462aed327fdd06625d8ca0089d4ca040",
@@ -494,7 +494,7 @@
    "paginas_con_texto": 1,
    "nombre": "traiguen__04_anteproyecto-plano_actualizacion_prc_traiguen_4a6af558.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_Actualizacion_PRC_Traiguén.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/traiguen__04_anteproyecto-plano_actualizacion_prc_traiguen_4a6af558.pdf"
   },
   "04_Anteproyecto_Planos_PRC_Traiguén.pdf.pdf": {
    "sha256": "4a6af55885b2b2bc910fdf3ea8e69768462aed327fdd06625d8ca0089d4ca040",
@@ -503,7 +503,7 @@
    "paginas_con_texto": 1,
    "nombre": "traiguen__04_anteproyecto_planos_prc_traiguen_4a6af558.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos_PRC_Traiguén.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/traiguen__04_anteproyecto_planos_prc_traiguen_4a6af558.pdf"
   },
   "Estudio_Riesgo.pdf": {
    "sha256": "7e1e15065713ea89a3156dc6fb954199b6909ebb6b936c98a452f7c6ae09067a",
@@ -512,7 +512,7 @@
    "paginas_con_texto": 64,
    "nombre": "angol__estudio_riesgo_7e1e1506.pdf",
    "url": "https://angol.cl/images/planregulador/Estudio_Riesgo.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/angol__estudio_riesgo_7e1e1506.pdf"
   },
   "02_3er_IA_PRC_Angol.pdf.pdf": {
    "sha256": "ef3dd492cefd041fb53c72af9ea1f5b64ebca37be2ee95434bd97bd00037b0e1",
@@ -521,7 +521,7 @@
    "paginas_con_texto": 52,
    "nombre": "angol__02_3er_ia_prc_angol_ef3dd492.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_3er_IA_PRC_Angol.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/angol__02_3er_ia_prc_angol_ef3dd492.pdf"
   },
   "02_4to_IA_PRC_Angol.pdf.pdf": {
    "sha256": "bf92439e0a9aef0ab75e26a545767a75918748f89d1bbc2c087050903eaddabc",
@@ -530,7 +530,7 @@
    "paginas_con_texto": 57,
    "nombre": "angol__02_4to_ia_prc_angol_bf92439e.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_4to_IA_PRC_Angol.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/angol__02_4to_ia_prc_angol_bf92439e.pdf"
   },
   "02_5to_IA_PRC_Angol.pdf.pdf": {
    "sha256": "1f5737f4ba9e04d478e45efc5ceb8a55d30e28aa1d7d41664f5ecd9c4db4a921",
@@ -539,7 +539,7 @@
    "paginas_con_texto": 39,
    "nombre": "angol__02_5to_ia_prc_angol_1f5737f4.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_5to_IA_PRC_Angol.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/angol__02_5to_ia_prc_angol_1f5737f4.pdf"
   },
   "04_Anteproyecto_PRC_Angol_2.pdf.pdf": {
    "sha256": "8a8c20d212a26efe98bb7ef56e2259ec243e7d1a3acf95435f5c71a73e148c8c",
@@ -548,7 +548,7 @@
    "paginas_con_texto": 113,
    "nombre": "angol__04_anteproyecto_prc_angol_2_8a8c20d2.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Angol_2.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/angol__04_anteproyecto_prc_angol_2_8a8c20d2.pdf"
   },
   "04_Anteproyecto_PRC_Angol_5.pdf.pdf": {
    "sha256": "cfed714678179e3bfdb185b46a51f0176d1ed89168b944f5f168f38877060739",
@@ -557,7 +557,7 @@
    "paginas_con_texto": 105,
    "nombre": "angol__04_anteproyecto_prc_angol_5_cfed7146.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Angol_5.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/angol__04_anteproyecto_prc_angol_5_cfed7146.pdf"
   },
   "Informe_Ambiental.pdf": {
    "sha256": "cd53c53a82a0d400469438e9d57a526f362ee8ae3b53f87d87aacb7791bea7ae",
@@ -566,7 +566,7 @@
    "paginas_con_texto": 39,
    "nombre": "angol__informe_ambiental_cd53c53a.pdf",
    "url": "https://angol.cl/images/planregulador/Informe_Ambiental.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/angol__informe_ambiental_cd53c53a.pdf"
   },
   "04_Anteproyecto_PRC_Gorbea_1.pdf.pdf": {
    "sha256": "fdd01e02588db7bdeab45155ecda0528e9eba9640da20ad0f2cc36b4e65cfec7",
@@ -575,7 +575,7 @@
    "paginas_con_texto": 127,
    "nombre": "gorbea__04_anteproyecto_prc_gorbea_1_fdd01e02.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Gorbea_1.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/gorbea__04_anteproyecto_prc_gorbea_1_fdd01e02.pdf"
   },
   "04_Anteproyecto_PRC_Gorbea_2.pdf.pdf": {
    "sha256": "215504f9b1aeb7992c76271afdc60503995df9058a658b123046c0e5efdbac4c",
@@ -584,7 +584,7 @@
    "paginas_con_texto": 101,
    "nombre": "gorbea__04_anteproyecto_prc_gorbea_2_215504f9.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Gorbea_2.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/gorbea__04_anteproyecto_prc_gorbea_2_215504f9.pdf"
   },
   "02_1er_IA_PRC_Gorbea.pdf.pdf": {
    "sha256": "9c3c5277cf72fe0b288cf24f654155708994d2328204727408b50b0becba37a3",
@@ -602,7 +602,7 @@
    "paginas_con_texto": 89,
    "nombre": "nueva-imperial__02_1er_ia_prc_nueva_imperial_b08f3f81.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Nueva_Imperial.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/nueva-imperial__02_1er_ia_prc_nueva_imperial_b08f3f81.pdf"
   },
   "02_2do_IA_PRC_Nueva_Imperial.pdf.pdf": {
    "sha256": "b6a4f22e4d69c7aebd8f2d054726b90028677e9a3af70a3dbfc6aebe84b9a896",
@@ -629,7 +629,7 @@
    "paginas_con_texto": 39,
    "nombre": "saavedra__plan-de-emergencia-por-variable-de-riesgo-evento-meteorologico_252f1469.pdf",
    "url": "https://munisaavedra.cl/wp-content/uploads/2019/06/Plan-de-Emergencia-por-variable-de-riesgo-evento-meteorologico.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/saavedra__plan-de-emergencia-por-variable-de-riesgo-evento-meteorologico_252f1469.pdf"
   },
   "04_Anteproyecto_PRC_Saavedra_1.pdf.pdf": {
    "sha256": "ad7cbb660313e62c01116494d70d56da64a70e9253af0c5aefa63fe1da5f8441",
@@ -638,7 +638,7 @@
    "paginas_con_texto": 204,
    "nombre": "saavedra__04_anteproyecto_prc_saavedra_1_ad7cbb66.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Saavedra_1.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/saavedra__04_anteproyecto_prc_saavedra_1_ad7cbb66.pdf"
   },
   "ANEXO-INUNDACIONES-2.0.pdf": {
    "sha256": "5cc2c705e9692f267dffaeec28daa4dda618a2999f733fdb13c20087d5e13793",
@@ -647,7 +647,7 @@
    "paginas_con_texto": 14,
    "nombre": "saavedra__anexo-inundaciones-2.0_5cc2c705.pdf",
    "url": "https://munisaavedra.cl/wp-content/uploads/2024/07/ANEXO-INUNDACIONES-2.0.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/saavedra__anexo-inundaciones-2.0_5cc2c705.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Vilcún.pdf": {
    "sha256": "572428f7bbe9c82331f823b16aba95c289592a7587700ec0ce9978935c924def",
@@ -656,7 +656,7 @@
    "paginas_con_texto": 8,
    "nombre": "vilcun__04_anteproyecto-planos_prc_vilcun_572428f7.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Vilcún.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/vilcun__04_anteproyecto-planos_prc_vilcun_572428f7.pdf"
   },
   "02_IA_PRC_Vilcún.pdf": {
    "sha256": "27eb7c9316afd4bd922b5bd9e05e04d49fd6d3be0f229b64cb3d58981c061199",
@@ -710,7 +710,7 @@
    "paginas_con_texto": 1,
    "nombre": "galvarino__04_anteproyecto-planos_prc_galvarino_2_34fe7cee.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Galvarino_2.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/galvarino__04_anteproyecto-planos_prc_galvarino_2_34fe7cee.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Galvarino_3.pdf.pdf": {
    "sha256": "5ca8286461304bab933cf122b11761574240060a971d0d3ce13471179c03f9a3",
@@ -719,7 +719,7 @@
    "paginas_con_texto": 1,
    "nombre": "galvarino__04_anteproyecto-planos_prc_galvarino_3_5ca82864.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Galvarino_3.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/galvarino__04_anteproyecto-planos_prc_galvarino_3_5ca82864.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Galvarino_4.pdf.pdf": {
    "sha256": "3981619773489c90a0cee51bda8500fbc93e1e250a2409819e5ba8f4ce773378",
@@ -728,7 +728,7 @@
    "paginas_con_texto": 1,
    "nombre": "galvarino__04_anteproyecto-planos_prc_galvarino_4_39816197.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Galvarino_4.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/galvarino__04_anteproyecto-planos_prc_galvarino_4_39816197.pdf"
   },
   "04_Anteproyecto_PRC_Lonquimay_2.pdf.pdf": {
    "sha256": "14c6fecd92ceb438aabb9d32d3070cd6e226131986c43c6cd0ae3ab77132dcc7",
@@ -764,7 +764,7 @@
    "paginas_con_texto": 82,
    "nombre": "lonquimay__04_anteproyecto_prc_lonquimay_1_4d57f1c9.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Lonquimay_1.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/lonquimay__04_anteproyecto_prc_lonquimay_1_4d57f1c9.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Pitrufquén.pdf": {
    "sha256": "20f7499e33e89907cc95990937b00d25d288b6eb2cec16915743938c997e0787",
@@ -773,7 +773,7 @@
    "paginas_con_texto": 2,
    "nombre": "pitrufquen__04_anteproyecto-planos_prc_pitrufquen_20f7499e.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Pitrufquén.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pitrufquen__04_anteproyecto-planos_prc_pitrufquen_20f7499e.pdf"
   },
   "04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf": {
    "sha256": "1278ca0bb18a56ca76777e41000632b1b91481d19aaa5c8a5d514ba5c08932af",
@@ -782,7 +782,7 @@
    "paginas_con_texto": 2,
    "nombre": "pitrufquen__04_anteproyecto-planos_prc_pitrufquen_2_1278ca0b.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pitrufquen__04_anteproyecto-planos_prc_pitrufquen_2_1278ca0b.pdf"
   },
   "02_IA-Incompleto_PRC Pitrufquén.pdf": {
    "sha256": "200f648664e9172a1966b8e08ab55c773a5300f47c0180b8d75986337960c68f",
@@ -791,7 +791,7 @@
    "paginas_con_texto": 70,
    "nombre": "pitrufquen__02_ia-incompleto_prc-pitrufquen_200f6486.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Incompleto_PRC Pitrufquén.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pitrufquen__02_ia-incompleto_prc-pitrufquen_200f6486.pdf"
   },
   "04_Anteproyecto-Memoria_PRC_Pitrufquén.pdf": {
    "sha256": "4aec19c0e61ec1064b806f0d75b706e2c880975575be643cfbdc650c16066571",
@@ -800,7 +800,7 @@
    "paginas_con_texto": 59,
    "nombre": "pitrufquen__04_anteproyecto-memoria_prc_pitrufquen_4aec19c0.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Pitrufquén.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/pitrufquen__04_anteproyecto-memoria_prc_pitrufquen_4aec19c0.pdf"
   },
   "04_Anteproyecto-Completo-Planos_PRC_Collipulli.pdf.pdf": {
    "sha256": "c1707f7af3e50c794cec62e86a41c2431297699ae665a759e8702fd4bdd988bc",
@@ -809,7 +809,7 @@
    "paginas_con_texto": 3,
    "nombre": "collipulli__04_anteproyecto-completo-planos_prc_collipulli_c1707f7a.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Completo-Planos_PRC_Collipulli.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/collipulli__04_anteproyecto-completo-planos_prc_collipulli_c1707f7a.pdf"
   },
   "04_Anteproyecto-Completo_PRC_Collipulli.pdf.pdf": {
    "sha256": "52eeab3ac84c3258385ca249c5b27a74350b8f28e7ac8b9254f32dffa5cfa8d3",
@@ -818,7 +818,7 @@
    "paginas_con_texto": 82,
    "nombre": "collipulli__04_anteproyecto-completo_prc_collipulli_52eeab3a.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Completo_PRC_Collipulli.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/collipulli__04_anteproyecto-completo_prc_collipulli_52eeab3a.pdf"
   },
   "04_Anteproyecto-Incompleto_PRC_Collipulli.pdf.pdf": {
    "sha256": "7967e6fa57a6d94e006ad2a9dbb9c850b17048f756a7d66b0e41f601a62e7f4e",
@@ -827,7 +827,7 @@
    "paginas_con_texto": 82,
    "nombre": "collipulli__04_anteproyecto-incompleto_prc_collipulli_7967e6fa.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Incompleto_PRC_Collipulli.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/collipulli__04_anteproyecto-incompleto_prc_collipulli_7967e6fa.pdf"
   },
   "02_4to_IA_PRC_Cunco.pdf.pdf": {
    "sha256": "eb762853f7444028b1a0b522766f3971508fbad30dcc89a57dd15214cfd0c8fe",
@@ -836,7 +836,7 @@
    "paginas_con_texto": 47,
    "nombre": "cunco__02_4to_ia_prc_cunco_eb762853.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_4to_IA_PRC_Cunco.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/cunco__02_4to_ia_prc_cunco_eb762853.pdf"
   },
   "04_Anteproyecto_PRC_Cunco_5.pdf.pdf": {
    "sha256": "7350ab6cc2c7fe219734b721bc41310b6c7f059ba9bf3f311d312b63eb732310",
@@ -845,7 +845,7 @@
    "paginas_con_texto": 155,
    "nombre": "cunco__04_anteproyecto_prc_cunco_5_7350ab6c.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Cunco_5.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/cunco__04_anteproyecto_prc_cunco_5_7350ab6c.pdf"
   },
   "02_2do_IA_PRC_Freire.pdf.pdf": {
    "sha256": "322c040ea582d4bd36c08f7bea935b9a16de09390d37f299ad7a7204a8ed2136",
@@ -854,7 +854,7 @@
    "paginas_con_texto": 57,
    "nombre": "freire__02_2do_ia_prc_freire_322c040e.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Freire.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/freire__02_2do_ia_prc_freire_322c040e.pdf"
   },
   "02_3er_IA_PRC_Freire.pdf.pdf": {
    "sha256": "5bf7332ca631ec092b889f492fc657b9602e1317f1294700aa356a4fb25a8d05",
@@ -863,7 +863,7 @@
    "paginas_con_texto": 60,
    "nombre": "freire__02_3er_ia_prc_freire_5bf7332c.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_3er_IA_PRC_Freire.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/freire__02_3er_ia_prc_freire_5bf7332c.pdf"
   },
   "02_1er_IA_PRC_Lumaco.pdf.pdf": {
    "sha256": "aed292e921ef688016cdeb91a7b0032c1ede1d7ae622751eb657f5b893b4b730",
@@ -872,7 +872,7 @@
    "paginas_con_texto": 122,
    "nombre": "lumaco__02_1er_ia_prc_lumaco_aed292e9.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Lumaco.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/lumaco__02_1er_ia_prc_lumaco_aed292e9.pdf"
   },
   "02_2do_IA_PRC_Lumaco.pdf.pdf": {
    "sha256": "7c47eaf7d4f54590d6f3cd5cf173a39e5500331ffff955ab9fa2d07e29191dc5",
@@ -881,7 +881,7 @@
    "paginas_con_texto": 133,
    "nombre": "lumaco__02_2do_ia_prc_lumaco_7c47eaf7.pdf",
    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Lumaco.pdf.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/lumaco__02_2do_ia_prc_lumaco_7c47eaf7.pdf"
   },
   "perquenco_plan-emergencia_2025.pdf": {
    "sha256": "c9465ffefdd9068b670eef22ad500254d7f26636ded6ef9db76bbaca0f9740b5",
@@ -899,7 +899,7 @@
    "paginas_con_texto": 50,
    "nombre": "perquenco__perquenco_paccc_4a101cd4.pdf",
    "url": "https://www.perquenco.cl/files/2025/Transparencia/medio%20ambiente/Decreto%20Aprueba%20Plan%20de%20Accion%20Comunal%20Cambio%20Climatico%20PERQUENCO.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/perquenco__perquenco_paccc_4a101cd4.pdf"
   },
   "teodoro-schmidt_plan-emergencia-inundacion_2025.pdf": {
    "sha256": "785cb1cdf4ed0b6cd2572b3881a0286900b611db5829f12c995d95bc7b7bbb68",
@@ -908,7 +908,7 @@
    "paginas_con_texto": 0,
    "nombre": "teodoro-schmidt__teodoro-schmidt_plan-emergencia-inundacion_2025_785cb1cd.pdf",
    "url": "https://muniteodoro.cl/portal/wp-content/uploads/2026/09/PLAN-COMUNAL-DE-EMERGENCIAS-ANEXOS-INUNDACION-ANEGAMIENTO.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/teodoro-schmidt__teodoro-schmidt_plan-emergencia-inundacion_2025_785cb1cd.pdf"
   },
   "curarrehue_estudio-riesgos-prc_2022.pdf": {
    "sha256": "389d248ebd1e9139f73a56c78bbe13980d2a7fcff553dd92a71f9c68cb4de110",
@@ -917,7 +917,7 @@
    "paginas_con_texto": 74,
    "nombre": "curarrehue__curarrehue_estudio-riesgos-prc_2022_389d248e.pdf",
    "url": "https://curarrehue.cl/on/wp-content/uploads/2026/10/Estudio-de-Riesgos-PRC_Curarrehue.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/curarrehue__curarrehue_estudio-riesgos-prc_2022_389d248e.pdf"
   },
   "nueva-imperial_estudio-riesgos.pdf": {
    "sha256": "28d90d66bd3394d3da3c35f06158abf4f8e55ed64b82512eb3c04e7385e5340c",
@@ -926,7 +926,7 @@
    "paginas_con_texto": 36,
    "nombre": "nueva-imperial__nueva-imperial_estudio-riesgos_28d90d66.pdf",
    "url": "https://drive.google.com/file/d/1RlR7R6dLyBtcpytH259l6UlSZAwahLVT/view",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/nueva-imperial__nueva-imperial_estudio-riesgos_28d90d66.pdf"
   },
   "nueva-imperial_plano-prc.pdf": {
    "sha256": "6b5467eb5dd050f6bcd01aabc3e68f81f98ad5261a3e7eb51b6c1c59dbb80044",
@@ -935,7 +935,7 @@
    "paginas_con_texto": 1,
    "nombre": "nueva-imperial__nueva-imperial_plano-prc_6b5467eb.pdf",
    "url": "https://drive.google.com/file/d/1vWWH9Zu5tD_TGI9Qv8sarxu_rLc2OuZ9/view",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/nueva-imperial__nueva-imperial_plano-prc_6b5467eb.pdf"
   },
   "tolten_memoria-prc_2024.pdf": {
    "sha256": "cacd4794beab28b90f3254407747573789c98ba21bd52aea3485cdd924fe1a17",
@@ -953,7 +953,7 @@
    "paginas_con_texto": 6,
    "nombre": "loncoche__loncoche_ordenanza-prc_1991_36d79a13.pdf",
    "url": "https://drive.google.com/file/d/1Ak93HU0hh1zYd9SNMylz_-zdV81dNwpY/view",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/loncoche__loncoche_ordenanza-prc_1991_36d79a13.pdf"
   },
   "loncoche_plano-pr08.jpg": {
    "sha256": "f29c3c4935abfd61386023adf78365b604018fa95c9312118d56f6c63bef7dcb",
@@ -962,7 +962,7 @@
    "paginas_con_texto": 0,
    "nombre": "loncoche__loncoche_plano-pr08.jpg_f29c3c49.jpg",
    "url": "https://drive.google.com/file/d/1ZNuNRR_M9fmCns5FUY2rt3QNXacSIPdc/view",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/loncoche__loncoche_plano-pr08.jpg_f29c3c49.jpg"
   },
   "carahue_trovolhue-ordenanza-prc.pdf": {
    "sha256": "02f9c349731c454393ed245c258ab9f0750da27a9382ab8d77602648767f38b4",
@@ -971,7 +971,7 @@
    "paginas_con_texto": 7,
    "nombre": "carahue__carahue_trovolhue-ordenanza-prc_02f9c349.pdf",
    "url": "https://drive.google.com/file/d/1SuF8EFwOrdyCb63LqtHSnF0fKYaQmAyQ/view",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/carahue__carahue_trovolhue-ordenanza-prc_02f9c349.pdf"
   },
   "carahue_trovolhue-plano-pr2.jpg": {
    "sha256": "a36d5f54ac262ef88385645b79e33da7f0e79964b2646fd321d4460adc049348",
@@ -980,7 +980,7 @@
    "paginas_con_texto": 0,
    "nombre": "carahue__carahue_trovolhue-plano-pr2.jpg_a36d5f54.jpg",
    "url": "https://drive.google.com/file/d/1N0RsRSKfKj30niwzgvmqBMYMMIOHvJe8/view",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/carahue__carahue_trovolhue-plano-pr2.jpg_a36d5f54.jpg"
   },
   "dga_alerta-crecidas-etapa1_1986.pdf": {
    "sha256": "2203379dd952e3491f28e27bd0cf1e82e9f565743e6b081290ebee89e9589bd0",
@@ -989,7 +989,7 @@
    "paginas_con_texto": 67,
    "nombre": "nueva-imperial__dga_alerta-crecidas-etapa1_1986_2203379d.pdf",
    "url": "https://snia.mop.gob.cl/PIA/server/api/core/bitstreams/c58f3840-d90a-40c5-907a-3415e0401cbe/content",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/nueva-imperial__dga_alerta-crecidas-etapa1_1986_2203379d.pdf"
   },
   "cunco_rio-trafampulli-dga_2022.pdf": {
    "sha256": "d59a991e9a28642d27938f03d3bbe3dd744c2709d812160cc9eb98c0e0870913",
@@ -998,7 +998,7 @@
    "paginas_con_texto": 69,
    "nombre": "cunco__cunco_rio-trafampulli-dga_2022_d59a991e.pdf",
    "url": "https://snia.mop.gob.cl/PIA/server/api/core/bitstreams/c263a776-87f6-4ee3-b8c8-df2fb3924de1/content",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/cunco__cunco_rio-trafampulli-dga_2022_d59a991e.pdf"
   },
   "victoria_ordenanza-prc_1992.pdf": {
    "sha256": "943d375759917d7e49b9b50475c89d2db208999ca04dea055b83628a6058c064",
@@ -1007,7 +1007,7 @@
    "paginas_con_texto": 5,
    "nombre": "victoria__victoria_ordenanza-prc_1992_943d3757.pdf",
    "url": "https://drive.google.com/file/d/1c42xt6QSpYoMBOeYQtubjAEGVXul9j_E/view",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/victoria__victoria_ordenanza-prc_1992_943d3757.pdf"
   },
   "padre-las-casas_informe-fundado-prc_2026.pdf": {
    "sha256": "df7a67463f15533a5fcd18ab667aa7283420e52ec1cadef5677916655830e04d",
@@ -1016,7 +1016,7 @@
    "paginas_con_texto": 22,
    "nombre": "padre-las-casas__padre-las-casas_informe-fundado-prc_2026_df7a6746.pdf",
    "url": "http://www.padrelascasas.cl/planregulador/2026/20260707%20%20PLC%20SEREMI%20MINVU%20Informe%20Fundado%20para%20ser%20evaluado.pdf",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/padre-las-casas__padre-las-casas_informe-fundado-prc_2026_df7a6746.pdf"
   },
   "curarrehue_conexion-vial-trancura_2013.pdf": {
    "sha256": "f4bd6c459b82935d16d268cdf37d96f78e5adc1553a1b363a384d398611dcc29",
@@ -1025,7 +1025,7 @@
    "paginas_con_texto": 266,
    "nombre": "curarrehue__curarrehue_conexion-vial-trancura_2013_f4bd6c45.pdf",
    "url": "https://repositoriodirplan.mop.gob.cl/biblioteca/server/api/core/bitstreams/4f26da8d-c2ca-4607-9a11-acd6d690c5aa/content",
-   "copia": null
+   "copia": "https://github.com/MendozaVolcanic/riesgomapas/releases/download/originales/curarrehue__curarrehue_conexion-vial-trancura_2013_f4bd6c45.pdf"
   }
  }
 }
