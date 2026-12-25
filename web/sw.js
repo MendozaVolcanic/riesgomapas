@@ -8,7 +8,9 @@
  *   - El armazón (HTML/CSS/JS/datos) se precachea en la instalación.
  *   - Los datos se sirven "network first" con caída a caché: si hay señal
  *     traen la versión fresca, si no, la última que se descargó.
- *   - Los tiles del mapa base se cachean a medida que se navegan
+ *   - El fondo de calles es propio: la base regional va en el armazón, y el
+ *     detalle lo guarda cada persona por zona (ver fondo.js).
+ *   - Las imágenes satelitales se cachean a medida que se navegan
  *     ("stale while revalidate"): la comuna que ya miraste queda disponible.
  */
 // Subir este número en cada publicación: al activarse, el service worker borra
@@ -22,6 +24,9 @@ const CACHE_APP = `${VERSION}-app`;
 // comuna sin mapa base la próxima vez que se quedara sin señal, que es
 // exactamente el escenario para el que existe este archivo.
 const CACHE_TILES = 'riesgomapas-tiles';
+// Las zonas que la persona guardó (fondo.js). Tampoco lleva versión: borrarlas al
+// publicar dejaría sin mapa a quien lo guardó para una emergencia.
+const CACHE_ZONAS = 'riesgomapas-zonas';
 
 const ARMAZON = [
   './',
@@ -30,11 +35,19 @@ const ARMAZON = [
   'que-hacer.html',
   'style.css',
   'app.js',
+  'fondo.js',
   'catalogo.js',
   'manifest.json',
   'data/catalogo-documentos.json',
   'vendor/maplibre-gl.js',
   'vendor/maplibre-gl.css',
+  'vendor/pmtiles.js',
+  'vendor/fuentes/Noto Sans Regular/0-255.pbf',
+  'vendor/fuentes/Noto Sans Medium/0-255.pbf',
+  // El nombre lleva la fecha del mapa: al regenerarlo, actualizar también acá
+  // (lo comprueba tests/test_fondo_mapa.py).
+  'data/fondo/indice.json',
+  'data/fondo/base-20261224.pmtiles',
   'data/puntos-criticos-inundacion.geojson',
   'data/areas-riesgo-inundacion.geojson',
   'data/campamentos-inundacion.geojson',
@@ -84,8 +97,14 @@ self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
     const nombres = await caches.keys();
     await Promise.all(nombres
-      .filter((n) => !n.startsWith(VERSION) && n !== CACHE_TILES)
+      .filter((n) => !n.startsWith(VERSION) && n !== CACHE_TILES && n !== CACHE_ZONAS)
       .map((n) => caches.delete(n)));
+    // Las teselas de OpenStreetMap que guardaron las versiones anteriores ya no
+    // las usa nadie y ocupan espacio en el celular.
+    const c = await caches.open(CACHE_TILES);
+    for (const r of await c.keys()) {
+      if (new URL(r.url).hostname === 'tile.openstreetmap.org') await c.delete(r);
+    }
     await self.clients.claim();
   })());
 });
@@ -99,11 +118,14 @@ self.addEventListener('fetch', (e) => {
   // de forma visible, no devolver un resultado viejo de otra consulta.
   if (url.hostname.includes('nominatim')) return;
 
-  // Las dos bases del visor van a la caché de teselas. La satelital quedaba
-  // fuera y caía en la rama de la app: quien dejó elegida esa vista abría el
-  // visor durante un corte y recibía un lienzo vacío.
-  if (url.hostname.includes('tile.openstreetmap.org')
-      || url.hostname.includes('arcgisonline.com')) {
+  // Los tramos del detalle van directo a la red. Una respuesta parcial (206) no
+  // se puede guardar en caché, y lo que se guarda lo decide la persona por zona.
+  if (req.headers.has('range')) return;
+
+  // La satelital va a su propia caché. Quedaba fuera y caía en la rama de la app:
+  // quien dejó elegida esa vista abría el visor durante un corte y recibía un
+  // lienzo vacío.
+  if (url.hostname.includes('arcgisonline.com')) {
     e.respondWith((async () => {
       const c = await caches.open(CACHE_TILES);
       const hit = await c.match(req);

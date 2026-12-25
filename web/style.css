@@ -403,6 +403,24 @@ button[disabled] { opacity: .55; cursor: progress; }
    planos: encendida, dice que es un registro y no un mapa de amenaza. */
 .capas:has(#cap-doc:not(:checked)) .nota-doc { display: none; }
 
+/* Zonas para ver sin señal */
+.zona-fila { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin-top: .6rem; }
+.zona-fila label { flex: 1 1 12rem; font-size: var(--paso-2); }
+.zona-fila select {
+  display: block; width: 100%; min-height: 44px; margin-top: .2rem; padding: .3rem .5rem;
+  font: inherit; font-size: 1rem; color: var(--tinta); background: var(--panel);
+  border: 1px solid var(--linea); border-radius: var(--radio);
+}
+.zona-fila button { min-height: 44px; }
+.zona-peso { margin: .6rem 0 0; font-weight: 600; }
+.zona-peso:empty { display: none; }
+.zonas { list-style: none; margin: .4rem 0 0; padding: 0; }
+.zonas li { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center;
+            padding: .35rem 0; border-top: 1px solid var(--linea); font-size: var(--paso-2); }
+.zonas li span { flex: 1 1 12rem; }
+.zonas button { flex: 0 0 auto; width: auto; min-height: 44px; padding: .3rem .9rem; }
+#btn-zona-guardar { margin: .6rem 0; }
+
 /* -------------------------------------------------------------- mapa ---- */
 
 .mapa-envoltorio { position: relative; }
@@ -550,6 +568,7 @@ li.lamina .geo {
   details > summary { min-height: 44px; padding-block: .6rem; box-sizing: border-box; }
   .maplibregl-ctrl-group button { width: 44px; height: 44px; }
   .maplibregl-ctrl-attrib-button { width: 44px !important; height: 44px !important;
+                                   background-repeat: no-repeat; background-position: center;
                                    background-position: center; }
   .maplibregl-compact { min-height: 44px; min-width: 44px; }
   /* Catálogo de documentos: el título abre el PDF y el número abre la lámina.
@@ -635,12 +654,12 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 .opciones button { text-align: left; }
 .opciones small { display: block; font-weight: 400; }
 
-.capas-plegable { margin: 0 0 1rem; }
-.capas-plegable > summary {
+.plegable { margin: 0 0 1rem; }
+.plegable > summary {
   cursor: pointer; font-size: var(--paso-2); font-weight: 600;
   color: var(--tinta-suave); padding: .5rem 0;
 }
-.capas-plegable > summary:hover { color: var(--tinta); }
+.plegable > summary:hover { color: var(--tinta); }
 
 /* ----------------------------------------------- capas agrupadas y sellos */
 .grupo-capas { margin: 0 0 .9rem; }
@@ -692,7 +711,7 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
  * corta, porque el papel viaja solo y sin nadie que lo explique.
  */
 @media print {
-  .pestanas, .buscador, .capas-plegable, .mapa-envoltorio, .enlace-catalogo,
+  .pestanas, .buscador, .plegable, .mapa-envoltorio, .enlace-catalogo,
   .acciones, .comunas, #sugerencias, .capas-acciones { display: none !important; }
 
   /* Las dos pestañas se imprimen: en pantalla una está oculta, en papel no
