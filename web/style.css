@@ -622,6 +622,15 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 
 .veredicto h2 { font: inherit; margin: 0; }
 
+.pasos { margin: 1rem 0 0; font-size: var(--paso-3); line-height: 1.45; }
+.pasos h3 { font-size: var(--paso-3); margin: 0 0 .3rem; }
+.pasos ul { margin: 0; padding-left: 1.1rem; }
+.pasos li { margin: 0 0 .35rem; }
+.pasos p { margin: .5rem 0 0; }
+.opciones { display: grid; gap: .5rem; margin-top: .9rem; }
+.opciones button { text-align: left; }
+.opciones small { display: block; font-weight: 400; }
+
 .capas-plegable { margin: 0 0 1rem; }
 .capas-plegable > summary {
   cursor: pointer; font-size: var(--paso-2); font-weight: 600;

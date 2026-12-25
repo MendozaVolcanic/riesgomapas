@@ -1,6 +1,58 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 7-dic-2026: los siete PR del 5 y 6-dic están en main
+## Estado al 24-dic-2026: revisión de objetivos; comuna, buscador y pasos, en rama sin unir
+
+### a. Todo en una pantalla
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| Informe de cumplimiento de objetivos | hecho | `docs/auditorias/2026-12-24-objetivos/INFORME.md` |
+| Comuna por límite del INE (`scripts/24_territorio.py`) | en la rama `claude/comuna-y-localidades` | acierto por población de 58,7 % a 100 %; SENAPRED coincide en 1.361 de 1.374 puntos |
+| Buscador por localidad, sin señal y sin veredicto de zona | en la rama | `vO_buscador.py`: 15 fallas antes, 0 después |
+| Pasos concretos en la respuesta, enlace en lo que se comparte, pie de privacidad corregido | en la rama | mismo instrumento |
+| Niveles y reglas del titular | sin cambio para nadie | `objetivos_antes.txt` y `objetivos_despues.txt` |
+| Pruebas | pytest 128; e2e 214 y 109 OK, 0 hallazgos; `vM_visor_celular.py` 0 | 24-dic |
+| Service worker | v36 | `web/sw.js` |
+
+Comprobado del traspaso anterior: los PR #8, #9 y #10 están en main (`b29a25c`), el sitio publicado es
+igual a main y la carpeta principal ya está en main. Las dos carpetas vacías de `.claude/worktrees/` siguen.
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Recomendación |
+|---|---|---|
+| 1 | Unir el PR de `claude/comuna-y-localidades` (al unir se publica) | Sí: hoy la solicitud de Temuco sale a nombre de otra comuna |
+| 2 | Fondo de mapa propio (PMTiles) | Es lo siguiente: resuelve el mapa sin señal y la política de OSM |
+| 3 | F-104, semáforo único | Sin cambio: esperar más eventos |
+
+### c. Lo aprendido
+
+- **Un comentario que dice «el proyecto todavía no tiene ese dato» envejece.** El límite comunal estaba en
+  el GPKG del censo desde el 15-nov.
+- **F-101 se arregló en un camino de dos**: elegir una comuna ya no daba veredicto, pero escribirla sí.
+- Una prueba con coordenadas a mano puede estar fuera del territorio: la e2e consultaba Biobío y Argentina.
+
+### d. Problemas abiertos
+
+- CONFIRMADO: 181 de 1.075 huellas del satélite caen fuera de la región. Las 5.082 ha hay que recalcularlas.
+- CONFIRMADO: el fondo del mapa sin señal sólo existe donde ya se navegó.
+- CONFIRMADO: `ang.html` en la raíz es una página de Drive guardada por error; borrarla con el sí de Nicolás.
+- SOSPECHA: «Ver el plano» en móvil falló una vez por tiempo con tres navegadores a la vez; las dos
+  corridas siguientes pasaron. Es la misma prueba inestable anotada el 6-dic.
+
+### e. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas. 1) git fetch; gh pr list; python -m pytest tests/ -q.
+2) Lee REGLAS.md, este bloque y docs/auditorias/2026-12-24-objetivos/INFORME.md.
+3) Si el PR de claude/comuna-y-localidades está unido, comprueba el sitio publicado con
+   python tools/auditoria/vO_buscador.py --base https://mendozavolcanic.github.io/riesgomapas/
+4) Sigue con el PMTiles propio y con el recálculo de la huella dentro del límite regional.
+5) Reglas de siempre: capas sin fusionar, ningún número sin error, data/raw no se toca,
+   sin guiones largos, subir VERSION en web/sw.js.
+```
+
+## Histórico: estado al 7-dic-2026: los siete PR del 5 y 6-dic están en main
 
 ### a. Todo en una pantalla
 

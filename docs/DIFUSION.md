@@ -5,7 +5,13 @@
 > riesgo apoyándose en una suposición es el mismo error que el proyecto combate
 > en los datos.
 
-El visor no está publicado. Hoy corre en `localhost` y depende de dos servicios
+> **Corrección del 24-dic-2026**: el visor **sí está publicado**, en
+> https://mendozavolcanic.github.io/riesgomapas/, y se actualiza con cada cambio en
+> main. De los bloqueos del §3 quedó resuelto el autocompletado contra Nominatim, y
+> del §6 el buscador por localidad y el aviso de privacidad. Siguen pendientes las
+> teselas propias.
+
+Texto original, de agosto: el visor no está publicado. Hoy corre en `localhost` y depende de dos servicios
 cuyas políticas de uso **no admiten** lo que este visor hace. Este documento
 reúne lo que hay que resolver para publicarlo y lo que sabemos de cómo se
 difunde algo así en Chile.

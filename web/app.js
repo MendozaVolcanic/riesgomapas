@@ -14,6 +14,10 @@
  */
 'use strict';
 
+// Va en los textos que se reenvían: sin el enlace, quien recibe la ficha no
+// puede comprobarla ni mirar su propia casa.
+const SITIO = 'https://mendozavolcanic.github.io/riesgomapas/';
+
 const RADIOS = { cercano: 300, medio: 500, contexto: 1500 };
 
 /* Alcance del prototipo. Una sola definición: antes el bbox estaba copiado a
@@ -34,9 +38,16 @@ const REGION = {
   margenGrados: 0.30,
 };
 
+/** Holgura del límite comunal: la simplificación del script 24 lo mueve hasta
+ *  141 m. A menos de esto del borde no se afirma que un punto quedó afuera. */
+const HOLGURA_LIMITE_M = 300;
+
+/** El recuadro incluye tierra de Biobío, Los Ríos y Argentina. Con el límite
+ *  comunal cargado manda ese; sin él, el recuadro, que es lo que había. */
 const dentroDeRegion = (lon, lat) => {
   const [o, s, e, n] = REGION.bbox;
-  return lon >= o && lon <= e && lat >= s && lat <= n;
+  if (!(lon >= o && lon <= e && lat >= s && lat <= n)) return false;
+  return !estado.limites || Boolean(comunaPorLimite(lon, lat));
 };
 
 /** Límites de desplazamiento del mapa, en el formato que espera MapLibre. */
@@ -55,6 +66,8 @@ const estado = {
                        // esto, "no hay huella" se confunde con "no se inundó")
   sarIndice: null,     // resumen del evento y de cada pasada
   comunas: null,
+  limites: null,       // límite comunal del INE (script 24)
+  localidades: [],     // nombres de localidad con su caja, para buscar sin señal
   mapa: null,
   marcador: null,
   ultimo: null,        // último resultado, para compartir
@@ -94,6 +107,11 @@ async function cargarDatos() {
   estado.comunas = comunas;
   // Capas opcionales: si aún no se generaron, el sitio funciona igual.
   try { estado.jrc = await cargarJSON('data/jrc/rp100.geojson'); } catch { estado.jrc = null; }
+  try { estado.limites = await cargarJSON('data/territorio/comunas.geojson'); }
+  catch { estado.limites = null; }
+  try {
+    estado.localidades = (await cargarJSON('data/territorio/localidades.json')).localidades || [];
+  } catch { estado.localidades = []; }
   try { estado.gore = await cargarJSON('data/gore/amenaza-inundacion.geojson'); }
   catch { estado.gore = null; }
   // Pesos medidos contra inundaciones documentadas (ver modeloValidado()). Sin
@@ -640,59 +658,37 @@ function evaluar(lon, lat) {
 
 /* ------------------------------------------------- estado de la comuna */
 
-/** Busca en el inventario la comuna a la que pertenece el punto consultado.
- *  Se resuelve por el punto crítico más cercano, que ya trae su comuna: es más
- *  fiable que geocodificar de vuelta y funciona sin señal. */
-function comunaDe(res, lon, lat) {
-  if (!estado.estadoComunas || !estado.puntos) return null;
-  // Se busca en TODOS los puntos, no sólo en los de 1,5 km.
-  //
-  // Con el radio de contexto, un lugar sin registros cerca no tenía comuna — y
-  // ése es justo el caso donde el inventario más importa: quien recibe «sin
-  // registros» es quien más necesita leer «tu comuna no tiene mapa». Era la
-  // única persona que no lo veía.
-  //
-  // Cerca de un deslinde esto puede atribuir la comuna vecina. Por eso el
-  // bloque muestra el nombre en grande: un error se ve al tiro. Resolverlo bien
-  // pide el límite administrativo oficial, que el proyecto todavía no tiene.
-  //
-  // Antes de recurrir al punto más cercano se mira si el punto cae DENTRO de
-  // algún polígono que ya declare su comuna. Eso es exacto y no depende de
-  // distancias. Importa porque el vecino sólo funcionaba con los puntos de
-  // inundación fluvial, y hay comunas que no tienen ninguno: Temuco y Victoria
-  // no podían salir NUNCA. La Plaza de Temuco se atribuía a Padre Las Casas, a
-  // 1,6 km, y con ella el inventario y la solicitud por Ley 20.285 salían a
-  // nombre de otra comuna.
-  let mejor = null;
-  let dmin = Infinity;
-  for (const fc of [estado.areasRiesgo, estado.laminas, estado.campamentos]) {
-    for (const f of poligonosQueContienen(lon, lat, fc)) {
-      if (f.properties && f.properties.comuna) { mejor = f.properties.comuna; dmin = 0; break; }
-    }
-    if (mejor) break;
-  }
-  if (!mejor) {
-    for (const f of estado.puntos.features) {
-      const [flon, flat] = f.geometry.coordinates;
-      const d = distancia(lat, lon, flat, flon);
-      if (d < dmin) { dmin = d; mejor = f.properties.comuna; }
-    }
-    // Más allá de esto el punto más cercano ya no dice nada de la comuna: en el
-    // mar frente a Saavedra el más cercano estaba a 16 km, y el visor mostraba
-    // el inventario de esa comuna como si el punto fuera suyo.
-    if (dmin > 8000) return null;
-  }
-  if (!mejor) return null;
-  const c = estadoDeComuna(mejor);
-  return c ? { ...c, _km: Math.round(dmin / 100) / 10 } : null;
+/** Nombre de la comuna según el límite del INE, o null si el punto queda fuera
+ *  de la región. Cerca del borde, donde el límite simplificado no distingue, se
+ *  toma la comuna cuyo borde está más cerca. */
+function comunaPorLimite(lon, lat) {
+  const f = poligonosQueContienen(lon, lat, estado.limites)[0]
+    || (bordeMasCercano(lon, lat, estado.limites, HOLGURA_LIMITE_M) || {}).f;
+  return f ? f.properties.comuna : null;
+}
+
+/** La ficha de inventario de la comuna del punto consultado.
+ *
+ *  Hasta el 24-dic-2026 se deducía del punto crítico más cercano, y contra el
+ *  censo eso le daba otra comuna al 31 % de la población (94 % en Temuco) y
+ *  ninguna al 10 %: la solicitud por Ley 20.285 salía a nombre de otro
+ *  municipio. Ahora decide el límite del INE. Si el archivo no cargó no se
+ *  adivina: es peor pedirle el mapa a quien no corresponde que no ofrecerlo.
+ *  (tools/auditoria/vO_objetivos.js mide el acierto.) */
+function comunaDe(_res, lon, lat) {
+  return estado.limites ? estadoDeComuna(comunaPorLimite(lon, lat)) : null;
 }
 
 /** La ficha de inventario de una comuna, por nombre, con o sin tildes. */
 function estadoDeComuna(nombre) {
-  if (!estado.estadoComunas) return null;
+  if (!estado.estadoComunas || !nombre) return null;
   const k = (t) => String(t || '').normalize('NFD')
     .replace(/[̀-ͯ]/g, '').replace(/[^a-z]/gi, '').toLowerCase();
-  return estado.estadoComunas.find((x) => k(x.comuna) === k(nombre)) || null;
+  const c = estado.estadoComunas.find((x) => k(x.comuna) === k(nombre));
+  if (!c) return null;
+  // El inventario trae los nombres sin tilde («Pucon»); el límite del INE, con.
+  const l = (estado.limites?.features || []).find((f) => k(f.properties.comuna) === k(nombre));
+  return l ? { ...c, comuna: l.properties.comuna } : c;
 }
 
 /** Las cifras de gente expuesta de una comuna, una por capa, sin sumarlas.
@@ -928,7 +924,8 @@ function textoComuna(c) {
     '',
     'Proyecto abierto de Nicolás Mendoza y Roberto Laregla, geólogos.',
     'A título personal, sin respaldo institucional.',
-    'No es información oficial ni un pronóstico.');
+    'No es información oficial ni un pronóstico.',
+    `Revisa tu comuna en ${SITIO}`);
   return l.join('\n');
 }
 
@@ -1067,8 +1064,33 @@ function textoPlano(html) {
     .replace(/\s+/g, ' ').trim();
 }
 
+/** Qué conviene hacer con esta respuesta, según qué la decidió. Devuelve frases
+ *  cortas en HTML. Todo sale de docs/GUIA_CIUDADANA.md, que cita la norma de cada
+ *  punto: acá no se agrega ninguna afirmación legal que no esté allá. No habla de
+ *  emergencia ni predice nada: es para antes de comprar, arrendar o construir. */
+function pasos(res, c) {
+  const dom = c ? `la Dirección de Obras de ${esc(c.comuna)}` : 'la Dirección de Obras de tu municipalidad';
+  const norma = res.areas.length || res.laminas.some((f) => f.properties.efecto_legal);
+  const certificado = `Pide en ${dom} el <strong>Certificado de Informaciones Previas</strong> del predio`;
+  if (norma) {
+    return [`${certificado}: debe decir si está en área de riesgo.`,
+      `Área de riesgo no es prohibición, pero para construir el permiso exige un
+       <strong>estudio fundado</strong> de un especialista. Pregunta si existe antes de
+       firmar o de gastar.`];
+  }
+  const l = [`${certificado}. Si no menciona inundación, <strong>no significa que no se
+      inunde</strong>: sólo informa lo que el plan regulador estudió.`,
+    `Antes de comprar o arrendar, pregunta a los vecinos si se ha inundado, y al dueño
+     <strong>por escrito</strong>: la respuesta queda.`];
+  if (c && c.le_falta.length && ['sindato', 'bajo'].includes(res.nivel)) {
+    l.push(`En ${esc(c.comuna)} falta información pública. En el detalle hay una solicitud
+            lista para pedírsela a la autoridad.`);
+  }
+  return l;
+}
+
 /** Respuesta corta: veredicto, una razón, y el camino a la evidencia. */
-function resumen(res, etiqueta) {
+function resumen(res, etiqueta, c) {
   const cont = $('#respuesta');
   let html = `
     <div class="veredicto v-${res.nivel}">
@@ -1086,6 +1108,10 @@ function resumen(res, etiqueta) {
              acá no se inunde</strong>. Significa que nadie lo ha levantado. En
              comunas con poca capacidad técnica municipal es lo esperable.</p>`;
   }
+  html += `<div class="pasos"><h3>Qué puedes hacer ahora</h3>
+    <ul><li>${pasos(res, c).join('</li><li>')}</li></ul>
+    <p><a href="que-hacer.html#durante">Si el agua ya está subiendo, parte por acá</a></p>
+  </div>`;
   html += `<div class="acciones">
     <button type="button" id="btn-ver-detalle">Ver todo el detalle y las fuentes</button>
     <button type="button" class="secundario" id="btn-compartir-corto">Compartir</button>
@@ -1229,7 +1255,8 @@ function render(res, etiqueta, lon, lat) {
   // La evidencia completa vive en la pestaña de detalle. Acá no se recorta
   // nada: lo que cambió es dónde se muestra, no cuánto se cuenta.
   const cont = $('#detalle-ficha');
-  resumen(res, etiqueta);
+  const comuna = comunaDe(res, lon, lat);
+  resumen(res, etiqueta, comuna);
   const cercanos = res.cerca.slice(0, 5);
   const cronicos = res.cerca.filter((c) => c.f.properties.cronico);
   const responsables = [...new Set(
@@ -1637,7 +1664,7 @@ function render(res, etiqueta, lon, lat) {
      ninguna de ellas es un pronóstico, y que el borde de la mancha es justo
      donde el mapa se equivoca más. Va acá y no en el encabezado a propósito —
      antes de leer la evidencia suena a excusa, después suena a instrucción. */
-  html += bloqueComuna(comunaDe(res, lon, lat));
+  html += bloqueComuna(comuna);
 
   html += `<p class="incert cierre-ficha">Ninguno de estos mapas predice la
            próxima inundación: cada uno es la conclusión de un estudio, con su
@@ -1654,12 +1681,12 @@ function render(res, etiqueta, lon, lat) {
   cont.classList.remove('oculto');
   cont.focus();
 
-  estado.ultimo = { res, etiqueta, lon, lat };
+  estado.ultimo = { res, etiqueta, lon, lat, comuna };
   $('#btn-compartir').addEventListener('click', compartir);
   $('#btn-centrar').addEventListener('click', () =>
     verEnMapa((m) => m.flyTo({ center: [lon, lat], zoom: 14 })));
 
-  enlazarBloqueComuna(comunaDe(res, lon, lat));
+  enlazarBloqueComuna(comuna);
 
   const btnPlano = $('#btn-plano');
   if (btnPlano) {
@@ -1824,8 +1851,11 @@ function textoFicha() {
     l.push('', 'OJO: que no haya registro NO significa que acá no se inunde.',
            'Significa que nadie lo ha levantado.');
   }
+  l.push('', 'Qué puedes hacer:');
+  for (const t of pasos(res, estado.ultimo.comuna)) l.push(`• ${textoPlano(t)}`);
   l.push('', 'Esto NO es información oficial ni un pronóstico.',
-         'En emergencia: SENAPRED y tu municipio.');
+         'En emergencia: SENAPRED y tu municipio.',
+         `Mira tu propia casa en ${SITIO}`);
   return l.join('\n');
 }
 
@@ -1856,83 +1886,77 @@ async function geocodificar(texto) {
   if (!r.ok) throw new Error(`geocodificador HTTP ${r.status}`);
   const j = await r.json();
   if (!j.length) return null;
-  // Nominatim responde lo más parecido que encuentra: si el número no existe,
-  // devuelve la CALLE entera y su punto medio, que puede quedar a cientos de
-  // metros. Sin decirlo, el visor respondía sobre un punto que la persona no
-  // eligió. Se compara lo pedido con lo devuelto y se avisa.
-  const pidioNumero = /\d/.test(texto);
-  const tipo = j[0].addresstype || j[0].category || '';
-  const aproximado = pidioNumero && !/house|building|address/.test(tipo);
-  return { lon: +j[0].lon, lat: +j[0].lat, etiqueta: j[0].display_name, aproximado };
+  // `place_rank` 30 es una casa, un edificio o un lugar con nombre. Bajo eso es
+  // una calle, un sector o un pueblo, y su punto medio no lo eligió nadie. Antes
+  // se comparaba el tipo contra house|building|address, que no reconocía «place»
+  // (así llama Nominatim a una casa con número) y avisaba que no la había
+  // encontrado justo cuando sí (medido el 24-dic-2026).
+  const [s, n, o, e] = (j[0].boundingbox || []).map(Number);
+  return { lon: +j[0].lon, lat: +j[0].lat, etiqueta: j[0].display_name,
+           exacto: Number(j[0].place_rank) >= 30, caja: [o, s, e, n] };
 }
 
 /* ------------------------------------------------------------ sugerencias */
 
-const SUG = { items: [], activo: -1, timer: null, aborto: null };
+const SUG = { items: [], activo: -1 };
 
-/** Comunas que coinciden con lo escrito. Salen del índice ya cargado, así que
- *  aparecen al instante y —a diferencia de las direcciones— siguen funcionando
- *  sin señal, que es cuando este visor más se necesita. */
-function sugerenciasLocales(texto) {
-  const t = normalizaTexto(texto);
+/** Comunas y localidades que coinciden con lo escrito. Salen de datos ya
+ *  cargados: aparecen al instante, funcionan sin señal y no le cuentan a nadie lo
+ *  que se está escribiendo. */
+function lugares(texto, exacto = false) {
+  const t = normalizaTexto(texto).replace(/\s*,\s*/g, ', ');
   if (t.length < 2) return [];
-  return (estado.comunas?.comunas || [])
-    .filter((c) => normalizaTexto(c.comuna).includes(t))
-    .slice(0, 4)
+  const calza = (n) => (exacto ? n === t : n.includes(t));
+  const comunas = (estado.comunas?.comunas || [])
+    .filter((c) => calza(normalizaTexto(c.comuna)))
     .map((c) => ({
       tipo: 'comuna',
-      titulo: c.comuna,
-      detalle: `${c.puntos_inundacion} puntos críticos de inundación`,
+      titulo: estadoDeComuna(c.comuna)?.comuna || c.comuna,
+      detalle: `comuna, ${c.puntos_inundacion} puntos críticos de inundación`,
       accion: () => { cerrarSugerencias(); zoomComuna(c); },
     }));
+  const locs = estado.localidades
+    .map((l) => ({ l, n: normalizaTexto(l.n), c: normalizaTexto(l.c) }))
+    // La localidad que se llama igual que su comuna ya está como comuna.
+    .filter(({ n, c }) => n !== c && (calza(n) || calza(`${n}, ${c}`)))
+    .sort((a, b) => (b.n === t) - (a.n === t) || b.n.startsWith(t) - a.n.startsWith(t)
+                    || a.n.length - b.n.length)
+    .map(({ l }) => ({
+      tipo: 'localidad', titulo: l.n, detalle: `localidad de ${l.c}`,
+      accion: () => {
+        cerrarSugerencias();
+        $('#q').value = `${l.n}, ${l.c}`;
+        renderLugar(`${l.n}, ${l.c}`, l.b, l.c);
+      },
+    }));
+  return [...comunas, ...locs];
+}
+
+function sugerenciasLocales(texto) {
+  const q = texto.trim();
+  const l = lugares(q).slice(0, 6);
+  // La dirección se busca sólo si la persona lo pide. Antes viajaba a Nominatim
+  // letra a letra, y su política de uso prohíbe el autocompletado.
+  if (q.length >= 4) {
+    l.push({ tipo: 'direccion', titulo: `Buscar «${q}» como dirección`,
+             detalle: 'consulta a OpenStreetMap, necesita señal',
+             accion: () => { cerrarSugerencias(); buscar(true); } });
+  }
+  return l;
 }
 
 function normalizaTexto(t) {
   return (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
-async function sugerenciasDirecciones(texto) {
-  if (texto.trim().length < 4) return [];
-  // Se cancela la petición anterior: sin esto, escribir rápido deja varias
-  // respuestas compitiendo y gana la que llegue última, que puede ser de un
-  // texto ya borrado.
-  if (SUG.aborto) SUG.aborto.abort();
-  SUG.aborto = new AbortController();
-  const url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5'
-            + '&countrycodes=cl&accept-language=es'
-            + `&viewbox=${REGION.bbox[0]},${REGION.bbox[3]},${REGION.bbox[2]},${REGION.bbox[1]}`
-            + `&bounded=1&q=${encodeURIComponent(texto)}`;
-  try {
-    const r = await fetch(url, { signal: SUG.aborto.signal });
-    if (!r.ok) return [];
-    return (await r.json()).map((d) => ({
-      tipo: 'direccion',
-      titulo: d.display_name.split(',').slice(0, 2).join(',').trim(),
-      detalle: d.display_name.split(',').slice(2, 5).join(',').trim(),
-      accion: () => {
-        cerrarSugerencias();
-        $('#q').value = d.display_name.split(',').slice(0, 3).join(',').trim();
-        consultar(+d.lon, +d.lat, d.display_name);
-      },
-    }));
-  } catch { return []; }   // abortada o sin red: no es un error que mostrar
-}
-
 function pintarSugerencias(items) {
   const ul = $('#sugerencias');
-
-  // Las comunas se pintan al instante y las direcciones llegan ~medio segundo
-  // después, así que la lista se repinta. Si el repintado reseteara la
-  // selección, alguien que baje con el teclado y espere perdería lo que tenía
-  // marcado justo cuando llegan más resultados. Se conserva por título.
-  const marcado = SUG.activo >= 0 ? SUG.items[SUG.activo]?.titulo : null;
-
   SUG.items = items;
   if (!items.length) { cerrarSugerencias(); return; }
-  SUG.activo = marcado ? items.findIndex((s) => s.titulo === marcado) : -1;
+  SUG.activo = -1;
   ul.innerHTML = items.map((s, i) => `
     <li role="option" id="sug-${i}" aria-selected="false" data-i="${i}">
-      <span class="sug-icono" aria-hidden="true">${s.tipo === 'comuna' ? '◧' : '⌖'}</span>
+      <span class="sug-icono" aria-hidden="true">${s.tipo === 'direccion' ? '⌖' : '◧'}</span>
       <span class="sug-txt"><strong>${esc(s.titulo)}</strong>
         ${s.detalle ? `<small>${esc(s.detalle)}</small>` : ''}</span>
     </li>`).join('');
@@ -1944,7 +1968,6 @@ function pintarSugerencias(items) {
       items[+li.dataset.i].accion();
     });
   });
-  if (SUG.activo >= 0) marcarSugerencia(SUG.activo);
 }
 
 function marcarSugerencia(i) {
@@ -1974,21 +1997,8 @@ function moverSugerencia(delta) {
 
 function pedirSugerencias() {
   const texto = $('#q').value;
-  clearTimeout(SUG.timer);
   if (normalizaTexto(texto).length < 2) { cerrarSugerencias(); return; }
-
-  // Las comunas se pintan de inmediato; las direcciones llegan después. La
-  // política de uso de Nominatim pide no más de una consulta por segundo, así
-  // que se espera a que la persona deje de escribir.
   pintarSugerencias(sugerenciasLocales(texto));
-  SUG.timer = setTimeout(async () => {
-    const dirs = await sugerenciasDirecciones(texto);
-    if ($('#q').value !== texto) return;         // ya escribió otra cosa
-    // Si ya buscó, el campo perdió el foco: la lista no se vuelve a abrir.
-    // Llegaba medio segundo tarde y tapaba la respuesta y «Usar mi ubicación».
-    if (document.activeElement !== $('#q')) return;
-    pintarSugerencias([...sugerenciasLocales(texto), ...dirs]);
-  }, 450);
 }
 
 async function consultar(lon, lat, etiqueta, precision = null) {
@@ -2008,7 +2018,12 @@ async function consultar(lon, lat, etiqueta, precision = null) {
   // Fuera del alcance no se evalúa. Si se dejara pasar, `evaluar` devolvería
   // «SIN DATO» —que es una afirmación sobre La Araucanía— para un punto de
   // Antofagasta, y la ficha se leería como que ahí no se inunda.
-  if (!dentroDeRegion(lon, lat)) { renderFuera(etiqueta, lon, lat); return; }
+  // Salvo que el satélite haya medido agua ahí: 181 de las 1.075 huellas caen
+  // pasado el límite regional, se dibujan en el mapa, y «acá no hay dato» sería falso.
+  if (!dentroDeRegion(lon, lat) && !poligonosQueContienen(lon, lat, estado.sar).length) {
+    renderFuera(etiqueta, lon, lat);
+    return;
+  }
   const res = evaluar(lon, lat);
   render(res, etiqueta, lon, lat);
   ponerMarcador(lon, lat);
@@ -2045,28 +2060,108 @@ function renderFuera(etiqueta, lon, lat) {
   estado.ultimo = null;   // no hay ficha que compartir
 }
 
-async function buscar() {
+/** Busca lo escrito. Primero entre comunas y localidades, que no necesitan red;
+ *  si no calza con ninguna, o si se pidió como dirección, le pregunta al
+ *  geocodificador. */
+async function buscar(comoDireccion = false) {
   const q = $('#q').value.trim();
   if (!q) return;
+  if (!estado.puntos) {
+    elEstado().textContent = 'Todavía se están cargando los datos. Un momento…';
+    return;
+  }
+  // Se suelta el campo: en un celular eso cierra el teclado, que si no tapa
+  // media pantalla justo donde aparece la respuesta.
+  $('#q').blur();
+  elEstado().textContent = '';
+  if (!comoDireccion) {
+    const l = lugares(q, true);
+    if (l.length === 1 || (l.length && l[0].tipo === 'comuna')) { l[0].accion(); return; }
+    if (l.length) { renderOpciones(`Hay ${l.length} lugares que se llaman «${q}»`, l); return; }
+  }
   const btn = $('#btn-buscar');
   btn.disabled = true;
   elEstado().textContent = 'Buscando la dirección…';
+  // Si no hay respuesta, lo parecido que sí está en el aparato.
+  const parecidos = () => lugares(q.split(',')[0]).slice(0, 8);
   try {
     const hit = await geocodificar(q);
-    if (!hit) { elEstado().textContent = 'No se encontró esa dirección en La Araucanía.'; return; }
-    elEstado().textContent = hit.aproximado
-      ? 'No se encontró ese número exacto: la respuesta es para un punto medio de '
-        + 'esa calle. Si puedes, toca el mapa sobre el lugar preciso.'
-      : '';
-    // Se suelta el campo: en un celular eso cierra el teclado, que si no tapa
-    // media pantalla justo donde aparece la respuesta.
-    $('#q').blur();
-    await consultar(hit.lon, hit.lat, hit.etiqueta);
-  } catch (e) {
-    elEstado().textContent = `No se pudo buscar (${e.message}). Prueba tocando el mapa.`;
+    if (!hit) {
+      elEstado().textContent = 'No se encontró esa dirección en La Araucanía. '
+        + 'Toca el mapa sobre el lugar o prueba con el nombre de la localidad.';
+      if (parecidos().length) renderOpciones('¿Será alguno de estos lugares?', parecidos());
+      return;
+    }
+    elEstado().textContent = '';
+    if (hit.exacto) await consultar(hit.lon, hit.lat, hit.etiqueta);
+    else renderLugar(hit.etiqueta, hit.caja, comunaPorLimite(hit.lon, hit.lat), /\d/.test(q));
+  } catch {
+    elEstado().textContent = 'No se pudo buscar la dirección: parece que no hay señal. '
+      + 'Tu ubicación, el mapa y los nombres de localidades funcionan igual.';
+    if (parecidos().length) renderOpciones('¿Será alguno de estos lugares?', parecidos());
   } finally {
     btn.disabled = false;
   }
+}
+
+/** Varias opciones y ninguna respuesta: se muestran para que la persona elija. */
+function renderOpciones(titulo, items) {
+  const cont = $('#respuesta');
+  estado.ultimo = null;
+  cont.innerHTML = `
+    <div class="veredicto v-comuna">
+      <span class="icono" aria-hidden="true">🗺️</span><h2>${esc(titulo)}</h2>
+    </div>
+    <div class="opciones">${items.slice(0, 12).map((x, i) =>
+      `<button type="button" class="secundario" data-i="${i}">${esc(x.titulo)}
+        <small>${esc(x.detalle)}</small></button>`).join('')}</div>`;
+  cont.querySelectorAll('.opciones button').forEach((b) =>
+    b.addEventListener('click', () => items[+b.dataset.i].accion()));
+  cont.classList.remove('oculto');
+  traerRespuesta();
+}
+
+/** Se encontró un pueblo, un sector o una calle, no una casa. No hay veredicto:
+ *  se acerca el mapa y se pide marcar el lugar.
+ *
+ *  Medido el 24-dic-2026 con el censo: en las localidades de más de una manzana,
+ *  el 37 % de la gente tiene otro nivel que el centro de su localidad, y 45.984
+ *  personas están en alto donde el centro no. Es el mismo defecto que F-101
+ *  corrigió al elegir una comuna, y seguía vivo al escribir y tocar «Buscar». */
+function renderLugar(etiqueta, caja, comuna, pidioNumero = false) {
+  const inv = estadoDeComuna(comuna);
+  if (!inv) { renderFuera(etiqueta); return; }
+  if (estado.marcador) { estado.marcador.remove(); estado.marcador = null; }
+  estado.precisionPos = null;
+  estado.ultimo = null;
+  if (estado.mapa) {
+    estado.mapa.fitBounds([[caja[0], caja[1]], [caja[2], caja[3]]], { padding: 30, maxZoom: 16 });
+  }
+  const cont = $('#respuesta');
+  cont.innerHTML = `
+    <div class="veredicto v-comuna">
+      <span class="icono" aria-hidden="true">🗺️</span>
+      <h2>Falta un paso: marca el lugar exacto</h2>
+    </div>
+    <p class="direccion">📍 ${esc(etiqueta)}</p>
+    <p class="por-que">${pidioNumero ? 'No encontramos ese número, sólo la calle o el sector. ' : ''}Esto
+       es una zona, no una casa, y dentro de una misma zona la respuesta cambia de una
+       cuadra a otra.</p>
+    <div class="acciones">
+      ${estado.mapa ? '<button type="button" id="btn-marcar">Marcar el lugar en el mapa</button>' : ''}
+      <button type="button" class="secundario" id="btn-aqui">Estoy ahí: usar mi ubicación</button>
+      <button type="button" class="secundario" id="btn-ver-detalle">Qué información hay para ${esc(inv.comuna)}</button>
+    </div>`;
+  cont.classList.remove('oculto');
+  if ($('#btn-marcar')) $('#btn-marcar').addEventListener('click', () => {
+    elEstado().textContent = '';
+    verEnMapa();
+  });
+  $('#btn-aqui').addEventListener('click', ubicarme);
+  $('#btn-ver-detalle').addEventListener('click', () => irAPestana('detalle'));
+  $('#detalle-ficha').innerHTML = bloqueComuna(inv);
+  enlazarBloqueComuna(inv);
+  traerRespuesta();
 }
 
 function ubicarme() {
@@ -2856,10 +2951,15 @@ function notaSar() {
 function zoomComuna(c) {
   if (!estado.puntos) return;
   const feats = estado.puntos.features.filter((f) => f.properties.comuna === c.comuna);
-  if (!feats.length) return;
-  const lons = feats.map((f) => f.geometry.coordinates[0]);
-  const lats = feats.map((f) => f.geometry.coordinates[1]);
-  if (estado.mapa) {
+  // Temuco y Victoria no tienen puntos fluviales, y con un `return` acá elegirlas
+  // no hacía nada: ni mapa ni respuesta, en la comuna más poblada de la región.
+  const lim = estado.limites && estado.limites.features
+    .find((f) => normalizaTexto(f.properties.comuna) === normalizaTexto(c.comuna));
+  const coords = feats.length ? feats.map((f) => f.geometry.coordinates)
+    : lim ? lim.geometry.coordinates.flat(lim.geometry.type === 'Polygon' ? 1 : 2) : [];
+  const lons = coords.map((x) => x[0]);
+  const lats = coords.map((x) => x[1]);
+  if (estado.mapa && coords.length) {
     estado.mapa.fitBounds(
       [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
       { padding: 50, maxZoom: 13 });
@@ -2883,6 +2983,7 @@ function zoomComuna(c) {
  *  existe, sin veredicto de punto. Para saber de una casa hay que elegir la casa. */
 function renderComuna(c, feats) {
   const inv = estadoDeComuna(c.comuna);
+  const nombre = inv ? inv.comuna : c.comuna;
   const n = feats.length;
   const cronicos = feats.filter((f) => f.properties.cronico).length;
   if (estado.marcador) { estado.marcador.remove(); estado.marcador = null; }
@@ -2893,19 +2994,19 @@ function renderComuna(c, feats) {
   cont.innerHTML = `
     <div class="veredicto v-comuna">
       <span class="icono" aria-hidden="true">🗺️</span>
-      <h2>${esc(c.comuna)}: ${n} ${n === 1 ? 'punto' : 'puntos'} donde el municipio
-          reportó inundación</h2>
+      <h2>${esc(nombre)}: ${n ? `${n} ${n === 1 ? 'punto' : 'puntos'} donde el
+          municipio reportó inundación` : 'sin puntos de desborde de ríos o esteros reportados'}</h2>
     </div>
     <p class="por-que">${cronicos
       ? `${cronicos} ${cronicos === 1 ? 'se repite' : 'se repiten'} en 3 o más
          temporadas del Programa Invierno. `
-      : ''}${estado.mapa ? 'Están marcados en el mapa.' : ''}</p>
+      : ''}${estado.mapa && n ? 'Están marcados en el mapa.' : ''}</p>
     <p class="aviso-fuerte">Elegiste una comuna, no un lugar: esto no dice si tu
        casa se inunda. Para eso escribe tu dirección, toca el mapa o usa tu
        ubicación. Donde no hay registro <strong>no significa que no se
        inunde</strong>: significa que nadie lo ha levantado.</p>
     <div class="acciones">
-      <button type="button" id="btn-ver-detalle">Qué información hay para ${esc(c.comuna)}</button>
+      <button type="button" id="btn-ver-detalle">Qué información hay para ${esc(nombre)}</button>
     </div>`;
   cont.classList.remove('oculto');
   traerRespuesta();

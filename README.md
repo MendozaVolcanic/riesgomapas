@@ -68,8 +68,10 @@ declara su error. Nunca las fusiona en un número único.
 - **Campamentos en área de riesgo**: 15 campamentos con **537 hogares** dentro de
   área de riesgo por inundación (Temuco 460, Toltén 40, Collipulli 37). Responde
   la pregunta que sigue a «¿hay riesgo acá?»: cuánta gente vive ahí.
-- **Buscador con sugerencias**: las comunas salen de datos ya cargados, así que
-  aparecen al instante y **funcionan sin señal**; las direcciones llegan después.
+- **Buscador por localidad que funciona sin señal**: las 32 comunas y 3.922
+  localidades del Censo 2024 van en el aparato. Una localidad no recibe veredicto:
+  el visor acerca el mapa y pide marcar el lugar. Las direcciones se consultan a
+  OpenStreetMap sólo cuando se piden.
 - **Frontend estático** que responde por dirección, por ubicación GPS o tocando
   el mapa, con ficha compartible por WhatsApp y funcionamiento **sin señal**.
 - **Georreferenciador** de láminas de PDF con RMSE leave-one-out y clasificación

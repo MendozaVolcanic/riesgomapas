@@ -29,6 +29,7 @@
 | 19 | `19_estado_comunas.py` | inventario del vacío + publica los derivados | 01,06,09,10,16,18 |
 | 20 | `20_paquete_practicante.py` | paquete por provincia para QGIS | 19; opcionales 01,02,06,13,14,15,17,18 |
 | 21 | `21_poblacion_expuesta.py` | gente dentro de cada capa A, por comuna, con su rango | 06,16,18,19 |
+| 24 | `24_territorio.py` | límite de cada comuna y nombres de localidad para el buscador | 16, 19 |
 | 22 | `22_inventario_visor.py` | qué tiene el visor: capas, comunas y peso legal | 19 |
 | 04 | `04_georreferenciar.py` | planos a mano, con .points de QGIS | cuando 08 rechaza uno |
 

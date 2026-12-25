@@ -1056,11 +1056,19 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
                   "no se cargó data/sar/huella-observada.geojson", gravedad="media")
 
     if page.evaluate("() => !!estado.sarCobertura"):
-        # Un punto lejos del área observada: mar adentro no sirve porque el
-        # visor podría no responder, así que se usa el extremo nororiental de
-        # la región, donde ningún track del evento alcanzó.
-        page.evaluate("([lon,lat]) => consultar(lon, lat, 'Auditoría sin cobertura')",
-                      [-71.0, -37.5])
+        # Un lugar DE LA REGIÓN que ningún track observó, buscado en los datos.
+        # Hasta el 24-dic-2026 era (-71.0, -37.5) a mano, que está fuera de La
+        # Araucanía: probaba la respuesta sobre un lugar que el visor no cubre.
+        sin_cob = page.evaluate("""() => {
+            for (const l of estado.localidades) {
+                const x = (l.b[0] + l.b[2]) / 2, y = (l.b[1] + l.b[3]) / 2;
+                if (!poligonosQueContienen(x, y, estado.sarCobertura).length
+                    && poligonosQueContienen(x, y, estado.limites).length) return [x, y];
+            }
+            return null;
+        }""")
+        assert sin_cob, "SIN DATO: toda localidad está cubierta por el satélite"
+        page.evaluate("([lon,lat]) => consultar(lon, lat, 'Auditoría sin cobertura')", sin_cob)
         page.wait_for_timeout(900)
         page.evaluate("() => irAPestana('detalle', false)")
         t = page.locator("#detalle-ficha").inner_text().lower()

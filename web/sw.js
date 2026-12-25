@@ -13,7 +13,7 @@
  */
 // Subir este número en cada publicación: al activarse, el service worker borra
 // las cachés de versiones anteriores.
-const VERSION = 'riesgomapas-v35';
+const VERSION = 'riesgomapas-v36';
 const CACHE_APP = `${VERSION}-app`;
 // La caché de teselas NO lleva la versión en el nombre, a propósito: son
 // imágenes del mapa base que no cambian cuando cambia el sitio, y son lo más
@@ -40,6 +40,10 @@ const ARMAZON = [
   'data/campamentos-inundacion.geojson',
   'data/indice-comunas.json',
   'data/estado-comunas.json',
+  // Límite comunal y nombres de localidad: sin ellos, sin señal el buscador no
+  // encuentra el pueblo y la ficha no sabe de qué comuna hablar.
+  'data/territorio/comunas.geojson',
+  'data/territorio/localidades.json',
   'data/poblacion-expuesta.json',
   'data/inventario.json',
   'data/laminas/vectorizadas.geojson',
