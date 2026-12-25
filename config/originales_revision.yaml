@@ -1,0 +1,123 @@
+# Revisión a mano de las copias de originales, 25-dic-2026. La usa scripts/26_fuentes_y_originales.py.
+# Por qué existe: el filtro automático lee texto, y las listas de asistencia de los
+# informes ambientales van como imagen dentro de páginas que sí tienen texto. Dio por
+# limpios 21 documentos con teléfonos, RUT o firmas de personas.
+# Un archivo que no está en ninguna de las dos listas NO se copia: falta mirarlo.
+# Los documentos retenidos siguen enlazados a su sitio oficial. Aquí no se anotan las
+# páginas, porque este repositorio es público.
+aptos:
+  02_1er_IA_PRC_Lumaco.pdf.pdf: aed292e9
+  02_1er_IA_PRC_Nueva_Imperial.pdf.pdf: b08f3f81
+  02_2do_IA_PRC_Freire.pdf.pdf: 322c040e
+  02_2do_IA_PRC_Lumaco.pdf.pdf: 7c47eaf7
+  02_2do_IA_PRC_Pucon.pdf.pdf: 18e5fb30
+  02_2do_IA_PRC_Puren.pdf.pdf: 043d82ab
+  02_3er_IA_PRC_Angol.pdf.pdf: ef3dd492
+  02_3er_IA_PRC_Freire.pdf.pdf: 5bf7332c
+  02_4to_IA_PRC_Angol.pdf.pdf: bf92439e
+  02_4to_IA_PRC_Cunco.pdf.pdf: eb762853
+  02_5to_IA_PRC_Angol.pdf.pdf: 1f5737f4
+  02_IA-Incompleto_PRC Pitrufquén.pdf: 200f6486
+  04_Anteproyecto-Completo-Planos_PRC_Collipulli.pdf.pdf: c1707f7a
+  04_Anteproyecto-Completo_PRC_Collipulli.pdf.pdf: 52eeab3a
+  04_Anteproyecto-Estrudio-Riesgos_PRC_Purén_VF.pdf.pdf: b1794f28
+  04_Anteproyecto-Incompleto_PRC_Collipulli.pdf.pdf: 7967e6fa
+  04_Anteproyecto-Memoria_Actualizacion_PRC_Traiguén.pdf.pdf: 25bfea7e
+  04_Anteproyecto-Memoria_PRC_Pitrufquén.pdf: 4aec19c0
+  04_Anteproyecto-Memoria_PRC_Pucón_v3.pdf.pdf: cb558b7a
+  04_Anteproyecto-Memoria_PRC_Pucón_v4.pdf.pdf: df2ca506
+  04_Anteproyecto-Memoria_PRC_Purén_VF.pdf.pdf: 221e0fd0
+  04_Anteproyecto-Plano_Actualizacion_PRC_Traiguén.pdf.pdf: 4a6af558
+  04_Anteproyecto-Planos_PRC_Galvarino_2.pdf.pdf: 34fe7cee
+  04_Anteproyecto-Planos_PRC_Galvarino_3.pdf.pdf: 5ca82864
+  04_Anteproyecto-Planos_PRC_Galvarino_4.pdf.pdf: '39816197'
+  04_Anteproyecto-Planos_PRC_Pitrufquén.pdf: 20f7499e
+  04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf: 1278ca0b
+  04_Anteproyecto-Planos_PRC_Pucón_v3.pdf.pdf: 97af252f
+  04_Anteproyecto-Planos_PRC_Pucón_v4.pdf.pdf: a46451b8
+  04_Anteproyecto-Planos_PRC_Purén_VF.pdf.pdf: e7953ebb
+  04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1.pdf: 5a38d457
+  04_Anteproyecto-Planos_PRC_Vilcún.pdf: 572428f7
+  04_Anteproyecto-Planos_PRI_Villarrica-Pucon_2.pdf.pdf: abf964c9
+  04_Anteproyecto-Planos_PRI_Villarrica-Pucon_3.pdf.pdf: 321c6079
+  04_Anteproyecto_Memoria_Explicativa_PRC_Traiguén.pdf.pdf: 25bfea7e
+  04_Anteproyecto_PRC_Angol_2.pdf.pdf: 8a8c20d2
+  04_Anteproyecto_PRC_Angol_5.pdf.pdf: cfed7146
+  04_Anteproyecto_PRC_Cunco_5.pdf.pdf: 7350ab6c
+  04_Anteproyecto_PRC_Gorbea_1.pdf.pdf: fdd01e02
+  04_Anteproyecto_PRC_Gorbea_2.pdf.pdf: 215504f9
+  04_Anteproyecto_PRC_Lonquimay_1.pdf.pdf: 4d57f1c9
+  04_Anteproyecto_PRC_Pucon-2.pdf.pdf: 1f0b85dc
+  04_Anteproyecto_PRC_Pucon.pdf.pdf: a7788a4a
+  04_Anteproyecto_PRC_Saavedra_1.pdf.pdf: ad7cbb66
+  04_Anteproyecto_PRC_Teodoro_Schimdt_1.pdf: 4c8a3b0f
+  04_Anteproyecto_PRC_Teodoro_Schmidt_2.pdf: 29e3f43d
+  04_Anteproyecto_PRC_Tolten_1.pdf.pdf: 2053fb5b
+  04_Anteproyecto_PRC_Tolten_2.pdf.pdf: 285af3f6
+  04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf: 2c99463b
+  04_Anteproyecto_Planos_PRC_Traiguén.pdf.pdf: 4a6af558
+  3_PPT_IO_PRC_CATRIPULLI_04_08_21.pdf: 8763fc81
+  4_PPT_IO_PRC_REIGOLIL_05_08_21.pdf: aaeca2b5
+  5_Resumen_IO_PRC-Curarrehue_final.pdf: 543efda8
+  ANEXO-INUNDACIONES-2.0.pdf: 5cc2c705
+  Cap9-2-Estudio-Aguas-Lluvias.pdf: 49e4c865
+  Cap9-5-Estudio-Fundado-Riesgos.pdf: de0d7b0c
+  ESTUDIO-DE-RIESGOS_-PUREN_2024.pdf: '98908501'
+  ESTUDIO-DE-RIESGOS_-PUREN_OCTUBRE_2025.pdf: 7045fbd2
+  Estudio_Riesgo.pdf: 7e1e1506
+  Informe_Ambiental.pdf: cd53c53a
+  MEMORIA-EXPLICATIVA-PUREN_OCTUBRE-2025.pdf: c852d343
+  PRC-P-09208-01-Puren-GIS_31_mayo.pdf: 1442ec3e
+  PRC01.pdf: '76346474'
+  PRC02.pdf: 5b806a68
+  PRC03.pdf: fa1aa1f0
+  Plan-de-Emergencia-por-variable-de-riesgo-evento-meteorologico.pdf: 252f1469
+  Plano-PRC-Caupolican-2024-1.pdf: 162446e8
+  Plano-PRC-Caupolican-2024.pdf: 162446e8
+  Plano-PRC-Ciudad-de-Puren_octubre_-2025.pdf: 1ec37a55
+  Plano-PRC-Localidad-Caupolican_octubre_-2025.pdf: 05bc5443
+  Plano-PRC-Puren-2024-1.pdf: e3807586
+  Plano-PRC-Puren-2024.pdf: e3807586
+  Resumen_IO_PRC-Curarrehue_Nov_2021_compressed-1.pdf: 6e952ecd
+  carahue_trovolhue-ordenanza-prc.pdf: 02f9c349
+  carahue_trovolhue-plano-pr2.jpg: a36d5f54
+  cunco_rio-trafampulli-dga_2022.pdf: d59a991e
+  curarrehue_conexion-vial-trancura_2013.pdf: f4bd6c45
+  curarrehue_estudio-riesgos-prc_2022.pdf: 389d248e
+  dga_alerta-crecidas-etapa1_1986.pdf: 2203379d
+  estudio_aguas_lluvias.pdf: 49e4c865
+  estudio_fundado_riesgos.pdf: 0cc5d204
+  estudio_riesgos_prc.pdf: 9133adbe
+  loncoche_ordenanza-prc_1991.pdf: 36d79a13
+  loncoche_plano-pr08.jpg: f29c3c49
+  nueva-imperial_estudio-riesgos.pdf: 28d90d66
+  nueva-imperial_plano-prc.pdf: 6b5467eb
+  padre-las-casas_informe-fundado-prc_2026.pdf: df7a6746
+  perquenco_paccc.pdf: 4a101cd4
+  planregulador_Antecedentes-inicio-EAE.pdf: 9d20372e
+  prc_estudio_riesgos.pdf: de0d7b0c
+  teodoro-schmidt_plan-emergencia-inundacion_2025.pdf: 785cb1cd
+  victoria_ordenanza-prc_1992.pdf: 943d3757
+retenidos:
+  02_1er_IA_PRC_Galvarino.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_1er_IA_PRC_Gorbea.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_1er_IA_PRC_Tolten.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_1er_IA_PRI_Villarrica-Pucon.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_2do_IA_PRC_Galvarino.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_2do_IA_PRC_Nueva_Imperial.pdf.pdf: lista de asistencia con nombres y firmas
+  02_2do_IA_PRI_Villarrica-Pucon.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_3er_IA_PRC_Galvarino.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_3er_IA_PRC_Nueva_Imperial.pdf.pdf: lista de asistencia con nombres y firmas
+  02_3er_IA_PRI_Villarrica-Pucon.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_4to_IA_PRC_Galvarino.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_IA-Completo_Actualizacion_PRC_Traiguén.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_IA-Completo_PRC_Teodoro_Schmidt.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_IA-Incompleto_Actualizacion_PRC_Traiguén.pdf.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_IA-Incompleto_PRC_Lonquimay_2.pdf.pdf: registro de consulta con nombres, RUT y firmas
+  02_IA-Incompleto_PRC_Teodoro_Schimdt.pdf: lista de asistencia con teléfonos, correos o firmas
+  02_IA_PRC_Vilcún.pdf: lista de asistencia y cartas de vecinos
+  04_Anteproyecto-Completo_PRC_Lonquimay.pdf.pdf: formulario con domicilio y teléfono de una persona
+  04_Anteproyecto_PRC_Lonquimay_2.pdf.pdf: formulario con domicilio y teléfono de una persona
+  perquenco_plan-emergencia_2025.pdf: directorio con celulares
+  tolten_memoria-prc_2024.pdf: listas de asistencia con RUT y cartas de vecinos
+revisado: '2026-12-25'

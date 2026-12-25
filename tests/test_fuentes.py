@@ -69,6 +69,26 @@ def test_cada_original_trae_su_huella():
         assert x["copia"] is None or x["copia"].endswith(x["nombre"])
 
 
+REVISION = yaml.safe_load((RAIZ / "config/originales_revision.yaml").read_text(encoding="utf-8"))
+
+
+def test_solo_se_copia_lo_que_alguien_miro():
+    o = json.loads((WEB / "originales.json").read_text(encoding="utf-8"))["originales"]
+    assert not set(REVISION["retenidos"]) & set(REVISION["aptos"])
+    for archivo, x in o.items():
+        if x["copia"]:
+            assert M.se_puede_copiar(archivo, x["sha256"], REVISION)
+
+
+def test_control_no_se_copia_lo_retenido_ni_lo_nuevo_ni_otra_version():
+    archivo, sha = next(iter(REVISION["aptos"].items()))
+    assert M.se_puede_copiar(archivo, sha + "0" * 56, REVISION)
+    assert not M.se_puede_copiar(archivo, "0" * 64, REVISION)
+    assert not M.se_puede_copiar("recien-bajado.pdf", sha, REVISION)
+    malo = {"retenidos": {archivo: "lista de asistencia"}, "aptos": REVISION["aptos"]}
+    assert not M.se_puede_copiar(archivo, sha + "0" * 56, malo)
+
+
 def test_lumaco_dice_en_que_estado_esta_su_plan():
     fs = [f["properties"] for f in json.loads((WEB / "areas-riesgo-inundacion.geojson").read_text(
         encoding="utf-8"))["features"] if f["properties"]["comuna"] == "Lumaco"]
