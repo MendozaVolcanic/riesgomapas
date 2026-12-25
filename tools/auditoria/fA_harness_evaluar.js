@@ -74,7 +74,7 @@ async function cargar() {
     document: doc,
     window: {},
     navigator: {},
-    location: { protocol: 'file:', hash: '' },
+    location: { protocol: 'file:', hash: '', href: 'file:///web/' }, URL,
     addEventListener() {}, history: { replaceState() {} },
     matchMedia: () => ({ matches: false }), innerHeight: 800,
     setTimeout, clearTimeout,
@@ -89,7 +89,8 @@ async function cargar() {
   };
   ctx.window = ctx;
   vm.createContext(ctx);
-  const src = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');
+  // app.js usa ESTILO_FONDO, que está en fondo.js: se cargan en el orden de index.html.
+  const src = ['fondo.js', 'app.js'].map((a) => fs.readFileSync(path.join(WEB, a), 'utf8')).join('\n');
   vm.runInContext(src, ctx, { filename: 'web/app.js' });
   // inicio() es async y corre al cargar; se espera a que estado.puntos exista.
   for (let i = 0; i < 400; i++) {
