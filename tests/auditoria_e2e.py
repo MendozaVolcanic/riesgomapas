@@ -1160,6 +1160,14 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     else:
         aud.falla(f"catálogo [{etq}]", "no renderizó ninguna comuna")
 
+    # Descargas: cada enlace tiene que bajar un archivo de verdad, no una página de error.
+    enlaces = page.eval_on_selector_all("#descargas-lista a", "xs => xs.map(a => a.href)")
+    malos = [u for u in enlaces if page.request.get(u).status != 200]
+    if len(enlaces) == 9 and not malos:
+        aud.ok(f"los 9 archivos para descargar responden [{etq}]")
+    else:
+        aud.falla(f"descargas [{etq}]", f"{len(enlaces)} enlaces (se esperan 9), sin responder: {malos}")
+
     # Texto roto por valores ausentes: "undefined", "null", o frases que quedan
     # cortadas cuando se concatena un dato que no existe ("... ambiental el ·").
     page.locator("details.comuna").first.evaluate("e => e.open = true")

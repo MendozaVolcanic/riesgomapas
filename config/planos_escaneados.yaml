@@ -7,6 +7,7 @@
 # `corrimientos_m`: [este, sur] que mejor calza las calles en cuatro bloques
 # independientes del plano; se dejaron fuera los bloques sin señal clara.
 planos:
+# Loncoche y Trovolhue no llevan `publicar`: el MINVU ya publica esas zonas y el visor las muestra.
 - id: loncoche-pr08-1988
   comuna: Loncoche
   archivo: loncoche_plano-pr08.jpg
@@ -85,6 +86,12 @@ planos:
   url: https://drive.google.com/file/d/1QN2vuXF81SRRUC0k9Fw-an48JBPku07U/view
   epsg: 32718
   metodo: Sin coordenadas impresas. Ubicado con 12 cruces de calles de OpenStreetMap. Borde de cada zona dibujado a mano.
+  # Con `publicar`, el script 28 lo deja en data/processed/laminas/ y el 19 lo lleva al visor.
+  publicar:
+    instrumento: límite urbano
+    efecto_legal: Límite urbano de Galvarino, Resolución 24 del Gobierno Regional, publicada en el Diario Oficial el 13 de febrero de 1995, artículo 3, letra b.
+    metodo_original: cota 96 de un levantamiento topográfico propio; el plano no dice a qué nivel de referencia está medida
+    escala_original: 1:2.000
   # Centro de cada cruce, leído entre las líneas de las manzanas: [x, y, lon, lat].
   cruces: [[1055, 787, -72.783346, -38.411607], [1631, 774, -72.779245, -38.411828], [1818, 771, -72.777939, -38.411899],
     [2041, 767, -72.776388, -38.411966], [1055, 962, -72.783438, -38.412621], [1631, 957, -72.779342, -38.412852],
@@ -143,6 +150,9 @@ planos:
   url: https://curarrehue.cl/on/wp-content/uploads/2026/10/Estudio-de-Riesgos-PRC_Curarrehue.pdf
   epsg: 32719
   metodo: La figura trae un solo rótulo por eje. La escala se midió con las calles y la laguna de OpenStreetMap. Zonas separadas por su color.
+  publicar:
+    metodo_original: susceptibilidad por terrazas fluviales, pendiente y registros de desbordes; sin modelación hidráulica propia
+    escala_original: no declarada
   # [x, y, lon, lat] de seis puntos: cuatro bloques de calles (desplazamiento que mejor las calza sobre la foto),
   # el centro de la laguna al oriente del pueblo y los dos rótulos (280000 E, 5640000 N). Quedó fuera el camino
   # del sur: señal débil. Una sola escala y norte arriba, porque es una lámina de SIG.

@@ -203,8 +203,8 @@ def main() -> None:
                 # documento distinto. La de cada polígono va en su propio campo
                 # `url`, que es donde sirve.
                 url="cada polígono trae la URL de su documento en el campo `url`",
-                metodo="Georreferenciación desde la retícula UTM impresa o desde "
-                       "los vértices rotulados del plano, y clasificación de las "
+                metodo="Georreferenciación desde la retícula UTM impresa, desde los "
+                       "vértices rotulados del plano o desde cruces de calles, y clasificación de las "
                        "clases de la leyenda por color o por trama. Cada polígono "
                        "lleva su propia `incertidumbre_borde_m`: el tamaño del "
                        "píxel de la figura, o el RMSE del ajuste más media celda "

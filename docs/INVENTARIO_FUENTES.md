@@ -123,6 +123,30 @@ Diez comunas no tienen plan regulador, sólo límite urbano. El estado de las 32
 - Negativos: `riesgo_inundacion_IPTs_completo` del MINVU tiene 410 polígonos y ninguno en la región; la capa nueva
   `amenaza_desborde_caudal_dga` de SENAPRED sólo cubre Magallanes.
 
+### 1.2f Biobío y Ñuble: qué hay, medido el 25-dic-2026
+
+Todavía no se trabajan. Conteos leídos en el servicio, no en el catálogo; el resto de la fila es estimación nuestra.
+
+| Fuente | La Araucanía | Biobío | Ñuble |
+|---|---:|---:|---:|
+| Polígonos de riesgo de planes comunales (MINVU, todas las amenazas) | 122 | 1.199 | 193 |
+| Puntos de desborde de cauce (SENAPRED, 2026) | 434 | 509 | 379 |
+| Instrumentos en el portal oficial de planes | 146 | 165 | 79 |
+
+- Las dos regiones están en las mismas fuentes que ya leen los scripts 01, 02, 05, 06, 14, 16 y 27. Lo que no se repite
+  solo: el modelo regional a 35 m, que es del Gobierno Regional de La Araucanía, y los planos a mano.
+- **Sin abrir todavía**, salieron de una búsqueda web: tesis de la UCSC con modelo del Laja en Antuco; Estudio Fundado de
+  Riesgos en el sitio del Gobierno Regional de Ñuble (Chillán y Ñuble con Cato, 100 años); mapas de la activación 826 de
+  la Carta Internacional, junio de 2023 (Treguaco y Ñiquén, hechos por CIREN).
+- «Análisis histórico de afectaciones 2015-2025» del MOP: bajan el de Biobío (5,4 MB) y el de Ñuble (4,2 MB). El de La
+  Araucanía da 404 con ese nombre; puede existir con otro. Sin leer.
+
+**Otras vías para buscar**, sin probar: la Carta Internacional de Desastres y sus mapas por evento; Sentinel-1 para las
+crecidas de junio y agosto de 2023, con el mismo script 14; las tesis de la UdeC y la UCSC; los estudios de cauce que
+Vialidad exige para cada puente; las declaraciones de impacto de centrales, loteos y extracción de áridos, que traen
+eje hidráulico; las sentencias por inundaciones, con peritajes; los planes de emergencia de las 33 y 21 comunas; y las
+fotos aéreas del SAF antes y después de una crecida.
+
 ### 1.2e Búsqueda del 25-dic-2026 (segunda parte)
 
 **Portal oficial de planes, `portalipt.minvu.cl`: funciona.** La página es una aplicación; los datos salen de una API
@@ -165,8 +189,8 @@ Comisión Nacional de Riego. Los demás, sin cotejar. Las que más importan para
 (30106352), Cholchol en Nueva Imperial (30078294), Lumaco (30099413) y enrocado en Comuy (40073569). Una obra registrada
 no es una obra hecha: la etapa y el año son los de la última solicitud de fondos.
 
-**Planos escaneados**, `scripts/28_planos_escaneados.py`. Ninguno está publicado; se miran con
-`tools/vista_previa_planos.py`.
+**Planos escaneados**, `scripts/28_planos_escaneados.py`. Galvarino y Curarrehue se publican
+desde el 25-dic-2026, como trazado derivado; los otros dos quedan de comprobación.
 
 | Plano | Hectáreas | Error de ubicación | Error del borde, estimado | ¿Aporta? |
 |---|---|---:|---:|---|

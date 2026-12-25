@@ -288,19 +288,28 @@ Y para lo que sí está sepultado en informes, la palanca es que **todo plan
 regulador de Chile debe pasar por Evaluación Ambiental Estratégica**: un solo
 portal público, sin autenticación, con los expedientes completos del país.
 
-### Comunas con más puntos críticos de inundación de riesgo Alto/Muy Alto
+### Comunas con más puntos críticos de desborde de nivel Alto o Muy Alto
 
-| Comuna | Alto/Muy Alto | Inundación | Crónicos |
+| Comuna | Alto o Muy Alto | Total | Crónicos |
 |---|---:|---:|---:|
-| Purén | 39 | 64 | 17 |
-| Pucón | 39 | 46 | 13 |
-| Temuco | 37 | 72 | 2 |
-| Saavedra | 34 | 48 | 22 |
-| Teodoro Schmidt | 32 | 54 | 32 |
-| Nueva Imperial | 32 | 45 | 16 |
-| Renaico | 30 | 41 | 5 |
-| Padre Las Casas | 29 | 54 | 38 |
-| Curarrehue | 29 | 29 | 25 |
+| Pucón | 25 | 26 | 11 |
+| Nueva Imperial | 24 | 34 | 12 |
+| Saavedra | 21 | 23 | 15 |
+| Teodoro Schmidt | 19 | 32 | 17 |
+| Renaico | 19 | 19 | 0 |
+| Padre Las Casas | 18 | 30 | 21 |
+| Curarrehue | 18 | 18 | 17 |
+| Lautaro | 15 | 16 | 10 |
+
+Recontado el 25-dic-2026 sobre los 440 puntos fluviales. La tabla anterior contaba también los de drenaje
+urbano: por eso Temuco aparecía con 72 y hoy no tiene ninguno.
+
+## Usar los polígonos en otro programa
+
+`web/descargas/` trae un GeoPackage con todas las capas separadas (QGIS, ArcGIS) y un KML por capa (Google
+Earth). Se bajan desde la página de documentos del visor. Los escribe `scripts/29_descargas.py`, y
+`tests/test_descargas.py` comprueba que digan lo mismo que el visor. La capa regional de 2016 no va, porque
+su fuente no declara licencia.
 
 ## Instalación y uso
 

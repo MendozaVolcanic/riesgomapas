@@ -15,7 +15,7 @@ reconocen en la imagen y en las calles de OpenStreetMap del fondo de mapa propio
 
 Requiere: config/planos_escaneados.yaml; los JPG y PDF de data/raw/levantamiento_2026-12/
 Salida: data/processed/planos_escaneados/<id>.geojson y <id>.png para revisar a ojo.
-        Todavía NO se publica en el visor: falta que una persona mire los PNG.
+        data/processed/laminas/<id>.geojson de los que llevan `publicar`: el 19 los lleva al visor.
 """
 from __future__ import annotations
 
@@ -140,6 +140,18 @@ def corrimiento(p: dict, X, o, epsg: int | None = None) -> tuple[np.ndarray, flo
     return d.mean(0), float(np.sqrt((r ** 2).sum(1).mean()))
 
 
+def para_visor(f: dict, p: dict) -> dict:
+    """El mismo polígono, con los campos que lee la capa de láminas derivadas."""
+    q = f["properties"]
+    return {"type": "Feature", "geometry": f["geometry"], "properties": {
+        "clase": q["zona"], "descripcion": q["significado"], "comuna": q["comuna"].upper(),
+        "amenaza": "inundación", "fuente": f"{p['titulo']} ({p['estado']})", "url": q["url"],
+        "anio": str(q["anio"]), "hectareas": q["hectareas"], "estado_tramite": "derivado",
+        # Son dos errores distintos y el visor muestra uno: se suman, no se promedian.
+        "incertidumbre_borde_m": round(q["error_ubicacion_m"] + q["error_borde_estimado_m"]),
+        **{k: str(v) for k, v in p["publicar"].items()}}}
+
+
 def procesar(p: dict) -> dict:
     X, o, mover, ubicacion, detalle = ubicar(p)
     im = imagen(p)
@@ -176,6 +188,12 @@ def procesar(p: dict) -> dict:
     for clase, px in dibujo:
         d.line([tuple(q) for q in [*px, px[0]]], fill="red" if clase == dibujo[0][0] else "blue", width=4)
     im.save(sal / f"{p['id']}.png")
+    if "publicar" in p:
+        lam = DATA_PROC / "laminas"
+        lam.mkdir(parents=True, exist_ok=True)
+        (lam / f"{p['id']}.geojson").write_text(json.dumps(
+            {"type": "FeatureCollection", "features": [para_visor(f, p) for f in fs]},
+            ensure_ascii=False), encoding="utf-8")
     por = {c: round(sum(f["properties"]["hectareas"] for f in fs if f["properties"]["zona"] == c), 1)
            for c in {f["properties"]["zona"] for f in fs}}
     log(f"  {p['id']}: {len(fs)} polígonos {por} ha; ubicación {ubicacion:.1f} m "
