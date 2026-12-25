@@ -1,6 +1,96 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 25-dic-2026: planes de las 32 comunas, fuentes y originales, y fondo sin señal, en main
+## Estado al 25-dic-2026, cierre: todo en main y publicado (v38)
+
+El estado se fijó con trabajo en curso: la sesión del fondo sin señal estaba comprobando el sitio publicado, sin
+cambios propios sin guardar. Este traspaso va en la rama `cierre-25dic`, sin unir.
+
+### a. Todo en una pantalla
+
+| Qué | Estado | Evidencia |
+|---|---|---|
+| PR #11 y #13 | unidos a main, `c7132e4`; aprobado por Nicolás el 25-dic-2026 | `gh pr list --state merged` |
+| PR #12, fondo sin señal | cerrado: su contenido entró con el #13 | `git merge-base --is-ancestor` dio sí |
+| Sitio publicado | v38, comprobado en navegador contra la dirección real | `vO_buscador.py --base https://mendozavolcanic.github.io/riesgomapas/`: 0 fallas |
+| Pruebas antes de unir | pytest 156; e2e 214 y 109 sin hallazgos; `auditoria_datos.py` 157 OK y 2 avisos medios antiguos | corridas del 25-dic |
+| Primer despliegue | falló por GitHub (no encontró el paquete recién subido); relanzado a mano, bien | corridas 51728615560 y 51729266834 |
+| Salida cruda del levantamiento | rescatada de la carpeta temporal | `docs/auditorias/2026-12-25-levantamiento/` |
+| 854 MB de documentos bajados | sólo en disco, fuera de git | `data/raw/levantamiento_2026-12/_busqueda/` |
+| Copias de 113 originales (851 MB) | preparadas, **sin publicar** | `scripts/26_fuentes_y_originales.py --preparar CARPETA` |
+| GPU en las pruebas de navegador | sin resultado, nada adoptado | `gpu_ensayo.py` no terminó |
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Opciones | Recomendación |
+|---|---|---|---|
+| 1 | ¿Publicar las 113 copias en una release de GitHub? | sí / sólo las que tienen texto revisable / no | Sí, después de mirar las 10 con páginas escaneadas: el filtro de RUT y correos no las puede leer |
+| 2 | ¿Unir `cierre-25dic`? Sólo documentos, pero unir vuelve a publicar el sitio | sí / junto con el próximo PR | Junto con el próximo PR |
+| 3 | F-104, semáforo único | esperar / rediseñar | Esperar más eventos documentados |
+
+### c. Pedidos de la sesión que siguen sin respuesta completa
+
+- **Alianza con universidades y estudiantes** para las solicitudes de transparencia: no se diseñó. Existe la materia
+  prima (lista de qué pedir en INVENTARIO §1.2d). Falta el encargo para estudiantes y a quién proponérselo.
+- **Búsqueda exhaustiva**: no lo fue. Lo pendiente está en INVENTARIO §1.2d.
+- **Proyectos en curso**: los planes reguladores están completos; de obras hay sólo dos, de prensa y sin confirmar.
+- **Objetivo principal**, decisión de Nicolás del 25-dic-2026: ayudar a quien decide sobre un terreno; conseguir que
+  el Estado haga el mapa es la segunda pata. Falta llevarlo al README, a la propuesta y a DIFUSION, que hoy dicen otra cosa.
+
+### d. Lo aprendido
+
+Del proyecto:
+- El script 06 y el 25 tienen que escribir en la capa base y en la publicada. Al agregar Lumaco sólo a la publicada,
+  el visor y los paquetes contaban distinto; lo vio `auditoria_datos.py`, no pytest. Correrla siempre al tocar datos.
+- Si el despliegue falla con «No artifacts named github-pages», relanzar «Publicar el visor». Ya pasó dos veces.
+
+Reglas generales del workspace (propuestas para `GUIA_MAESTRA_AUDITORIAS.md`):
+- La salida de un subagente se escribe en la carpeta del proyecto, no en la temporal: un reinicio la puede borrar.
+- Un informe delegado se comprueba en la fuente: tres afirmaciones de cuatro informes eran falsas y ninguna lo parecía.
+- Un corte de red no es una ausencia. Un script que lo confunde con un 404 borra lo que sí existe.
+- Dos ramas que suben la misma versión del service worker se unen sin conflicto y sin efecto.
+
+### e. Problemas abiertos
+
+- CONFIRMADO: 181 de 1.075 huellas del satélite caen fuera de la región; las 5.082 ha del README están infladas.
+- CONFIRMADO: JRC y huella del satélite siguen cortados en -70,90; el visor ya llega a -70,80. Franja sin hogares censados.
+- CONFIRMADO: `ang.html`, en la raíz, es una página de Drive guardada por error. Borrarla necesita el sí de Nicolás.
+- CONFIRMADO: el clic en «Ver el plano» de la e2e sí ocurre; vencía la espera. Quedó en 20 s.
+- SOSPECHA: la publicación del plan de Lumaco en el Diario Oficial. No se encontró; puede existir.
+- SOSPECHA: el ensayo con GPU se colgó por el envoltorio y no por la GPU. No se investigó.
+- SOSPECHA: Safari en iPhone. Nadie probó ahí la descarga de zonas.
+- SOSPECHA: el token de GitHub sigue en `settings.json`. No se abrió el archivo en esta sesión.
+- Quedan dos carpetas vacías en `.claude/worktrees/` (`guia-reclamar-5bfb5d` y `validacion-historica-177d5c`).
+
+### f. Cerrado, no rehacer
+
+- Comuna por límite del INE: 100 % de 14.044 unidades censales, y SENAPRED coincide en 1.361 de 1.374 puntos.
+- Ningún nivel del titular cambió para nadie con el PR #11 (1.003.546 personas evaluadas antes y después).
+- MINVU `riesgo_inundacion_IPTs_completo`: 410 polígonos, 0 en la región. SENAPRED `amenaza_desborde_caudal_dga`: sólo Magallanes.
+- Drive del Gobierno Regional: 649 entradas recorridas. Ercilla, Los Sauces y Melipeuco tienen sólo límite urbano.
+- Tolerancia del límite comunal: se midieron 25, 60, 100, 150 y 250 m, todas con 0 personas mal atribuidas.
+
+### g. Prompt para la próxima sesión
+
+```
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica antes de creer: git status -sb; git ls-remote origin -h refs/heads/main refs/heads/cierre-25dic;
+   gh pr list; python -m pytest tests/ -q (reparte los archivos en 3 procesos: la suite entera es lenta).
+2. Lee CLAUDE.md, REGLAS.md, este bloque, docs/INVENTARIO_FUENTES.md §1.2c y §1.2d, y
+   docs/auditorias/2026-12-25-levantamiento/README.md.
+3. Trabaja en una rama nueva desde cierre-25dic, en este orden:
+   a) objetivo principal en README, PROPUESTA y DIFUSION;
+   b) revisar las 10 copias con páginas escaneadas y dejar la lista lista para que Nicolás decida publicar;
+   c) terminar la búsqueda de §1.2d: portalipt.minvu.cl, tesis, memorias escaneadas con OCR, BIP;
+   d) encargo para universidades con las solicitudes de transparencia redactadas por comuna;
+   e) georreferenciar Curarrehue (estudio de 2022), Loncoche PR-08 y Trovolhue PR-2;
+   f) recalcular la huella del satélite dentro del límite regional.
+4. Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se toca; sin guiones largos; español de
+   Chile con tú; git add por archivo; subir VERSION en web/sw.js; no unir a main ni publicar copias sin el sí de
+   Nicolás; no enviar solicitudes ni mensajes a nadie; los anexos del SEIA piden verificación humana: no sortearla.
+5. Si no alcanza: corta entre dos ítems y haz /cierre.
+```
+
+## Histórico: estado al 25-dic-2026: planes de las 32 comunas, fuentes y originales, y fondo sin señal, en main
 
 ### a. Todo en una pantalla
 
