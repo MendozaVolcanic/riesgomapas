@@ -223,7 +223,9 @@ def correr(base: str, salida: Path | None, control: bool, escritorio: bool) -> R
             body=json.dumps([{"lat": "-38.7359", "lon": "-72.5904",
                               "display_name": "Balmaceda 500, Temuco, La Araucanía",
                               "address": {"house_number": "500", "road": "Balmaceda"},
-                              "addresstype": "building", "type": "house"}])))
+                              "addresstype": "building", "type": "house",
+                              "place_rank": 30,
+                              "boundingbox": ["-38.7360", "-38.7358", "-72.5905", "-72.5903"]}])))
         page = ctx.new_page()
         errores = []
         page.on("pageerror", lambda e: errores.append(str(e)))

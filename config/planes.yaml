@@ -1,0 +1,371 @@
+# En qué está el plan regulador de cada comuna. Levantado el 25-dic-2026.
+# Lo vigente sale de los textos del Diario Oficial que publica el Gobierno Regional
+# en su carpeta de Drive; lo que está en trámite, del registro de Evaluación
+# Ambiental Estratégica, del Diario Oficial, del municipio o de Mercado Público.
+# `confirmado: false`: la fecha se leyó en un escaneo imperfecto o en una fuente
+# secundaria, y la página lo dice. Nunca se escribe «detenido»: se da la fecha del
+# último movimiento y la persona juzga.
+revisado: '2026-12-25'
+planes:
+- comuna: Angol
+  vigente:
+    tipo: plan
+    desde: '2022-10-14'
+    texto: Plan regulador publicado en 2022.
+    url: https://drive.google.com/file/d/1Ban-sRpJNus_HCPpMQzvBGosSndOLBaM/view?usp=drive_web
+    confirmado: true
+- comuna: Carahue
+  vigente:
+    tipo: plan
+    desde: '1989-04-05'
+    texto: Plan regulador de 1989.
+    url: https://drive.google.com/file/d/1SuF8EFwOrdyCb63LqtHSnF0fKYaQmAyQ/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: se informó el inicio de la evaluación ambiental.'
+    inicio: '2024-01-09'
+    ultimo_movimiento: '2024-01-18'
+    url: https://eae.mma.gob.cl/file/495
+    confirmado: true
+- comuna: Cholchol
+  vigente:
+    tipo: limite
+    desde: '1992-11-14'
+    texto: Sólo tiene límite urbano, de 1992.
+    url: https://drive.google.com/file/d/1byxKJdwy_RBloupbhEzFFBLk04SaF88E/view?usp=drive_web
+    confirmado: true
+- comuna: Collipulli
+  vigente:
+    tipo: plan
+    desde: '2009-07-02'
+    texto: Plan regulador de 2009.
+    url: https://drive.google.com/file/d/1wP8f4d0tQQVTUGKed9hHg8yIvEa849yt/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: el municipio desistió de ese proceso en 2018. No encontramos uno posterior.'
+    inicio: '2016-08-30'
+    ultimo_movimiento: '2018-10-17'
+    url: https://eae.mma.gob.cl/file/289
+    confirmado: true
+- comuna: Cunco
+  vigente:
+    tipo: limite
+    desde: '1992-08-24'
+    texto: Sólo tiene límite urbano, de 1992.
+    url: https://drive.google.com/file/d/1_xgG9IsJiHyFsJdrWTtp2-Qy13c3jY4l/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Primer plan regulador: terminó su evaluación ambiental, pero no encontramos que se haya aprobado.'
+    inicio: '2013-01-28'
+    ultimo_movimiento: '2018-10-16'
+    url: https://eae.mma.gob.cl/file/107
+    confirmado: true
+- comuna: Curacautín
+  vigente:
+    tipo: plan
+    desde: '1989-05-04'
+    texto: Plan regulador de 1989.
+    url: https://drive.google.com/file/d/16no08bwIx7R6fhm0Cd92q20ZhSXPo5fW/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: se desistió una vez y volvió a ingresar en noviembre de 2018.'
+    inicio: '2018-02-23'
+    ultimo_movimiento: '2018-11-15'
+    url: https://eae.mma.gob.cl/file/324
+    confirmado: true
+- comuna: Curarrehue
+  vigente:
+    tipo: limite
+    desde: '1992-08-20'
+    texto: Sólo tiene límite urbano, de 1992.
+    url: https://drive.google.com/file/d/1xgQVizTqFJ3fd_PLch_jv59rgfk9Emx5/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Primer plan regulador: el Ministerio del Medio Ambiente hizo observaciones a su informe ambiental.'
+    inicio: '2021-03-04'
+    ultimo_movimiento: '2026-11-26'
+    url: https://eae.mma.gob.cl/file/422
+    confirmado: true
+- comuna: Ercilla
+  vigente:
+    tipo: limite
+    desde: '1941'
+    texto: Sólo tiene límite urbano, de alrededor de 1941.
+    url: https://drive.google.com/file/d/1Udeotu8BgZF93kWEmCRZtEMmvKnpJw2d/view?usp=drive_web
+    confirmado: false
+- comuna: Freire
+  vigente:
+    tipo: plan
+    desde: '1966-10-18'
+    texto: Plan regulador de 1966.
+    url: https://drive.google.com/file/d/1IwF0tLBNebmgpE6GzENLhZjnAfuhWpjE/view?usp=drive_web
+    confirmado: false
+  tramite:
+    texto: 'Actualización: terminó su evaluación ambiental, pero no encontramos que se haya aprobado.'
+    inicio: '2011-12-13'
+    ultimo_movimiento: '2021-01-26'
+    url: https://eae.mma.gob.cl/file/73
+    confirmado: true
+- comuna: Galvarino
+  vigente:
+    tipo: limite
+    desde: '1995-02-13'
+    texto: Sólo tiene límite urbano, de 1995.
+    url: https://drive.google.com/file/d/159ySoTad8OgkRuN8rKYtPWK4fQkNQJ2-/view?usp=drive_web
+    confirmado: false
+  tramite:
+    texto: 'Primer plan regulador: llegó al cuarto informe ambiental.'
+    inicio: '2013-07-24'
+    ultimo_movimiento: '2015-07-01'
+    url: https://eae.mma.gob.cl/file/92
+    confirmado: true
+- comuna: Gorbea
+  vigente:
+    tipo: plan
+    desde: '2012-07-24'
+    texto: Plan regulador parcial de 2012, hecho tras el terremoto de 2010.
+    url: https://drive.google.com/file/d/1c1umW9sS4ebk48Jkun6EQ4ry8Fq0qe2M/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: llegó al tercer informe ambiental.'
+    inicio: '2012-11-05'
+    ultimo_movimiento: '2013-07-24'
+    url: https://eae.mma.gob.cl/file/78
+    confirmado: true
+- comuna: Lautaro
+  vigente:
+    tipo: plan
+    desde: '1988-02-19'
+    texto: Plan regulador de 1988.
+    url: https://drive.google.com/file/d/1QmRVgA_-cNUSBwHfdmSW5CZj5QBopn7l/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: el municipio pidió financiamiento en abril de 2026. No encontramos un estudio
+      en marcha.'
+    inicio: null
+    ultimo_movimiento: 2026-04
+    url: https://www.lautarovision.cl/2026/04/un-paso-decisivo-por-el-sueno-de-la.html
+    confirmado: false
+- comuna: Loncoche
+  vigente:
+    tipo: plan
+    desde: '1991-01-14'
+    texto: Plan regulador de 1991.
+    url: https://drive.google.com/file/d/1Ak93HU0hh1zYd9SNMylz_-zdV81dNwpY/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: Se adjudicó una consultoría para analizar el plan. Todavía no es una actualización.
+    inicio: '2026-09-15'
+    ultimo_movimiento: '2026-12-03'
+    url: https://andeschileong.cl/recursos/licitaciones/660-13-LE26/
+    confirmado: false
+- comuna: Lonquimay
+  vigente:
+    tipo: plan
+    desde: '1978'
+    texto: Plan de 1978 para Villa Portales. No confirmamos cuál rige en la ciudad.
+    url: https://drive.google.com/file/d/1LR-8AXQSkhv-WV0VqrgawR8JW2vqKhG1/view?usp=drive_web
+    confirmado: false
+  tramite:
+    texto: 'Actualización: llegó al informe ambiental complementario.'
+    inicio: '2015-05-11'
+    ultimo_movimiento: '2019-03-20'
+    url: https://eae.mma.gob.cl/file/243
+    confirmado: true
+- comuna: Los Sauces
+  vigente:
+    tipo: limite
+    desde: '1966-06-08'
+    texto: Sólo tiene límite urbano, de alrededor de 1966.
+    url: https://drive.google.com/file/d/1Re5IT10Muj_9xGYDa1_UQtUMASPQycbo/view?usp=drive_web
+    confirmado: false
+- comuna: Lumaco
+  vigente:
+    tipo: plan
+    desde: '2025-09-02'
+    texto: Plan regulador promulgado en 2025, con visto bueno de Contraloría en noviembre de ese año.
+      No encontramos su publicación en el Diario Oficial.
+    url: https://drive.google.com/file/d/1tPg9DZYmO4odkT9_38JqohkXTO7GXjKY/view
+    confirmado: true
+- comuna: Melipeuco
+  vigente:
+    tipo: limite
+    desde: '1992-08-07'
+    texto: Sólo tiene límite urbano, de 1992.
+    url: https://drive.google.com/file/d/1M0b9QntykViZpfz6IFN4HDMmeENizCOj/view?usp=drive_web
+    confirmado: true
+- comuna: Nueva Imperial
+  vigente:
+    tipo: plan
+    desde: '2025-07-26'
+    texto: Plan regulador publicado en 2025.
+    url: https://drive.google.com/file/d/1bhgVnYYLGBacSVR5vL5k4sw14qtm_yQJ/view?usp=drive_web
+    confirmado: true
+- comuna: Padre Las Casas
+  vigente:
+    tipo: plan
+    desde: '1983'
+    texto: Se rige por la zona F del plan de Temuco de 1983, de cuando no era comuna.
+    url: https://drive.google.com/file/d/1RRU9UCctJMVXO__uc2EvqTWp_uDyd71b/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Primer plan regulador propio: el municipio dictó el acto de inicio en julio de 2026.'
+    inicio: '2026-07-28'
+    ultimo_movimiento: '2026-07-28'
+    url: http://www.padrelascasas.cl/planregulador/2026/20260728%20Acto%20de%20Inicio.pdf
+    confirmado: true
+- comuna: Perquenco
+  vigente:
+    tipo: limite
+    desde: '1995-11-28'
+    texto: Sólo tiene límite urbano, de 1995.
+    url: https://drive.google.com/file/d/1T3S7uZKaEMRdxu1P7uHXIr6w9gAjm9rF/view?usp=drive_web
+    confirmado: true
+- comuna: Pitrufquén
+  vigente:
+    tipo: plan
+    desde: '1984-01-31'
+    texto: Plan regulador de 1984.
+    url: https://drive.google.com/file/d/1v7OaYCXzspskB3I8QZA_xbvtnrQnjEli/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: terminó su evaluación ambiental, pero no encontramos que se haya aprobado.'
+    inicio: '2018-01-04'
+    ultimo_movimiento: '2021-04-05'
+    url: https://eae.mma.gob.cl/file/318
+    confirmado: true
+- comuna: Pucón
+  vigente:
+    tipo: plan
+    desde: '1994-05-06'
+    texto: Plan regulador de 1994.
+    url: https://drive.google.com/file/d/1SHR9TlDgncsqE-G-ztuUb92ZiEe3nn-W/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: llegó al cuarto informe ambiental.'
+    inicio: '2011-08-01'
+    ultimo_movimiento: '2021-09-30'
+    url: https://eae.mma.gob.cl/file/35
+    confirmado: true
+- comuna: Purén
+  vigente:
+    tipo: limite
+    desde: '1946'
+    texto: Sólo tiene límite urbano, de 1946.
+    url: https://drive.google.com/file/d/1uiGfoq9ri-7BojbAuLUEV5l6lmfHtk7G/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Primer plan regulador: el Ministerio del Medio Ambiente calificó favorablemente su informe
+      ambiental corregido.'
+    inicio: '2012-08-28'
+    ultimo_movimiento: '2026-10-06'
+    url: https://eae.mma.gob.cl/file/41
+    confirmado: true
+- comuna: Renaico
+  vigente:
+    tipo: plan
+    desde: '2023-02-18'
+    texto: Plan regulador publicado en 2023.
+    url: https://drive.google.com/file/d/1Lo3z0gClrQ1e7XCD8X5Gpgd6FkzaJKxm/view?usp=drive_web
+    confirmado: true
+- comuna: Saavedra
+  vigente:
+    tipo: plan
+    desde: '1964-01-06'
+    texto: Plan regulador de 1964.
+    url: https://drive.google.com/file/d/1kHbpd4Xls63ELoOTIr_r256E95Lm54OC/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: llegó al tercer informe ambiental.'
+    inicio: '2012-08-27'
+    ultimo_movimiento: '2013-08-09'
+    url: https://eae.mma.gob.cl/file/57
+    confirmado: true
+- comuna: Temuco
+  vigente:
+    tipo: plan
+    desde: '2010-02-02'
+    texto: Plan regulador de 2010.
+    url: https://drive.google.com/file/d/1CtjUEIGEdkduxl6SiGQcW44vkwK7XTDN/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Modificación: inició su evaluación ambiental en julio de 2025. Un proceso anterior, de 2017,
+      se desistió en 2024.'
+    inicio: '2025-07-22'
+    ultimo_movimiento: '2025-08-07'
+    url: https://eae.mma.gob.cl/file/522
+    confirmado: true
+- comuna: Teodoro Schmidt
+  vigente:
+    tipo: limite
+    desde: '1992'
+    texto: Sólo tiene límites urbanos, de alrededor de 1992.
+    url: https://drive.google.com/file/d/13Ht7CA5BFlukOyr7UtMYd8l_Xb_OxSFY/view?usp=drive_web
+    confirmado: false
+  tramite:
+    texto: 'Primer plan regulador: llegó al informe ambiental complementario.'
+    inicio: '2017-07-03'
+    ultimo_movimiento: '2022-06-10'
+    url: https://eae.mma.gob.cl/file/267
+    confirmado: true
+- comuna: Toltén
+  vigente:
+    tipo: plan
+    desde: '2026-05-08'
+    texto: Plan regulador publicado en 2026, para Nueva Toltén y Villa Los Boldos.
+    url: https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/08/44444/01/2803330.pdf
+    confirmado: true
+- comuna: Traiguén
+  vigente:
+    tipo: plan
+    desde: '1991-12-17'
+    texto: Plan regulador de 1991.
+    url: https://drive.google.com/file/d/1u4kSLr1MRgd4AnMMc5hHJP6BQuiedX0z/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: terminó su evaluación ambiental en 2025. No encontramos su publicación en el
+      Diario Oficial.'
+    inicio: '2020-03-19'
+    ultimo_movimiento: '2025-05-19'
+    url: https://eae.mma.gob.cl/file/396
+    confirmado: true
+- comuna: Victoria
+  vigente:
+    tipo: plan
+    desde: '1992-10-03'
+    texto: Plan regulador de 1992.
+    url: https://drive.google.com/file/d/1c42xt6QSpYoMBOeYQtubjAEGVXul9j_E/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: Se adjudicó una consultoría para modificar el plan. Un proceso anterior se desistió en 2016.
+    inicio: '2026-09-25'
+    ultimo_movimiento: '2026-11-17'
+    url: https://andeschileong.cl/recursos/licitaciones/660-14-LP26/
+    confirmado: false
+- comuna: Vilcún
+  vigente:
+    tipo: plan
+    desde: '1966-10-18'
+    texto: Plan regulador de 1966, sólo para Cajón. El resto tiene límites urbanos.
+    url: https://drive.google.com/file/d/1pudAWA--PVFDGwfqcoDP4fPwU1czqgzB/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Actualización: llegó al informe ambiental complementario.'
+    inicio: '2017-08-18'
+    ultimo_movimiento: '2020-06-18'
+    url: https://eae.mma.gob.cl/file/276
+    confirmado: true
+- comuna: Villarrica
+  vigente:
+    tipo: plan
+    desde: '1992-06-11'
+    texto: Plan regulador de 1992.
+    url: https://drive.google.com/file/d/1X71wgpsVYfN1tfVd7ae2zq0xnosyYL6V/view?usp=drive_web
+    confirmado: true
+  tramite:
+    texto: 'Plan intercomunal Villarrica y Pucón: el Ministerio del Medio Ambiente hizo observaciones
+      a su informe corregido.'
+    inicio: '2013-07-17'
+    ultimo_movimiento: '2026-11-13'
+    url: https://eae.mma.gob.cl/file/68
+    confirmado: true

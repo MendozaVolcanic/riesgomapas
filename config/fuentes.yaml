@@ -1,0 +1,58 @@
+# Dónde se encuentra cada cosa, para que cualquiera pueda buscarla sin nosotros.
+# `revisado`: qué hicimos ahí. El detalle técnico vive en docs/INVENTARIO_FUENTES.md.
+fuentes:
+- grupo: Planes reguladores
+  nombre: Evaluación Ambiental Estratégica, Ministerio del Medio Ambiente
+  url: https://eae.mma.gob.cl/reporte-general
+  que_hay: El expediente de cada plan regulador desde 2011, con memorias, planos y la fecha de cada paso.
+  como: Busca tu comuna en la tabla y abre la ficha. Los mapas suelen estar en los archivos «Anteproyecto-Planos» y en la memoria.
+- grupo: Planes reguladores
+  nombre: Carpeta de planes del Gobierno Regional de La Araucanía
+  url: https://drive.google.com/drive/folders/1eVpc0vrpnMFJjbgHbzgvC-4_V5yrry2Q
+  que_hay: Los planes y límites urbanos vigentes de las 32 comunas, con su publicación en el Diario Oficial. En Lumaco, también el mapa digital.
+  como: Entra a la carpeta de tu comuna. Muchos archivos son escaneos y no se pueden buscar por palabra.
+- grupo: Planes reguladores
+  nombre: GeoIDE, Ministerio de Vivienda y Urbanismo
+  url: https://geoide.minvu.cl/
+  que_hay: Los planes dibujados en mapa digital, con áreas de riesgo cuando el plan las define. El ministerio los publica como referencia.
+  como: Es la fuente principal de la capa «Área de riesgo del Plan Regulador» de este visor.
+- grupo: Planes reguladores
+  nombre: Diario Oficial
+  url: https://www.diariooficial.interior.gob.cl/
+  que_hay: La publicación que hace obligatorio un plan. Sin ella, todavía no rige.
+  como: Se busca por fecha de edición. Conviene llegar con la fecha ya sabida.
+- grupo: Obras y ríos
+  nombre: Biblioteca de la Dirección de Planeamiento, MOP
+  url: https://repositoriodirplan.mop.gob.cl/biblioteca
+  que_hay: Planes maestros de aguas lluvias, estudios de crecidas y de obras en ríos.
+  como: Busca por el nombre del río, no sólo por la comuna.
+- grupo: Obras y ríos
+  nombre: Catálogo documental de la Dirección General de Aguas
+  url: https://snia.mop.gob.cl/PIA/
+  que_hay: Estudios hidrológicos y de cauces, algunos de los años 80.
+  como: Busca por río o por cuenca.
+- grupo: Obras y ríos
+  nombre: Mapas de Amenaza de Inundación de la DGA
+  url: https://dga.mop.gob.cl/mapas-de-amenaza-de-inundacion/
+  que_hay: El mapa oficial de inundación del Estado. A agosto de 2026 sólo existía para el río Mataquito, en el Maule.
+  como: No hay ninguno para La Araucanía. Es lo que conviene pedir.
+- grupo: Emergencias
+  nombre: Puntos críticos del Programa Invierno, SENAPRED
+  url: https://services5.arcgis.com/i7S5PSnIJAUcWvSE/arcgis/rest/services/compilado_INV_2026/FeatureServer/0
+  que_hay: Los lugares donde cada municipio reportó problemas en invierno, con su causa y su nivel de riesgo.
+  como: Ya están en este visor, filtrados por desborde de ríos y esteros.
+- grupo: Emergencias
+  nombre: Tu municipalidad
+  url: https://www.portaltransparencia.cl/
+  que_hay: El plan comunal de emergencia, el plan de reducción de riesgo de desastres y el plan de cambio climático. A veces traen el mapa que el plan regulador todavía no publica.
+  como: Búscalos en el sitio municipal con esos tres nombres. Si no están, pídelos por Ley de Transparencia.
+- grupo: Proyectos junto al río
+  nombre: Servicio de Evaluación Ambiental (SEIA)
+  url: https://seia.sea.gob.cl/busqueda/buscarProyecto.php
+  que_hay: Puentes, extracción de áridos, centrales y loteos. Sus anexos hidráulicos a veces calculan hasta dónde llega una crecida.
+  como: Filtra por comuna y revisa los anexos de hidráulica o hidrología.
+- grupo: Modelos
+  nombre: ARClim, Ministerio del Medio Ambiente
+  url: https://arclim.mma.gob.cl/atlas/view/desbordes_rios_cbit/
+  que_hay: Riesgo de desborde por localidad, hoy y a mitad de siglo.
+  como: Es un índice por localidad, no dice si se inunda una casa.

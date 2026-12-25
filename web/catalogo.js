@@ -8,6 +8,8 @@
 'use strict';
 
 let CATALOGO = null;
+let FUENTES = { planes: [], fuentes: [], documentos: [] };
+let ORIGINALES = {};
 
 const $ = (s) => document.querySelector(s);
 
@@ -69,7 +71,7 @@ function tarjetaDocumento(d) {
     ${d.url ? `<a class="doc-titulo" href="${esc(d.url)}" rel="noopener">${titulo}</a>`
             : `<span class="doc-titulo">${titulo}</span>
                <span class="incert">(sin copia en línea: pídelo en el municipio)</span>`}
-    <p class="doc-meta">${meta.filter(Boolean).join(' · ')}</p>`;
+    <p class="doc-meta">${meta.filter(Boolean).join(' · ')}</p>${copia(d.archivo)}`;
   if (conMapa) {
     html += `<p class="doc-hallazgo"><strong>${d.laminas.length}</strong>
              ${d.laminas.length === 1 ? 'lámina con contenido de inundación' :
@@ -82,15 +84,94 @@ function tarjetaDocumento(d) {
   return html + `</div>`;
 }
 
+/** La copia guardada, sólo si existe de verdad en la release (script 26). */
+function copia(archivo) {
+  const o = ORIGINALES[archivo];
+  if (!o || !o.copia) return '';
+  return `<p class="doc-meta"><a href="${esc(o.copia)}" rel="noopener">Copia guardada</a>
+    (${(o.bytes / 1e6).toLocaleString('es-CL', { maximumFractionDigits: 1 })} MB) ·
+    <span class="huella" title="SHA-256: ${esc(o.sha256)}">huella ${esc(o.sha256.slice(0, 12))}…</span></p>`;
+}
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto',
+  'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+function fecha(t) {
+  const [a, m, d] = String(t || '').split('-').map(Number);
+  if (!a) return '';
+  return [d, m && MESES[m - 1], a].filter(Boolean).join(' de ');
+}
+
+/** Años completos desde una fecha, o '' si pasó menos de uno. */
+function hace(t, hoy = new Date()) {
+  const [a, m = 1, d = 1] = String(t).split('-').map(Number);
+  let n = hoy.getFullYear() - a;
+  if (hoy.getMonth() + 1 < m || (hoy.getMonth() + 1 === m && hoy.getDate() < d)) n -= 1;
+  return n < 1 ? '' : `, hace ${n} ${n === 1 ? 'año' : 'años'}`;
+}
+
+/** En qué está el plan: lo que rige y lo que se tramita, cada uno con su fuente. */
+function tarjetaPlan(p) {
+  if (!p) return '';
+  const linea = (x) => `${esc(x.texto)} <a href="${esc(x.url)}" rel="noopener">Ver la fuente</a>${
+    x.confirmado ? '' : ' <span class="incert">(por confirmar)</span>'}`;
+  const t = p.tramite;
+  return `<div class="plan">
+    <p><strong>Lo que hay hoy:</strong> ${linea(p.vigente)}</p>
+    ${t ? `<p><strong>En trámite:</strong> ${linea(t)}<br>
+      <span class="doc-meta">${t.inicio ? `Empezó el ${fecha(t.inicio)}. ` : ''}Último movimiento que
+      encontramos: ${fecha(t.ultimo_movimiento)}${hace(t.ultimo_movimiento)}.</span></p>`
+    : '<p class="doc-meta">No encontramos un plan nuevo en trámite.</p>'}
+  </div>`;
+}
+
+/** Documentos encontrados fuera del registro ambiental, con su página. */
+function tarjetaNuevo(d) {
+  const pags = (d.paginas || []).slice(0, 12);
+  return `<div class="doc con-mapa">
+    <a class="doc-titulo" href="${esc(d.url)}" rel="noopener">${esc(d.titulo)}</a>
+    <p class="doc-meta">${[d.organismo, d.anio].filter(Boolean).map(esc).join(' · ')}</p>
+    ${copia(d.archivo)}<p class="doc-hallazgo">${esc(d.que_muestra)}</p>
+    ${pags.length ? `<p class="doc-meta">Mapas en ${pags.length === 1 ? 'la página' : 'las páginas'} ${
+      pags.join(', ')}${d.paginas.length > pags.length ? ' y otras' : ''}.</p>` : ''}</div>`;
+}
+
+function renderFuentes() {
+  const sin = FUENTES.planes.filter((p) => p.vigente.tipo === 'limite').length;
+  if (sin) {
+    $('#resumen-planes').innerHTML = `<strong>${sin} de las ${FUENTES.planes.length} comunas
+      no tienen plan regulador</strong>: sólo un límite urbano, que no dice dónde se inunda.`;
+  }
+  const grupos = [...new Set(FUENTES.fuentes.map((f) => f.grupo))];
+  $('#fuentes').innerHTML = grupos.map((g) => `<h3>${esc(g)}</h3>${
+    FUENTES.fuentes.filter((f) => f.grupo === g).map((f) => `<div class="doc">
+      <a class="doc-titulo" href="${esc(f.url)}" rel="noopener">${esc(f.nombre)}</a>
+      <p class="doc-hallazgo">${esc(f.que_hay)}</p>
+      <p class="doc-meta">${esc(f.como)}</p></div>`).join('')}`).join('');
+}
+
+/** Las 32 comunas, no sólo las que tienen documentos: la que no tiene nada es la
+ *  que más necesita ver en qué está su plan. */
+function todas() {
+  const k = normaliza;
+  const doc = CATALOGO.comunas;
+  const vacia = { documentos: [], n_laminas: 0, n_documentos: 0, n_georreferenciadas: 0 };
+  const base = FUENTES.planes.map((p) => ({ ...vacia,
+    ...(doc.find((c) => k(c.comuna) === k(p.comuna)) || {}), comuna: p.comuna, plan: p }));
+  const sueltas = doc.filter((c) => !base.some((b) => k(b.comuna) === k(c.comuna)));
+  return [...base, ...sueltas].map((c) => ({ ...c,
+    nuevos: FUENTES.documentos.filter((d) => k(d.comuna) === k(c.comuna)) }));
+}
+
 function render(filtro = '') {
   const f = normaliza(filtro);
-  const comunas = CATALOGO.comunas.filter((c) => !f || normaliza(c.comuna).includes(f));
+  const comunas = todas().filter((c) => !f || normaliza(c.comuna).includes(f));
   const cont = $('#lista');
 
   const totLam = comunas.reduce((a, c) => a + c.n_laminas, 0);
-  const totDoc = comunas.reduce((a, c) => a + c.n_documentos, 0);
+  const totDoc = comunas.reduce((a, c) => a + c.n_documentos + c.nuevos.length, 0);
   $('#resumen').textContent =
-    `${comunas.length} comunas · ${totDoc} documentos · ${totLam} láminas con contenido de inundación`;
+    `${comunas.length} ${comunas.length === 1 ? 'comuna' : 'comunas'} · ${totDoc} documentos · ${totLam} láminas con contenido de inundación`;
 
   if (!comunas.length) {
     cont.innerHTML = `<p class="nota">No hay documentos indexados para esa comuna.
@@ -102,9 +183,13 @@ function render(filtro = '') {
     <details class="comuna" ${comunas.length <= 3 ? 'open' : ''}>
       <summary>
         <span class="c-nombre">${esc(c.comuna)}</span>
-        <span class="c-cifras">${c.n_laminas} láminas · ${c.n_documentos} documentos${
+        <span class="c-cifras">${c.n_documentos + c.nuevos.length
+          ? `${c.n_laminas} láminas · ${c.n_documentos + c.nuevos.length} documentos`
+          : 'sin documentos encontrados'}${
           c.n_georreferenciadas ? ` · ${c.n_georreferenciadas} georreferenciadas` : ''}</span>
       </summary>
+      ${tarjetaPlan(c.plan)}
+      ${c.nuevos.map(tarjetaNuevo).join('')}
       ${c.documentos.map(tarjetaDocumento).join('')}
     </details>`).join('');
 }
@@ -118,10 +203,17 @@ async function inicio() {
     $('#lista').innerHTML = `<p class="nota">No se pudo cargar el catálogo (${esc(e.message)}).</p>`;
     return;
   }
+  // Opcionales: si faltan, el índice de documentos funciona igual.
+  try { FUENTES = await (await fetch('data/fuentes.json')).json(); } catch { /* sin planes */ }
+  try { ORIGINALES = (await (await fetch('data/originales.json')).json()).originales; } catch { /* sin copias */ }
+  renderFuentes();
   const p = CATALOGO.procedencia || {};
   $('#sello-datos').textContent =
     `${p.fuente || ''} · índice generado ${(p.generado || '').slice(0, 10)}`;
-  render();
+  // documentos.html#angol abre directo en esa comuna: así enlaza la ficha del visor.
+  const pedida = decodeURIComponent(location.hash.slice(1)).replace(/-/g, ' ');
+  if (pedida) $('#q').value = pedida;
+  render(pedida);
   $('#q').addEventListener('input', (e) => render(e.target.value));
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

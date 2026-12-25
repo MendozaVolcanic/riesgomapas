@@ -5,7 +5,13 @@
 > riesgo apoyándose en una suposición es el mismo error que el proyecto combate
 > en los datos.
 
-El visor no está publicado. Hoy corre en `localhost` y depende de dos servicios
+> **Corrección del 24-dic-2026**: el visor **sí está publicado**, en
+> https://mendozavolcanic.github.io/riesgomapas/, y se actualiza con cada cambio en
+> main. De los bloqueos del §3 quedó resuelto el autocompletado contra Nominatim, y
+> del §6 el buscador por localidad y el aviso de privacidad. Las teselas
+> propias se hicieron el 25-dic-2026 (§3).
+
+Texto original, de agosto: el visor no está publicado. Hoy corre en `localhost` y depende de dos servicios
 cuyas políticas de uso **no admiten** lo que este visor hace. Este documento
 reúne lo que hay que resolver para publicarlo y lo que sabemos de cómo se
 difunde algo así en Chile.
@@ -164,6 +170,15 @@ Las dos dependencias externas prohíben justamente lo que el visor hace:
   producción.
 
 ### La salida, sin costo
+
+> **Hecho el 25-dic-2026** con `scripts/27_fondo_mapa.py`. La inferencia de 30 a 60 MB
+> de más abajo se midió: 31,1 MB a zoom 14 con todas las capas y **16,6 MB** sin uso de
+> suelo, vegetación ni puntos de interés (zoom 15: 35,5 MB). Son dos archivos, base
+> (2,6 MB, zoom 0 a 11) y detalle (13,9 MB, zoom 12 a 14). GitHub bloquea archivos
+> sobre 100 MB y Pages admite sitios de hasta 1 GB, con 100 GB de tráfico al mes como
+> límite blando. Pages responde `Range` con 206 (comprobado con `curl`). Cada persona
+> elige qué zona guardar y ve antes el peso. Nominatim (direcciones) y Esri (satélite)
+> siguen siendo de terceros.
 
 **Teselas: PMTiles propio.** Un archivo único servido estáticamente con
 peticiones `Range`. La Araucanía a zoom 14 son unos **30-60 MB** (inferencia,

@@ -92,6 +92,37 @@ Portales relacionados (menos útiles de lo que aparentan):
   resultado servidor-side.
 - https://ide.minvu.cl/ — ArcGIS Hub, útil sólo para descubrir el `orgId`.
 
+### 1.2c Carpeta de Drive del Gobierno Regional: recorrida entera el 25-dic-2026 ✅ verificado
+
+`drive.google.com/drive/folders/1eVpc0vrpnMFJjbgHbzgvC-4_V5yrry2Q`: 649 entradas, las 32 comunas. Se lista
+sin cuenta en `https://drive.google.com/embeddedfolderview?id=<id>#list` y se baja con
+`https://drive.google.com/uc?export=download&id=<id>`. La red corta seguido: reintentar.
+
+- **Lumaco trae el SIG completo del plan**, con sus áreas de inundación en shapefile (68,7 ha en Lumaco y 5,7 en
+  Capitán Pastene). Es la fuente de `scripts/25_areas_plan_lumaco.py`. Resolución 62 del 2-sep-2025, toma de razón
+  del 20-nov-2025; publicación en el Diario Oficial **no encontrada**. El plano rotula los mismos vértices del SIG.
+- Loncoche (1991): ZR-2A, inundación anual o cada dos años; ZR-2B, cada diez. Plano PR-08 escaneado, georreferenciable.
+- Carahue: Trovolhue tiene zona inundable del estero Centinela (plano PR-2). Nueva Imperial: estudio de riesgos y plano.
+- Ercilla, Los Sauces, Melipeuco y Perquenco: sólo límite urbano, sin zonas de riesgo.
+- La carpeta de Toltén trae un `.exe` ajeno al expediente. No abrirlo.
+
+Diez comunas no tienen plan regulador, sólo límite urbano. El estado de las 32 está en `config/planes.yaml`.
+
+### 1.2d Lo que quedó sin revisar del levantamiento del 25-dic-2026
+
+- **SEIA**: los anexos en `/archivos/` responden con una verificación contra robots. Hay que abrirlos a mano en el
+  navegador. Los dos que más prometen: expediente 2132782863 (defensas del Cautín en Temuco y Padre Las Casas) y
+  `seia.sea.gob.cl/archivos/2019/12/11/01_Hidraulica.rar` (Piedras Negras, Renaico).
+- **portalipt.minvu.cl**: fuente oficial del estado de los planes; dio 504 esa noche. Reintentar.
+- Repositorios de tesis (UFRO, UCT, UdeC, U. de Chile, UACh), CIGIDEN, CR2, SciELO, BIP, fichas de Mercado Público,
+  Wayback, y memorias escaneadas de Cholchol, Melipeuco, Galvarino, Curacautín y Padre Las Casas (necesitan OCR).
+- Ribera Norte Villarrica y Pucón (DIRPLAN, 2016) sin abrir.
+- **Pedir por Ley 20.285**: el estudio de deslindes y zonas de alto riesgo de la cuenca del Imperial (1995, sólo se
+  hallaron sus términos de referencia); los diseños de defensas de 1995 en Lautaro, Galvarino y Nueva Imperial; el
+  proyecto de defensas del Cautín urbano (DOH, 2016); los KMZ del plan de emergencia de Teodoro Schmidt.
+- Negativos: `riesgo_inundacion_IPTs_completo` del MINVU tiene 410 polígonos y ninguno en la región; la capa nueva
+  `amenaza_desborde_caudal_dga` de SENAPRED sólo cubre Magallanes.
+
 ### 1.2b Evaluación Ambiental Estratégica — la llave del expediente completo ✅ verificado
 
 **Todo Plan Regulador Comunal de Chile debe pasar por Evaluación Ambiental

@@ -1,0 +1,20 @@
+OK    control: una dirección exacta entrega veredicto: sindato
+OK    una dirección exacta no avisa que no se encontró
+OK    la respuesta dice qué hacer
+OK    y nombra la municipalidad que corresponde
+OK    el texto que se comparte lleva el enlace al visor
+OK    «Pucón» responde sin inventar un veredicto: 🗺️ Pucón: 26 puntos donde el municipio reportó inundación  11 se repit
+OK    «Labranza» responde sin inventar un veredicto: 🗺️ Falta un paso: marca el lugar exacto  📍 Labranza, Temuco  Esto es u
+OK    un número que no existe pide marcar el lugar
+OK    a Nominatim sólo va la dirección que se pidió, una vez: ["Manuel Montt 850, Temuco", "Balmaceda 500, Temuco"]
+OK    elegir la comuna Temuco responde
+OK    elegir la comuna Victoria responde
+OK    la Plaza de Temuco es de Temuco: Temuco
+OK    un punto de Los Ríos no recibe veredicto de La Araucanía
+OK    sin señal, «Pucón» se encuentra: 🗺️ Pucón: 26 puntos donde el municipio reportó inundación  11 se repit
+OK    sin señal, «Labranza» se encuentra: 🗺️ Falta un paso: marca el lugar exacto  📍 Labranza, Temuco  Esto es u
+OK    sin señal, «Quepe» se encuentra: 🗺️ Falta un paso: marca el lugar exacto  📍 Quepe, Freire  Esto es una 
+OK    sin señal, una dirección dice qué sí funciona: No se pudo buscar la dirección: parece que no hay señal. Tu 
+OK    sin errores de JavaScript
+
+0 fallas

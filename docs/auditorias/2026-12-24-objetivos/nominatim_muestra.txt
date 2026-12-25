@@ -1,0 +1,30 @@
+localidades >=100 hab: 909
+SI  MANUEL LEFIQUEO, TEODORO SCHMIDT -> hamlet 0.4 km Comunidad Manuel Lefiqueo, Teodoro Schmidt, Provin
+NO  JUAN DE LA MATA CABRERA, TEMUCO
+SI  PEDRO HUISCA, VILLARRICA -> hamlet 0.2 km Comunidad Pedro Huisca, Villarrica, Provincia de C
+NO  MAKEWE KALLE KALLE, PADRE LAS CASAS
+SI  SANTA JULIA, CURACAUTÍN -> hamlet 0.6 km Santa Julia, Curacautín, Provincia de Malleco, Reg
+NO  FELIPE INAL LLEUVUL, CARAHUE
+SI  MARILEO, LAUTARO -> hamlet 1.1 km Comunidad Marileo, Lautaro, Provincia de Cautín, R
+NO  TRAHUNKO DE PEDREGOSO, LONQUIMAY
+SI  BLANCO LEPÍN, LAUTARO -> hamlet 2.7 km Blanco Lepín, Lautaro, Provincia de Cautín, Región
+SI  JUAN ANTONIO LLANCAVIL, SAAVEDRA -> hamlet 0.8 km Comunidad Juan Antonio Llancavil, Puerto Saavedra,
+NO  PEDRO PAINEN CHICO, SAAVEDRA
+NO  LUIS MARILEO COLIPI, PURÉN
+NO  LORENZO RAINAO, TEODORO SCHMIDT
+SI  NANCAHUE, LONCOCHE -> hamlet 1.6 km Nancahue, Loncoche, Provincia de Cautín, Región de
+SI  LAS MINAS, LAUTARO -> hamlet 0.8 km Las Minas, Lautaro, Provincia de Cautín, Región de
+SI  COILACO ALTO, PUCÓN -> hamlet 3.0 km Coilaco Alto, Pucón, Provincia de Cautín, Región d
+NO  JUAN SANTOS PUEN, TEODORO SCHMIDT
+NO  MULATO CHIGUAIHUE, NUEVA IMPERIAL
+SI  TRAIGUÉN, TOLTÉN -> hamlet 0.8 km Traiguén, Nueva Toltén, Toltén, Provincia de Cautí
+SI  CAMINO MANZANAL, PITRUFQUÉN -> hamlet 0.3 km Camino Manzanal, Pitrufquén, Provincia de Cautín, 
+SI  QUEPE, FREIRE -> village 0.1 km Quepe, Freire, Provincia de Cautín, Región de la A
+NO  FRANCISCO CARINAO HUAIQUIANTE DE REIGOLIL-CHOCOL, CURARREHUE
+NO  DOMINGO CANIU, VILCÚN
+SI  SAN ANTONIO, VILLARRICA -> living_street 7.9 km Pasaje San Antonio, Villa Todos Los Santos, Villar
+NO  COLLICO NORTE, TOLTÉN
+SI  PUCÓN -> town  Pucón, Provincia de Cautín, Región de la Araucanía
+SI  TEMUCO -> city  Temuco, Provincia de Cautín, Región de la Araucaní
+SI  Balmaceda 500, Temuco -> secondary  Avenida Balmaceda, Centro, Temuco, Provincia de Ca
+encontradas 13 de 25; a <3 km 11

@@ -1,0 +1,26 @@
+{
+ "procedencia": {
+  "fuente": "OpenStreetMap, vía Protomaps (ODbL)",
+  "url": "https://build.protomaps.com/20261224.pmtiles",
+  "metodo": "Recorte de La Araucanía sin las capas landuse, landcover ni pois.",
+  "capa_evidencia": "inventario",
+  "incertidumbre": "Fondo para ubicarse, levantado por voluntarios: puede faltar una calle o un nombre. No dice nada sobre inundación.",
+  "escala_original": null,
+  "fecha_dato": "2026-12-24",
+  "generado": "2026-12-25T03:38:32+00:00"
+ },
+ "base": {
+  "archivo": "base-20261224.pmtiles",
+  "bytes": 2627277,
+  "zmin": 0,
+  "zmax": 11,
+  "teselas": 638
+ },
+ "detalle": {
+  "archivo": "detalle-20261224.pmtiles",
+  "bytes": 13925843,
+  "zmin": 12,
+  "zmax": 14,
+  "teselas": 12429
+ }
+}

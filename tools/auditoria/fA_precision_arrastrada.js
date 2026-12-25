@@ -54,7 +54,8 @@ const { cargar } = require('./fA_harness_evaluar.js');
   const nominatim = async (url) => {
     if (String(url).includes('nominatim')) {
       return { ok: true, status: 200, json: async () => ([{ lon: String(prueba.lon), lat: String(prueba.lat),
-        display_name: 'Calle de prueba 123, ' + prueba.comuna + ', La Araucanía', addresstype: 'house' }]) };
+        display_name: 'Calle de prueba 123, ' + prueba.comuna + ', La Araucanía', addresstype: 'place', place_rank: 30,
+        boundingbox: [prueba.lat, prueba.lat, prueba.lon, prueba.lon].map(String) }]) };
     }
     return { ok: false, status: 404, json: async () => ({}) };
   };
@@ -70,7 +71,9 @@ const { cargar } = require('./fA_harness_evaluar.js');
   const fetchOriginal = ctx.fetch;
   ctx.fetch = nominatim;
   h.run('estado.precisionPos = 65; estado.ultimo = null;');
-  const items = await h.run("sugerenciasDirecciones('Calle de prueba 123')");
+  // Desde el 24-dic-2026 las direcciones no se sugieren solas: la sugerencia es
+  // «Buscar «X» como dirección», que consulta recién al elegirla.
+  const items = h.run("sugerenciasLocales('Calle de prueba 123')").filter((x) => x.tipo === 'direccion');
   if (!items.length) { console.log('INSTRUMENTO MUERTO: la sugerencia no llegó'); process.exit(2); }
   items[0].accion();
   await new Promise((r) => setTimeout(r, 50));

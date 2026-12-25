@@ -1,0 +1,822 @@
+{
+ "procedencia": {
+  "fuente": "Levantamiento propio sobre sitios públicos",
+  "url": "https://github.com/MendozaVolcanic/riesgomapas",
+  "metodo": "Revisión de cada fuente y lectura de los documentos citados.",
+  "capa_evidencia": "inventario",
+  "incertidumbre": "Es lo que encontramos, no todo lo que existe. Lo marcado sin confirmar viene de un escaneo imperfecto o de una fuente secundaria.",
+  "escala_original": null,
+  "fecha_dato": "2026-12-25",
+  "generado": "2026-12-25T04:27:06+00:00"
+ },
+ "revisado": "2026-12-25",
+ "planes": [
+  {
+   "comuna": "Angol",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "2022-10-14",
+    "texto": "Plan regulador publicado en 2022.",
+    "url": "https://drive.google.com/file/d/1Ban-sRpJNus_HCPpMQzvBGosSndOLBaM/view?usp=drive_web",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Carahue",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1989-04-05",
+    "texto": "Plan regulador de 1989.",
+    "url": "https://drive.google.com/file/d/1SuF8EFwOrdyCb63LqtHSnF0fKYaQmAyQ/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: se informó el inicio de la evaluación ambiental.",
+    "inicio": "2024-01-09",
+    "ultimo_movimiento": "2024-01-18",
+    "url": "https://eae.mma.gob.cl/file/495",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Cholchol",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1992-11-14",
+    "texto": "Sólo tiene límite urbano, de 1992.",
+    "url": "https://drive.google.com/file/d/1byxKJdwy_RBloupbhEzFFBLk04SaF88E/view?usp=drive_web",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Collipulli",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "2009-07-02",
+    "texto": "Plan regulador de 2009.",
+    "url": "https://drive.google.com/file/d/1wP8f4d0tQQVTUGKed9hHg8yIvEa849yt/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: el municipio desistió de ese proceso en 2018. No encontramos uno posterior.",
+    "inicio": "2016-08-30",
+    "ultimo_movimiento": "2018-10-17",
+    "url": "https://eae.mma.gob.cl/file/289",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Cunco",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1992-08-24",
+    "texto": "Sólo tiene límite urbano, de 1992.",
+    "url": "https://drive.google.com/file/d/1_xgG9IsJiHyFsJdrWTtp2-Qy13c3jY4l/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Primer plan regulador: terminó su evaluación ambiental, pero no encontramos que se haya aprobado.",
+    "inicio": "2013-01-28",
+    "ultimo_movimiento": "2018-10-16",
+    "url": "https://eae.mma.gob.cl/file/107",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Curacautín",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1989-05-04",
+    "texto": "Plan regulador de 1989.",
+    "url": "https://drive.google.com/file/d/16no08bwIx7R6fhm0Cd92q20ZhSXPo5fW/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: se desistió una vez y volvió a ingresar en noviembre de 2018.",
+    "inicio": "2018-02-23",
+    "ultimo_movimiento": "2018-11-15",
+    "url": "https://eae.mma.gob.cl/file/324",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Curarrehue",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1992-08-20",
+    "texto": "Sólo tiene límite urbano, de 1992.",
+    "url": "https://drive.google.com/file/d/1xgQVizTqFJ3fd_PLch_jv59rgfk9Emx5/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Primer plan regulador: el Ministerio del Medio Ambiente hizo observaciones a su informe ambiental.",
+    "inicio": "2021-03-04",
+    "ultimo_movimiento": "2026-11-26",
+    "url": "https://eae.mma.gob.cl/file/422",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Ercilla",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1941",
+    "texto": "Sólo tiene límite urbano, de alrededor de 1941.",
+    "url": "https://drive.google.com/file/d/1Udeotu8BgZF93kWEmCRZtEMmvKnpJw2d/view?usp=drive_web",
+    "confirmado": false
+   }
+  },
+  {
+   "comuna": "Freire",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1966-10-18",
+    "texto": "Plan regulador de 1966.",
+    "url": "https://drive.google.com/file/d/1IwF0tLBNebmgpE6GzENLhZjnAfuhWpjE/view?usp=drive_web",
+    "confirmado": false
+   },
+   "tramite": {
+    "texto": "Actualización: terminó su evaluación ambiental, pero no encontramos que se haya aprobado.",
+    "inicio": "2011-12-13",
+    "ultimo_movimiento": "2021-01-26",
+    "url": "https://eae.mma.gob.cl/file/73",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Galvarino",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1995-02-13",
+    "texto": "Sólo tiene límite urbano, de 1995.",
+    "url": "https://drive.google.com/file/d/159ySoTad8OgkRuN8rKYtPWK4fQkNQJ2-/view?usp=drive_web",
+    "confirmado": false
+   },
+   "tramite": {
+    "texto": "Primer plan regulador: llegó al cuarto informe ambiental.",
+    "inicio": "2013-07-24",
+    "ultimo_movimiento": "2015-07-01",
+    "url": "https://eae.mma.gob.cl/file/92",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Gorbea",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "2012-07-24",
+    "texto": "Plan regulador parcial de 2012, hecho tras el terremoto de 2010.",
+    "url": "https://drive.google.com/file/d/1c1umW9sS4ebk48Jkun6EQ4ry8Fq0qe2M/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: llegó al tercer informe ambiental.",
+    "inicio": "2012-11-05",
+    "ultimo_movimiento": "2013-07-24",
+    "url": "https://eae.mma.gob.cl/file/78",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Lautaro",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1988-02-19",
+    "texto": "Plan regulador de 1988.",
+    "url": "https://drive.google.com/file/d/1QmRVgA_-cNUSBwHfdmSW5CZj5QBopn7l/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: el municipio pidió financiamiento en abril de 2026. No encontramos un estudio en marcha.",
+    "inicio": null,
+    "ultimo_movimiento": "2026-04",
+    "url": "https://www.lautarovision.cl/2026/04/un-paso-decisivo-por-el-sueno-de-la.html",
+    "confirmado": false
+   }
+  },
+  {
+   "comuna": "Loncoche",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1991-01-14",
+    "texto": "Plan regulador de 1991.",
+    "url": "https://drive.google.com/file/d/1Ak93HU0hh1zYd9SNMylz_-zdV81dNwpY/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Se adjudicó una consultoría para analizar el plan. Todavía no es una actualización.",
+    "inicio": "2026-09-15",
+    "ultimo_movimiento": "2026-12-03",
+    "url": "https://andeschileong.cl/recursos/licitaciones/660-13-LE26/",
+    "confirmado": false
+   }
+  },
+  {
+   "comuna": "Lonquimay",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1978",
+    "texto": "Plan de 1978 para Villa Portales. No confirmamos cuál rige en la ciudad.",
+    "url": "https://drive.google.com/file/d/1LR-8AXQSkhv-WV0VqrgawR8JW2vqKhG1/view?usp=drive_web",
+    "confirmado": false
+   },
+   "tramite": {
+    "texto": "Actualización: llegó al informe ambiental complementario.",
+    "inicio": "2015-05-11",
+    "ultimo_movimiento": "2019-03-20",
+    "url": "https://eae.mma.gob.cl/file/243",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Los Sauces",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1966-06-08",
+    "texto": "Sólo tiene límite urbano, de alrededor de 1966.",
+    "url": "https://drive.google.com/file/d/1Re5IT10Muj_9xGYDa1_UQtUMASPQycbo/view?usp=drive_web",
+    "confirmado": false
+   }
+  },
+  {
+   "comuna": "Lumaco",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "2025-09-02",
+    "texto": "Plan regulador promulgado en 2025, con visto bueno de Contraloría en noviembre de ese año. No encontramos su publicación en el Diario Oficial.",
+    "url": "https://drive.google.com/file/d/1tPg9DZYmO4odkT9_38JqohkXTO7GXjKY/view",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Melipeuco",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1992-08-07",
+    "texto": "Sólo tiene límite urbano, de 1992.",
+    "url": "https://drive.google.com/file/d/1M0b9QntykViZpfz6IFN4HDMmeENizCOj/view?usp=drive_web",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Nueva Imperial",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "2025-07-26",
+    "texto": "Plan regulador publicado en 2025.",
+    "url": "https://drive.google.com/file/d/1bhgVnYYLGBacSVR5vL5k4sw14qtm_yQJ/view?usp=drive_web",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Padre Las Casas",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1983",
+    "texto": "Se rige por la zona F del plan de Temuco de 1983, de cuando no era comuna.",
+    "url": "https://drive.google.com/file/d/1RRU9UCctJMVXO__uc2EvqTWp_uDyd71b/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Primer plan regulador propio: el municipio dictó el acto de inicio en julio de 2026.",
+    "inicio": "2026-07-28",
+    "ultimo_movimiento": "2026-07-28",
+    "url": "http://www.padrelascasas.cl/planregulador/2026/20260728%20Acto%20de%20Inicio.pdf",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Perquenco",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1995-11-28",
+    "texto": "Sólo tiene límite urbano, de 1995.",
+    "url": "https://drive.google.com/file/d/1T3S7uZKaEMRdxu1P7uHXIr6w9gAjm9rF/view?usp=drive_web",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Pitrufquén",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1984-01-31",
+    "texto": "Plan regulador de 1984.",
+    "url": "https://drive.google.com/file/d/1v7OaYCXzspskB3I8QZA_xbvtnrQnjEli/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: terminó su evaluación ambiental, pero no encontramos que se haya aprobado.",
+    "inicio": "2018-01-04",
+    "ultimo_movimiento": "2021-04-05",
+    "url": "https://eae.mma.gob.cl/file/318",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Pucón",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1994-05-06",
+    "texto": "Plan regulador de 1994.",
+    "url": "https://drive.google.com/file/d/1SHR9TlDgncsqE-G-ztuUb92ZiEe3nn-W/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: llegó al cuarto informe ambiental.",
+    "inicio": "2011-08-01",
+    "ultimo_movimiento": "2021-09-30",
+    "url": "https://eae.mma.gob.cl/file/35",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Purén",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1946",
+    "texto": "Sólo tiene límite urbano, de 1946.",
+    "url": "https://drive.google.com/file/d/1uiGfoq9ri-7BojbAuLUEV5l6lmfHtk7G/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Primer plan regulador: el Ministerio del Medio Ambiente calificó favorablemente su informe ambiental corregido.",
+    "inicio": "2012-08-28",
+    "ultimo_movimiento": "2026-10-06",
+    "url": "https://eae.mma.gob.cl/file/41",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Renaico",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "2023-02-18",
+    "texto": "Plan regulador publicado en 2023.",
+    "url": "https://drive.google.com/file/d/1Lo3z0gClrQ1e7XCD8X5Gpgd6FkzaJKxm/view?usp=drive_web",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Saavedra",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1964-01-06",
+    "texto": "Plan regulador de 1964.",
+    "url": "https://drive.google.com/file/d/1kHbpd4Xls63ELoOTIr_r256E95Lm54OC/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: llegó al tercer informe ambiental.",
+    "inicio": "2012-08-27",
+    "ultimo_movimiento": "2013-08-09",
+    "url": "https://eae.mma.gob.cl/file/57",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Temuco",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "2010-02-02",
+    "texto": "Plan regulador de 2010.",
+    "url": "https://drive.google.com/file/d/1CtjUEIGEdkduxl6SiGQcW44vkwK7XTDN/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Modificación: inició su evaluación ambiental en julio de 2025. Un proceso anterior, de 2017, se desistió en 2024.",
+    "inicio": "2025-07-22",
+    "ultimo_movimiento": "2025-08-07",
+    "url": "https://eae.mma.gob.cl/file/522",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Teodoro Schmidt",
+   "vigente": {
+    "tipo": "limite",
+    "desde": "1992",
+    "texto": "Sólo tiene límites urbanos, de alrededor de 1992.",
+    "url": "https://drive.google.com/file/d/13Ht7CA5BFlukOyr7UtMYd8l_Xb_OxSFY/view?usp=drive_web",
+    "confirmado": false
+   },
+   "tramite": {
+    "texto": "Primer plan regulador: llegó al informe ambiental complementario.",
+    "inicio": "2017-07-03",
+    "ultimo_movimiento": "2022-06-10",
+    "url": "https://eae.mma.gob.cl/file/267",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Toltén",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "2026-05-08",
+    "texto": "Plan regulador publicado en 2026, para Nueva Toltén y Villa Los Boldos.",
+    "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/08/44444/01/2803330.pdf",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Traiguén",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1991-12-17",
+    "texto": "Plan regulador de 1991.",
+    "url": "https://drive.google.com/file/d/1u4kSLr1MRgd4AnMMc5hHJP6BQuiedX0z/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: terminó su evaluación ambiental en 2025. No encontramos su publicación en el Diario Oficial.",
+    "inicio": "2020-03-19",
+    "ultimo_movimiento": "2025-05-19",
+    "url": "https://eae.mma.gob.cl/file/396",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Victoria",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1992-10-03",
+    "texto": "Plan regulador de 1992.",
+    "url": "https://drive.google.com/file/d/1c42xt6QSpYoMBOeYQtubjAEGVXul9j_E/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Se adjudicó una consultoría para modificar el plan. Un proceso anterior se desistió en 2016.",
+    "inicio": "2026-09-25",
+    "ultimo_movimiento": "2026-11-17",
+    "url": "https://andeschileong.cl/recursos/licitaciones/660-14-LP26/",
+    "confirmado": false
+   }
+  },
+  {
+   "comuna": "Vilcún",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1966-10-18",
+    "texto": "Plan regulador de 1966, sólo para Cajón. El resto tiene límites urbanos.",
+    "url": "https://drive.google.com/file/d/1pudAWA--PVFDGwfqcoDP4fPwU1czqgzB/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Actualización: llegó al informe ambiental complementario.",
+    "inicio": "2017-08-18",
+    "ultimo_movimiento": "2020-06-18",
+    "url": "https://eae.mma.gob.cl/file/276",
+    "confirmado": true
+   }
+  },
+  {
+   "comuna": "Villarrica",
+   "vigente": {
+    "tipo": "plan",
+    "desde": "1992-06-11",
+    "texto": "Plan regulador de 1992.",
+    "url": "https://drive.google.com/file/d/1X71wgpsVYfN1tfVd7ae2zq0xnosyYL6V/view?usp=drive_web",
+    "confirmado": true
+   },
+   "tramite": {
+    "texto": "Plan intercomunal Villarrica y Pucón: el Ministerio del Medio Ambiente hizo observaciones a su informe corregido.",
+    "inicio": "2013-07-17",
+    "ultimo_movimiento": "2026-11-13",
+    "url": "https://eae.mma.gob.cl/file/68",
+    "confirmado": true
+   }
+  }
+ ],
+ "fuentes": [
+  {
+   "grupo": "Planes reguladores",
+   "nombre": "Evaluación Ambiental Estratégica, Ministerio del Medio Ambiente",
+   "url": "https://eae.mma.gob.cl/reporte-general",
+   "que_hay": "El expediente de cada plan regulador desde 2011, con memorias, planos y la fecha de cada paso.",
+   "como": "Busca tu comuna en la tabla y abre la ficha. Los mapas suelen estar en los archivos «Anteproyecto-Planos» y en la memoria."
+  },
+  {
+   "grupo": "Planes reguladores",
+   "nombre": "Carpeta de planes del Gobierno Regional de La Araucanía",
+   "url": "https://drive.google.com/drive/folders/1eVpc0vrpnMFJjbgHbzgvC-4_V5yrry2Q",
+   "que_hay": "Los planes y límites urbanos vigentes de las 32 comunas, con su publicación en el Diario Oficial. En Lumaco, también el mapa digital.",
+   "como": "Entra a la carpeta de tu comuna. Muchos archivos son escaneos y no se pueden buscar por palabra."
+  },
+  {
+   "grupo": "Planes reguladores",
+   "nombre": "GeoIDE, Ministerio de Vivienda y Urbanismo",
+   "url": "https://geoide.minvu.cl/",
+   "que_hay": "Los planes dibujados en mapa digital, con áreas de riesgo cuando el plan las define. El ministerio los publica como referencia.",
+   "como": "Es la fuente principal de la capa «Área de riesgo del Plan Regulador» de este visor."
+  },
+  {
+   "grupo": "Planes reguladores",
+   "nombre": "Diario Oficial",
+   "url": "https://www.diariooficial.interior.gob.cl/",
+   "que_hay": "La publicación que hace obligatorio un plan. Sin ella, todavía no rige.",
+   "como": "Se busca por fecha de edición. Conviene llegar con la fecha ya sabida."
+  },
+  {
+   "grupo": "Obras y ríos",
+   "nombre": "Biblioteca de la Dirección de Planeamiento, MOP",
+   "url": "https://repositoriodirplan.mop.gob.cl/biblioteca",
+   "que_hay": "Planes maestros de aguas lluvias, estudios de crecidas y de obras en ríos.",
+   "como": "Busca por el nombre del río, no sólo por la comuna."
+  },
+  {
+   "grupo": "Obras y ríos",
+   "nombre": "Catálogo documental de la Dirección General de Aguas",
+   "url": "https://snia.mop.gob.cl/PIA/",
+   "que_hay": "Estudios hidrológicos y de cauces, algunos de los años 80.",
+   "como": "Busca por río o por cuenca."
+  },
+  {
+   "grupo": "Obras y ríos",
+   "nombre": "Mapas de Amenaza de Inundación de la DGA",
+   "url": "https://dga.mop.gob.cl/mapas-de-amenaza-de-inundacion/",
+   "que_hay": "El mapa oficial de inundación del Estado. A agosto de 2026 sólo existía para el río Mataquito, en el Maule.",
+   "como": "No hay ninguno para La Araucanía. Es lo que conviene pedir."
+  },
+  {
+   "grupo": "Emergencias",
+   "nombre": "Puntos críticos del Programa Invierno, SENAPRED",
+   "url": "https://services5.arcgis.com/i7S5PSnIJAUcWvSE/arcgis/rest/services/compilado_INV_2026/FeatureServer/0",
+   "que_hay": "Los lugares donde cada municipio reportó problemas en invierno, con su causa y su nivel de riesgo.",
+   "como": "Ya están en este visor, filtrados por desborde de ríos y esteros."
+  },
+  {
+   "grupo": "Emergencias",
+   "nombre": "Tu municipalidad",
+   "url": "https://www.portaltransparencia.cl/",
+   "que_hay": "El plan comunal de emergencia, el plan de reducción de riesgo de desastres y el plan de cambio climático. A veces traen el mapa que el plan regulador todavía no publica.",
+   "como": "Búscalos en el sitio municipal con esos tres nombres. Si no están, pídelos por Ley de Transparencia."
+  },
+  {
+   "grupo": "Proyectos junto al río",
+   "nombre": "Servicio de Evaluación Ambiental (SEIA)",
+   "url": "https://seia.sea.gob.cl/busqueda/buscarProyecto.php",
+   "que_hay": "Puentes, extracción de áridos, centrales y loteos. Sus anexos hidráulicos a veces calculan hasta dónde llega una crecida.",
+   "como": "Filtra por comuna y revisa los anexos de hidráulica o hidrología."
+  },
+  {
+   "grupo": "Modelos",
+   "nombre": "ARClim, Ministerio del Medio Ambiente",
+   "url": "https://arclim.mma.gob.cl/atlas/view/desbordes_rios_cbit/",
+   "que_hay": "Riesgo de desborde por localidad, hoy y a mitad de siglo.",
+   "como": "Es un índice por localidad, no dice si se inunda una casa."
+  }
+ ],
+ "documentos": [
+  {
+   "comuna": "Perquenco",
+   "archivo": "perquenco_plan-emergencia_2025.pdf",
+   "titulo": "Plan Comunal de Emergencia y anexos por amenaza",
+   "organismo": "Municipalidad de Perquenco",
+   "anio": "2025",
+   "paginas": [
+    8
+   ],
+   "que_muestra": "Mapa de incendios forestales y de zonas de desborde de ríos. La zona de desborde es una franja fija a cada lado del cauce, no un cálculo de hasta dónde llega el agua.",
+   "url": "https://www.perquenco.cl/files/2026/plan%20de%20emergencia/Plan%20de%20emergencia%20comunal.pdf"
+  },
+  {
+   "comuna": "Perquenco",
+   "archivo": "perquenco_paccc.pdf",
+   "titulo": "Plan de Acción Comunal de Cambio Climático",
+   "organismo": "Municipalidad de Perquenco",
+   "anio": null,
+   "paginas": [
+    26
+   ],
+   "que_muestra": "Mapa con puntos de riesgo climático, entre ellos inundación cerca de ríos y esteros.",
+   "url": "https://www.perquenco.cl/files/2025/Transparencia/medio%20ambiente/Decreto%20Aprueba%20Plan%20de%20Accion%20Comunal%20Cambio%20Climatico%20PERQUENCO.pdf"
+  },
+  {
+   "comuna": "Teodoro Schmidt",
+   "archivo": "teodoro-schmidt_plan-emergencia-inundacion_2025.pdf",
+   "titulo": "Plan de Emergencia: anexo por inundación y anegamiento",
+   "organismo": "Municipalidad de Teodoro Schmidt",
+   "anio": "2025",
+   "paginas": [
+    9,
+    12
+   ],
+   "que_muestra": "Mapas comunales de riesgo de inundación y de puntos críticos. El plan dice que existen en formato digital: se pueden pedir.",
+   "url": "https://muniteodoro.cl/portal/wp-content/uploads/2026/09/PLAN-COMUNAL-DE-EMERGENCIAS-ANEXOS-INUNDACION-ANEGAMIENTO.pdf"
+  },
+  {
+   "comuna": "Curarrehue",
+   "archivo": "curarrehue_estudio-riesgos-prc_2022.pdf",
+   "titulo": "Estudio de Riesgos y Protección Ambiental del plan regulador en trámite",
+   "organismo": "Municipalidad de Curarrehue",
+   "anio": "2022",
+   "paginas": [
+    30,
+    33
+   ],
+   "que_muestra": "Zonas de susceptibilidad alta y media de inundación en Curarrehue y Catripulli.",
+   "url": "https://curarrehue.cl/on/wp-content/uploads/2026/10/Estudio-de-Riesgos-PRC_Curarrehue.pdf"
+  },
+  {
+   "comuna": "Nueva Imperial",
+   "archivo": "nueva-imperial_estudio-riesgos.pdf",
+   "titulo": "Estudio de Riesgos del plan regulador",
+   "organismo": "Municipalidad de Nueva Imperial",
+   "anio": null,
+   "paginas": [
+    9,
+    11,
+    15,
+    22
+   ],
+   "que_muestra": "Áreas amenazadas por el río Cholchol y por el estero Coilaco, con las construcciones expuestas.",
+   "url": "https://drive.google.com/file/d/1RlR7R6dLyBtcpytH259l6UlSZAwahLVT/view"
+  },
+  {
+   "comuna": "Nueva Imperial",
+   "archivo": "nueva-imperial_plano-prc.pdf",
+   "titulo": "Plano del plan regulador, Nueva Imperial",
+   "organismo": "Municipalidad de Nueva Imperial",
+   "anio": null,
+   "paginas": [
+    1
+   ],
+   "que_muestra": "Zonificación de la ciudad, con las áreas de riesgo achuradas.",
+   "url": "https://drive.google.com/file/d/1vWWH9Zu5tD_TGI9Qv8sarxu_rLc2OuZ9/view"
+  },
+  {
+   "comuna": "Toltén",
+   "archivo": "tolten_memoria-prc_2024.pdf",
+   "titulo": "Memoria del plan regulador de Nueva Toltén y Villa Los Boldos",
+   "organismo": "Municipalidad de Toltén",
+   "anio": "2024",
+   "paginas": [
+    85
+   ],
+   "que_muestra": "Áreas afectas a inundación en Villa Los Boldos, sobre imagen satelital.",
+   "url": "https://drive.google.com/file/d/1_x_uWUVzpreJsl1lYlJr9lTSq6cLqX_S/view"
+  },
+  {
+   "comuna": "Loncoche",
+   "archivo": "loncoche_ordenanza-prc_1991.pdf",
+   "titulo": "Ordenanza del plan regulador de Loncoche",
+   "organismo": "Diario Oficial",
+   "anio": "1991",
+   "paginas": [
+    5
+   ],
+   "que_muestra": "Define dos zonas inundables junto a ríos y esteros: la que se inunda cada uno o dos años y la que se inunda cada diez.",
+   "url": "https://drive.google.com/file/d/1Ak93HU0hh1zYd9SNMylz_-zdV81dNwpY/view"
+  },
+  {
+   "comuna": "Loncoche",
+   "archivo": "loncoche_plano-pr08.jpg",
+   "titulo": "Plano PR-08 del plan regulador de Loncoche",
+   "organismo": "Ministerio de Vivienda y Urbanismo",
+   "anio": null,
+   "paginas": [
+    1
+   ],
+   "que_muestra": "Dibuja las zonas de la ordenanza, incluida la inundable ZR-2A.",
+   "url": "https://drive.google.com/file/d/1ZNuNRR_M9fmCns5FUY2rt3QNXacSIPdc/view"
+  },
+  {
+   "comuna": "Carahue",
+   "archivo": "carahue_trovolhue-ordenanza-prc.pdf",
+   "titulo": "Ordenanza del plan regulador de Trovolhue",
+   "organismo": "Diario Oficial",
+   "anio": "1989",
+   "paginas": [],
+   "que_muestra": "Define una zona inundable por crecidas del estero Centinela.",
+   "url": "https://drive.google.com/file/d/1SuF8EFwOrdyCb63LqtHSnF0fKYaQmAyQ/view"
+  },
+  {
+   "comuna": "Carahue",
+   "archivo": "carahue_trovolhue-plano-pr2.jpg",
+   "titulo": "Plano PR-2 del plan regulador de Trovolhue",
+   "organismo": "Ministerio de Vivienda y Urbanismo",
+   "anio": null,
+   "paginas": [
+    1
+   ],
+   "que_muestra": "Zonificación de Trovolhue, con sus áreas especiales de riesgo.",
+   "url": "https://drive.google.com/file/d/1N0RsRSKfKj30niwzgvmqBMYMMIOHvJe8/view"
+  },
+  {
+   "comuna": "Carahue",
+   "archivo": "dga_alerta-crecidas-etapa1_1986.pdf",
+   "titulo": "Sistemas de alerta de crecidas fluviales, etapa I",
+   "organismo": "Dirección General de Aguas",
+   "anio": "1986",
+   "paginas": [
+    66
+   ],
+   "que_muestra": "Plano de las zonas potenciales de inundación de Carahue por el río Imperial. Es un esquema de hace cuarenta años.",
+   "url": "https://snia.mop.gob.cl/PIA/server/api/core/bitstreams/c58f3840-d90a-40c5-907a-3415e0401cbe/content"
+  },
+  {
+   "comuna": "Nueva Imperial",
+   "archivo": "dga_alerta-crecidas-etapa1_1986.pdf",
+   "titulo": "Sistemas de alerta de crecidas fluviales, etapa I",
+   "organismo": "Dirección General de Aguas",
+   "anio": "1986",
+   "paginas": [
+    68
+   ],
+   "que_muestra": "Plano de las zonas potenciales de inundación de Nueva Imperial. Es un esquema de hace cuarenta años.",
+   "url": "https://snia.mop.gob.cl/PIA/server/api/core/bitstreams/c58f3840-d90a-40c5-907a-3415e0401cbe/content"
+  },
+  {
+   "comuna": "Cunco",
+   "archivo": "cunco_rio-trafampulli-dga_2022.pdf",
+   "titulo": "Estudio hidráulico y modelación del río Trafampulli",
+   "organismo": "Dirección General de Aguas",
+   "anio": "2022",
+   "paginas": [
+    48,
+    56,
+    57,
+    58,
+    59,
+    62
+   ],
+   "que_muestra": "Profundidad del agua calculada para distintas crecidas, en un tramo de unos 800 metros cerca del lago Caburgua.",
+   "url": "https://snia.mop.gob.cl/PIA/server/api/core/bitstreams/c263a776-87f6-4ee3-b8c8-df2fb3924de1/content"
+  },
+  {
+   "comuna": "Victoria",
+   "archivo": "victoria_ordenanza-prc_1992.pdf",
+   "titulo": "Ordenanza del plan regulador de Victoria",
+   "organismo": "Diario Oficial",
+   "anio": "1992",
+   "paginas": [],
+   "que_muestra": "Define una zona de protección junto al río Traiguén. No dice hasta dónde se inunda.",
+   "url": "https://drive.google.com/file/d/1c42xt6QSpYoMBOeYQtubjAEGVXul9j_E/view"
+  },
+  {
+   "comuna": "Padre Las Casas",
+   "archivo": "padre-las-casas_informe-fundado-prc_2026.pdf",
+   "titulo": "Informe para actualizar el plan regulador",
+   "organismo": "Municipalidad de Padre Las Casas",
+   "anio": "2026",
+   "paginas": [],
+   "que_muestra": "Reconoce que las áreas de riesgo del plan vigente no se ajustan a la norma actual. No trae mapa.",
+   "url": "http://www.padrelascasas.cl/planregulador/2026/20260707%20%20PLC%20SEREMI%20MINVU%20Informe%20Fundado%20para%20ser%20evaluado.pdf"
+  },
+  {
+   "comuna": "Lumaco",
+   "archivo": null,
+   "titulo": "Expediente del plan regulador de Lumaco, con su mapa digital",
+   "organismo": "Gobierno Regional de La Araucanía",
+   "anio": "2024",
+   "paginas": [],
+   "que_muestra": "Estudio de riesgo, ordenanza, planos y shapefiles de las zonas inundables. Es la fuente de Lumaco en este visor.",
+   "url": "https://drive.google.com/drive/folders/1eVpc0vrpnMFJjbgHbzgvC-4_V5yrry2Q"
+  },
+  {
+   "comuna": "Temuco",
+   "archivo": "temuco_cautin-iber-hecras-sochid.pdf",
+   "titulo": "Comparación de modelos hidráulicos: río Cautín en Temuco",
+   "organismo": "Congreso de la Sociedad Chilena de Ingeniería Hidráulica",
+   "anio": null,
+   "paginas": [
+    9
+   ],
+   "que_muestra": "Profundidad del agua calculada en el Cautín urbano. Sin defensas se inundan entre 104 y 111 hectáreas, según el modelo; con ellas, entre 69 y 70. La página no dice para qué crecida.",
+   "url": "https://www.sochid.cl/download/congreso_xxvii/oh15/FrailePablo_TrabajoSOCHID_revfinal.pdf"
+  },
+  {
+   "comuna": "Curarrehue",
+   "archivo": "curarrehue_conexion-vial-trancura_2013.pdf",
+   "titulo": "Conexión vial en los puentes Pitrahue y El Piano, prefactibilidad",
+   "organismo": "Dirección de Vialidad, MOP",
+   "anio": "2013",
+   "paginas": [
+    144,
+    145,
+    146
+   ],
+   "que_muestra": "Tres versiones del área de inundación del río Trancura, tomadas de otros estudios. El propio informe dice que la calidad de la primera es baja.",
+   "url": "https://repositoriodirplan.mop.gob.cl/biblioteca/server/api/core/bitstreams/4f26da8d-c2ca-4607-9a11-acd6d690c5aa/content"
+  },
+  {
+   "comuna": "Pitrufquén",
+   "archivo": null,
+   "titulo": "Proyecto en curso: enrocado de la ribera del Toltén en Villa Comuy",
+   "organismo": "Dirección de Obras Hidráulicas, según prensa local",
+   "anio": "2026",
+   "paginas": [],
+   "que_muestra": "En agosto de 2026 se anunció el inicio de la licitación para reparar un socavón de la ribera. No comprobamos en qué quedó.",
+   "url": "https://temucodiario.cl/2026/08/17/un-respiro-para-villa-comuy-en-pitrufquen-inician-licitacion-para-obras-de-enrocamiento-en-ribera-del-rio-tolten/"
+  },
+  {
+   "comuna": "Temuco",
+   "archivo": null,
+   "titulo": "Proyecto en curso: Plan Maestro del río Cautín y sus bordes",
+   "organismo": "Ministerio de Vivienda y Urbanismo, según prensa",
+   "anio": "2026",
+   "paginas": [],
+   "que_muestra": "En febrero de 2026 terminaba la cuarta de siete etapas previas. Conviene preguntar si incluye un estudio de inundación.",
+   "url": "https://www.biobiochile.cl/noticias/nacional/region-de-la-araucania/2026/02/12/termina-cuarta-de-siete-etapas-previas-al-proyecto-del-plan-maestro-del-rio-cautin.shtml"
+  }
+ ]
+}

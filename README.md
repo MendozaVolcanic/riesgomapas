@@ -68,8 +68,13 @@ declara su error. Nunca las fusiona en un número único.
 - **Campamentos en área de riesgo**: 15 campamentos con **537 hogares** dentro de
   área de riesgo por inundación (Temuco 460, Toltén 40, Collipulli 37). Responde
   la pregunta que sigue a «¿hay riesgo acá?»: cuánta gente vive ahí.
-- **Buscador con sugerencias**: las comunas salen de datos ya cargados, así que
-  aparecen al instante y **funcionan sin señal**; las direcciones llegan después.
+- **Buscador por localidad que funciona sin señal**: las 32 comunas y 3.922
+  localidades del Censo 2024 van en el aparato. Una localidad no recibe veredicto:
+  el visor acerca el mapa y pide marcar el lugar. Las direcciones se consultan a
+  OpenStreetMap sólo cuando se piden.
+- **Fondo de calles propio**, recortado de OpenStreetMap (`scripts/27_fondo_mapa.py`):
+  la región a grandes rasgos se guarda sola (2,6 MB) y cada persona guarda con sus
+  calles las zonas que elija, viendo antes cuánto pesan (una comuna, 0,3 a 1,5 MB).
 - **Frontend estático** que responde por dirección, por ubicación GPS o tocando
   el mapa, con ficha compartible por WhatsApp y funcionamiento **sin señal**.
 - **Georreferenciador** de láminas de PDF con RMSE leave-one-out y clasificación
@@ -546,8 +551,7 @@ Anclado en el tema, no en una plantilla:
   Google Earth Engine, que requiere cuenta.
 - **Geocodificador propio**: hoy usa Nominatim, cuya política de uso no permite
   tráfico alto. Para producción hace falta uno propio o el de IDE Chile.
-- **Tiles propios**: hoy usa el servidor de tiles de OSM, que tampoco está pensado
-  para tráfico de producción. Migrar a PMTiles autoalojado.
+- **Imagen satelital**: sigue siendo de Esri, que limita el uso en producción.
 - **Puntos de encuentro y vías de evacuación** de SENAPRED: ya están en el mismo
   org de ArcGIS y el proyecto `Valles/` tiene los scripts para bajarlos.
 - **Contactar a Kimün-Ko (UFRO)** antes de escalar: trabajan en alertas
@@ -562,4 +566,4 @@ Anclado en el tema, no en una plantilla:
 - Copernicus / ESA — **Sentinel-1 GRD**, distribuido por Microsoft Planetary
   Computer. Datos Copernicus, uso libre con atribución.
 - Copernicus / ESA — **DEM GLO-30**, vía AWS Open Data.
-- OpenStreetMap — mapa base y geocodificación, **ODbL**.
+- OpenStreetMap: mapa base (vía Protomaps) y geocodificación, **ODbL**.

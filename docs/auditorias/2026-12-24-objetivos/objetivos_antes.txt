@@ -1,0 +1,32 @@
+O1 1003546 personas, 14044 puntos
+   nivel bajo: 224343 (22.4 %)
+   nivel alto: 73228 (7.3 %)
+   nivel medio: 118482 (11.8 %)
+   nivel sindato: 587493 (58.5 %)
+   regla nada: 381579 (38.0 %)
+   regla lejanos: 224343 (22.4 %)
+   regla modelo: 205914 (20.5 %)
+   regla registros: 153921 (15.3 %)
+   regla normativa: 28796 (2.9 %)
+   regla borde: 7657 (0.8 %)
+   regla derivada: 723 (0.1 %)
+   regla observada: 489 (0.0 %)
+   regla campamento: 124 (0.0 %)
+O2 comuna correcta 58.7 %; equivocada 311856 (31.1 %); sin comuna 102108
+   TEMUCO: 274444 de 290661 (94.4 %)
+   VICTORIA: 33991 de 33991 (100.0 %)
+   COLLIPULLI: 18547 de 23935 (77.5 %)
+   VILCÚN: 11743 de 31490 (37.3 %)
+   PITRUFQUÉN: 7923 de 26848 (29.5 %)
+   VILLARRICA: 6780 de 67185 (10.1 %)
+   CARAHUE: 6633 de 24858 (26.7 %)
+   FREIRE: 6343 de 25994 (24.4 %)
+O3 en 236 localidades (714756 personas), 265310 (37.1 %) tienen otro nivel que el centro; 45984 están en alto y el centro no
+   ANGOL|ANGOL: 44252 de 48148 distinto, 7235 en alto, centro=sindato
+   TEMUCO|TEMUCO: 29922 de 227403 distinto, 5276 en alto, centro=sindato
+   VILLARRICA|VILLARRICA: 28747 de 33334 distinto, 2377 en alto, centro=medio
+   PADRE LAS CASAS|PADRE LAS CASAS: 22202 de 41379 distinto, 5776 en alto, centro=bajo
+   PUCÓN|PUCÓN: 13679 de 17368 distinto, 0 en alto, centro=alto
+   LAUTARO|LAUTARO: 13602 de 24927 distinto, 3857 en alto, centro=bajo
+   NUEVA IMPERIAL|NUEVA IMPERIAL: 11773 de 17065 distinto, 0 en alto, centro=alto
+   TEMUCO|LABRANZA: 9856 de 35893 distinto, 9856 en alto, centro=sindato

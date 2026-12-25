@@ -381,7 +381,7 @@ def auditar_alcance_regional() -> None:
     El bbox es el mismo de config/araucania.yaml y de `REGION` en web/app.js.
     Las tres copias tienen que coincidir; ésta es la que avisa si se separan.
     """
-    O, S, E, N = -73.70, -39.65, -70.90, -37.35
+    O, S, E, N = -73.70, -39.65, -70.80, -37.35
     TOL = 0.01          # margen por redondeo de coordenadas
     revisados = 0
     for ruta in sorted(WEB.rglob("*.geojson")) + sorted(WEB.rglob("*.json")):

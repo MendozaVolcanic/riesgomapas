@@ -1,0 +1,20 @@
+OK    control: una dirección exacta entrega veredicto: sindato
+FALLA una dirección exacta no avisa que no se encontró: No se encontró ese número exacto: la respuesta es para un punto medio de esa calle. Si puedes, toca el mapa sobre el lugar preciso.
+FALLA la respuesta dice qué hacer
+OK    y nombra la municipalidad que corresponde
+FALLA el texto que se comparte lleva el enlace al visor
+FALLA «Pucón» responde sin inventar un veredicto: ℹ️ Registros de inundación a cierta distancia  📍 Pucón, Provincia de C
+FALLA «Labranza» responde sin inventar un veredicto: ❔ Sin registros observados ni norma, pero un modelo sí marca este punt
+FALLA un número que no existe pide marcar el lugar
+FALLA a Nominatim sólo va la dirección que se pidió, una vez: ["Manuel Montt 850, Temuco", "Manuel Montt 850, Temuco", "Pucón", "Pucón", "Labranza", "Labranza", "Balmaceda 500, Temuco", "Balmaceda 500, Temuco"]
+FALLA elegir la comuna Temuco responde
+FALLA elegir la comuna Victoria responde
+FALLA la Plaza de Temuco es de Temuco: Padre Las Casas
+FALLA un punto de Los Ríos no recibe veredicto de La Araucanía
+FALLA sin señal, «Pucón» se encuentra: No se pudo buscar (Failed to fetch). Prueba tocando el mapa.
+FALLA sin señal, «Labranza» se encuentra: No se pudo buscar (Failed to fetch). Prueba tocando el mapa.
+FALLA sin señal, «Quepe» se encuentra: No se pudo buscar (Failed to fetch). Prueba tocando el mapa.
+FALLA sin señal, una dirección dice qué sí funciona: No se pudo buscar (Failed to fetch). Prueba tocando el mapa.
+OK    sin errores de JavaScript
+
+15 fallas
