@@ -32,10 +32,11 @@ const RADIOS = { cercano: 300, medio: 500, contexto: 1500 };
  */
 const REGION = {
   nombre: 'La Araucanía',
-  bbox: [-73.70, -39.65, -70.90, -37.35],   // [oeste, sur, este, norte]
-  // Margen para poder ver el borde de la región sin que quede pegado al canto
-  // de la pantalla. No amplía el alcance: `dentroDeRegion` usa el bbox pelado.
-  margenGrados: 0.30,
+  bbox: [-73.70, -39.65, -70.80, -37.35],   // [oeste, sur, este, norte]
+  // Hasta dónde se desplaza el mapa: el recorte del fondo propio (RECUADRO de
+  // scripts/27_fondo_mapa.py). Más allá no hay calles que mostrar. No amplía el
+  // alcance: `dentroDeRegion` usa el bbox.
+  vista: [-74.00, -39.95, -70.60, -37.05],
 };
 
 /** Holgura del límite comunal: la simplificación del script 24 lo mueve hasta
@@ -52,9 +53,8 @@ const dentroDeRegion = (lon, lat) => {
 
 /** Límites de desplazamiento del mapa, en el formato que espera MapLibre. */
 const limitesMapa = () => {
-  const [o, s, e, n] = REGION.bbox;
-  const m = REGION.margenGrados;
-  return [[o - m, s - m], [e + m, n + m]];
+  const [o, s, e, n] = REGION.vista;
+  return [[o, s], [e, n]];
 };
 
 const estado = {

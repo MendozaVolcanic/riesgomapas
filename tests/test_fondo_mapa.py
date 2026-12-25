@@ -11,7 +11,7 @@ import pytest
 RAIZ = Path(__file__).resolve().parent.parent
 FONDO = RAIZ / "web/data/fondo"
 sys.path.insert(0, str(RAIZ / "scripts"))
-_s = importlib.util.spec_from_file_location("fondo_mapa", RAIZ / "scripts/25_fondo_mapa.py")
+_s = importlib.util.spec_from_file_location("fondo_mapa", RAIZ / "scripts/27_fondo_mapa.py")
 fm = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(fm)
 INDICE = json.loads((FONDO / "indice.json").read_text(encoding="utf-8"))

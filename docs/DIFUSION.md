@@ -171,7 +171,7 @@ Las dos dependencias externas prohíben justamente lo que el visor hace:
 
 ### La salida, sin costo
 
-> **Hecho el 25-dic-2026** con `scripts/25_fondo_mapa.py`. La inferencia de 30 a 60 MB
+> **Hecho el 25-dic-2026** con `scripts/27_fondo_mapa.py`. La inferencia de 30 a 60 MB
 > de más abajo se midió: 31,1 MB a zoom 14 con todas las capas y **16,6 MB** sin uso de
 > suelo, vegetación ni puntos de interés (zoom 15: 35,5 MB). Son dos archivos, base
 > (2,6 MB, zoom 0 a 11) y detalle (13,9 MB, zoom 12 a 14). GitHub bloquea archivos

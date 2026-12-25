@@ -16,7 +16,8 @@ la Ordenanza Local. El SIG es de enero de 2024, anterior a la promulgación.
 Requiere: los shapefiles en data/raw/gore_drive/lumaco/ (carpeta pública del
 Gobierno Regional, ids en docs/INVENTARIO_FUENTES.md §1.2c)
 Salida: data/processed/areas_riesgo_lumaco.geojson, y las agrega a
-web/data/areas-riesgo-inundacion.geojson. El script 06 también las lee, para que
+web/data/areas-riesgo-inundacion.geojson y a
+data/processed/areas_riesgo_prc_araucania.geojson. El script 06 también las lee, para que
 regenerar la capa no las pierda.
 """
 from __future__ import annotations
@@ -92,12 +93,15 @@ def main() -> None:
                       "septiembre de 2025: podría diferir del plano aprobado. El plano firmado manda.",
         escala_original="no declarado por la fuente", fecha_dato="2024-01"))
 
-    web = WEB_DATA / "areas-riesgo-inundacion.geojson"
-    fc = json.loads(web.read_text(encoding="utf-8"))
-    antes = len(fc["features"])
-    fc["features"] = combinar(fc["features"], feats)
-    web.write_text(json.dumps(fc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    log(f"  capa normativa: {antes} → {len(fc['features'])} polígonos")
+    # Las dos: la que baja el visor y la base de la que salen el paquete y las
+    # auditorías. Agregarla sólo a la publicada las dejaba contando distinto.
+    for ruta in (WEB_DATA / "areas-riesgo-inundacion.geojson",
+                 DATA_PROC / "areas_riesgo_prc_araucania.geojson"):
+        fc = json.loads(ruta.read_text(encoding="utf-8"))
+        antes = len(fc["features"])
+        fc["features"] = combinar(fc["features"], feats)
+        ruta.write_text(json.dumps(fc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        log(f"  {ruta.name}: {antes} → {len(fc['features'])} polígonos")
 
 
 if __name__ == "__main__":

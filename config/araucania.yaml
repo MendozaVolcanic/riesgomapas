@@ -6,7 +6,8 @@ region:
   nombre: "LA ARAUCANÍA"
   codigo_dpa: "09"
   # bbox aproximado en EPSG:4326 (lon_min, lat_min, lon_max, lat_max)
-  bbox: [-73.70, -39.65, -70.90, -37.35]
+  # El este era -70.90 y cortaba la cordillera: el límite del INE llega a -70.83.
+  bbox: [-73.70, -39.65, -70.80, -37.35]
   # husos UTM: el meridiano 72°W parte la región.
   # 18S cubre el grueso (Temuco, Angol, costa); 19S la cordillera (Pucón, Curarrehue, Lonquimay)
   utm:

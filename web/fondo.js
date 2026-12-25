@@ -3,7 +3,7 @@
  * Por qué no OpenStreetMap directo: sus teselas prohíben la descarga anticipada
  * y el uso sin conexión, que es para lo que existe este sitio. El dato es el
  * mismo (OpenStreetMap), servido desde acá en dos archivos PMTiles que genera
- * scripts/25_fondo_mapa.py:
+ * scripts/27_fondo_mapa.py:
  *
  *   base     toda la región a grandes rasgos. La guarda sola el service worker.
  *   detalle  calles y nombres. Con señal se piden sólo los tramos que se miran;

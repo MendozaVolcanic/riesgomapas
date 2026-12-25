@@ -90,3 +90,14 @@ def test_lo_que_se_escribe_no_viaja_solo():
     js = (RAIZ / "web/app.js").read_text(encoding="utf-8")
     assert js.count("nominatim.openstreetmap.org/search") == 1
     assert len(re.findall(r"\bgeocodificar\(", js)) == 2      # definición y buscar()
+
+
+def test_el_recuadro_del_visor_contiene_toda_la_region():
+    """Con el este en -70,90 una franja de Lonquimay respondía «fuera del alcance»."""
+    js = (RAIZ / "web/app.js").read_text(encoding="utf-8")
+    caja = lambda k: [float(x) for x in re.search(k + r": \[([-\d., ]+)\]", js).group(1).split(",")]
+    bbox, vista = caja("bbox"), caja("vista")
+    for _n, g in _comunas():
+        o, s, e, n = g.bounds
+        assert bbox[0] <= o and bbox[1] <= s and e <= bbox[2] and n <= bbox[3]
+    assert vista[0] < bbox[0] and vista[1] < bbox[1] and bbox[2] < vista[2] and bbox[3] < vista[3]

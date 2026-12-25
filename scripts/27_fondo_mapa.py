@@ -23,8 +23,8 @@ Requiere: conexión; web/data/territorio/comunas.geojson (script 24).
 Salida: web/data/fondo/*.pmtiles y web/data/fondo/indice.json
 
 Uso:
-  python scripts/25_fondo_mapa.py --build 20261224 --medir   # pesos, sin bajar teselas
-  python scripts/25_fondo_mapa.py --build 20261224
+  python scripts/27_fondo_mapa.py --build 20261224 --medir   # pesos, sin bajar teselas
+  python scripts/27_fondo_mapa.py --build 20261224
 
 Protomaps borra los archivos diarios viejos: para actualizar, usa la fecha de
 ayer. La salida lleva la fecha en el nombre, así nunca se mezclan dos versiones.
@@ -51,7 +51,7 @@ COMUNAS = RAIZ / "web/data/territorio/comunas.geojson"
 SALIDA = RAIZ / "web/data/fondo"
 ORIGEN = "https://build.protomaps.com/{}.pmtiles"
 
-# El mismo recuadro que `limitesMapa()` en web/app.js: REGION.bbox + margen.
+# El mismo recuadro que `limitesMapa()` en web/app.js: REGION.vista.
 RECUADRO = (-74.00, -39.95, -70.60, -37.05)
 ZOOM_AMPLIO = 11
 ZOOM_MAX = 14

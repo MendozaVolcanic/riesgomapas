@@ -72,7 +72,7 @@ declara su error. Nunca las fusiona en un número único.
   localidades del Censo 2024 van en el aparato. Una localidad no recibe veredicto:
   el visor acerca el mapa y pide marcar el lugar. Las direcciones se consultan a
   OpenStreetMap sólo cuando se piden.
-- **Fondo de calles propio**, recortado de OpenStreetMap (`scripts/25_fondo_mapa.py`):
+- **Fondo de calles propio**, recortado de OpenStreetMap (`scripts/27_fondo_mapa.py`):
   la región a grandes rasgos se guarda sola (2,6 MB) y cada persona guarda con sus
   calles las zonas que elija, viendo antes cuánto pesan (una comuna, 0,3 a 1,5 MB).
 - **Frontend estático** que responde por dirección, por ubicación GPS o tocando
