@@ -19,8 +19,8 @@ Fuente: services3.arcgis.com/cTnMkBRk4HWkUCRo — `Campamentos_AR_2024/3`
 Requiere: nada. El cruce con el área de riesgo (campos AR_IPT/TIP_AR_IPT) ya
         viene resuelto por MINVU en origen — este script no lo recalcula, así
         que NO depende de 06_areas_riesgo_prc.py pese a lo que dice scripts/ORDEN.md.
-Salida: data/processed/campamentos_araucania.geojson
-        web/data/campamentos-inundacion.geojson
+Salida: data/processed/<region>/campamentos.geojson
+        web/data/<region>/campamentos-inundacion.geojson
 """
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ from comun import (  # noqa: E402
     anillos_a_geojson,
     DATA_PROC,
     WEB_DATA,
+    cargar_config,
     consultar_capa_arcgis,
     escribir_geojson,
     log,
@@ -64,9 +65,10 @@ def anio_catastro(valor) -> str | None:
 
 
 def main() -> None:
+    region = cargar_config()["region"]
     log("catastro de campamentos MINVU")
-    feats_raw = consultar_capa_arcgis(CAPA, where="REGION LIKE '%raucan%'", campos="*")
-    log(f"  {len(feats_raw)} campamentos en La Araucanía")
+    feats_raw = consultar_capa_arcgis(CAPA, where=f"REGION LIKE '%{region['busca'][1:]}%'", campos="*")
+    log(f"  {len(feats_raw)} campamentos en {region['titulo']}")
 
     feats = []
     for x in feats_raw:
@@ -97,7 +99,7 @@ def main() -> None:
         fuente="MINVU — Catastro Nacional de Campamentos, con marca de área de "
                "riesgo del instrumento de planificación territorial",
         url=CAPA,
-        metodo="Descarga vía ArcGIS REST filtrada a La Araucanía. El cruce con el "
+        metodo=f"Descarga vía ArcGIS REST filtrada a {region['titulo']}. El cruce con el "
                "área de riesgo lo hace MINVU en origen (campos AR_IPT y "
                "TIP_AR_IPT); acá no se recalcula.",
         capa_evidencia="D_operacional",
@@ -108,7 +110,7 @@ def main() -> None:
         fecha_dato="catastro 2019 o 2022 según campamento; el año va por registro",
     )
 
-    escribir_geojson(feats, DATA_PROC / "campamentos_araucania.geojson", meta)
+    escribir_geojson(feats, DATA_PROC / "campamentos.geojson", meta)
     inund = [f for f in feats if f["properties"]["es_inundacion"]]
     escribir_geojson(inund, WEB_DATA / "campamentos-inundacion.geojson", meta)
 

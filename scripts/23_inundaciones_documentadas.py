@@ -28,9 +28,9 @@ Dato incoherente, se cae (REGLAS §2): un valor de `agua`, `confianza` o
 `fuente_tipo` que el script no conoce, o un evento publicable sin fuente, sin fecha
 o sin error positivo.
 
-Requiere: nada del pipeline. Lee data/processed/documentadas/eventos.json, copia
+Requiere: nada del pipeline. Lee data/processed/<region>/documentadas/eventos.json, copia
         del insumo de la validación histórica (ver el README de esa carpeta).
-Salida: web/data/documentadas/inundaciones-documentadas.geojson
+Salida: web/data/<region>/documentadas/inundaciones-documentadas.geojson
 """
 from __future__ import annotations
 
@@ -43,6 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from comun import (  # noqa: E402
+    solo_para,
     DATA_PROC,
     WEB_DATA,
     escribir_geojson,
@@ -97,10 +98,11 @@ def segundo_lector(v) -> str:
 
 
 def main() -> None:
+    solo_para("araucania")
     log("inundaciones documentadas por prensa o autoridad")
     if not ENTRADA.exists():
         raise SystemExit(f"Falta {ENTRADA}. Cópialo desde la validación histórica: "
-                         "ver data/processed/documentadas/README.md.")
+                         "ver data/processed/<region>/documentadas/README.md.")
     try:
         eventos = json.loads(ENTRADA.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
@@ -176,7 +178,7 @@ def main() -> None:
     meta = procedencia(
         fuente="Validación histórica de riesgomapas (6-dic-2026): notas de prensa y "
                "documentos de la autoridad, una URL por evento",
-        url="data/processed/documentadas/eventos.json",
+        url="data/processed/araucania/documentadas/eventos.json",
         metodo="Dos investigadores leyeron las fuentes y geocodificaron el lugar "
                "nombrado con Nominatim. Entra sólo lo que la fuente describe como "
                "agua en viviendas o calles; quedan fuera evacuaciones, cortes de "

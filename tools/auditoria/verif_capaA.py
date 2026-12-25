@@ -4,8 +4,8 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 from pathlib import Path
 from shapely.geometry import shape
 R = Path(__file__).resolve().parents[2]
-pub = json.loads((R/"web/data/areas-riesgo-inundacion.geojson").read_text(encoding="utf-8"))
-uni = json.loads((R/"data/processed/areas_riesgo_prc_araucania.geojson").read_text(encoding="utf-8"))
+pub = json.loads((R/"web/data/araucania/areas-riesgo-inundacion.geojson").read_text(encoding="utf-8"))
+uni = json.loads((R/"data/processed/araucania/areas_riesgo_prc.geojson").read_text(encoding="utf-8"))
 F = pub["features"]
 print(f"publicados={len(F)}  universo={len(uni['features'])}")
 print("meta.capa_evidencia =", pub.get("procedencia",{}).get("capa_evidencia"))

@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """fidelidad_laminas.py — ¿los polígonos publicados reproducen lo que la lámina muestra?
 
-POR QUÉ. Los GeoJSON de `data/processed/laminas/` se produjeron una vez y nadie los
+POR QUÉ. Los GeoJSON de `data/processed/araucania/laminas/` se produjeron una vez y nadie los
 volvió a poner sobre su lámina. Esta prueba re-renderiza cada polígono publicado sobre
 la imagen de origen (la misma que extrae el script 18) y mide, POR CLASE:
 
@@ -76,7 +76,7 @@ def publicados(lid: str, epsg: int):
     from shapely.geometry import shape
     from shapely.ops import transform as sh_transform
     tr = Transformer.from_crs("EPSG:4326", f"EPSG:{epsg}", always_xy=True)
-    d = json.loads((RAIZ / "data/processed/laminas" / f"{lid}.geojson").read_text(encoding="utf-8"))
+    d = json.loads((RAIZ / "data/processed/araucania/laminas" / f"{lid}.geojson").read_text(encoding="utf-8"))
     out = {}
     for f in d["features"]:
         out.setdefault(f["properties"]["clase"], []).append(

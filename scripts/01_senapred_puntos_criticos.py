@@ -11,7 +11,7 @@ probabilidad.
 
 Fuente: https://services5.arcgis.com/i7S5PSnIJAUcWvSE/arcgis/rest/services/
 Requiere: nada (baja directo del ArcGIS de SENAPRED)
-Salida: data/processed/senapred_*.geojson + web/data/puntos-criticos/<comuna>.geojson
+Salida: data/processed/<region>/senapred_*.geojson + web/data/<region>/puntos-criticos/<comuna>.geojson
 """
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import (  # noqa: E402
     DATA_PROC,
     DATA_RAW,
+    REGION,
     WEB_DATA,
     cargar_config,
     consultar_capa_arcgis,
@@ -106,13 +107,13 @@ def descargar_serie(anio: int, url: str) -> tuple[list[dict], dict[str, str]] | 
         return None
 
 
-def es_araucania(valor: str | None) -> bool:
+def es_de_la_region(valor: str | None, region: dict) -> bool:
     """La región viene como nombre en la serie 2026 y como código DPA ('09') en
     las series 2020-2022. Hay que aceptar ambas o el histórico sale vacío."""
     if not valor:
         return False
     v = str(valor).strip()
-    return "araucan" in _norm(v) or v.zfill(2) == "09"
+    return region["busca"] in _norm(v) or v.zfill(2) == region["codigo_dpa"]
 
 
 def tabla_comunas() -> dict[str, str]:
@@ -177,7 +178,7 @@ def a_feature(attrs: dict, mapa: dict[str, str], geom: dict | None, anio: int,
         "acciones_prev": v("acciones_prev"),
         "acciones_sol": v("acciones_sol"),
         # Clasificación propia: ¿esta causa es de origen hídrico?
-        # Regla explícita, no heurística — la lista vive en config/araucania.yaml.
+        # Regla explícita, no heurística — la lista vive en config/comun.yaml.
         "es_inundacion": causa in causas_inund if causa else False,
     }
     return {
@@ -215,10 +216,10 @@ def main() -> None:
         for ft in feats_raw:
             f = a_feature(ft.get("attributes", {}), mapa, ft.get("geometry"),
                           anio, causas_inund)
-            if f and es_araucania(f["properties"]["region"]):
+            if f and es_de_la_region(f["properties"]["region"], cfg["region"]):
                 conv.append(f)
         todas[anio] = conv
-        log(f"  Araucanía {anio}: {len(conv)} puntos")
+        log(f"  {cfg['region']['titulo']} {anio}: {len(conv)} puntos")
 
     if SERIE_REFERENCIA not in todas:
         raise SystemExit(f"la serie de referencia {SERIE_REFERENCIA} no se pudo descargar")
@@ -261,7 +262,7 @@ def main() -> None:
         fuente="SENAPRED — Puntos Críticos, Programa Invierno",
         url=SERIES[SERIE_REFERENCIA],
         metodo="Descarga directa vía ArcGIS REST, filtro por región, clasificación "
-               "de causa según config/araucania.yaml, reincidencia contra series "
+               "de causa según config/comun.yaml, reincidencia contra series "
                f"{sorted(todas)}. Se cuentan como inundación sólo las causas de "
                "origen FLUVIAL —desborde de cauce y activación de quebradas—; el "
                "anegamiento urbano por drenaje insuficiente queda fuera de alcance "
@@ -275,7 +276,7 @@ def main() -> None:
         fecha_dato=f"temporada {SERIE_REFERENCIA}",
     )
 
-    escribir_geojson(actual, DATA_PROC / "senapred_puntos_criticos_araucania.geojson", meta)
+    escribir_geojson(actual, DATA_PROC / "senapred_puntos_criticos.geojson", meta)
 
     solo_inund = [f for f in actual if f["properties"]["es_inundacion"]]
     escribir_geojson(solo_inund, WEB_DATA / "puntos-criticos-inundacion.geojson", meta)
@@ -296,7 +297,7 @@ def main() -> None:
     if sin_clasificar:
         # Una causa nueva en la fuente que nadie clasificó se iría en silencio al
         # grupo «no es inundación». Mejor que grite.
-        raise SystemExit(f"causas sin clasificar en config/araucania.yaml: {sorted(sin_clasificar)}")
+        raise SystemExit(f"causas sin clasificar en config/comun.yaml: {sorted(sin_clasificar)}")
 
     # --- Shards por comuna para el frontend offline -------------------------
     por_comuna: dict[str, list[dict]] = collections.defaultdict(list)
@@ -346,7 +347,7 @@ def main() -> None:
 
     # --- Resumen a consola --------------------------------------------------
     log("")
-    log(f"TOTAL Araucanía {SERIE_REFERENCIA}: {len(actual)} puntos críticos")
+    log(f"TOTAL {cfg['region']['titulo']} {SERIE_REFERENCIA}: {len(actual)} puntos críticos")
     log(f"  de origen hídrico (inundación): {len(solo_inund)}")
     log(f"  crónicos (3+ temporadas): {sum(1 for f in solo_inund if f['properties']['cronico'])}")
     log("")
@@ -358,7 +359,7 @@ def main() -> None:
     # Crudo para trazabilidad
     (DATA_RAW / "senapred").mkdir(parents=True, exist_ok=True)
     for anio, feats in todas.items():
-        (DATA_RAW / "senapred" / f"araucania_{anio}.json").write_text(
+        (DATA_RAW / "senapred" / f"{REGION}_{anio}.json").write_text(
             json.dumps(feats, ensure_ascii=False), encoding="utf-8")
 
 

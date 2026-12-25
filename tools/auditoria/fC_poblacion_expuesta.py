@@ -7,7 +7,7 @@ Frente C de la auditoría del 15-nov-2026. NO publica nada al visor: escribe tab
 docs/auditorias/2026-11-15/frente-C/.
 
 QUÉ HACE
-  1. Lee el censo (data/processed/censo/censo-2024-araucania.geojson) y quita las 33
+  1. Lee el censo (data/processed/araucania/censo/censo-2024.geojson) y quita las 33
      aldeas de la capa 2 SOLO si se comprueba, aldea por aldea, que su población es la
      suma exacta de las manzanas de la capa 0 cuyo punto representativo cae dentro.
      Si alguna no cuadra, se cae (dato incoherente, REGLAS.md §2).
@@ -57,7 +57,7 @@ from shapely.geometry import box
 from shapely import affinity
 
 RAIZ = Path(__file__).resolve().parents[2]
-CENSO = RAIZ / "data" / "processed" / "censo" / "censo-2024-araucania.geojson"
+CENSO = RAIZ / "data" / "processed" / "araucania" / "censo" / "censo-2024.geojson"
 SALIDA = RAIZ / "docs" / "auditorias" / "2026-11-15" / "frente-C"
 CRS_M = 32719
 UMBRAL_DENTRO = 0.9999
@@ -69,7 +69,7 @@ CAMPOS_V = [
 ]
 CRITERIOS = ["dentro", "punto", "reparto", "cualquier"]
 
-W = "web/data/"
+W = "web/data/araucania/"
 CAPAS = [
     # (capa de evidencia, subcapa, archivo, filtro, campo de error de borde)
     ("A_normativo", "todas", W + "areas-riesgo-inundacion.geojson", None, None),

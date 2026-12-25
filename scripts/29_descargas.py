@@ -8,7 +8,7 @@ No va la capa regional del Gobierno Regional (2016): se publica sin licencia dec
 así que se mira en el visor pero no se redistribuye como archivo. Tampoco la del JRC, que
 se baja mejor desde su origen.
 
-Requiere: 01, 06, 14, 19 (los GeoJSON de web/data/)
+Requiere: 01, 06, 14, 19 (los GeoJSON de web/data/<region>/)
 Salida: web/descargas/riesgomapas-la-araucania.gpkg, web/descargas/<capa>.kml,
         web/descargas/indice.json
 """
@@ -24,10 +24,12 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import RAIZ, WEB_DATA, log  # noqa: E402
+from comun import RAIZ, REGION, WEB_DATA, cargar_config, log, slug  # noqa: E402
 
-SALIDA = RAIZ / "web" / "descargas"
-GPKG = "riesgomapas-la-araucania.gpkg"
+# La Araucanía se publicó primero y sus enlaces ya circulan: conserva su dirección.
+CARPETA = "descargas" if REGION == "araucania" else f"descargas/{REGION}"
+SALIDA = RAIZ / "web" / CARPETA
+GPKG = f"riesgomapas-{slug(cargar_config()['region']['titulo'])}.gpkg"
 # capa: (archivo, título, tipo de evidencia, campos que sirven de nombre en el KML)
 CAPAS = {
     "a_plan_regulador": ("areas-riesgo-inundacion.geojson", "Áreas de riesgo de los planes reguladores",
@@ -80,13 +82,13 @@ def main() -> None:
         k.to_file(SALIDA / f"{capa}.kml", driver="KML")
         procedencias.append(fila)
         indice.append({"capa": capa, "titulo": titulo, "evidencia": evidencia, "elementos": len(g),
-                       "geojson": f"data/{archivo}", "kml": f"descargas/{capa}.kml",
+                       "geojson": f"data/{REGION}/{archivo}", "kml": f"{CARPETA}/{capa}.kml",
                        "kml_kb": round((SALIDA / f"{capa}.kml").stat().st_size / 1024)})
     tabla = gpd.GeoDataFrame(pd.DataFrame(procedencias), geometry=[None] * len(procedencias), crs=4326)
     tabla.to_file(SALIDA / GPKG, layer="leeme_procedencia", driver="GPKG", mode="a")
     datos = (SALIDA / GPKG).read_bytes()
     (SALIDA / "indice.json").write_text(json.dumps({
-        "gpkg": f"descargas/{GPKG}", "gpkg_kb": round(len(datos) / 1024),
+        "gpkg": f"{CARPETA}/{GPKG}", "gpkg_kb": round(len(datos) / 1024),
         "sha256": hashlib.sha256(datos).hexdigest(), "capas": indice}, ensure_ascii=False, indent=1), encoding="utf-8")
     for x in indice:
         log(f"  {x['capa']}: {x['elementos']} elementos, KML {x['kml_kb']} KB")

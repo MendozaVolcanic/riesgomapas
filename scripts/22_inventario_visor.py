@@ -19,11 +19,11 @@ Qué cuidado tiene:
 - «Sin cartografía» es sólo la comuna que no aparece en ninguna capa cartográfica
   (área de riesgo, trazado derivado, plano ubicado o lámina localizada).
 
-Lee sólo lo que el visor ya publica en `web/data/`, así que el inventario describe
+Lee sólo lo que el visor ya publica en `web/data/<region>/`, así que el inventario describe
 exactamente lo que una persona ve.
 
 Requiere: 19_estado_comunas.py (y, a través de él, 01, 06, 09, 10, 13, 14, 15, 18).
-Salida: web/data/inventario.json (unos 5 kB, va offline en el visor).
+Salida: web/data/<region>/inventario.json (unos 5 kB, va offline en el visor).
 """
 from __future__ import annotations
 
@@ -32,9 +32,9 @@ import unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 
-from comun import RAIZ, log, procedencia
+from comun import WEB_DATA, log, procedencia
 
-WEB = RAIZ / "web" / "data"
+WEB = WEB_DATA
 SALIDA = WEB / "inventario.json"
 
 # Estado en el registro EAE -> grupo. Lista cerrada a propósito (ver docstring).

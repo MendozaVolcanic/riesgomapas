@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[2]
-PUNTOS = RAIZ / "web" / "data" / "puntos-criticos-inundacion.geojson"
+PUNTOS = RAIZ / "web" / "data" / "araucania" / "puntos-criticos-inundacion.geojson"
 
 RADIOS = {"cercano": 300.0, "medio": 500.0, "contexto": 1500.0}   # app.js:17
 R_TIERRA = 6371000.0                                              # app.js:136

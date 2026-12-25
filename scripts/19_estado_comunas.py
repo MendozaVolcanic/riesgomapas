@@ -25,13 +25,13 @@ dicho qué existe y qué no:
 riesgo**. Que una comuna aparezca sin cartografía NO significa que no se inunde;
 significa que nadie levantó el mapa. Es justamente lo que se quiere mostrar.
 
-Requiere: 01_senapred_puntos_criticos.py (web/data/indice-comunas.json),
-        06_areas_riesgo_prc.py (web/data/areas-riesgo-inundacion.geojson),
-        10_exportar_superposiciones.py (web/data/planos/indice.json, que a su
-        vez necesita 08) y 09_exportar_catalogo.py (web/data/catalogo-documentos.json)
+Requiere: 01_senapred_puntos_criticos.py (web/data/<region>/indice-comunas.json),
+        06_areas_riesgo_prc.py (web/data/<region>/areas-riesgo-inundacion.geojson),
+        10_exportar_superposiciones.py (web/data/<region>/planos/indice.json, que a su
+        vez necesita 08) y 09_exportar_catalogo.py (web/data/<region>/catalogo-documentos.json)
         — las cuatro son obligatorias, ver requerido() más abajo. Opcional:
-        16_censo_2024.py (población) y 18_vectorizar_laminas.py (data/processed/laminas/*.geojson).
-Salida: web/data/estado-comunas.json
+        16_censo_2024.py (población) y 18_vectorizar_laminas.py (data/processed/<region>/laminas/*.geojson).
+Salida: web/data/<region>/estado-comunas.json
 """
 from __future__ import annotations
 
@@ -105,7 +105,7 @@ def requerido(ruta: Path, script: str):
 def main() -> None:
     cfg = cargar_config()
     comunas = [c for prov in cfg["provincias"].values() for c in prov]
-    log(f"{len(comunas)} comunas de La Araucanía")
+    log(f"{len(comunas)} comunas de {cfg['region']['titulo']}")
 
     # --- gente, del Censo 2024 (si está descargado) --------------------------
     #
@@ -113,7 +113,7 @@ def main() -> None:
     # puede correr sin él. Cuando falta, la población va en None y el visor lo
     # dice — no se inventa ni se rellena con una cifra de otro año.
     poblacion: dict[str, dict] = {}
-    censo = DATA_PROC / "censo" / "censo-2024-araucania.geojson"
+    censo = DATA_PROC / "censo" / "censo-2024.geojson"
     if censo.exists():
         d = cargar(censo)
         for f in d["features"]:
@@ -174,7 +174,7 @@ def main() -> None:
     #
     # Y se PUBLICAN, no sólo se cuentan. El bloque de comuna anunciaba «N
     # polígonos que convertimos nosotros» y esos polígonos no estaban en
-    # web/data/: prometer evidencia que no se puede ver es peor que no
+    # web/data/<region>/: prometer evidencia que no se puede ver es peor que no
     # mencionarla. Van a un archivo aparte y con su propio sello, porque son
     # producto DERIVADO y no pueden mezclarse con el vectorial del MINVU, que sí
     # tiene efecto legal.
@@ -231,7 +231,7 @@ def main() -> None:
             "type": "FeatureCollection", "features": derivados},
             ensure_ascii=False), encoding="utf-8")
         log(f"  láminas vectorizadas publicadas: {len(derivados)} polígonos "
-            f"→ web/data/laminas/vectorizadas.geojson")
+            f"→ web/data/<region>/laminas/vectorizadas.geojson")
 
 
     # Comunas cuyo plan regulador está en GeoIDE aunque no traiga área de riesgo

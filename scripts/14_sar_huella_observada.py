@@ -34,17 +34,17 @@ condiciones están en `sar.py`, que es donde vive la lógica probable sin red.
 Emparejar por órbita relativa y no por fecha no es un detalle: dos pasadas de
 geometría de vista distinta difieren por el terreno, no por el agua.
 
-Requiere: 24_territorio.py (web/data/territorio/comunas.geojson), el límite del INE
+Requiere: 24_territorio.py (web/data/<region>/territorio/comunas.geojson), el límite del INE
   con que se recorta a la región — opcional: 01_senapred_puntos_criticos.py
-  (web/data/puntos-criticos-inundacion.geojson), sólo si se usa --verificar,
+  (web/data/<region>/puntos-criticos-inundacion.geojson), sólo si se usa --verificar,
   para contrastar contra los puntos críticos; si falta, la verificación se omite.
 
 Salida:
-  data/processed/sar/<evento>/<track>/<fecha>.tif   σ⁰ dB por fecha (caché)
-  data/processed/sar/<evento>/<track>/estadistica_pre.tif
-  web/data/sar/huella-observada.geojson             la huella, capa B
-  web/data/sar/cobertura-sar.geojson                dónde SÍ se pudo mirar
-  web/data/sar/indice.json                          diagnóstico por track
+  data/processed/<region>/sar/<evento>/<track>/<fecha>.tif   σ⁰ dB por fecha (caché)
+  data/processed/<region>/sar/<evento>/<track>/estadistica_pre.tif
+  web/data/<region>/sar/huella-observada.geojson             la huella, capa B
+  web/data/<region>/sar/cobertura-sar.geojson                dónde SÍ se pudo mirar
+  web/data/<region>/sar/indice.json                          diagnóstico por track
 
 Uso:
   python scripts/14_sar_huella_observada.py
@@ -919,8 +919,8 @@ def main() -> None:
     # carpeta aparte; la corrida normal (sin --bbox) no cambia.
     if args.bbox:
         salida = WEB_DATA / "sar_prueba_bbox"
-        log(f"  --bbox activo: se escribe en web/data/sar_prueba_bbox/, "
-            "NO en web/data/sar/ (para no pisar la capa B publicada)")
+        log(f"  --bbox activo: se escribe en web/data/<region>/sar_prueba_bbox/, "
+            "NO en web/data/<region>/sar/ (para no pisar la capa B publicada)")
     else:
         salida = WEB_DATA / "sar"
     escribir_geojson(huella_feats, salida / "huella-observada.geojson", meta)
@@ -959,7 +959,7 @@ def main() -> None:
     }
     (salida / "indice.json").write_text(
         json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"  escrito web/data/{salida.name}/indice.json")
+    log(f"  escrito web/data/<region>/{salida.name}/indice.json")
 
     log("")
     log(f"TOTAL: {len(huella_feats)} polígonos · {area_total:.1f} km² "

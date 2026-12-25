@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 12 | `12_cosechar_municipios.py` | los sitios municipales → data/raw/documentos/ | — |
 | 03 | `03_descargar_documentos.py` | documentos del registro EAE → data/raw/ | — |
-| 05 | `05_eae_documentos.py` | índice nacional EAE → processed/eae/araucania.json | 03 |
+| 05 | `05_eae_documentos.py` | índice nacional EAE → processed/eae/region.json | 03 |
 | 07 | `07_buscar_laminas_riesgo.py` | abre los PDF y localiza las láminas | 05 + los PDF de 03; 12 opcional |
 | 08 | `08_georreferenciar_grilla.py` | planos con retícula vectorial → GeoTIFF | 07 |
 | 10 | `10_exportar_superposiciones.py` | publica los planos al visor | 08 |
@@ -43,6 +43,16 @@
 > los PDF de 03, y 20 usa más capas de las que decía. Cada script declara ahora
 > lo mismo en su propio docstring (`Requiere:`), y una prueba lo exige — así esta
 > tabla deja de ser la única fuente y se puede contrastar.
+
+## Regiones
+
+Cada script trabaja sobre una región: `--region nuble`. Sin eso, La Araucanía. Lee
+`config/comun.yaml` más `config/regiones/<region>.yaml`, y escribe en
+`data/processed/<region>/` y `web/data/<region>/`. Los hechos a mano para La Araucanía
+(04, 07, 08, 10, 11, 12, 15, 18, 20, 23, 25, 26 y 28) se detienen con otra región.
+
+`data/raw/` es una sola. En un worktree, que no la trae, se apunta a la de la copia
+principal con la variable `RIESGOMAPAS_RAW`.
 
 ## Camino corto
 

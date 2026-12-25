@@ -24,7 +24,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 m22 = importlib.import_module("22_inventario_visor")
-WEB = RAIZ / "web" / "data"
+WEB = RAIZ / "web" / "data" / "araucania"
 
 
 def _j(p):

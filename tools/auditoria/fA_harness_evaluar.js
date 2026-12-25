@@ -1,5 +1,5 @@
 /* fA_harness_evaluar.js : carga web/app.js REAL en Node, con los datos REALES
- * de web/data/, y expone evaluar(), porQue(), textoFicha() y el objeto estado.
+ * de web/data/araucania/, y expone evaluar(), porQue(), textoFicha() y el objeto estado.
  *
  * POR QUÉ. Reimplementar la regla de decisión en Python mediría la copia, no el
  * visor. Este arnés ejecuta el mismo archivo que baja el navegador; sólo se

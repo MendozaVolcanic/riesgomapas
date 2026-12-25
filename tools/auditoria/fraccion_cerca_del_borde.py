@@ -6,7 +6,7 @@ esa distancia del borde recibe un veredicto que el propio dato no sostiene.
 Este script mide cuánta gente está en esa franja.
 
 Qué mide: grilla de puntos (paso configurable, 20 m) dentro de las manzanas
-urbanas del Censo 2024 (data/processed/censo/censo-2024-araucania.geojson,
+urbanas del Censo 2024 (data/processed/araucania/censo/censo-2024.geojson,
 `unidad_censal` manzana_urbana o aldea) de cada comuna, recortada a la caja de
 interés (Catripulli es una localidad de Curarrehue: se usa la caja de la
 lámina vectorizada de esa comuna). Para cada punto, distancia en metros
@@ -39,12 +39,12 @@ from shapely.strtree import STRtree
 from shapely.validation import make_valid
 
 RAIZ = Path(__file__).resolve().parents[2]
-CENSO = RAIZ / "data/processed/censo/censo-2024-araucania.geojson"
+CENSO = RAIZ / "data/processed/araucania/censo/censo-2024.geojson"
 CAPAS = {
-    "A_normativo": "web/data/areas-riesgo-inundacion.geojson",
-    "A_derivada": "web/data/laminas/vectorizadas.geojson",
-    "C_gore": "web/data/gore/amenaza-inundacion.geojson",
-    "C_jrc_rp100": "web/data/jrc/rp100.geojson",
+    "A_normativo": "web/data/araucania/areas-riesgo-inundacion.geojson",
+    "A_derivada": "web/data/araucania/laminas/vectorizadas.geojson",
+    "C_gore": "web/data/araucania/gore/amenaza-inundacion.geojson",
+    "C_jrc_rp100": "web/data/araucania/jrc/rp100.geojson",
 }
 # Cajas de interés [oeste, sur, este, norte]. Angol y Curarrehue: caja de las
 # láminas vectorizadas (medida con shapely en la sesión de auditoría).

@@ -62,8 +62,8 @@ Uso:
 Requiere: config/laminas.yaml curado a mano (comuna, PDF y página, ya
         localizados por 07_buscar_laminas_riesgo.py) + el PDF correspondiente
         ya en data/raw/. El modo --censo requiere además 07 corrido con
-        --prioridad municipales (data/processed/eae/laminas_candidatas_municipales.json).
-Salida: data/processed/laminas/<id>.geojson
+        --prioridad municipales (data/processed/<region>/eae/laminas_candidatas_municipales.json).
+Salida: data/processed/<region>/laminas/<id>.geojson
 """
 from __future__ import annotations
 
@@ -81,6 +81,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from comun import (  # noqa: E402
+    solo_para,
     CONFIG, DATA_PROC, DATA_RAW, cargar_config, escribir_geojson, log, procedencia,
 )
 
@@ -791,6 +792,7 @@ def censo() -> None:
 # --------------------------------------------------------------------- main
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser()
     ap.add_argument("--id", help="procesar sólo esta lámina")
     ap.add_argument("--inspeccionar", metavar="PDF",

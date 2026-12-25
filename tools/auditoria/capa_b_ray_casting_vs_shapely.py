@@ -2,7 +2,7 @@
 punto-en-polígono del visor responda al revés?
 
 Se porta `dentroAnillo`/`poligonosQueContienen` de web/app.js a Python tal
-cual, y para cada polígono publicado en web/data/sar/huella-observada.geojson
+cual, y para cada polígono publicado en web/data/araucania/sar/huella-observada.geojson
 se evalúa en una grilla de puntos (centros de píxel de la rejilla SAR, más los
 puntos desplazados un cuarto de píxel) contra shapely.make_valid().contains().
 
@@ -40,7 +40,7 @@ ok = contiene(0.5,1.0,paj) == mv.contains(Point(0.5,1.0)) == True and contiene(0
 print("control pajarita: lóbulo dentro en ambos =", contiene(0.5,1.0,paj), mv.contains(Point(0.5,1.0)), "; punto fuera de ambos lóbulos (0,9, 0,05) =", not contiene(0.9,0.05,paj), not mv.contains(Point(0.9,0.05)), "→", "OK" if ok else "FALLÓ")
 if not ok: sys.exit(2)
 
-H = json.load(open("web/data/sar/huella-observada.geojson", encoding="utf-8"))["features"]
+H = json.load(open("web/data/araucania/sar/huella-observada.geojson", encoding="utf-8"))["features"]
 res = 0.00045; x0, y0 = -73.7, -37.35
 desac = 0; evaluados = 0; polis_con_desac = []
 for i, f in enumerate(H):

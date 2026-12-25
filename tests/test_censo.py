@@ -58,7 +58,7 @@ def test_una_aldea_que_no_es_la_suma_de_sus_manzanas_detiene_el_script():
 
 
 def test_estado_comunas_no_cuenta_aldeas_dos_veces():
-    d = json.loads((RAIZ / "web" / "data" / "estado-comunas.json").read_text("utf-8"))
+    d = json.loads((RAIZ / "web" / "data" / "araucania" / "estado-comunas.json").read_text("utf-8"))
     total = sum(c["personas"] or 0 for c in d["comunas"])
     assert total == POBLACION_REGION, (
         f"estado-comunas.json suma {total:,} personas; el censo sin aldeas "
@@ -67,7 +67,7 @@ def test_estado_comunas_no_cuenta_aldeas_dos_veces():
 
 def test_agua_de_rio_se_rotula_como_viviendas():
     """El INE define n_fuente_agua_rio como viviendas, no hogares (F-308)."""
-    d = json.loads((RAIZ / "web" / "data" / "estado-comunas.json").read_text("utf-8"))
+    d = json.loads((RAIZ / "web" / "data" / "araucania" / "estado-comunas.json").read_text("utf-8"))
     c = d["comunas"][0]
     assert "hogares_agua_de_rio" not in c
     assert "viviendas_agua_de_rio" in c

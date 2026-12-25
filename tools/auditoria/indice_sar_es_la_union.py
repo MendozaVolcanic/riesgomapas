@@ -4,7 +4,7 @@
 
 Las dos preguntas del instrumento
 ---------------------------------
-1. ¿Qué mide? El área que `web/data/sar/indice.json` declara como observada,
+1. ¿Qué mide? El área que `web/data/araucania/sar/indice.json` declara como observada,
    contra la que se obtiene disolviendo la huella publicada a su lado.
 2. ¿Cómo sabría que se equivoca? Con `--control`, que reinyecta la suma por
    track en el índice en memoria y exige que el instrumento la rechace. Si el
@@ -42,7 +42,7 @@ TOLERANCIA_KM2 = 0.5          # medio km² sobre ~50: ruido de reproyección
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dir", default="web/data/sar")
+    ap.add_argument("--dir", default="web/data/araucania/sar")
     ap.add_argument("--escribir", action="store_true",
                     help="corrige el índice en disco (fusionando, no reescribiendo)")
     ap.add_argument("--control", action="store_true",

@@ -75,7 +75,7 @@ def probar(u: str) -> tuple[str, int | str]:
 
 def recolectar() -> dict[str, set[str]]:
     urls: dict[str, set[str]] = collections.defaultdict(set)
-    base = RAIZ / "data" / "processed" / "paquete_malleco"
+    base = RAIZ / "data" / "processed" / "araucania" / "paquete_malleco"
     for f in glob.glob(str(base / "**" / "*.md"), recursive=True):
         txt = io.open(f, encoding="utf-8").read()
         for u in re.findall(r'https?://[^\s)>\]"]+', txt):

@@ -4,7 +4,7 @@ config/laminas.yaml (líneas 14-17) promete que una coordenada mal tecleada
 «mueve la mancha cientos de metros y esas dos comprobaciones la cachan». La
 segunda comprobación es scripts/18_vectorizar_laminas.py:399-405 (y 523-525):
 exige que TODO el resultado caiga dentro del bbox de la región
-(config/araucania.yaml:9), sin margen. Este instrumento aplica exactamente esa
+(config/regiones/araucania.yaml:9), sin margen. Este instrumento aplica exactamente esa
 condición a la geometría ya publicada, desplazada a propósito, y reporta a
 partir de qué corrimiento la comprobación empieza a fallar.
 
@@ -30,7 +30,7 @@ from pathlib import Path
 import yaml
 
 RAIZ = Path(__file__).resolve().parents[2]
-LAMINAS = RAIZ / "data" / "processed" / "laminas"
+LAMINAS = RAIZ / "data" / "processed" / "araucania" / "laminas"
 
 
 def coords(geom):
@@ -49,7 +49,7 @@ def pasa_bbox(xs, ys, bbox) -> bool:
 
 
 def main() -> None:
-    bbox = yaml.safe_load((RAIZ / "config" / "araucania.yaml").read_text(encoding="utf-8"))["region"]["bbox"]
+    bbox = yaml.safe_load((RAIZ / "config" / "regiones" / "araucania.yaml").read_text(encoding="utf-8"))["region"]["bbox"]
     print(f"bbox regional: {bbox}  (ancho {(bbox[2]-bbox[0])*111.32*math.cos(math.radians(-38.5)):.0f} km "
           f"× alto {(bbox[3]-bbox[1])*111.32:.0f} km)")
     for f in sorted(LAMINAS.glob("*.geojson")):

@@ -1,5 +1,5 @@
 """fB_angol_geometria_vs_geoide.py: geometria contra geometria entre los AR-2a de GeoIDE (PRC_Angol_Area_de_riesgo, capa 29)
-y los 54 AR-2a que el proyecto derivo de las dos laminas del PRC de Angol (web/data/laminas/vectorizadas.geojson, clase AR-2a).
+y los 54 AR-2a que el proyecto derivo de las dos laminas del PRC de Angol (web/data/araucania/laminas/vectorizadas.geojson, clase AR-2a).
 Todo en EPSG:32718 (la zona UTM de Angol; la capa 29 se bajo ademas con outSR=32718 para no pasar por 32719).
 
 LAS DOS PREGUNTAS DEL INSTRUMENTO
@@ -32,7 +32,7 @@ def geoide_angol():
 
 
 def laminas():
-    d = json.loads((P / "web/data/laminas/vectorizadas.geojson").read_text(encoding="utf-8"))
+    d = json.loads((P / "web/data/araucania/laminas/vectorizadas.geojson").read_text(encoding="utf-8"))
     out = []
     for f in d["features"]:
         p = f["properties"]

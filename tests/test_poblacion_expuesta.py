@@ -31,7 +31,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 sys.path.insert(0, str(RAIZ / "tools" / "auditoria"))
 m21 = importlib.import_module("21_poblacion_expuesta")
-SALIDA = RAIZ / "web" / "data" / "poblacion-expuesta.json"
+SALIDA = RAIZ / "web" / "data" / "araucania" / "poblacion-expuesta.json"
 CRITERIOS = ("dentro", "punto", "reparto", "cualquier")
 
 
@@ -94,9 +94,9 @@ def test_a_derivado_trae_el_reparto_con_el_borde_movido():
 
 def test_reparto_coincide_con_el_verificador_independiente():
     import vC_reparto_independiente as vC
-    cen = gpd.read_file(RAIZ / "data/processed/censo/censo-2024-araucania.geojson")
+    cen = gpd.read_file(RAIZ / "data/processed/araucania/censo/censo-2024.geojson")
     cen = cen[cen.unidad_censal != "aldea"].to_crs(32719)
-    a = gpd.read_file(RAIZ / "web/data/areas-riesgo-inundacion.geojson").to_crs(32719)
+    a = gpd.read_file(RAIZ / "web/data/araucania/areas-riesgo-inundacion.geojson").to_crs(32719)
     d = {(b["capa_evidencia"], b["subcapa"]): b for b in _salida()["capas"]}
     for tipo in ("fluvial", "anegamiento"):
         esperado = vC.reparto(cen, a[a.tipo_hidrico == tipo].geometry.union_all())
@@ -114,5 +114,5 @@ def test_censo_sin_doble_conteo():
 def test_visor_carga_y_guarda_offline_el_archivo():
     app = (RAIZ / "web" / "app.js").read_text(encoding="utf-8")
     sw = (RAIZ / "web" / "sw.js").read_text(encoding="utf-8")
-    assert "data/poblacion-expuesta.json" in app
-    assert "data/poblacion-expuesta.json" in sw
+    assert "${DATOS}poblacion-expuesta.json" in app
+    assert "data/araucania/poblacion-expuesta.json" in sw

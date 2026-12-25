@@ -24,8 +24,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-WEB = RAIZ / "web" / "data"
-PROC = RAIZ / "data" / "processed"
+WEB = RAIZ / "web" / "data" / "araucania"
+PROC = RAIZ / "data" / "processed" / "araucania"
 
 # La región, con holgura. Una coordenada fuera de acá es un error de proyección o
 # de signo, no un dato válido.
@@ -150,7 +150,7 @@ def auditar_cifras() -> None:
             ok("alcance de la capa D", f"{n} puntos, todos fluviales")
 
         # Los shards por comuna tienen que sumar el total de la capa completa
-        completa = cargar(PROC / "senapred_puntos_criticos_araucania.geojson")
+        completa = cargar(PROC / "senapred_puntos_criticos.geojson")
         shards = list((WEB / "puntos-criticos").glob("*.geojson"))
         suma = 0
         for s in shards:
@@ -178,7 +178,7 @@ def auditar_cifras() -> None:
         else:
             ok("capa D — un punto por lugar")
 
-    ar = cargar(PROC / "areas_riesgo_prc_araucania.geojson")
+    ar = cargar(PROC / "areas_riesgo_prc.geojson")
     arw = cargar(WEB / "areas-riesgo-inundacion.geojson")
     if ar and arw:
         inund = [f for f in ar["features"] if f["properties"].get("es_inundacion")]
@@ -326,7 +326,7 @@ def auditar_cifras_en_documentos() -> None:
     """
     print("\n=== 5. Cifras citadas en la documentación vs el dato ===")
     pc = cargar(WEB / "puntos-criticos-inundacion.geojson")
-    ar = cargar(PROC / "areas_riesgo_prc_araucania.geojson")
+    ar = cargar(PROC / "areas_riesgo_prc.geojson")
     idx = cargar(WEB / "sar" / "indice.json")
     planos = cargar(WEB / "planos" / "indice.json")
     if not (pc and ar and idx and planos):
@@ -385,7 +385,7 @@ def auditar_alcance_regional() -> None:
     nacional, se dibujaría igual en el borde y contradiría esa promesa — con el
     agravante de que sería visible sólo desde afuera del área que se prueba.
 
-    El bbox es el mismo de config/araucania.yaml y de `REGION` en web/app.js.
+    El bbox es el mismo de config/regiones/araucania.yaml y de `REGION` en web/app.js.
     Las tres copias tienen que coincidir; ésta es la que avisa si se separan.
     """
     O, S, E, N = -73.70, -39.65, -70.80, -37.35

@@ -27,7 +27,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 g = json.load(open(sys.argv[1], encoding="utf-8"))
 if not g.get("features"):
     sys.exit("SIN DATO: el GeoJSON de GeoIDE vino vacío")
-lam = json.load(open(RAIZ / "web/data/laminas/vectorizadas.geojson", encoding="utf-8"))
+lam = json.load(open(RAIZ / "web/data/araucania/laminas/vectorizadas.geojson", encoding="utf-8"))
 to_m = Transformer.from_crs(4326, 32718, always_xy=True).transform
 
 

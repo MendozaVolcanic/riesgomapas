@@ -36,9 +36,9 @@ Uso:
     python 08_georreferenciar_grilla.py <pdf> --pagina 7
     python 08_georreferenciar_grilla.py --todas          # todas las candidatas
 
-Requiere: 07_buscar_laminas_riesgo.py (data/processed/eae/laminas_candidatas_*.json)
-Salida: data/processed/georreferenciado/*.tif + *.json
-        data/processed/eae/georreferenciacion_grilla.json
+Requiere: 07_buscar_laminas_riesgo.py (data/processed/<region>/eae/laminas_candidatas_*.json)
+Salida: data/processed/<region>/georreferenciado/*.tif + *.json
+        data/processed/<region>/eae/georreferenciacion_grilla.json
 """
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ from pyproj import Transformer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, DATA_RAW, cargar_config, log, procedencia, sello  # noqa: E402
+from comun import solo_para, DATA_PROC, DATA_RAW, cargar_config, log, procedencia, sello  # noqa: E402
 from georref import metricas, remuestrear  # noqa: E402
 
 DPI = 300           # suficiente para leer rótulos; 400 dpi en hoja de 150 cm no cabe
@@ -340,6 +340,7 @@ def candidatas() -> list[tuple[Path, int]]:
 
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser()
     ap.add_argument("pdf", nargs="?")
     ap.add_argument("--pagina", type=int, default=1)

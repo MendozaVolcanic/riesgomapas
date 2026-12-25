@@ -19,11 +19,11 @@ Uso:
     python 20_paquete_practicante.py --provincia Malleco
     python 20_paquete_practicante.py --provincia Cautin --salida /ruta/
 
-Requiere: 19_estado_comunas.py (web/data/estado-comunas.json, obligatorio,
+Requiere: 19_estado_comunas.py (web/data/<region>/estado-comunas.json, obligatorio,
         alimenta TAREAS.md), opcional, cada capa entra si existe: 01, 02, 06,
-        13, 14, 15 y 17 (las ocho capas de web/data/ y data/processed/arclim/
+        13, 14, 15 y 17 (las ocho capas de web/data/<region>/ y data/processed/<region>/arclim/
         listadas en CAPAS) y 18 (láminas vectorizadas y censo de retículas).
-Salida: data/processed/paquete_<provincia>/
+Salida: data/processed/<region>/paquete_<provincia>/
           1_cartografia_ya_vectorizada/<lamina>/
                                    una carpeta POR DOCUMENTO: el PDF original, la
                                    página con la lámina en JPG, los polígonos que
@@ -52,7 +52,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import CONFIG, DATA_PROC, DATA_RAW, WEB_DATA, cargar_config, log  # noqa: E402
+from comun import solo_para, CONFIG, DATA_PROC, DATA_RAW, WEB_DATA, cargar_config, log  # noqa: E402
 
 
 def nz(t: str) -> str:
@@ -90,7 +90,7 @@ CAPAS = [
      "donde no hay nada; a esa resolución no distingue calles."),
     ("campamentos", WEB_DATA / "campamentos-inundacion.geojson",
      "Campamentos catastrados por MINVU que caen dentro de área de riesgo."),
-    ("desbordes_ARClim", DATA_PROC / "arclim" / "desbordes-araucania.geojson",
+    ("desbordes_ARClim", DATA_PROC / "arclim" / "desbordes.geojson",
      "Sitios de análisis de desborde del atlas ARClim (MMA). Puntos, no áreas."),
 ]
 
@@ -155,9 +155,10 @@ def caja_de(comunas: set[str]) -> tuple:
 
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser()
     ap.add_argument("--provincia", default="Malleco")
-    ap.add_argument("--salida", help="carpeta destino (por omisión, data/processed/)")
+    ap.add_argument("--salida", help="carpeta destino (por omisión, data/processed/<region>/)")
     ap.add_argument("--solo-zip", action="store_true",
                     help="no rehace el paquete: sólo vuelve a comprimirlo. Sirve "
                          "para incluir algo que se agregó después, como el "

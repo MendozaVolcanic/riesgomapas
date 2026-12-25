@@ -14,8 +14,8 @@ Qué NO es: evidencia de inundación. Va como `inventario` y nunca entra al nive
 De las localidades se publican nombre y ubicación, no cuánta gente vive en ellas:
 muchas son de pocas familias.
 
-Requiere: 16 y 19 (16 baja el GPKG del INE a data/raw/censo_ine_2024_R09/)
-Salida: web/data/territorio/comunas.geojson, web/data/territorio/localidades.json
+Requiere: 16 (baja el GPKG del INE a data/raw/censo_ine_2024_R<código>/)
+Salida: web/data/<region>/territorio/comunas.geojson, web/data/<region>/territorio/localidades.json
 """
 from __future__ import annotations
 
@@ -26,13 +26,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import RAIZ, escribir_geojson, log, procedencia, sello, slug  # noqa: E402
+from comun import WEB_DATA, cargar_config, escribir_geojson, log, procedencia, sello, slug  # noqa: E402
 
-DESTINO = RAIZ / "web" / "data" / "territorio"
+DESTINO = WEB_DATA / "territorio"
 # Medido con 25, 60, 100, 150 y 250 m: ninguna deja a un punto del censo en otra
 # comuna. Con 60 el archivo pesa la mitad que con 25 (138 KB comprimido).
 TOLERANCIA_M = 60
-N_COMUNAS = 32
 FUENTE = "Censo 2024 (INE), cartografía censal"
 
 
@@ -82,16 +81,16 @@ def main() -> None:
 
     censo = _censo()
     gpkg = censo._gpkg()          # verifica el sha256 antes de leer
-    conocidas = {slug(c["comuna"]) for c in json.loads(
-        (RAIZ / "web/data/estado-comunas.json").read_text(encoding="utf-8"))["comunas"]}
+    cfg = cargar_config()
+    conocidas = {slug(c) for prov in cfg["provincias"].values() for c in prov}
 
     com = gpd.read_file(gpkg, layer="Comunal_CPV24").to_crs(32718)
-    if len(com) != N_COMUNAS:
-        raise SystemExit(f"La capa comunal trae {len(com)} comunas, se esperaban {N_COMUNAS}.")
+    if len(com) != len(conocidas):
+        raise SystemExit(f"La capa comunal trae {len(com)} comunas, se esperaban {len(conocidas)}.")
     com["comuna"] = [nombre_comuna(c) for c in com["COMUNA"]]
     sin = [c for c in com["comuna"] if slug(c) not in conocidas]
     if sin:
-        raise SystemExit(f"Comunas del INE sin ficha en estado-comunas.json: {sin}")
+        raise SystemExit(f"Comunas del INE que no están en config/regiones/: {sin}")
     # `coverage_simplify` mueve igual el borde que comparten dos comunas: no deja
     # franjas de nadie ni de dos, que simplificar una por una sí deja.
     original = com.geometry.copy()
@@ -122,7 +121,7 @@ def main() -> None:
             filas += [(nombre_comuna(c), n, b)
                       for c, n, b in zip(g["COMUNA"], g[campo], cajas)]
     locs = agrupar_localidades(filas)
-    if len(locs) < 3000:
+    if len(locs) < cfg["censo"]["localidades_min"]:
         raise SystemExit(f"Sólo {len(locs)} localidades: la cartografía cambió.")
     salida = {"procedencia": procedencia(
         fuente=FUENTE, url=censo.URL,
@@ -140,7 +139,7 @@ def main() -> None:
                     + ',"localidades":[\n'
                     + ",\n".join(json.dumps(x, **compacto) for x in locs) + "\n]}\n",
                     encoding="utf-8")
-    log(f"  escrito: {ruta.relative_to(RAIZ)}: {len(locs)} localidades, "
+    log(f"  escrito: {ruta.name}: {len(locs)} localidades, "
         f"{ruta.stat().st_size / 1024:.0f} KB")
 
 

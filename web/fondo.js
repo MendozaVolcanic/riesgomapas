@@ -16,7 +16,7 @@
 'use strict';
 
 const CACHE_ZONAS = 'riesgomapas-zonas';
-const FONDO_DIR = 'data/fondo/';
+const FONDO_DIR = 'data/araucania/fondo/';
 const FONDO = { indice: null, base: null, detalle: null, zonas: [] };
 
 const fondoIndice = () => {

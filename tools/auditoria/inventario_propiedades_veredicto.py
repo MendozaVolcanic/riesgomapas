@@ -11,7 +11,7 @@ import io, json, sys
 from collections import Counter
 from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
-W = Path(__file__).resolve().parents[2] / 'web' / 'data'
+W = Path(__file__).resolve().parents[2] / 'web' / 'data' / 'araucania'
 
 def carga(rel):
     p = W / rel

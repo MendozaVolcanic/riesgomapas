@@ -120,13 +120,13 @@ def gore_cruce(lam_union, gore_feats, epsg):
 
 def main():
     cfgs = yaml.safe_load((RAIZ / "config/laminas.yaml").read_text(encoding="utf-8"))["laminas"]
-    sen = cargar(RAIZ / "data/processed/senapred_puntos_criticos_araucania.geojson")
-    gore_raw = cargar(RAIZ / "web/data/gore/amenaza-inundacion.geojson")
+    sen = cargar(RAIZ / "data/processed/araucania/senapred_puntos_criticos.geojson")
+    gore_raw = cargar(RAIZ / "web/data/araucania/gore/amenaza-inundacion.geojson")
     informe = {}
     laminas_utm = {}
     for cfg in cfgs:
         lid, epsg = cfg["id"], cfg["epsg"]
-        d = cargar(RAIZ / "data/processed/laminas" / f"{lid}.geojson")
+        d = cargar(RAIZ / "data/processed/araucania/laminas" / f"{lid}.geojson")
         por_clase = {}
         for f in d["features"]:
             por_clase.setdefault(f["properties"]["clase"], []).append(a_utm(shape(f["geometry"]), epsg))

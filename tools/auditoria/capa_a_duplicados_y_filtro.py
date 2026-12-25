@@ -30,8 +30,8 @@ from shapely.validation import explain_validity
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 RAIZ = Path(__file__).resolve().parents[2]
-UNIVERSO = RAIZ / "data/processed/areas_riesgo_prc_araucania.geojson"
-PUBLICADO = RAIZ / "web/data/areas-riesgo-inundacion.geojson"
+UNIVERSO = RAIZ / "data/processed/araucania/areas_riesgo_prc.geojson"
+PUBLICADO = RAIZ / "web/data/araucania/areas-riesgo-inundacion.geojson"
 
 # EPSG:4326 → UTM 19S (WGS84). La región va de −73,7 a −70,9; la zona 19 empieza
 # en −72, así que la mitad oeste está fuera de zona pero la distorsión a 1,7°

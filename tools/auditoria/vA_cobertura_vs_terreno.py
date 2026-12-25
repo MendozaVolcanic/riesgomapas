@@ -1,12 +1,12 @@
 """vA_cobertura_vs_terreno.py : F-109, ¿«el satélite sí miró este punto» en terreno
 que el método excluye?
 
-POR QUÉ. La cobertura publicada (web/data/sar/cobertura-sar.geojson) se decima
+POR QUÉ. La cobertura publicada (web/data/araucania/sar/cobertura-sar.geojson) se decima
 en bloques de 32 px y un bloque cuenta como observado si >= 1/4 de sus píxeles
 lo fue (scripts/14_sar_huella_observada.py). El visor lee esa capa para decir
 «el satélite sí miró este punto y no detectó agua». Pero un píxel sólo cuenta
 como observado si el terreno es apto (pendiente <= 5°, 0,5 m <= altitud <=
-1200 m, config/araucania.yaml). Esta sonda toma puntos al azar DENTRO de los
+1200 m, config/regiones/araucania.yaml). Esta sonda toma puntos al azar DENTRO de los
 polígonos publicados de cobertura y mide en cuántos el terreno es no apto.
 
 LAS DOS PREGUNTAS DEL INSTRUMENTO
@@ -30,8 +30,8 @@ from shapely.prepared import prep
 from shapely.ops import unary_union
 
 RAIZ = Path(__file__).resolve().parents[2]
-terreno = RAIZ / "data/processed/sar/2026-07-30_sistema_frontal/terreno.tif"
-cob = json.load(open(RAIZ / "web/data/sar/cobertura-sar.geojson", encoding="utf-8"))
+terreno = RAIZ / "data/processed/araucania/sar/2026-07-30_sistema_frontal/terreno.tif"
+cob = json.load(open(RAIZ / "web/data/araucania/sar/cobertura-sar.geojson", encoding="utf-8"))
 geoms = [shape(f["geometry"]) for f in cob["features"]]
 u = unary_union(geoms)
 print("polígonos de cobertura:", len(geoms), "| área bbox:", [round(x, 3) for x in u.bounds])

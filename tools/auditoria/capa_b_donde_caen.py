@@ -37,13 +37,13 @@ from shapely.strtree import STRtree
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 RAIZ = Path(__file__).resolve().parents[2]
-HUELLA = RAIZ / "web/data/sar/huella-observada.geojson"
-COBERTURA = RAIZ / "web/data/sar/cobertura-sar.geojson"
-INDICE = RAIZ / "web/data/sar/indice.json"
-TERRENO = RAIZ / "data/processed/sar/2026-07-30_sistema_frontal/terreno.tif"
-SENAPRED = RAIZ / "data/processed/senapred_puntos_criticos_araucania.geojson"
+HUELLA = RAIZ / "web/data/araucania/sar/huella-observada.geojson"
+COBERTURA = RAIZ / "web/data/araucania/sar/cobertura-sar.geojson"
+INDICE = RAIZ / "web/data/araucania/sar/indice.json"
+TERRENO = RAIZ / "data/processed/araucania/sar/2026-07-30_sistema_frontal/terreno.tif"
+SENAPRED = RAIZ / "data/processed/araucania/senapred_puntos_criticos.geojson"
 
-ALT_MAX, ALT_MIN, PEND_MAX = 1200.0, 0.5, 5.0     # config/araucania.yaml, bloque sar
+ALT_MAX, ALT_MIN, PEND_MAX = 1200.0, 0.5, 5.0     # config/regiones/araucania.yaml, bloque sar
 _T = Transformer.from_crs("EPSG:4326", "EPSG:32719", always_xy=True)
 
 
@@ -239,8 +239,8 @@ def main():
 
     for etiqueta, sel in (("es_inundacion=True (data/processed, 1374 pts)",
                            [f for f in sen if f["properties"].get("es_inundacion")]),
-                          ("web/data/puntos-criticos-inundacion.geojson (lo que usa el script 14)",
-                           json.loads((RAIZ / "web/data/puntos-criticos-inundacion.geojson")
+                          ("web/data/araucania/puntos-criticos-inundacion.geojson (lo que usa el script 14)",
+                           json.loads((RAIZ / "web/data/araucania/puntos-criticos-inundacion.geojson")
                                       .read_text(encoding="utf-8"))["features"])):
         obs = [a_utm(Point(f["geometry"]["coordinates"])) for f in sel]
         obs = [p for p in obs if en_cobertura(p)]

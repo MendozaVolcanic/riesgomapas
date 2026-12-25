@@ -23,12 +23,12 @@ Uso:
     python 07_buscar_laminas_riesgo.py --prioridad planos --max-mb 60
     python 07_buscar_laminas_riesgo.py --comuna Angol
 
-Requiere: 05_eae_documentos.py (data/processed/eae/araucania.json — obligatorio
+Requiere: 05_eae_documentos.py (data/processed/<region>/eae/region.json — obligatorio
         salvo con --prioridad municipales) y los PDF que ya estén en
         data/raw/documentos/, dejados ahí por 03_descargar_documentos.py o
         12_cosechar_municipios.py (12 es opcional: sólo aporta la URL de origen
         cuando el PDF no vino de la lista fija de 03)
-Salida: data/processed/eae/laminas_candidatas_<prioridad>.json  (se FUSIONA
+Salida: data/processed/<region>/eae/laminas_candidatas_<prioridad>.json  (se FUSIONA
         con lo que ya había; ver regla 5 de REGLAS.md)
 """
 from __future__ import annotations
@@ -47,7 +47,7 @@ import pypdfium2 as pdfium
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, DATA_RAW, _CTX, UA, log  # noqa: E402
+from comun import solo_para, DATA_PROC, DATA_RAW, _CTX, UA, log  # noqa: E402
 
 TERMINOS = ["inundacion", "inundable", "anegamiento", "anegable", "desborde",
             "crecida", "area de riesgo", "zona de riesgo", "cauce", "quebrada"]
@@ -289,6 +289,7 @@ def escanear(pdf: Path) -> list[dict]:
 
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser()
     ap.add_argument("--prioridad",
                     choices=["planos", "anteproyecto", "ia", "todo", "municipales"],
@@ -305,10 +306,10 @@ def main() -> None:
         if a.comuna:
             tareas = [t for t in tareas if norm(a.comuna) in norm(t["comuna"])]
     else:
-        idx = DATA_PROC / "eae" / "araucania.json"
+        idx = DATA_PROC / "eae" / "region.json"
         if not idx.exists():
             raise SystemExit(
-                "falta data/processed/eae/araucania.json — corre antes el script 05")
+                "falta data/processed/<region>/eae/region.json — corre antes el script 05")
         procs = json.loads(idx.read_text(encoding="utf-8"))
         tareas = []
         for p in procs:

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parent.parent
-FONDO = RAIZ / "web/data/fondo"
+FONDO = RAIZ / "web/data/araucania/fondo"
 sys.path.insert(0, str(RAIZ / "scripts"))
 _s = importlib.util.spec_from_file_location("fondo_mapa", RAIZ / "scripts/27_fondo_mapa.py")
 fm = importlib.util.module_from_spec(_s)
@@ -83,7 +83,7 @@ def test_no_van_las_capas_que_no_se_dibujan():
 
 def test_el_service_worker_guarda_la_base_vigente():
     """Si cambia la fecha del mapa y no sw.js, el fondo desaparece sin señal."""
-    assert f"'data/fondo/{INDICE['base']['archivo']}'" in SW
+    assert f"'data/araucania/fondo/{INDICE['base']['archivo']}'" in SW
     assert INDICE["detalle"]["archivo"] not in SW      # ése lo elige la persona
 
 

@@ -5,7 +5,7 @@ comprobación del script 18 no ve un corrimiento de kilómetros; éste mide, con
 datos que NO participaron en la vectorización, si la mancha publicada está donde
 tiene que estar. Dos contrastes:
   · fracción del área de cada lámina que cae dentro de la amenaza modelada del
-    GORE 2016 (web/data/gore/amenaza-inundacion.geojson);
+    GORE 2016 (web/data/araucania/gore/amenaza-inundacion.geojson);
   · distancia de los puntos críticos SENAPRED de la misma comuna a la mancha.
 
 Y el mismo cálculo con la lámina corrida 1, 2 y 5 km, para ver cuánto baja: si
@@ -33,7 +33,7 @@ from shapely.geometry import shape, Point
 from shapely.ops import transform as sh_transform, unary_union
 
 RAIZ = Path(__file__).resolve().parents[2]
-WEB = RAIZ / "web" / "data"
+WEB = RAIZ / "web" / "data" / "araucania"
 EPSG = {"ANGOL": 32718, "CURARREHUE": 32719}
 
 

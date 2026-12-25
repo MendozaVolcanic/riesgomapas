@@ -599,7 +599,7 @@ def _dentro_y_fuera(feats: list[dict]) -> tuple[int, int]:
 
     import shapely
     from shapely.geometry import shape
-    com = json.loads((RAIZ / "web/data/territorio/comunas.geojson").read_text(encoding="utf-8"))
+    com = json.loads((RAIZ / "web/data/araucania/territorio/comunas.geojson").read_text(encoding="utf-8"))
     region = shapely.unary_union([shape(f["geometry"]) for f in com["features"]])
     shapely.prepare(region)
     toca = [region.intersects(shapely.make_valid(shape(f["geometry"]))) for f in feats]
@@ -608,7 +608,7 @@ def _dentro_y_fuera(feats: list[dict]) -> tuple[int, int]:
 
 def test_la_huella_publicada_es_toda_de_la_region():
     import json
-    h = json.loads((RAIZ / "web/data/sar/huella-observada.geojson").read_text(encoding="utf-8"))
+    h = json.loads((RAIZ / "web/data/araucania/sar/huella-observada.geojson").read_text(encoding="utf-8"))
     dentro, fuera = _dentro_y_fuera(h["features"])
     assert dentro > 0 and fuera == 0
 

@@ -47,7 +47,7 @@ def test_los_atributos_no_se_corren_de_columna(capa):
 
 
 def test_todo_cae_en_la_region():
-    com = gpd.read_file(RAIZ / "web/data/territorio/comunas.geojson").to_crs(32718).buffer(300).union_all()
+    com = gpd.read_file(RAIZ / "web/data/araucania/territorio/comunas.geojson").to_crs(32718).buffer(300).union_all()
     for capa in M.CAPAS:
         assert gpd.read_file(M.SALIDA / M.GPKG, layer=capa).to_crs(32718).intersects(com).all(), capa
 

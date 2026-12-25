@@ -44,8 +44,8 @@ def test_trovolhue_calza_con_lo_que_ya_publica_el_minvu():
     def lee(ruta, filtro):
         fs = json.loads((RAIZ / ruta).read_text(encoding="utf-8"))["features"]
         return shapely.unary_union([shapely.make_valid(shape(f["geometry"])) for f in fs if filtro(f["properties"])])
-    nuestro = lee("data/processed/planos_escaneados/trovolhue-pr2-1987.geojson", lambda p: True)
-    oficial = lee("web/data/areas-riesgo-inundacion.geojson", lambda p: p["comuna"] == "Carahue" and p["zona"] in ("ZR1a", "ZR-1b"))
+    nuestro = lee("data/processed/araucania/planos_escaneados/trovolhue-pr2-1987.geojson", lambda p: True)
+    oficial = lee("web/data/araucania/areas-riesgo-inundacion.geojson", lambda p: p["comuna"] == "Carahue" and p["zona"] in ("ZR1a", "ZR-1b"))
     assert nuestro.intersection(oficial).area / nuestro.area > 0.9
 
 
@@ -58,9 +58,9 @@ def test_control_leerlo_como_wgs84_lo_corre_cientos_de_metros():
 
 @pytest.mark.parametrize("p", PLANOS, ids=lambda p: p["id"])
 def test_cae_en_su_comuna(p):
-    ruta = RAIZ / "data/processed/planos_escaneados" / f"{p['id']}.geojson"
+    ruta = RAIZ / "data/processed/araucania/planos_escaneados" / f"{p['id']}.geojson"
     com = {f["properties"]["comuna"]: shape(f["geometry"]) for f in json.loads(
-        (RAIZ / "web/data/territorio/comunas.geojson").read_text(encoding="utf-8"))["features"]}
+        (RAIZ / "web/data/araucania/territorio/comunas.geojson").read_text(encoding="utf-8"))["features"]}
     for f in json.loads(ruta.read_text(encoding="utf-8"))["features"]:
         assert com[p["comuna"]].contains(shape(f["geometry"]))
         assert f["properties"]["error_ubicacion_m"] < M.MAXIMO_M

@@ -33,7 +33,7 @@ Qué se cruza y qué no:
   está repartida pareja (una entidad rural es un polígono grande con casas en un
   rincón) y el reparto pierde sentido (F-304).
 
-El censo es `data/processed/censo/censo-2024-araucania.geojson` del script 16, que ya
+El censo es `data/processed/<region>/censo/censo-2024.geojson` del script 16, que ya
 no trae las aldeas contadas dos veces (F-300). Si apareciera una unidad «aldea», este
 script se cae en vez de sumarla.
 
@@ -42,7 +42,7 @@ El cálculo se contrasta en `tests/test_poblacion_expuesta.py` con
 
 Requiere: 16_censo_2024.py, 06_areas_riesgo_prc.py, 18_vectorizar_laminas.py y
 19_estado_comunas.py (que decide qué láminas se publican).
-Salida: web/data/poblacion-expuesta.json (unos 20 kB, va offline en el visor).
+Salida: web/data/<region>/poblacion-expuesta.json (unos 20 kB, va offline en el visor).
 """
 from __future__ import annotations
 
@@ -55,12 +55,12 @@ import geopandas as gpd
 import numpy as np
 import shapely
 
-from comun import RAIZ, log, procedencia
+from comun import DATA_PROC, WEB_DATA, log, procedencia
 
-CENSO = RAIZ / "data" / "processed" / "censo" / "censo-2024-araucania.geojson"
-CAPA_A = RAIZ / "web" / "data" / "areas-riesgo-inundacion.geojson"
-LAMINAS = RAIZ / "web" / "data" / "laminas" / "vectorizadas.geojson"
-SALIDA = RAIZ / "web" / "data" / "poblacion-expuesta.json"
+CENSO = DATA_PROC / "censo" / "censo-2024.geojson"
+CAPA_A = WEB_DATA / "areas-riesgo-inundacion.geojson"
+LAMINAS = WEB_DATA / "laminas" / "vectorizadas.geojson"
+SALIDA = WEB_DATA / "poblacion-expuesta.json"
 
 # Metros. La región cruza el meridiano 72 O, borde entre los husos 18 y 19; el
 # reparto es un cociente de áreas y el borde se mueve unos metros, así que la

@@ -42,12 +42,12 @@ import math
 M_LON = 1 / (111_195.0 * math.cos(math.radians(LAT_REF)))
 
 CAPAS = {
-    "A_normativo": "web/data/areas-riesgo-inundacion.geojson",
-    "A_derivada": "web/data/laminas/vectorizadas.geojson",
-    "C_gore": "web/data/gore/amenaza-inundacion.geojson",
-    "C_jrc_rp100": "web/data/jrc/rp100.geojson",
-    "B_sar_huella": "web/data/sar/huella-observada.geojson",
-    "D_campamentos": "web/data/campamentos-inundacion.geojson",
+    "A_normativo": "web/data/araucania/areas-riesgo-inundacion.geojson",
+    "A_derivada": "web/data/araucania/laminas/vectorizadas.geojson",
+    "C_gore": "web/data/araucania/gore/amenaza-inundacion.geojson",
+    "C_jrc_rp100": "web/data/araucania/jrc/rp100.geojson",
+    "B_sar_huella": "web/data/araucania/sar/huella-observada.geojson",
+    "D_campamentos": "web/data/araucania/campamentos-inundacion.geojson",
 }
 
 

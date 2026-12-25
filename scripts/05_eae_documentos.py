@@ -16,10 +16,10 @@ país, sin autenticación. No hay índice de documentos ni buscador de texto —
 eso este script arma el índice que falta.
 
 Requiere: nada (rastrea eae.mma.gob.cl directo; sólo relee su propia caché en
-        data/processed/eae/indice_nacional.json si ya existe)
-Salida: data/processed/eae/indice_nacional.json
-        data/processed/eae/araucania.json
-        data/processed/eae/araucania.csv   (para revisar a ojo qué vale la pena bajar)
+        data/processed/nacional/eae/indice_nacional.json si ya existe)
+Salida: data/processed/nacional/eae/indice_nacional.json
+        data/processed/<region>/eae/region.json
+        data/processed/<region>/eae/region.csv   (para revisar a ojo qué vale la pena bajar)
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, log  # noqa: E402
+from comun import DATA_NACIONAL, DATA_PROC, cargar_config, log  # noqa: E402
 from comun import _CTX, UA  # noqa: E402
 
 import urllib.request  # noqa: E402
@@ -144,7 +144,10 @@ def leer_ficha(idf: int) -> dict | None:
 def main() -> None:
     destino = DATA_PROC / "eae"
     destino.mkdir(parents=True, exist_ok=True)
-    cache = destino / "indice_nacional.json"
+    nacional = DATA_NACIONAL / "eae"
+    nacional.mkdir(parents=True, exist_ok=True)
+    cache = nacional / "indice_nacional.json"
+    region = cargar_config()["region"]
 
     reporte = leer_reporte()
     por_codigo = {r["codigo"]: r for r in reporte if r.get("codigo")}
@@ -177,7 +180,7 @@ def main() -> None:
     ara = []
     for f in fichas:
         meta = por_codigo.get(f["codigo"] or "")
-        if not meta or "araucan" not in norm(meta.get("region", "")):
+        if not meta or region["busca"] not in norm(meta.get("region", "")):
             continue
         ara.append({**f,
                     "region": meta["region"], "provincia": meta["provincia"],
@@ -186,10 +189,10 @@ def main() -> None:
                     "estado": meta["procedimiento_actual"]})
 
     ara.sort(key=lambda x: (x["comunas"], x["nombre"] or ""))
-    (destino / "araucania.json").write_text(
+    (destino / "region.json").write_text(
         json.dumps(ara, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    with open(destino / "araucania.csv", "w", newline="", encoding="utf-8-sig") as fh:
+    with open(destino / "region.csv", "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh)
         w.writerow(["comuna", "procedimiento", "codigo", "estado", "archivo",
                     "probable_riesgo", "url"])
@@ -204,7 +207,7 @@ def main() -> None:
     riesgo = [d for d in docs if d["probable_riesgo"]]
     comunas = sorted({p["comunas"] for p in ara})
     log("")
-    log(f"ARAUCANÍA: {len(ara)} procedimientos, {len(docs)} documentos públicos")
+    log(f"{region['nombre']}: {len(ara)} procedimientos, {len(docs)} documentos públicos")
     log(f"  con nombre que sugiere cartografía de riesgo: {len(riesgo)}")
     log(f"  comunas cubiertas ({len(comunas)}): {', '.join(comunas)}")
     log("")

@@ -1,4 +1,4 @@
-"""Población expuesta: Censo 2024 por unidad censal, para La Araucanía.
+"""Población expuesta: Censo 2024 por unidad censal, para la región de la corrida.
 
 Qué es: el conteo oficial de personas y viviendas, ya georreferenciado como
 polígonos. Responde la pregunta que la gente hace después de «¿se inunda acá?»,
@@ -28,12 +28,12 @@ vez de una descarga a mano:
 
 Límite del proyecto, no negociable: agregado por unidad censal, NUNCA por persona.
 
-Fuente: Cartografía censal del Censo 2024, GPKG de la Región de La Araucanía
+Fuente: Cartografía censal del Censo 2024, GPKG de la región
 publicado por el INE (archivo fijo, verificado por sha256). Hasta el 15-nov-2026
 se bajaba del servicio de Esri Chile, que es el mismo dato (17 campos, cero
 diferencias, verificación C de esa fecha).
-Requiere: nada (baja el GPKG del INE si no está en data/raw/censo_ine_2024_R09/)
-Salida: data/processed/censo/censo-2024-araucania.geojson
+Requiere: nada (baja el GPKG del INE si no está en data/raw/censo_ine_2024_R<código>/)
+Salida: data/processed/<region>/censo/censo-2024.geojson
 """
 from __future__ import annotations
 
@@ -48,6 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import (  # noqa: E402
     DATA_PROC,
     DATA_RAW,
+    cargar_config,
     descargar,
     escribir_geojson,
     log,
@@ -55,26 +56,21 @@ from comun import (  # noqa: E402
     sello,
 )
 
+CFG = cargar_config()
+R = f"R{CFG['region']['codigo_dpa']}"
 URL = ("https://storage.googleapis.com/bktdescargascenso2024/Cartografia/GPKG/"
-       "Cartografia_censo2024_R09.zip")
-DIR_RAW = DATA_RAW / "censo_ine_2024_R09"
-ZIP = DIR_RAW / "Cartografia_censo2024_R09.zip"
-GPKG = DIR_RAW / "Cartografia_censo2024_R09.gpkg"
-# Bajados el 15-nov-2026. Si el INE publica otra versión el hash cambia y el
-# script se detiene: queremos enterarnos antes de publicar otro total.
-SHA256_GPKG = "3c6f0eed77f09641b23ad5a73018177449a9ba84efd974f7128b268ffd101ce5"
+       f"Cartografia_censo2024_{R}.zip")
+DIR_RAW = DATA_RAW / f"censo_ine_2024_{R}"
+ZIP = DIR_RAW / f"Cartografia_censo2024_{R}.zip"
+GPKG = DIR_RAW / f"Cartografia_censo2024_{R}.gpkg"
+SHA256_GPKG = CFG["censo"]["sha256"]
 
 CAPA_MANZANAS = "Manzanas_CPV24"
 CAPA_ENTIDADES = "Entidades_CPV24"
 CAPA_ALDEAS = "Aldeas_CPV24"     # se lee sólo para comprobar que duplica
 
-# Control de integridad por unidad: (polígonos, personas). Verificado contra el
-# GPKG del INE el 15-nov-2026.
-ESPERADO = {
-    "manzana_urbana": (12_381, 673_286),
-    "manzana_aldea": (505, 17_887),
-    "entidad_rural": (4_188, 312_373),
-}
+# Control de integridad por unidad: (polígonos, personas), en config/regiones/.
+ESPERADO = {k: tuple(v) for k, v in CFG["censo"]["esperado"].items()}
 
 # De los ~210 campos nos quedamos con los que sirven para exposición a inundación.
 # Los nombres de comuna, provincia y región se renombran a los del esquema que ya
@@ -152,7 +148,7 @@ def _gpkg() -> Path:
         raise SystemExit(
             f"{GPKG.name} tiene sha256 {h}, se esperaba {SHA256_GPKG}.\n"
             "El INE publicó otra versión o el archivo está truncado. No se publica "
-            "nada: revisa la fuente y actualiza SHA256_GPKG, ESPERADO y los "
+            "nada: revisa la fuente y actualiza `censo` en config/regiones/ y los "
             "documentos que citan estas cifras.")
     return GPKG
 
@@ -198,7 +194,7 @@ def main() -> None:
             raise SystemExit(
                 f"El censo cambió para «{unidad}»: {len(sel)} polígonos y {pob} "
                 f"personas, se esperaban {esp_n} y {esp_p}.\nNo se publica nada. "
-                "Revisa la fuente y actualiza ESPERADO y los documentos que citan "
+                "Revisa la fuente y actualiza `censo` en config/regiones/ y los documentos que citan "
                 "estas cifras (docs/GUIA_PRACTICANTE.md).")
         resumen.append((unidad, len(sel), pob))
 
@@ -209,12 +205,12 @@ def main() -> None:
                 p[nuevo] = p.pop(viejo)
         p.update(sello("Censo 2024 (INE)", 2024))
 
-    destino = DATA_PROC / "censo" / "censo-2024-araucania.geojson"
+    destino = DATA_PROC / "censo" / "censo-2024.geojson"
     escribir_geojson(
         todas,
         destino,
         meta=procedencia(
-            fuente="Censo de Población y Vivienda 2024 (INE), cartografía censal GPKG R09",
+            fuente="Censo de Población y Vivienda 2024 (INE), cartografía censal GPKG " + R,
             url=URL,
             metodo=(
                 "Lectura de las capas Manzanas_CPV24 y Entidades_CPV24 del GPKG del "

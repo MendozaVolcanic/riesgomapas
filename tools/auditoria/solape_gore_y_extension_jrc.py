@@ -1,7 +1,7 @@
 """Dos mediciones sobre las capas C que el visor resume con «el primero que
 contiene el punto» (auditoría 2026-09-06, frente 2, patrones 2 y 5).
 
-A. GORE (web/data/gore/amenaza-inundacion.geojson): el visor muestra
+A. GORE (web/data/araucania/gore/amenaza-inundacion.geojson): el visor muestra
    `res.gore[0].properties.clase` (web/app.js:918). Si un polígono MAXIMA está
    contenido en uno MEDIA y el MEDIA va ANTES en el archivo, la ficha dice
    «media» para un punto de amenaza máxima. Se cuenta cuántos MAXIMA tienen su
@@ -10,7 +10,7 @@ A. GORE (web/data/gore/amenaza-inundacion.geojson): el visor muestra
    Control: se construye a mano un par (MEDIA grande antes, MAXIMA chica
    dentro) y se verifica que el conteo lo ve.
 
-B. JRC (data/processed/jrc/araucania_rp100.tif, si existe localmente): el
+B. JRC (data/processed/araucania/jrc/rp100.tif, si existe localmente): el
    contorno publicado llega sólo hasta lon −71,650 mientras la región llega a
    −70,90. Se mira si el ráster recortado cubre el bbox entero y hasta dónde hay
    píxeles > 0,25 m; así se sabe si el este de la región «queda fuera de la
@@ -61,7 +61,7 @@ def contar_anidados(feats):
 
 
 def main():
-    d = json.loads((RAIZ / "web/data/gore/amenaza-inundacion.geojson").read_text(encoding="utf-8"))
+    d = json.loads((RAIZ / "web/data/araucania/gore/amenaza-inundacion.geojson").read_text(encoding="utf-8"))
     feats = d["features"]
     print(f"A. GORE: {len(feats)} polígonos; orden en archivo: primeros 5 =",
           [f["properties"]["clase"] for f in feats[:5]], "| primer MAXIMA en índice",
@@ -75,7 +75,7 @@ def main():
             {"geometry": Polygon([(4, 4), (6, 4), (6, 6), (4, 6)]).__geo_interface__, "properties": {"clase": "MAXIMA"}}]
     print("   CONTROL artificial (MEDIA antes, MAXIMA dentro) →", contar_anidados(ctrl)[:2], "(esperado (1, 1))")
 
-    tif = RAIZ / "data/processed/jrc/araucania_rp100.tif"
+    tif = RAIZ / "data/processed/araucania/jrc/rp100.tif"
     print(f"\nB. JRC: {tif} existe={tif.exists()}")
     if tif.exists():
         import rasterio
@@ -91,7 +91,7 @@ def main():
             lon_max = src.xy(0, cols.max())[0] if cols.size else None
             print(f"   píxeles >0,25 m: {int(mask.sum())}; columna más al este con agua → lon ≈ {lon_max}")
             print(f"   ¿el recorte llega al este del bbox (−70,90)? {b.right >= -70.91}")
-    pub = json.loads((RAIZ / "web/data/jrc/rp100.geojson").read_text(encoding="utf-8"))
+    pub = json.loads((RAIZ / "web/data/araucania/jrc/rp100.geojson").read_text(encoding="utf-8"))
     xs = [x for f in pub["features"] for ring in f["geometry"]["coordinates"] for x, _ in ring]
     print(f"   publicado rp100.geojson: lon máx = {max(xs):.3f}")
 
