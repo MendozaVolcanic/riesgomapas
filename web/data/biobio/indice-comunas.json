@@ -1,0 +1,381 @@
+{
+ "procedencia": {
+  "fuente": "SENAPRED — Puntos Críticos, Programa Invierno",
+  "url": "https://services5.arcgis.com/i7S5PSnIJAUcWvSE/arcgis/rest/services/compilado_INV_2026/FeatureServer/0",
+  "metodo": "Descarga directa vía ArcGIS REST, filtro por región, clasificación de causa según config/comun.yaml, reincidencia contra series [2020, 2021, 2022, 2026]. Se cuentan como inundación sólo las causas de origen FLUVIAL —desborde de cauce y activación de quebradas—; el anegamiento urbano por drenaje insuficiente queda fuera de alcance por ser otro fenómeno.",
+  "capa_evidencia": "D_operacional",
+  "incertidumbre": "Puntos, no polígonos. Reflejan lo que el municipio reportó: hay sesgo hacia comunas con más capacidad técnica. La ausencia de puntos NO significa ausencia de riesgo. Los puntos de drenaje urbano se conservan en el dato con su etiqueta, pero no cuentan como inundación.",
+  "escala_original": null,
+  "fecha_dato": "temporada 2026",
+  "generado": "2026-12-26T19:41:14+00:00"
+ },
+ "comunas": [
+  {
+   "comuna": "ARAUCO",
+   "slug": "arauco",
+   "puntos_total": 138,
+   "puntos_inundacion": 44,
+   "inundacion_riesgo_alto": 32,
+   "cronicos": 31,
+   "causas": {
+    "Inundación por desborde de cauce": 38,
+    "Activación de quebradas": 6
+   }
+  },
+  {
+   "comuna": "CURANILAHUE",
+   "slug": "curanilahue",
+   "puntos_total": 90,
+   "puntos_inundacion": 33,
+   "inundacion_riesgo_alto": 26,
+   "cronicos": 17,
+   "causas": {
+    "Inundación por desborde de cauce": 30,
+    "Activación de quebradas": 3
+   }
+  },
+  {
+   "comuna": "CORONEL",
+   "slug": "coronel",
+   "puntos_total": 59,
+   "puntos_inundacion": 27,
+   "inundacion_riesgo_alto": 26,
+   "cronicos": 6,
+   "causas": {
+    "Inundación por desborde de cauce": 27
+   }
+  },
+  {
+   "comuna": "HUALQUI",
+   "slug": "hualqui",
+   "puntos_total": 98,
+   "puntos_inundacion": 30,
+   "inundacion_riesgo_alto": 24,
+   "cronicos": 14,
+   "causas": {
+    "Inundación por desborde de cauce": 30
+   }
+  },
+  {
+   "comuna": "LOTA",
+   "slug": "lota",
+   "puntos_total": 58,
+   "puntos_inundacion": 21,
+   "inundacion_riesgo_alto": 19,
+   "cronicos": 9,
+   "causas": {
+    "Inundación por desborde de cauce": 21
+   }
+  },
+  {
+   "comuna": "NEGRETE",
+   "slug": "negrete",
+   "puntos_total": 34,
+   "puntos_inundacion": 17,
+   "inundacion_riesgo_alto": 16,
+   "cronicos": 1,
+   "causas": {
+    "Inundación por desborde de cauce": 17
+   }
+  },
+  {
+   "comuna": "LOS ÁNGELES",
+   "slug": "los-angeles",
+   "puntos_total": 71,
+   "puntos_inundacion": 57,
+   "inundacion_riesgo_alto": 15,
+   "cronicos": 14,
+   "causas": {
+    "Inundación por desborde de cauce": 56,
+    "Activación de quebradas": 1
+   }
+  },
+  {
+   "comuna": "SANTA JUANA",
+   "slug": "santa-juana",
+   "puntos_total": 63,
+   "puntos_inundacion": 23,
+   "inundacion_riesgo_alto": 15,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 19,
+    "Activación de quebradas": 4
+   }
+  },
+  {
+   "comuna": "CONCEPCIÓN",
+   "slug": "concepcion",
+   "puntos_total": 180,
+   "puntos_inundacion": 15,
+   "inundacion_riesgo_alto": 12,
+   "cronicos": 6,
+   "causas": {
+    "Inundación por desborde de cauce": 15
+   }
+  },
+  {
+   "comuna": "SANTA BÁRBARA",
+   "slug": "santa-barbara",
+   "puntos_total": 81,
+   "puntos_inundacion": 33,
+   "inundacion_riesgo_alto": 11,
+   "cronicos": 26,
+   "causas": {
+    "Inundación por desborde de cauce": 33
+   }
+  },
+  {
+   "comuna": "QUILLECO",
+   "slug": "quilleco",
+   "puntos_total": 21,
+   "puntos_inundacion": 17,
+   "inundacion_riesgo_alto": 11,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 17
+   }
+  },
+  {
+   "comuna": "NACIMIENTO",
+   "slug": "nacimiento",
+   "puntos_total": 35,
+   "puntos_inundacion": 17,
+   "inundacion_riesgo_alto": 10,
+   "cronicos": 8,
+   "causas": {
+    "Inundación por desborde de cauce": 16,
+    "Activación de quebradas": 1
+   }
+  },
+  {
+   "comuna": "TUCAPEL",
+   "slug": "tucapel",
+   "puntos_total": 22,
+   "puntos_inundacion": 9,
+   "inundacion_riesgo_alto": 9,
+   "cronicos": 4,
+   "causas": {
+    "Inundación por desborde de cauce": 9
+   }
+  },
+  {
+   "comuna": "MULCHÉN",
+   "slug": "mulchen",
+   "puntos_total": 59,
+   "puntos_inundacion": 23,
+   "inundacion_riesgo_alto": 7,
+   "cronicos": 10,
+   "causas": {
+    "Inundación por desborde de cauce": 23
+   }
+  },
+  {
+   "comuna": "ANTUCO",
+   "slug": "antuco",
+   "puntos_total": 39,
+   "puntos_inundacion": 12,
+   "inundacion_riesgo_alto": 7,
+   "cronicos": 5,
+   "causas": {
+    "Inundación por desborde de cauce": 10,
+    "Activación de quebradas": 2
+   }
+  },
+  {
+   "comuna": "PENCO",
+   "slug": "penco",
+   "puntos_total": 43,
+   "puntos_inundacion": 10,
+   "inundacion_riesgo_alto": 7,
+   "cronicos": 9,
+   "causas": {
+    "Inundación por desborde de cauce": 9,
+    "Activación de quebradas": 1
+   }
+  },
+  {
+   "comuna": "QUILACO",
+   "slug": "quilaco",
+   "puntos_total": 15,
+   "puntos_inundacion": 7,
+   "inundacion_riesgo_alto": 7,
+   "cronicos": 5,
+   "causas": {
+    "Inundación por desborde de cauce": 7
+   }
+  },
+  {
+   "comuna": "SAN PEDRO DE LA PAZ",
+   "slug": "san-pedro-de-la-paz",
+   "puntos_total": 203,
+   "puntos_inundacion": 14,
+   "inundacion_riesgo_alto": 5,
+   "cronicos": 1,
+   "causas": {
+    "Inundación por desborde de cauce": 14
+   }
+  },
+  {
+   "comuna": "CAÑETE",
+   "slug": "canete",
+   "puntos_total": 43,
+   "puntos_inundacion": 10,
+   "inundacion_riesgo_alto": 5,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 10
+   }
+  },
+  {
+   "comuna": "ALTO BIOBÍO",
+   "slug": "alto-biobio",
+   "puntos_total": 97,
+   "puntos_inundacion": 11,
+   "inundacion_riesgo_alto": 4,
+   "cronicos": 3,
+   "causas": {
+    "Inundación por desborde de cauce": 11
+   }
+  },
+  {
+   "comuna": "LEBU",
+   "slug": "lebu",
+   "puntos_total": 29,
+   "puntos_inundacion": 4,
+   "inundacion_riesgo_alto": 4,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 3,
+    "Activación de quebradas": 1
+   }
+  },
+  {
+   "comuna": "YUMBEL",
+   "slug": "yumbel",
+   "puntos_total": 36,
+   "puntos_inundacion": 20,
+   "inundacion_riesgo_alto": 3,
+   "cronicos": 16,
+   "causas": {
+    "Inundación por desborde de cauce": 20
+   }
+  },
+  {
+   "comuna": "LOS ÁLAMOS",
+   "slug": "los-alamos",
+   "puntos_total": 21,
+   "puntos_inundacion": 5,
+   "inundacion_riesgo_alto": 3,
+   "cronicos": 4,
+   "causas": {
+    "Inundación por desborde de cauce": 5
+   }
+  },
+  {
+   "comuna": "FLORIDA",
+   "slug": "florida",
+   "puntos_total": 41,
+   "puntos_inundacion": 9,
+   "inundacion_riesgo_alto": 2,
+   "cronicos": 8,
+   "causas": {
+    "Inundación por desborde de cauce": 6,
+    "Activación de quebradas": 3
+   }
+  },
+  {
+   "comuna": "CABRERO",
+   "slug": "cabrero",
+   "puntos_total": 24,
+   "puntos_inundacion": 16,
+   "inundacion_riesgo_alto": 1,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 16
+   }
+  },
+  {
+   "comuna": "CHIGUAYANTE",
+   "slug": "chiguayante",
+   "puntos_total": 50,
+   "puntos_inundacion": 4,
+   "inundacion_riesgo_alto": 1,
+   "cronicos": 1,
+   "causas": {
+    "Inundación por desborde de cauce": 4
+   }
+  },
+  {
+   "comuna": "LAJA",
+   "slug": "laja",
+   "puntos_total": 39,
+   "puntos_inundacion": 21,
+   "inundacion_riesgo_alto": 0,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 21
+   }
+  },
+  {
+   "comuna": "TOMÉ",
+   "slug": "tome",
+   "puntos_total": 101,
+   "puntos_inundacion": 13,
+   "inundacion_riesgo_alto": 0,
+   "cronicos": 9,
+   "causas": {
+    "Inundación por desborde de cauce": 12,
+    "Activación de quebradas": 1
+   }
+  },
+  {
+   "comuna": "CONTULMO",
+   "slug": "contulmo",
+   "puntos_total": 12,
+   "puntos_inundacion": 8,
+   "inundacion_riesgo_alto": 0,
+   "cronicos": 7,
+   "causas": {
+    "Inundación por desborde de cauce": 8
+   }
+  },
+  {
+   "comuna": "SAN ROSENDO",
+   "slug": "san-rosendo",
+   "puntos_total": 34,
+   "puntos_inundacion": 2,
+   "inundacion_riesgo_alto": 0,
+   "cronicos": 1,
+   "causas": {
+    "Inundación por desborde de cauce": 2
+   }
+  },
+  {
+   "comuna": "HUALPÉN",
+   "slug": "hualpen",
+   "puntos_total": 38,
+   "puntos_inundacion": 0,
+   "inundacion_riesgo_alto": 0,
+   "cronicos": 0,
+   "causas": {}
+  },
+  {
+   "comuna": "TALCAHUANO",
+   "slug": "talcahuano",
+   "puntos_total": 44,
+   "puntos_inundacion": 0,
+   "inundacion_riesgo_alto": 0,
+   "cronicos": 0,
+   "causas": {}
+  },
+  {
+   "comuna": "TIRÚA",
+   "slug": "tirua",
+   "puntos_total": 18,
+   "puntos_inundacion": 0,
+   "inundacion_riesgo_alto": 0,
+   "cronicos": 0,
+   "causas": {}
+  }
+ ]
+}

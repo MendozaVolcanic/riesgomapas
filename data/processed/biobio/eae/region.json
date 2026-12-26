@@ -1,0 +1,2862 @@
+[
+ {
+  "file_id": 380,
+  "codigo": "E17",
+  "nombre": "PRC Alto Biobío",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Alto_Biobio.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Alto_Biobio.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt-Ing_PRC_Alto_Biobio.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt-Ing_PRC_Alto_Biobio.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusion_Inicio_PRC_Alto_biobio.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusion_Inicio_PRC_Alto_biobio.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Bio Bío",
+  "comunas": "Alto Biobío",
+  "instrumento": "PRC",
+  "fecha_ingreso": "18/06/2019",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 150,
+  "codigo": "C14",
+  "nombre": "Micro ZBC Arauco",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Arauco",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 7,
+  "codigo": "A13",
+  "nombre": "PRC Arauco",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_PRC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_PRC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do IA_PRC Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do IA_PRC Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_PRC_Arauco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_PRC_Arauco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Arauco.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Arauco.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_Resolución_Aprueba_PRC_Arauco.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Resolución_Aprueba_PRC_Arauco.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Arauco",
+  "instrumento": "PRC",
+  "fecha_ingreso": "06/07/2011",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 454,
+  "codigo": "E89",
+  "nombre": "PRC Cabrero (Modificación)",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_PRC_Cabrero.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_PRC_Cabrero.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_EAE_PRC_Cabrero.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_EAE_PRC_Cabrero.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Reingreso_EAE_PRC_Cabrero.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Reingreso_EAE_PRC_Cabrero.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Reingreso_EAE_PRC_Cabrero.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Reingreso_EAE_PRC_Cabrero.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Bio Bío",
+  "comunas": "Cabrero",
+  "instrumento": "PRC",
+  "fecha_ingreso": "17/03/2022",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 156,
+  "codigo": "C17",
+  "nombre": "Micro ZBC Cañete",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Canete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Canete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Canete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Canete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Canete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Canete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Canete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Canete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Canete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Canete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Cañete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Cañete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Cañete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Cañete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Cañete",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 506,
+  "codigo": "F39",
+  "nombre": "Actualización PRM Concepción",
+  "tipo": "Plan Regulador Metropolitano",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_Actualización_PRM_Concpeción.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_Actualización_PRM_Concpeción.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso-Completo_EAE_Actualización_PRM_Concpeción.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso-Completo_EAE_Actualización_PRM_Concpeción.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Chiguayante, Concepción, Coronel, Florida, Hualpén, Hualqui, Lota, Penco, San Pedro de La Paz, Santa Juana, Talcahuano, Tomé",
+  "instrumento": "PRM",
+  "fecha_ingreso": "22/07/2024",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 75,
+  "codigo": "B58",
+  "nombre": "PRM Concepción",
+  "tipo": "Plan Regulador Metropolitano",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRM_Concepción.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRM_Concepción.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRM_Concepción.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRM_Concepción.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Incompleto_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Incompleto_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Incompleto_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Incompleto_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA-Incompleto_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA-Incompleto_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Completo_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Completo_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Completo_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Completo_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA-Completo_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA-Completo_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA_Solicitud_Plazo_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_Solicitud_Plazo_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_Solicitud_Plazo_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_Solicitud_Plazo_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRM_Concepcion.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRM_Concepcion.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRM_Concepcion.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRM_Concepcion.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRM_Concepcion.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRM_Concepcion.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRM_Concepcion.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRM_Concepcion.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IACr_PRM_Concepción.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IACr_PRM_Concepción.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IACr_PRM_Concepción.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IACr_PRM_Concepción.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IACr_PRM_Concepcion.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IACr_PRM_Concepcion.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto-Memoria_PRM_Concepción.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRM_Concepción.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Ordenanza_PRM_Concepción.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Ordenanza_PRM_Concepción.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRM_Concepción.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRM_Concepción.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Chiguayante, Concepción, Coronel, Hualpén, Hualqui, Lota, Penco, San Pedro de La Paz, Santa Juana, Talcahuano, Tomé",
+  "instrumento": "PRM",
+  "fecha_ingreso": "25/07/2013",
+  "estado": "Informe Ambiental Corregido"
+ },
+ {
+  "file_id": 252,
+  "codigo": "D35",
+  "nombre": "PS Concepción Centro",
+  "tipo": "Plan Seccional",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PS_Concepcion_Centro.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PS_Concepcion_Centro.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PS_Concepcion-Centro.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PS_Concepcion-Centro.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusion_Inicio_PS_Concepcion-Centro.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusion_Inicio_PS_Concepcion-Centro.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Concepción",
+  "instrumento": "PS",
+  "fecha_ingreso": "08/05/2017",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 158,
+  "codigo": "C18",
+  "nombre": "Micro ZBC Contulmo",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Contulmo",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 191,
+  "codigo": "C72",
+  "nombre": "PRC Contulmo",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Incompleto_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Incompleto_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA-Incompleto_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA-Incompleto_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Completo_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Completo_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Completo_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Completo_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA-Completo_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA-Completo_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Contulmo.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Contulmo.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Decreto_Termino_EAE_PRC_Contulmo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Termino_EAE_PRC_Contulmo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Decreto_Aprueba_PRC_Contulmo.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Decreto_Aprueba_PRC_Contulmo.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Contulmo",
+  "instrumento": "PRC",
+  "fecha_ingreso": "05/01/2015",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 146,
+  "codigo": "C12",
+  "nombre": "Micro ZBC Coronel",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Coronel",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 52,
+  "codigo": "A99",
+  "nombre": "PRC Coronel",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Coronel.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Coronel.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_Decreto_Aprueba_PRC_Coronel.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Decreto_Aprueba_PRC_Coronel.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Coronel",
+  "instrumento": "PRC",
+  "fecha_ingreso": "20/09/2012",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 534,
+  "codigo": "F67",
+  "nombre": "PRC Coronel - Modificación N° 4",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Inicio_EAE_PRC_Coronel_Mod_4.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Inicio_EAE_PRC_Coronel_Mod_4.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Coronel",
+  "instrumento": "PRC",
+  "fecha_ingreso": "10/04/2026",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 395,
+  "codigo": "E31",
+  "nombre": "PRC Coronel - Modificiación N°3",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ing-Incompleto_EAE_PRC_Coronel-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ing-Incompleto_EAE_PRC_Coronel-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt-Ing-Incompleto_EAE_PRC_Coronel-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt-Ing-Incompleto_EAE_PRC_Coronel-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ing-Completo_EAE_PRC_Coronel-Mod_N3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ing-Completo_EAE_PRC_Coronel-Mod_N3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt-Ing-Completo_EAE_PRC_Coronel-Mod_N3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt-Ing-Completo_EAE_PRC_Coronel-Mod_N3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC_Coronel_Mod_3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC_Coronel_Mod_3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC_Coronel_Mod_3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC_Coronel_Mod_3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRC_Coronel_Mod_3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRC_Coronel_Mod_3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Memoria_PRC_Coronel_Mod_3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Coronel_Mod_3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Ordenanza_PRC_Coronel_Mod_3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Ordenanza_PRC_Coronel_Mod_3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Coronel_Mod_3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Coronel_Mod_3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexo_PRC_Coronel_Mod_3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexo_PRC_Coronel_Mod_3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC_Coronel_Mod_3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC_Coronel_Mod_3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Coronel_Mod_3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Coronel_Mod_3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Coronel_Mod_3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Coronel_Mod_3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IACr_PRC_Coronel_Mod_3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IACr_PRC_Coronel_Mod_3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IACr_PRC_Coronel_Mod_3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IACr_PRC_Coronel_Mod_3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IACr_PRC_Coronel_Mod_3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IACr_PRC_Coronel_Mod_3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto-Memoria_PRC_Coronel_Mod_3_vf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Coronel_Mod_3_vf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Plano_PRC_Coronel_Mod_3_vf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_PRC_Coronel_Mod_3_vf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_PRC_Coronel_Mod_3.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_PRC_Coronel_Mod_3.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Decreto_Termino_EAE_PRC_Coronel_Mod_3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Termino_EAE_PRC_Coronel_Mod_3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Coronel",
+  "instrumento": "PRC",
+  "fecha_ingreso": "11/03/2020",
+  "estado": "Resolución de Término de la EAE"
+ },
+ {
+  "file_id": 527,
+  "codigo": "F60",
+  "nombre": "Actualización PRC Curanilahue",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Inicio-Incompleto_EAE_Actualización PRC Curanilahue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Inicio-Incompleto_EAE_Actualización PRC Curanilahue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Inicio-Incompleto_EAE_Actualización PRC Curanilahue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Inicio-Incompleto_EAE_Actualización PRC Curanilahue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Inicio_EAE_Actualización PRC Curanilahue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Inicio_EAE_Actualización PRC Curanilahue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Inicio_EAE_Actualización PRC Curanilahue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Inicio_EAE_Actualización PRC Curanilahue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Curanilahue",
+  "instrumento": "PRC",
+  "fecha_ingreso": "02/01/2025",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 371,
+  "codigo": "E09",
+  "nombre": "PRC Curanilahue",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso-Incompleto_PRC_Curanilahue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso-Incompleto_PRC_Curanilahue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing-Incompleto_PRC_Curanilahue.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing-Incompleto_PRC_Curanilahue.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso-Completo_PRC_Curanilahue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso-Completo_PRC_Curanilahue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing-Completo_PRC_Curanilahue.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing-Completo_PRC_Curanilahue.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Curanilahue",
+  "instrumento": "PRC",
+  "fecha_ingreso": "15/05/2019",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 142,
+  "codigo": "C10",
+  "nombre": "Micro ZBC Hualpén",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Hualpén.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Hualpén.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Hualpén.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Hualpén.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Hualpén.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Hualpén.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Hualpén",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 93,
+  "codigo": "B21",
+  "nombre": "PRC Hualpén",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA-Anexos_PRC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA-Anexos_PRC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Hualpen_1.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Hualpen_1.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Hualpen_1.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Hualpen_1.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_PRC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_PRC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do_IA_PRC_Hualpen.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Hualpen.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_PRC_Hualpen.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_PRC_Hualpen.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Hualpen_2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Hualpen_2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Plano_PRC_Hualpen_2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_PRC_Hualpen_2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_PRC_Hualpen_2.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_PRC_Hualpen_2.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_3er_IA_PRC_Hualpén.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_3er_IA_PRC_Hualpén.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_3er_IA_PRC_Hualpén.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_3er_IA_PRC_Hualpén.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_3er_IA-Anexos_PRC_Hualpén.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_3er_IA-Anexos_PRC_Hualpén.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_3er_IA_PRC_Hualpén.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_3er_IA_PRC_Hualpén.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Final-Memoria_PRC_Hualpén.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Final-Memoria_PRC_Hualpén.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Final-Ordenanza_PRC_Hualpén.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Final-Ordenanza_PRC_Hualpén.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Final-Plano_PRC_Hualpén.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Final-Plano_PRC_Hualpén.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_Final-Anexos_PRC_Hualpén.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Final-Anexos_PRC_Hualpén.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Decreto_Término_EAE_PRC_Hualpén.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Término_EAE_PRC_Hualpén.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Decreto_Término_EAE_PRC_Hualpén.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Decreto_Término_EAE_PRC_Hualpén.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Hualpén",
+  "instrumento": "PRC",
+  "fecha_ingreso": "07/01/2013",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 212,
+  "codigo": "C55",
+  "nombre": "PRC Hualqui",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Hualqui.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Hualqui.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Hualqui.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Hualqui.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC_Hualqui.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC_Hualqui.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC_Hualqui.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC_Hualqui.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRC_Hualqui.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRC_Hualqui.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Hualqui_1.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Hualqui_1.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Hualqui_1.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Hualqui_1.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Decreto_Termino_EAE_PRC_Hualqui.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Termino_EAE_PRC_Hualqui.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Decreto_Aprueba_PRC_Hualqui.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Decreto_Aprueba_PRC_Hualqui.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Hualqui",
+  "instrumento": "PRC",
+  "fecha_ingreso": "23/09/2014",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 152,
+  "codigo": "C15",
+  "nombre": "Micro ZBC Lebu",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Lebu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Lebu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Lebu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Lebu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_ Lebu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_ Lebu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_ Lebu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_ Lebu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_ Lebu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_ Lebu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Lebu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Lebu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Lebu.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Lebu.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Lebu",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 404,
+  "codigo": "E40",
+  "nombre": "PRC Lebu - Modificación N°3",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Lebu-Mod_N3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Lebu-Mod_N3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Lebu-Mod_N3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Lebu-Mod_N3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_Inicio_PRC_Lebu-Mod_N3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_Inicio_PRC_Lebu-Mod_N3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC_Lebu-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC_Lebu-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC_Lebu-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC_Lebu-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRC_Lebu-Mod_N3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRC_Lebu-Mod_N3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Memoria_PRC_Lebu-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Lebu-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Ordenanza_PRC_Lebu-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Ordenanza_PRC_Lebu-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Plano_PRC_Lebu-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_PRC_Lebu-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC_Lebu-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC_Lebu-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Lebu-Mod_N3.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Lebu-Mod_N3.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Lebu-Mod_N3.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Lebu-Mod_N3.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto-Memoria_PRC_Lebu-Mod_N3_v2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Lebu-Mod_N3_v2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Ordenanza_PRC_Lebu-Mod_N3_v2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Ordenanza_PRC_Lebu-Mod_N3_v2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Plano_PRC_Lebu-Mod_N3_v2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_PRC_Lebu-Mod_N3_v2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Estudio_de_Riesgos_PRC_Lebu-Mod_N3_v2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Estudio_de_Riesgos_PRC_Lebu-Mod_N3_v2.pdf.pdf",
+    "probable_riesgo": true,
+    "probable_informe": true
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Lebu",
+  "instrumento": "PRC",
+  "fecha_ingreso": "13/10/2020",
+  "estado": "Informe Ambiental Complementario"
+ },
+ {
+  "file_id": 154,
+  "codigo": "C16",
+  "nombre": "Micro ZBC Los Álamos",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Los_Alamos.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Los_Álamos.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Los_Álamos.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Los_Álamos.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Los_Álamos.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Los Álamos",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 149,
+  "codigo": "C13",
+  "nombre": "Micro ZBC Lota",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Lota",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 100,
+  "codigo": "B26",
+  "nombre": "PRC Lota",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_PRC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_PRC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do_IA_PRC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_PRC_Lota.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_PRC_Lota.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Lota",
+  "instrumento": "PRC",
+  "fecha_ingreso": "23/01/2013",
+  "estado": "Segundo Informe Ambiental"
+ },
+ {
+  "file_id": 153,
+  "codigo": "B86",
+  "nombre": "PRC Nacimiento",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_2do_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_2do_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_2do_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_2do_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_2do_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_2do_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Nacimiento_2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Nacimiento_2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_3er_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_3er_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_3er_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_3er_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_3er_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_3er_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_4to_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_4to_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_4to_IA_PRC_Nacimiento.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_4to_IA_PRC_Nacimiento.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_4to_IA_PRC_Nacimiento.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_4to_IA_PRC_Nacimiento.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Nacimiento_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Nacimiento_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Nacimiento_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Nacimiento_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_PRC_Nacimiento_4.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_PRC_Nacimiento_4.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_5to_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_5to_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_5to_IA_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_5to_IA_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Ateproyecto-Memoria_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Ateproyecto-Memoria_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_5to_IA_PRC_Nacimiento.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_5to_IA_PRC_Nacimiento.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Decreto_Termino_EAE_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Termino_EAE_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Decreto_Termino_EAE_PRC_Nacimiento.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Decreto_Termino_EAE_PRC_Nacimiento.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Bio Bío",
+  "comunas": "Nacimiento",
+  "instrumento": "PRC",
+  "fecha_ingreso": "23/10/2013",
+  "estado": "Resolución de Término de la EAE"
+ },
+ {
+  "file_id": 265,
+  "codigo": "D43",
+  "nombre": "PRC Negrete",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusion_Inicio_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusion_Inicio_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Incompleto_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Incompleto_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Incompleto.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Incompleto.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA-Incompleto_1_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA-Incompleto_1_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Plano_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_PRC_Negrete.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_PRC_Negrete.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "05_Rpt_IA-Incompleto_2_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/05_Rpt_IA-Incompleto_2_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Completo_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Completo_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Completo_PRC_Negrete.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Completo_PRC_Negrete.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA-Completo_PRC_Negrete.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA-Completo_PRC_Negrete.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Negrete_2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Negrete_2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_PRC_Negrete_2.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_PRC_Negrete_2.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Plano_PRC_Negrete_2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_PRC_Negrete_2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Bio Bío",
+  "comunas": "Negrete",
+  "instrumento": "PRC",
+  "fecha_ingreso": "09/06/2017",
+  "estado": "Informe Ambiental"
+ },
+ {
+  "file_id": 164,
+  "codigo": "C20",
+  "nombre": "Micro ZBC Penco",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Penco",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 277,
+  "codigo": "C97",
+  "nombre": "PRC Penco",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Retirado_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Retirado_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA-Retirado_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA-Retirado_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Desestima_Rpt_IA-Retirado_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Desestima_Rpt_IA-Retirado_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Retirado-Solicitud_Retiro_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Retirado-Solicitud_Retiro_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Retirado_Rpt_Solicitud_Retiro_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Retirado_Rpt_Solicitud_Retiro_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Reingresado_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Reingresado_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Reingresado_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Reingresado_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IA-Reingresado_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA-Reingresado_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Decreto_Termino_EAE_PRC_Penco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Termino_EAE_PRC_Penco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Penco",
+  "instrumento": "PRC",
+  "fecha_ingreso": "14/10/2015",
+  "estado": "Resolución de Término de la EAE"
+ },
+ {
+  "file_id": 397,
+  "codigo": "E33",
+  "nombre": "PRC Penco (Actualización)",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Act-PRC_Penco.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Act-PRC_Penco.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_Inicio_Act-PRC_Penco.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_Inicio_Act-PRC_Penco.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Penco",
+  "instrumento": "PRC",
+  "fecha_ingreso": "24/01/2020",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 184,
+  "codigo": "C37",
+  "nombre": "PRC Quilleco",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Quilleco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Quilleco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Quilleco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Quilleco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC_Quilleco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC_Quilleco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC_Quilleco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC_Quilleco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRC_Quilleco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRC_Quilleco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Quilleco_1.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Quilleco_1.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Quilleco_1.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Quilleco_1.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC_Quilleco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC_Quilleco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Quilleco.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Quilleco.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Quilleco.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Quilleco.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Bio Bío",
+  "comunas": "Quilleco",
+  "instrumento": "PRC",
+  "fecha_ingreso": "18/06/2014",
+  "estado": "Informe Ambiental Complementario"
+ },
+ {
+  "file_id": 144,
+  "codigo": "C11",
+  "nombre": "Micro ZBC San Pedro de La Paz",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_San_Pedro_de_la_Paz.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "San Pedro de La Paz",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 141,
+  "codigo": "C09",
+  "nombre": "Micro ZBC Talcahuano",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Talcahuano",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 27,
+  "codigo": "A20",
+  "nombre": "PRC Talcahuano",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Talcahuano.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Talcahuano.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Talcahuano",
+  "instrumento": "PRC",
+  "fecha_ingreso": "10/01/2012",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 449,
+  "codigo": "E84",
+  "nombre": "PRC Talcahuano-Sector Higueras-Art.50",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_PRC_Talcahuano-Sector_Higueras.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_PRC_Talcahuano-Sector_Higueras.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Talcahuano",
+  "instrumento": "PRC",
+  "fecha_ingreso": "26/11/2021",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 160,
+  "codigo": "C19",
+  "nombre": "Micro ZBC Tirúa",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Tirua.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Tirua.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Tirua.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Tirua.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Tirua.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Tirua.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Tirua.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Tirua.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Tirua.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Tirua.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Tirúa.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Tirúa.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Tirúa.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Tirúa.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Arauco",
+  "comunas": "Tirúa",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 520,
+  "codigo": "F53",
+  "nombre": "EDF Digüeñes - Nueva Pichirropulli",
+  "tipo": "Estudio de Franjas de Transmisión Eléctrica",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_EAE_EDF_Entre_Ríos-Pichirropulli_.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Desacumula_Procedimiento_EDF_.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Desacumula_Procedimiento_EDF_.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío La Araucanía Los Ríos Ñuble",
+  "provincia": "Todas",
+  "comunas": "Todas",
+  "instrumento": "EDF",
+  "fecha_ingreso": "06/07/2021",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 428,
+  "codigo": "E63",
+  "nombre": "EDF Entre Ríos - Digüeñes",
+  "tipo": "Estudio de Franjas de Transmisión Eléctrica",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_EAE_EDF_Entre_Ríos-Pichirropulli.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Resolución_Desacumula_Procedimiento_EDF.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Resolución_Desacumula_Procedimiento_EDF.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA-Anexos_EDF_Entre Rios-Digüeñes.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Anexos_EDF_Entre Rios-Digüeñes.zip",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte1.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte1.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte2.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte2.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte3.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_parte3.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Solicitud extensión plazo IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Solicitud extensión plazo IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt extensión plazo IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt extensión plazo IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_EDF_Entre Rios-Digüeñes.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_EDF_Entre Rios-Digüeñes.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC-Anexo-Respuestas_EDF_Entre Rios-Digüeñes.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC-Anexo-Respuestas_EDF_Entre Rios-Digüeñes.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC-Anexos_EDF_Entre Rios-Digüeñes.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC-Anexos_EDF_Entre Rios-Digüeñes.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_EDF_Entre Rios-Digüeñes_v2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_EDF_Entre Rios-Digüeñes_v2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_v2.zip.zip",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_EDF_Entre Rios-Digüeñes_v2.zip.zip",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_EDF_Entre Rios-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IACr_EDF_Entre_Ríos-Digüeñes.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IACr_EDF_Entre_Ríos-Digüeñes.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IACr_EDF_Entre_Ríos-Digüeñes.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IACr_EDF_Entre_Ríos-Digüeñes.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_EDF_Entre_Ríos-Digüeñes_vf.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_EDF_Entre_Ríos-Digüeñes_vf.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexo-Participación_EDF_Entre_Ríos-Digüeñes_vf.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexo-Participación_EDF_Entre_Ríos-Digüeñes_vf.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IACr_EDF_Entre_Ríos-Digüeñes.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IACr_EDF_Entre_Ríos-Digüeñes.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío Ñuble",
+  "provincia": "Todas",
+  "comunas": "Todas",
+  "instrumento": "EDF",
+  "fecha_ingreso": "06/07/2021",
+  "estado": "Informe Ambiental Corregido"
+ },
+ {
+  "file_id": 406,
+  "codigo": "E42",
+  "nombre": "Macro ZBC Biobío",
+  "tipo": "Macro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_Macro_ZBC_Biobío.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_Macro_ZBC_Biobío.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_EAE_Macro_ZBC_Biobío.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_EAE_Macro_ZBC_Biobío.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusión_Inicio_Macro_ZBC_Biobío.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusión_Inicio_Macro_ZBC_Biobío.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Todas",
+  "comunas": "Todas",
+  "instrumento": "Macro ZBC",
+  "fecha_ingreso": "17/11/2020",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 145,
+  "codigo": "B82",
+  "nombre": "PROT Biobío",
+  "tipo": "Plan Regional de Ordenamiento Territorial",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PROT_Biobio.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PROT_Biobio.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PROT_Biobio.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PROT_Biobio.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Desistimiento_PROT_Biobio.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Desistimiento_PROT_Biobio.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Todas",
+  "comunas": "Todas",
+  "instrumento": "PROT",
+  "fecha_ingreso": "23/10/2013",
+  "estado": "Inicio EAE"
+ },
+ {
+  "file_id": 297,
+  "codigo": "D11",
+  "nombre": "PROT Biobío",
+  "tipo": "Plan Regional de Ordenamiento Territorial",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PROT_Biobio2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PROT_Biobio2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PROT_Biobio2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PROT_Biobio2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusion_Inicio_PROT_Biobio2.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusion_Inicio_PROT_Biobio2.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Incompleto_PROT_Biobío.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Incompleto_PROT_Biobío.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Incompleto_PROT_Biobío.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Incompleto_PROT_Biobío.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_Ing_IA-Incompleto_PROT_Biobío.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_Ing_IA-Incompleto_PROT_Biobío.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA-Completo_PROT_Biobío.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA-Completo_PROT_Biobío.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IA-Completo_PROT_Biobío.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA-Completo_PROT_Biobío.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_Ing_IA-Completo_PROT_Biobío.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_Ing_IA-Completo_PROT_Biobío.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "04_Anteproyecto_PROT_Biobío.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PROT_Biobío.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Plano_PROT_Biobío.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Plano_PROT_Biobío.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Todas",
+  "comunas": "Todas",
+  "instrumento": "PROT",
+  "fecha_ingreso": "17/03/2016",
+  "estado": "Informe Ambiental"
+ },
+ {
+  "file_id": 166,
+  "codigo": "C21",
+  "nombre": "Micro ZBC Tomé",
+  "tipo": "Micro Zonificación del Borde Costero",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_Micro_ZBC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_Micro_ZBC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_Micro_ZBC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_Micro_ZBC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_1er_IA_Micro_ZBC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_Micro_ZBC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_Micro_ZBC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_Micro_ZBC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_IA_Micro_ZBC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_IA_Micro_ZBC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Consulta_Continuidad_EAE_Micro_ZBC_Tomé.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Consulta_Continuidad_EAE_Micro_ZBC_Tomé.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Resolución_Desistimiento_EAE_Micro_ZBC_Tomé.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Resolución_Desistimiento_EAE_Micro_ZBC_Tomé.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Tomé",
+  "instrumento": "Micro ZBC",
+  "fecha_ingreso": "03/02/2014",
+  "estado": "Resolución de Desistimiento o Abandono"
+ },
+ {
+  "file_id": 342,
+  "codigo": "D80",
+  "nombre": "PRC Tome - Modificiación N°4",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_PRC_Tome_Modificación_4.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_PRC_Tome_Modificación_4.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Rpt_Ing_PRC_Tome_Modificación_4.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Rpt_Ing_PRC_Tome_Modificación_4.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusion_Inicio_PRC_Tome_Modificación_4.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusion_Inicio_PRC_Tome_Modificación_4.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Ingreso_IA_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IA_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_IA_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IA_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_IA_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IA_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Memoria_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Memoria_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Ordenanza_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Ordenanza_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Planos_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Planos_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto-Anexos_PRC_Tome_Modificación_4.rar.rar",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto-Anexos_PRC_Tome_Modificación_4.rar.rar",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "01_Ingreso_IAC_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_IAC_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_IAC_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_IAC_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Rpt_IAC_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_IAC_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "01_Decreto_Término_EAE_PRC_Tome_Modificación_4.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Decreto_Término_EAE_PRC_Tome_Modificación_4.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "02_Decreto_Aprueba_PRC_Tome_Modificación_4.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_Decreto_Aprueba_PRC_Tome_Modificación_4.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Tomé",
+  "instrumento": "PRC",
+  "fecha_ingreso": "25/05/2018",
+  "estado": "Resolución de Aprobación del Instrumento"
+ },
+ {
+  "file_id": 53,
+  "codigo": "A33",
+  "nombre": "PRC Tomé",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_1er_IA_PRC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_1er_IA_PRC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "02_1er_IA_PRC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/02_1er_IA_PRC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "03_Rpt_1er_ IA_PRC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Rpt_1er_ IA_PRC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   },
+   {
+    "archivo": "04_Anteproyecto_PRC_Tome.pdf.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_PRC_Tome.pdf.pdf",
+    "probable_riesgo": false,
+    "probable_informe": true
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Concepción",
+  "comunas": "Tomé",
+  "instrumento": "PRC",
+  "fecha_ingreso": "27/09/2011",
+  "estado": "Primer Informe Ambiental"
+ },
+ {
+  "file_id": 469,
+  "codigo": "F04",
+  "nombre": "PRC Tucapel",
+  "tipo": "Plan Regulador Comunal",
+  "documentos": [
+   {
+    "archivo": "01_Ingreso_EAE_PRC_Tucupel.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/01_Ingreso_EAE_PRC_Tucupel.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   },
+   {
+    "archivo": "03_Difusion_Inicio_EAE_PRC_Tucapel.pdf",
+    "url": "https://eae.mma.gob.cl/storage/documents/03_Difusion_Inicio_EAE_PRC_Tucapel.pdf",
+    "probable_riesgo": false,
+    "probable_informe": false
+   }
+  ],
+  "region": "Biobío",
+  "provincia": "Bio Bío",
+  "comunas": "Tucapel",
+  "instrumento": "PRC",
+  "fecha_ingreso": "09/01/2023",
+  "estado": "Inicio EAE"
+ }
+]
