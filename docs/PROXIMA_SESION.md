@@ -34,12 +34,13 @@ Cada uno lo lleva una sesión lateral de la 5, en su worktree. Estado al 26-dic-
 | Trabajo | Pull request | Estado |
 |---|---|---|
 | Año de los planes de Ñuble (v44) | #19 | terminado y revisado: geometría idéntica, sólo cambian `anio`, `instrumento` y `anio_fuente`, y las fechas calzan con `Limite_urbano` de `PRC_Nuble` |
-| Biobío (v45) | #18, borrador | recalculando el satélite: la primera huella contaba embalses que se llenaban como inundación (Ralco, 495 de 914 ha en junio de 2023). Ahora se descuentan. Después van las pruebas de navegador |
+| Biobío (v45) | #18 | terminado y revisado: 33 comunas, 1.606.060 personas, 532 puntos, 614 zonas en 22 comunas y cuatro crecidas sin embalses. No toca datos de las otras regiones. En San Pedro de la Paz varias zonas residenciales son «de riesgo» sin que la ordenanza diga de qué: el tipo es el de la capa nacional del MINVU, y la ficha lo avisa |
 | Plano PRICH-R de Chillán (v46) | #20 | terminado y revisado: 180 polígonos, datum WGS 84, ±24 m. El desborde sigue los ríos; contiene el 78 % del agua vista en junio de 2023 dentro de las dos comunas (azar 11 %; son sólo 63 ha), y corrido 430 m baja a 62 o 65 %. Los puntos de SENAPRED no lo confirman |
 
 Al juntarlos:
 1. Orden: #19, después PRICH-R (los dos regeneran datos de Ñuble) y al final Biobío.
-2. Chocan `scripts/06_areas_riesgo_prc.py`, `web/sw.js` y `web/regiones.js`. Los generados no se resuelven a mano: se corre de
+2. Chocan `scripts/06_areas_riesgo_prc.py` (se quedan los dos bloques, primero el de Biobío), `scripts/22_inventario_visor.py` (el
+   import, y pasar los `.title()` nuevos a `nombre_comuna()`), `web/sw.js` y `web/regiones.js`. Los generados no se resuelven a mano: se corre de
    nuevo 19, 21, 22, 29 y 30 con `--region nuble`, y 30 al final.
 3. De PRICH-R queda por decidir: cerca de 1.800 ha caen en la otra orilla, fuera de las dos comunas (van con aviso), y la Resolución
    1151 de 2025 modificó el plan en los predios del relleno Las Cruces sin que se encontrara un plano corregido.
