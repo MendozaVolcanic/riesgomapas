@@ -191,6 +191,23 @@ inundación); los diez polígonos sin nombre de Nacimiento, y las «protecciones
 Chiguayante, Lota, Curanilahue, Florida, Santa Juana y Alto Biobío. Las cuatro primeras suman 385.444 personas. Quilaco,
 Quilleco, San Rosendo y Tucapel no tienen plan en GeoIDE.
 
+**Satélite (Sentinel-1), cuatro crecidas, cada una por separado:**
+
+| Crecida | Pasadas | Hectáreas | Respaldo de la fecha |
+|---|---|---:|---|
+| jul y ago de 2026 | 3 y 4-ago (órbitas 156, 164 y 83) | 1.185 | [alerta roja regional del 1-ago](https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/08/01/declaran-alerta-roja-en-la-region-del-bio-bio-por-peligro-de-desbordes.shtml) |
+| jun de 2024 | 13-jun (156) | 1.771 | [desborde del Vergara, 12-jun](https://www.cnnchile.com/pais/senapred-alerta-roja-nacimiento-desborde-rio-vergara_20240612/) |
+| ago de 2023 | 25-ago (91 y 83) | 365 | [alerta roja regional del 20-ago](https://www.eldinamo.cl/pais/2023/08/21/senapred-declara-alerta-roja-en-el-biobio-por-desbordes-de-rio-laja-y-rio-andalien/) |
+| jun de 2023 | 26-jun (91 y 83) | 450 | [alerta roja regional del 25-jun](https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2023/06/25/amplian-alerta-roja-para-toda-la-region-del-bio-bio-por-desborde-de-rios.shtml) |
+
+- **Los embalses engañan.** Antes de sacarlos, junio de 2023 daba 914 ha y 495 eran el embalse Ralco subiendo. Ahora se
+  excluyen lagos y embalses con los contornos de OpenStreetMap (`scripts/31_lagos_embalses.py`).
+- Los puntos de SENAPRED tienen agua a menos de 300 m entre 2,4 y 2,6 veces más que puntos al azar; en agosto de 2023, sólo
+  1,5 veces: la pasada fue cinco días después de la alerta.
+- Lo que sigue en duda va en la incertidumbre de la capa: bancos de arena en el cauce, la costa entre Laraquete y Arauco, y la
+  cola del embalse Ralco. Curanilahue, muy dañada en 2024, no aparece en
+  ninguna de las cuatro: el radar subestima en ciudad y sólo ve el día de la pasada.
+
 **Sin abrir, de más a menos prometedor:**
 - [Álbum SIT 449 de la DGA](https://repositoriodirplan.mop.gob.cl/biblioteca/items/067efa9d-01d0-4060-abaf-78308fbd20c8): la
   lámina que se descartó para Malleco dibuja sus zonas de riesgo entre Nacimiento y Negrete. Aquí sí puede servir.

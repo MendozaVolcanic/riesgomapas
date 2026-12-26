@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/biobio/riesgomapas-biobio.gpkg",
- "gpkg_kb": 2276,
- "sha256": "6a271dbaed348181038e671b6c6135dec742c222b366117d8c51a8a7c8d9070c",
+ "gpkg_kb": 3100,
+ "sha256": "3fa8fb90b948694a8b8d0201d30e9290fa12d110dd57eb2b0579c688f5afa477",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -11,6 +11,15 @@
    "geojson": "data/biobio/areas-riesgo-inundacion.geojson",
    "kml": "descargas/biobio/a_plan_regulador.kml",
    "kml_kb": 4150
+  },
+  {
+   "capa": "b_huella_satelite",
+   "titulo": "Agua vista por satélite: 26-06-2023, 25-08-2023, 13-06-2024, 03-08-2026, 04-08-2026",
+   "evidencia": "B, observado",
+   "elementos": 1057,
+   "geojson": "data/biobio/sar/huella-observada.geojson",
+   "kml": "descargas/biobio/b_huella_satelite.kml",
+   "kml_kb": 2879
   },
   {
    "capa": "d_puntos_criticos",

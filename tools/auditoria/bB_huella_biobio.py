@@ -28,8 +28,9 @@ FRANJAS = ((-50, 2), (2, 300), (300, 600), (600, 9000))
 
 
 def alturas(geom, src) -> np.ndarray:
-    v = from_bounds(*geom.bounds, src.transform).round_offsets("floor").round_lengths("ceil")
-    v = rasterio.windows.Window(v.col_off, v.row_off, max(1, v.width), max(1, v.height))
+    v = from_bounds(*geom.bounds, src.transform)
+    c, f = int(v.col_off), int(v.row_off)
+    v = rasterio.windows.Window(c, f, int(v.col_off + v.width) - c + 1, int(v.row_off + v.height) - f + 1)
     dem = src.read(1, window=v, boundless=True, fill_value=np.nan)
     m = geometry_mask([geom], dem.shape, src.window_transform(v), invert=True, all_touched=True)
     return dem[m & np.isfinite(dem)]

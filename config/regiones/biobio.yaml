@@ -130,6 +130,15 @@ eventos_validacion:
       post_desde: "2023-06-24"
       post_hasta: "2023-06-26"
 
+# Va en la incertidumbre de la huella (script 14). Medido el 26-dic-2026 con
+# tools/auditoria/bB_huella_biobio.py y los contornos de río de OpenStreetMap.
+nota_sar_costa: >-
+  En el Biobío, el 16 % de la huella de junio de 2024 y el 13 % de la de 2026 están a menos de
+  2 m de altitud, casi todo entre Laraquete y Arauco. Parte del agua está dentro del cauce ancho
+  de los ríos, sobre bancos de arena: el 61 % en agosto de 2023, el 32 % en junio de 2023, el
+  12 % en 2026 y el 5 % en junio de 2024. En la cola del embalse Ralco, sobre 700 m, quedan
+  manchas que pueden ser del embalse y no del río.
+
 anio_instrumento_comuna: {}
 
 correcciones_nombre_comuna: {}

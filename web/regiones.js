@@ -225,6 +225,9 @@ const REGIONES = {
    "poblacion-expuesta.json",
    "inventario.json",
    "jrc/rp100.geojson",
+   "sar/huella-observada.geojson",
+   "sar/cobertura-sar.geojson",
+   "sar/indice.json",
    "fondo/indice.json",
    "fondo/base-20261224.pmtiles"
   ]

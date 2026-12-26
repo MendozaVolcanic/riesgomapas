@@ -212,3 +212,31 @@ def test_las_descargas_de_cada_region_existen():
             assert (RAIZ / "web" / ruta).exists(), ruta
         for c in i["capas"]:
             assert c["elementos"] == len(json.loads((RAIZ / "web" / c["geojson"]).read_text(encoding="utf-8"))["features"])
+
+
+def test_un_lago_se_saca_de_la_huella_y_sin_archivo_no_cambia_nada(tmp_path):
+    import importlib.util
+    import numpy as np
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    s = importlib.util.spec_from_file_location("m14", RAIZ / "scripts/14_sar_huella_observada.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    rejilla = m.Rejilla([0, 0, 10, 10], 1)
+    region = np.ones((10, 10), dtype=bool)
+    igual, saco = m.sin_lagos(region, rejilla, tmp_path / "no_hay.geojson")
+    assert igual.all() and not saco
+    lago = {"type": "Polygon", "coordinates": [[[2.2, 2.2], [2.2, 4.8], [4.8, 4.8], [4.8, 2.2], [2.2, 2.2]]]}
+    (tmp_path / "l.geojson").write_text(json.dumps({"features": [{"geometry": lago}]}), encoding="utf-8")
+    sin, saco = m.sin_lagos(region, rejilla, tmp_path / "l.geojson")
+    assert saco and (~sin).sum() == 9 and not sin[5:8, 2:5].any()
+
+
+def test_la_huella_del_biobio_no_cuenta_embalses():
+    """Ralco se llenaba en junio de 2023: eran 495 de las 914 ha de esa crecida."""
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    lagos = json.loads((RAIZ / "data/processed/biobio/lagos_embalses.geojson").read_text(encoding="utf-8"))["features"]
+    assert {"Embalse Ralco", "Embalse Pangue", "Embalse Angostura"} <= {f["properties"]["nombre"] for f in lagos}
+    agua = unary_union([shape(f["geometry"]).buffer(0) for f in lagos])
+    huella = [shape(f["geometry"]).buffer(0) for f in web("biobio", "sar/huella-observada.geojson")["features"]]
+    assert sum(h.intersection(agua).area for h in huella) < .005 * sum(h.area for h in huella)
