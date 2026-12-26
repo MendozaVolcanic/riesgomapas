@@ -131,7 +131,7 @@ Conteos leídos en el servicio, no en el catálogo. Ñuble ya está en `data/pro
 |---|---:|---:|---:|
 | Polígonos de riesgo de planes comunales (capa nacional del MINVU, todas las amenazas) | 122 | 1.199 | 193 |
 | De esos, los que nombran agua | | 531 | 111 |
-| Zonas de agua en GeoIDE, revisadas una por una | 136 | sin revisar | **116** en 7 comunas |
+| Zonas de agua en GeoIDE, revisadas una por una | 136 | **614** en 22 comunas | **116** en 7 comunas |
 | Puntos de SENAPRED 2026, desborde y quebradas | 440 | 532 | 379 |
 | Instrumentos en el portal oficial de planes | 146 | 165 | 79 |
 
@@ -163,6 +163,41 @@ Cuidados, para no tropezar:
 Chillán); las tesis de la UdeC; los estudios de cauce que Vialidad exige para cada puente; las declaraciones de impacto de
 centrales, loteos y extracción de áridos, que traen eje hidráulico; las sentencias por inundaciones, con peritajes; los planes
 de emergencia de las 33 y 21 comunas; y las fotos aéreas del SAF antes y después de una crecida.
+
+### 1.2g Biobío: qué se publicó y qué quedó dudoso, 26-dic-2026
+
+Las 614 zonas son 435 de desborde de cauce, 90 de anegamiento, 84 desde el mar (casi todas de tsunami) y 5 de napa.
+Reemplazan a los 531 polígonos de la capa nacional. La diferencia es el plan de Contulmo de 2022 (78 zonas nuevas), el plan
+nuevo de Hualpén, y Tirúa, donde la nacional pone 5 zonas de río como remoción en masa. La tabla, con el motivo de cada
+decisión, está en `scripts/geoide_biobio.py`.
+
+**Dudosas que se publican, con la duda escrita en la ficha:**
+
+| Zona | Qué pasa |
+|---|---|
+| San Pedro de la Paz, 13 zonas (nueve son residenciales y suman 1.439 ha) | La [ordenanza](https://www.bcn.cl/leychile/navegar?idNorma=1023949) las nombra áreas de riesgo sin decir de qué amenaza (leída en [Modulor](https://modulor.cl/planes-reguladores/san-pedro-de-la-paz/titulo-4-disposiciones-generales-y-especificas/), un tercero). El fenómeno lo pone la capa nacional: 106 polígonos juntan inundación con incendio forestal, y 96 de ellos también remoción en masa |
+| Talcahuano, 8 zonas; Mulchén ZR; Cabrero y Cañete ZR-2 | El nombre no dice por qué se restringe: el fenómeno es el de la capa nacional |
+| Tomé ZRES 2 | GeoIDE dice deslizamiento y la capa nacional, inundación |
+| Penco ZEC-3, ZEC-4 y ZEC-6 | «Inundaciones» junto a la costa, sin decir si son del mar |
+| Santa Bárbara R2 | El plan la llama protección de laderas y quebradas |
+| Lago Lanalhue ZR-2 | Seccional de 1996, se monta con el plan de Contulmo de 2022 |
+
+**Leídas y dejadas afuera:** Cabrero ZR-1 (su norma habla de derrumbes, aunque la nacional ponga inundación a 3 de 12);
+Chiguayante ZR4 y ZR5 (la [ordenanza de 2018](https://chiguayante.cl/transparencia/2018/7_ACTOS%20Y%20RESOLUCIONES%20CON%20EFECTOS%20SOBRE%20TERCEROS/ORDENANZAS/ORDENANZA%20PLAN%20REGULADOR%202018.pdf)
+las define como el cauce más una faja de resguardo); Santa Juana ZRBE, Yumbel ZEH-2(c) y Alto Biobío R2 y R3 (no nombran
+inundación); los diez polígonos sin nombre de Nacimiento, y las «protecciones de drenaje».
+
+**Once comunas sin zona de inundación.** Siete tienen plan en GeoIDE, pero ninguna zona de agua que lo sea: Concepción,
+Chiguayante, Lota, Curanilahue, Florida, Santa Juana y Alto Biobío. Las cuatro primeras suman 385.444 personas. Quilaco,
+Quilleco, San Rosendo y Tucapel no tienen plan en GeoIDE.
+
+**Sin abrir, de más a menos prometedor:**
+- [Álbum SIT 449 de la DGA](https://repositoriodirplan.mop.gob.cl/biblioteca/items/067efa9d-01d0-4060-abaf-78308fbd20c8): la
+  lámina que se descartó para Malleco dibuja sus zonas de riesgo entre Nacimiento y Negrete. Aquí sí puede servir.
+- El estudio de riesgos de la modificación 3 del plan de Lebu, único documento del registro ambiental de la región cuyo
+  nombre anuncia cartografía de riesgo.
+- El Plan Regulador Metropolitano de Concepción está en vectorial (`08_PRI_Biobio`, 594 polígonos) sólo como
+  zonificación: ninguna de sus 26 zonas nombra inundación (leídas el 26-dic-2026). No rinde.
 
 ### 1.2e Búsqueda del 25-dic-2026 (segunda parte)
 

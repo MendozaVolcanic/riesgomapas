@@ -215,6 +215,7 @@ EXCLUIDAS_GEOIDE: set[tuple[str, str, str]] = {
     ("PRC_Nacimiento_Area_de_riesgo", "", ""),
 }
 PALABRAS_EXTRA = ("DRENAJE",)
+REPETIDOS_UNA_VEZ = True
 
 _MISMA = "la misma área está en GeoIDE, con el código escrito de otro modo"
 ZONAS_SUPERADAS: dict[tuple[str, str], str] = {

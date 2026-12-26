@@ -246,6 +246,8 @@ ZONAS_SUPERADAS = _T.ZONAS_SUPERADAS
 # (capa, ZONA) -> texto. Sólo donde hizo falta: qué más nombra la zona, y qué quedó en duda.
 OTRAS_AMENAZAS = getattr(_T, "OTRAS_AMENAZAS", {})
 NOTAS_DUDA = getattr(_T, "NOTAS_DUDA", {})
+# La Araucanía publica cinco áreas repetidas; corregirlo cambia sus cifras y va aparte.
+REPETIDOS_UNA_VEZ = getattr(_T, "REPETIDOS_UNA_VEZ", False)
 
 
 def comunas_con_prc_en_geoide(nombres: list[str]) -> list[str]:
@@ -367,7 +369,7 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
             # El mismo polígono en dos capas (un plan y su seccional) se publica una vez.
             anillo = g["coordinates"][0] if g["type"] == "Polygon" else g["coordinates"][0][0]
             huella = (tipo, centroide(g), len(anillo))
-            if huella in dibujados:
+            if REPETIDOS_UNA_VEZ and huella in dibujados:
                 log(f"  {capa} {props['zona']}: repetido de {dibujados[huella]}, no se duplica")
                 continue
             dibujados[huella] = capa

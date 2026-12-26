@@ -1,10 +1,12 @@
-"""Dos regiones en un navegador real: elegir, cambiar, actualizar y quedarse sin señal.
+"""Varias regiones en un navegador real: elegir, cambiar, actualizar y quedarse sin señal.
 
 Las dos preguntas del instrumento:
   1. Qué mide. Que la primera vez se pregunte la región y sólo se baje ésa; que Ñuble
      responda con sus datos y no ofrezca lo que no tiene; que un punto de la otra región
      ofrezca cambiar y la consulta no se pierda; y que quien ya usaba la versión publicada
-     conserve su zona y sus datos al actualizar, sin señal.
+     conserve su zona y sus datos al actualizar, sin señal. Que Biobío responda con sus
+     datos (río y tsunami juntos, zonas dudosas, cuatro crecidas) y que las tres regiones
+     sirvan sin señal en el mismo aparato.
   2. Cómo sabría que se equivoca. Con `--control` se rompe a propósito la herencia de la
      caché vieja y la lista de Ñuble en una copia del sitio, y las dos fallas tienen que
      aparecer.
@@ -12,7 +14,8 @@ Las dos preguntas del instrumento:
 «Sin señal» es apagar el servidor de verdad, no el modo sin conexión del navegador: ese
 modo no corta los pedidos que hace el service worker.
 
-La versión publicada sale de git (`--antes`, por omisión 2760390, la v42).
+La versión publicada sale de git (`--antes`, por omisión 2760390, la v42). La tercera
+región parte de la v43 (eb7c844), la primera que tuvo selector.
 
 Uso:
     python tests/auditoria_regiones.py
@@ -40,6 +43,9 @@ from playwright.sync_api import sync_playwright
 RAIZ = Path(__file__).resolve().parent.parent
 PUNTO_NUBLE = [-71.99970483870966, -36.2297677419355]      # agua vista en junio de 2023
 PUNTO_TEMUCO = [-72.5904, -38.7359]
+PUNTO_LARAQUETE = [-73.26375697553101, -37.2374625]        # zona de cauce y de tsunami a la vez
+PUNTO_SAN_PEDRO = [-73.07836917629145, -36.9107395]        # zona ZH-12: agua, incendio y ladera
+V43 = "eb7c844"
 
 
 class Sitio:
@@ -260,6 +266,90 @@ def primera_visita(nav, web, L):
     s.apagar()
 
 
+def tercera_region(nav, v43, web, L):
+    """Quien usa Ñuble en la v43 actualiza, agrega Biobío y La Araucanía, y se corta la señal."""
+    s = Sitio(v43)
+    ctx = nav.new_context(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True)
+    pg = ctx.new_page()
+    errores = []
+    pg.on("pageerror", lambda e: errores.append(str(e)))
+    pg.goto(s.base)
+    pg.wait_for_selector("#elige-region:not([hidden])", timeout=10000)
+    pg.fill("#q", "Chillán")
+    pg.click("#btn-buscar")
+    pg.wait_for_function(LISTO, timeout=30000)
+    pg.evaluate("() => navigator.serviceWorker.ready.then(() => 1)")
+    region_guardada(pg, "nuble")
+    L.ver("parte en la v43, en Ñuble", "riesgomapas-v43-app" in pg.evaluate(CACHES))
+
+    s.publicar(web)
+    s.pedidos.clear()
+    pg.goto(s.base)
+    pg.wait_for_function(LISTO, timeout=30000)
+    esperar(pg, ACTIVA)
+    pg.goto(s.base)
+    pg.wait_for_function(LISTO, timeout=30000)
+    region_guardada(pg, "nuble")
+    L.ver("al actualizar sigue en Ñuble y no baja Biobío", pg.evaluate("() => Region.id") == "nuble"
+          and not [p for p in s.pedidos if "/data/biobio/" in p])
+    opciones = pg.eval_on_selector_all("#region option", "xs => xs.map((o) => o.value)")
+    L.ver("el selector ofrece las tres", opciones == ["araucania", "nuble", "biobio"], str(opciones))
+
+    s.pedidos.clear()
+    pg.select_option("#region", "biobio")
+    pg.wait_for_function("() => typeof estado !== 'undefined' && Region.id === 'biobio' && !!estado.puntos", timeout=30000)
+    pg.wait_for_function("() => estado.mapa && estado.mapa.getLayer('pc-circ')", timeout=40000)
+    region_guardada(pg, "biobio")
+    faltan = [p for p in s.pedidos if p.startswith("/data/biobio/")
+              and not (web / p.split("?")[0].lstrip("/")).exists()]
+    L.ver("no pide archivos que Biobío no tiene", not faltan, ", ".join(faltan[:3]))
+    pg.evaluate("() => { document.querySelector('.capas-plegable').open = true; }")
+    n = pg.evaluate("() => crecidas().length")
+    L.ver("la leyenda separa cada crecida con un tono distinto", n == pg.locator("#nota-sar .tono").count()
+          and pg.evaluate("() => new Set([...document.querySelectorAll('#nota-sar .tono')].map((x) => x.style.background)).size") == n,
+          f"{n} crecidas")
+
+    pg.evaluate("(p) => consultar(p[0], p[1], 'Laraquete')", PUNTO_LARAQUETE)
+    t = texto(pg, "#respuesta")
+    L.ver("un punto de río y de tsunami nombra los dos", pg.evaluate("(p) => evaluar(p[0], p[1]).sar.length > 0", PUNTO_LARAQUETE)
+          or ("cauce" in t and "desde el mar" in t), t[:90].replace("\n", " "))
+    pg.evaluate("() => irAPestana('detalle', false)")
+    d = texto(pg, "#detalle-ficha")
+    L.ver("el tsunami no se presenta como río ni sólo como marejada", "tsunami o marejada" in d)
+    pg.evaluate("(p) => { consultar(p[0], p[1], 'San Pedro'); irAPestana('detalle', false); }", PUNTO_SAN_PEDRO)
+    d = texto(pg, "#detalle-ficha")
+    L.ver("dice qué más nombra la zona y qué quedó dudoso", "incendio forestal y remoción en masa" in d
+          and "sin decir de qué amenaza" in d)
+    L.ver("dice qué no encontramos en Biobío", "En Biobío no encontramos un modelo" in d)
+    todo = texto(pg, "main")
+    L.ver("no menciona Angol ni textos rotos", "Angol" not in todo and not re.search(r"undefined|\bnull\b|NaN", todo))
+    ancho = pg.evaluate("() => document.documentElement.scrollWidth - innerWidth")
+    L.ver("la ficha cabe en el celular", ancho <= 1, f"{ancho} px de sobra")
+
+    pg.goto(s.base + "documentos.html")
+    pg.wait_for_function("() => document.querySelectorAll('details.comuna').length > 0", timeout=10000)
+    L.ver("documentos lista las 33 comunas", pg.locator("details.comuna").count() == 33)
+    pg.wait_for_selector("#descargas-lista a")
+    enlaces = pg.eval_on_selector_all("#descargas-lista a", "xs => xs.map((a) => a.href)")
+    L.ver("las descargas de Biobío responden", len(enlaces) == 7
+          and all(ctx.request.get(u).ok for u in enlaces), f"{len(enlaces)} enlaces")
+
+    pg.goto(s.base)
+    pg.wait_for_function(LISTO, timeout=20000)
+    pg.select_option("#region", "araucania")
+    pg.wait_for_function("() => typeof estado !== 'undefined' && Region.id === 'araucania' && !!estado.puntos", timeout=30000)
+    region_guardada(pg, "araucania")
+    s.apagar()
+    for r, p in (("biobio", PUNTO_LARAQUETE), ("nuble", PUNTO_NUBLE), ("araucania", PUNTO_TEMUCO)):
+        pg.goto(s.base + f"?region={r}")
+        pg.wait_for_function(LISTO, timeout=20000)
+        pg.evaluate("(p) => consultar(p[0], p[1], 'Prueba')", p)
+        pg.wait_for_function("() => estado.mapa && estado.mapa.getLayer('pc-circ')", timeout=40000)
+        L.ver(f"sin señal responde en {r}", pg.evaluate("() => Region.id") == r and "Prueba" in texto(pg, "#respuesta"))
+    L.ver("sin errores de JavaScript", not errores, "; ".join(errores[:2]))
+    ctx.close()
+
+
 def actualizar(nav, antes, web, L):
     """La que no puede faltar: quien ya lo usaba actualiza, se corta la señal y consulta."""
     s = Sitio(antes)
@@ -382,12 +472,13 @@ def main() -> int:
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
-        crudo = subprocess.run(["git", "-C", str(RAIZ), "archive", a.antes, "web"], check=True, capture_output=True).stdout
-        tarfile.open(fileobj=io.BytesIO(crudo)).extractall(d / "antes", filter="data")
+        for commit, donde in ((a.antes, "antes"), (V43, "v43")):
+            crudo = subprocess.run(["git", "-C", str(RAIZ), "archive", commit, "web"], check=True, capture_output=True).stdout
+            tarfile.open(fileobj=io.BytesIO(crudo)).extractall(d / donde, filter="data")
         web = RAIZ / "web"
         sin_datos = d / "sin_datos"
         shutil.copytree(web, sin_datos, ignore=shutil.ignore_patterns("data", "descargas"))
-        casos = [(primera_visita, web), (actualizar, d / "antes" / "web", web),
+        casos = [(primera_visita, web), (tercera_region, d / "v43" / "web", web), (actualizar, d / "antes" / "web", web),
                  (actualizar_con_mala_senal, d / "antes" / "web", web, sin_datos),
                  (actualizar_cortado, d / "antes" / "web", web)]
         if a.control:
@@ -399,7 +490,7 @@ def main() -> int:
             mala = d / "mala"
             shutil.copytree(web, mala, ignore=shutil.ignore_patterns("descargas"))
             (mala / "data/nuble/sar/huella-observada.geojson").unlink()
-            casos = [(primera_visita, mala), casos[2]]
+            casos = [(primera_visita, mala), casos[3]]
         if a.caso:
             casos = [c for c in casos if c[0].__name__ == a.caso]
         with ThreadPoolExecutor(len(casos)) as ex:

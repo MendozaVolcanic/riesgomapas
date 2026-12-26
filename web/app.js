@@ -587,10 +587,7 @@ function evaluar(lon, lat) {
     // otra mitigación y otro servicio a quién reclamarle—, el sitio lo argumenta
     // en todas partes, y el titular seguía llamando «inundación» a los seis
     // polígonos de anegamiento, napa y marejada.
-    const t = areas[0].properties.tipo_hidrico;
-    titulo = t && t !== 'fluvial'
-      ? `Estás en un área de riesgo por ${FENOMENO_CORTO[t] || t} del plan regulador`
-      : 'Estás en un área de riesgo por inundación del plan regulador';
+    titulo = `Estás en un área de riesgo por ${fenomenosDe(areas)} del plan regulador`;
   } else if (laminas.length >= 1) {
     // Una clase «media» de un estudio sin efecto legal no es la misma evidencia
     // que agua medida o un área legal: el estudio distingue dos clases y el
@@ -1011,9 +1008,8 @@ function porQueBase(res) {
               modelo: es agua que estuvo ahí.`;
     }
     case 'normativa': {
-      const t = res.areas[0].properties.tipo_hidrico;
       return `El plan regulador de tu comuna declaró esta zona <strong>área de riesgo
-              por ${esc(t && t !== 'fluvial' ? (FENOMENO_CORTO[t] || t) : 'inundación')}</strong>.
+              por ${esc(fenomenosDe(res.areas))}</strong>.
               ${res.areas[0].properties.estado_plan
                 ? `Ese plan está ${esc(res.areas[0].properties.estado_plan)}: pregunta en la
                    Dirección de Obras si ya rige.`
@@ -1185,12 +1181,22 @@ const ICONO = { alto: '⚠️', medio: '⚡', bajo: 'ℹ️', sindato: '❔' };
 const FENOMENO_CORTO = {
   anegamiento: 'anegamiento',
   napa_freatica: 'afloramiento de napa',
-  litoral: 'inundación litoral',
+  litoral: 'inundación desde el mar',
 };
+/** Todos los fenómenos de las áreas que cubren el punto. En la costa del Biobío una zona
+ *  de río y una de tsunami se montan, y nombrar sólo la primera escondía la otra. */
+function fenomenosDe(areas) {
+  const tipos = [...new Set(areas.map((a) => a.properties.tipo_hidrico || 'fluvial'))]
+    .sort((a, b) => (b === 'fluvial') - (a === 'fluvial'));
+  const n = (t) => FENOMENO_CORTO[t] || (t === 'fluvial' ? 'inundación' : t);
+  if (tipos.length === 1) return n(tipos[0]);
+  return listaEnEspanol(tipos.map((t) => (t === 'fluvial' ? 'desborde de un cauce' : n(t))))
+    .replace(/ y (?=i[^aeou])/, ' e ');
+}
 const FENOMENO = {
   anegamiento: 'anegamiento, no desborde',
   napa_freatica: 'afloramiento de napa',
-  litoral: 'inundación litoral (marejada), no fluvial',
+  litoral: 'inundación desde el mar (tsunami o marejada), no de un río',
 };
 /** El desglose de las áreas de riesgo por fenómeno. Un número solo se lee como
  *  «inundación», y casi un tercio es napa, drenaje o mar (REGLAS §1.4). Un tipo
@@ -1326,6 +1332,10 @@ function render(res, etiqueta, lon, lat) {
           FENOMENO[p.tipo_hidrico] || p.tipo_hidrico)}</span>`;
       }
       if (p.zona) html += ` <span class="incert">(zona ${esc(p.zona)})</span>`;
+      if (p.otras_amenazas) {
+        html += `<br><span class="incert">La misma zona nombra además: ${esc(p.otras_amenazas)}.</span>`;
+      }
+      if (p.nota_fuente) html += `<br><span class="incert">Ojo: ${esc(p.nota_fuente)}</span>`;
       if (p.usos_prohibidos) {
         html += `<br><span class="incert">Usos prohibidos: ${esc(p.usos_prohibidos)}</span>`;
       }
@@ -2460,7 +2470,7 @@ function ponerMarcador(lon, lat) {
 }
 
 /** Un tono por crecida, del mismo color de la capa: la más reciente, el de siempre. */
-const TONOS_CRECIDA = ['#c9268f', '#f6a5d6', '#6d1048'];
+const TONOS_CRECIDA = ['#c9268f', '#f6a5d6', '#6d1048', '#8f7bff'];
 const tonoCrecida = () => (crecidas().length < 2 ? TONOS_CRECIDA[0]
   : ['match', ['get', 'evento'],
     ...crecidas().flatMap((c, i) => [c.evento.nombre, TONOS_CRECIDA[i % TONOS_CRECIDA.length]]),
