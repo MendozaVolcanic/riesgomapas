@@ -113,6 +113,6 @@ def test_censo_sin_doble_conteo():
 
 def test_visor_carga_y_guarda_offline_el_archivo():
     app = (RAIZ / "web" / "app.js").read_text(encoding="utf-8")
-    sw = (RAIZ / "web" / "sw.js").read_text(encoding="utf-8")
-    assert "${DATOS}poblacion-expuesta.json" in app
-    assert "data/araucania/poblacion-expuesta.json" in sw
+    from test_regiones import archivos_guardados
+    assert "opcional('poblacion-expuesta.json')" in app
+    assert "data/araucania/poblacion-expuesta.json" in archivos_guardados("araucania")

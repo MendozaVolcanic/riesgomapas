@@ -1,7 +1,7 @@
 {
-  "name": "¿Se inunda donde vivo? — La Araucanía",
+  "name": "¿Se inunda donde vivo?",
   "short_name": "¿Se inunda?",
-  "description": "Consulta si tu sector tiene registro de inundaciones en La Araucanía. Funciona sin señal.",
+  "description": "Consulta si tu sector tiene registro de inundaciones en La Araucanía y Ñuble. Funciona sin señal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>¿Se inunda donde vivo? — La Araucanía</title>
-<meta name="description" content="Consulta si tu sector tiene registro de inundaciones en La Araucanía. Datos oficiales de SENAPRED y modelos abiertos.">
+<title>¿Se inunda donde vivo?</title>
+<meta name="description" content="Consulta si tu sector tiene registro de inundaciones en La Araucanía y Ñuble. Datos oficiales de SENAPRED y modelos abiertos.">
 <meta name="theme-color" content="#0f2830">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="vendor/maplibre-gl.css">
@@ -14,7 +14,10 @@
 
 <header class="cabecera">
   <div class="cabecera-interior">
-    <p class="eyebrow">Región de La Araucanía · prototipo abierto</p>
+    <p class="eyebrow">Prototipo abierto</p>
+    <!-- Se llena desde regiones.js. Cambiar de región recarga la página. -->
+    <label class="selector-region">Región:
+      <select id="region" autocomplete="off"></select></label>
     <h1>¿Se inunda donde vivo?</h1>
     <p class="sub">Reúne la información de inundaciones que ya es pública pero está
        repartida en informes que nadie abre. Cada dato dice de dónde salió y de
@@ -41,12 +44,20 @@
 <section id="panel-respuesta" role="tabpanel" aria-labelledby="tab-respuesta"
          tabindex="0">
 
+  <!-- Sólo la primera vez, y si no se puede deducir (ver region.js). -->
+  <section class="buscador" id="elige-region" aria-labelledby="elige-region-titulo" hidden>
+    <h2 id="elige-region-titulo">¿En qué región queda el lugar?</h2>
+    <div class="acciones" id="elige-region-botones"></div>
+    <p class="nota">También puedes escribir tu comuna acá abajo o usar tu ubicación.
+       Así baja a tu aparato sólo lo de esa región.</p>
+  </section>
+
   <section class="buscador" id="buscador">
     <label for="q">Escribe tu dirección, sector o localidad</label>
     <div class="fila">
       <div class="campo-sugerencias">
         <input id="q" type="search" autocomplete="off" enterkeyhint="search"
-               placeholder="Ej: Balmaceda 500, Temuco"
+               placeholder="Tu comuna o dirección"
                role="combobox" aria-expanded="false" aria-autocomplete="list"
                aria-controls="sugerencias">
         <ul id="sugerencias" class="sugerencias oculto" role="listbox"
@@ -91,7 +102,7 @@
        escala, que va abajo a la izquierda con z-index 2) y tapaban las últimas
        casillas: eran invisibles y no se dejaban tocar. Además, en un celular una
        leyenda flotante se come media pantalla de mapa. -->
-  <details class="plegable capas-plegable">
+  <details class="plegable capas-plegable con-region">
   <summary>Capas del mapa y fondo</summary>
   <section class="capas" aria-label="Capas del mapa">
     <p class="capas-titulo" id="base-titulo">Mapa base</p>
@@ -124,7 +135,7 @@
           <span class="muestra m-planos"></span> Planos del Plan Regulador
           <span class="sello sello-anteproyecto">anteproyecto</span></label>
       </div>
-      <p class="capas-nota">Un <strong>anteproyecto</strong> es la propuesta que está
+      <p class="capas-nota" id="nota-pesos-legales">Un <strong>anteproyecto</strong> es la propuesta que está
          en tramitación: puede cambiar y todavía no obliga a nadie. Sólo el
          instrumento <strong>vigente</strong> rige hoy sobre el territorio.
          <strong>Derivado</strong> significa que el organismo publicó esa
@@ -187,7 +198,7 @@
          leyéndola del índice del propio dato (`notaSar`), para que no pueda
          quedar desincronizada del archivo que se está mostrando. -->
     <p class="capas-nota nota-sar" id="nota-sar"></p>
-    <p class="capas-nota nota-planos">Al activar los planos aparecen recuadros punteados
+    <p class="capas-nota nota-planos" id="nota-planos">Al activar los planos aparecen recuadros punteados
        sobre las comunas que tienen uno. Toca un recuadro para verlo sobre el mapa.</p>
   </section>
 
@@ -195,12 +206,13 @@
 
   <!-- La persona elige qué zona guardar y ve el peso ANTES de gastar sus datos.
        Parte oculto: fondo.js lo muestra si el aparato puede guardar. -->
-  <details class="plegable" id="sin-senal" hidden>
+  <details class="plegable con-region" id="sin-senal" hidden>
   <summary>Guardar el mapa para verlo sin señal</summary>
   <section class="capas" aria-label="Guardar el mapa para verlo sin señal">
     <p class="capas-nota">En una inundación se cortan la luz y la señal. La región
        a grandes rasgos se guarda sola. Para tener además las calles y los nombres,
-       guarda tus zonas ahora, de preferencia con wifi.</p>
+       guarda tus zonas ahora, de preferencia con wifi.
+       <span id="region-guardada" role="status"></span></p>
     <div class="zona-fila">
       <label>Comuna
         <select id="zona-comuna"><option value="">Elige una comuna</option></select></label>
@@ -218,7 +230,7 @@
   </section>
   </details>
 
-  <section class="mapa-envoltorio">
+  <section class="mapa-envoltorio con-region">
     <div id="mapa" role="region" aria-label="Mapa de exposición a inundaciones"></div>
   </section>
 
@@ -261,7 +273,7 @@
     los documentos originales. También puedes descargar los polígonos.</span>
   </a>
 
-  <section class="comunas">
+  <section class="comunas con-region">
     <h2>Comunas con más registros de inundación</h2>
     <p class="nota">Ordenadas por cantidad de puntos críticos de origen hídrico
        clasificados de riesgo Alto o Muy Alto por SENAPRED.</p>
@@ -347,7 +359,7 @@
   <p>Fuentes: <strong>MINVU</strong> (áreas de riesgo de instrumentos de
      planificación territorial y catastro de campamentos) ·
      <strong>Gobierno Regional de La Araucanía</strong> (amenazas naturales del
-     Plan Regional de Ordenamiento Territorial, 2016) ·
+     Plan Regional de Ordenamiento Territorial, 2016; sólo en esa región) ·
      <strong>SENAPRED</strong> (Puntos Críticos, Programa Invierno) ·
      <strong>INE</strong> (Censo 2024, límites comunales y localidades) ·
      JRC European Commission (Global River Flood Hazard, CC BY 4.0) ·
@@ -365,6 +377,8 @@
 
 <script src="vendor/maplibre-gl.js"></script>
 <script src="vendor/pmtiles.js"></script>
+<script src="regiones.js"></script>
+<script src="region.js"></script>
 <script src="fondo.js"></script>
 <script src="app.js"></script>
 </body>

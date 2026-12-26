@@ -73,6 +73,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { -webkit-text-size-adjust: 100%; }
 
@@ -755,3 +756,21 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 
 /* Descargas: enlaces cortos, con el alto y ancho que pide un dedo. */
 #descargas-lista a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+
+/* ------------------------------------------------------------- región ---- */
+.selector-region { font-size: var(--paso-3); font-weight: 600; }
+.selector-region select {
+  min-height: 44px; margin-left: .3rem; padding: .3rem .6rem; font: inherit;
+  color: var(--tinta); background: var(--panel);
+  border: 1px solid var(--linea); border-radius: var(--radio);
+}
+.selector-region select:focus-visible { outline: 3px solid var(--rio); outline-offset: 2px; }
+#elige-region h2 { margin: 0 0 .6rem; font-size: var(--paso-5); }
+#elige-region button { min-height: 48px; }
+/* Sin región no hay mapa ni datos que mostrar: un mapa vacío se lee como roto. */
+body.sin-region .con-region { display: none; }
+@media print { .selector-region select { border: 0; } }
+
+/* Dos crecidas en el mapa: el mismo color de la capa, en dos tonos. */
+.tono { display: inline-block; width: .9em; height: .9em; margin-right: .3em;
+  border: 1px solid #7a1550; border-radius: 2px; vertical-align: -.1em; }

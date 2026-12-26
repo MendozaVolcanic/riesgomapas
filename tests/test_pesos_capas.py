@@ -42,11 +42,11 @@ def test_cada_numero_trae_su_error():
 
 
 def test_el_service_worker_lo_guarda_offline():
-    sw = (RAIZ / "web" / "sw.js").read_text(encoding="utf-8")
-    assert "'data/araucania/pesos-capas.json'" in sw
+    from test_regiones import archivos_guardados
+    assert "data/araucania/pesos-capas.json" in archivos_guardados("araucania")
 
 
 def test_evaluar_lee_el_archivo_y_no_escribe_pesos_a_mano():
     app = (RAIZ / "web" / "app.js").read_text(encoding="utf-8")
-    assert "cargarJSON(`${DATOS}pesos-capas.json`)" in app
+    assert "opcional('pesos-capas.json')" in app
     assert "validada === true" in app

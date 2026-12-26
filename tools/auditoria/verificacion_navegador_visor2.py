@@ -26,7 +26,7 @@ with sync_playwright() as pw:
     page = ctx.new_page()
     errores = []
     page.on("pageerror", lambda e: errores.append(str(e)))
-    page.goto(f"{BASE}/index.html", wait_until="networkidle")
+    page.goto(f"{BASE}/index.html?region=araucania", wait_until="networkidle")
     page.wait_for_function("() => !!window.estado && !!estado.puntos", timeout=30000)
 
     print("### 103/604 — comuna atribuida en el centro de Temuco")

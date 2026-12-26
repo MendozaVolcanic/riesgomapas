@@ -30,7 +30,7 @@ def main():
         page = ctx.new_page()
         errores = []
         page.on("pageerror", lambda e: errores.append(str(e)))
-        page.goto(f"{BASE}/index.html", wait_until="networkidle")
+        page.goto(f"{BASE}/index.html?region=araucania", wait_until="networkidle")
         page.wait_for_function("() => !!window.estado && !!estado.puntos", timeout=30000)
 
         print("### 102 — botón Buscar")

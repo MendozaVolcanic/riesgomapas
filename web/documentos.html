@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plan regulador, mapas y documentos de tu comuna: La Araucanía</title>
-<meta name="description" content="En qué está el plan regulador de cada comuna de La Araucanía, en qué página está el mapa de inundación y dónde buscar los documentos originales.">
+<title>Plan regulador, mapas y documentos de tu comuna</title>
+<meta name="description" content="En qué está el plan regulador de cada comuna, en qué página está el mapa de inundación y dónde buscar los documentos originales.">
 <meta name="theme-color" content="#0f2830">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
@@ -13,7 +13,9 @@
 
 <header class="cabecera">
   <div class="cabecera-interior">
-    <p class="eyebrow">Región de La Araucanía · índice de documentos oficiales</p>
+    <p class="eyebrow">Índice de documentos oficiales</p>
+    <label class="selector-region">Región:
+      <select id="region" autocomplete="off"></select></label>
     <h1>¿Qué hay en mi comuna y dónde está?</h1>
     <p class="sub">En qué está el plan regulador, en qué página de cada informe
        está el mapa de inundación, y dónde buscar el original.</p>
@@ -29,17 +31,22 @@
   </p>
   <p class="intro" id="resumen-planes"></p>
 
+  <section class="buscador" id="elige-region" aria-labelledby="elige-region-titulo" hidden>
+    <h2 id="elige-region-titulo">¿De qué región es tu comuna?</h2>
+    <div class="acciones" id="elige-region-botones"></div>
+  </section>
+
   <section class="buscador">
     <label for="q">Busca tu comuna</label>
     <div class="fila">
-      <input id="q" type="search" autocomplete="off" placeholder="Ej: Pucón">
+      <input id="q" type="search" autocomplete="off" placeholder="Nombre de la comuna">
     </div>
     <p class="estado" id="resumen" role="status" aria-live="polite"></p>
   </section>
 
   <div id="lista"></div>
 
-  <section class="fuentes" id="descargas" aria-labelledby="descargas-titulo">
+  <section class="fuentes con-region" id="descargas" aria-labelledby="descargas-titulo">
     <h2 id="descargas-titulo">Descarga los polígonos para usarlos en otro programa</h2>
     <p class="nota">Son los mismos del visor. <strong>Google Earth</strong> abre los KML.
        <strong>QGIS y ArcGIS</strong> abren el GeoPackage, que trae todas las capas separadas.</p>
@@ -49,7 +56,7 @@
        original de cada zona, que viene en su ficha. No sirven para resolver un deslinde.</p>
   </section>
 
-  <section class="fuentes" aria-labelledby="fuentes-titulo">
+  <section class="fuentes con-region" id="seccion-fuentes" aria-labelledby="fuentes-titulo">
     <h2 id="fuentes-titulo">Dónde se encuentran estas cosas</h2>
     <p class="nota">Los sitios que revisamos, qué tiene cada uno y cómo buscar ahí.</p>
     <div id="fuentes"></div>
@@ -76,12 +83,14 @@
 </main>
 
 <footer>
-  <p>Fuentes: Ministerio del Medio Ambiente, Gobierno Regional de La Araucanía,
+  <p>Fuentes: Ministerio del Medio Ambiente, gobiernos regionales,
      Diario Oficial, municipios y sus consultores. Proyecto personal de Nicolás
      Mendoza y Roberto Laregla, sin respaldo institucional.</p>
   <p id="sello-datos"></p>
 </footer>
 
+<script src="regiones.js"></script>
+<script src="region.js"></script>
 <script src="catalogo.js"></script>
 </body>
 </html>

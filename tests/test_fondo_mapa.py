@@ -82,9 +82,11 @@ def test_no_van_las_capas_que_no_se_dibujan():
 
 
 def test_el_service_worker_guarda_la_base_vigente():
-    """Si cambia la fecha del mapa y no sw.js, el fondo desaparece sin señal."""
-    assert f"'data/araucania/fondo/{INDICE['base']['archivo']}'" in SW
-    assert INDICE["detalle"]["archivo"] not in SW      # ése lo elige la persona
+    """Si cambia la fecha del mapa y no regiones.js, el fondo desaparece sin señal."""
+    from test_regiones import archivos_guardados
+    a = archivos_guardados("araucania")
+    assert f"data/araucania/fondo/{INDICE['base']['archivo']}" in a
+    assert not any("detalle" in x for x in a)      # ése lo elige la persona
 
 
 def test_publicar_no_borra_las_zonas_guardadas():

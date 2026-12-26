@@ -82,7 +82,7 @@ def main() -> int:
     url = a.url
     if not url:
         srv = servidor(a.puerto)
-        url = f"http://127.0.0.1:{a.puerto}/"
+        url = f"http://127.0.0.1:{a.puerto}/?region=araucania"
     from playwright.sync_api import sync_playwright
 
     fallas, filas = [], []

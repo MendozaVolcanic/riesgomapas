@@ -104,7 +104,7 @@ with sync_playwright() as pw:
     page = ctx.new_page()
     errores = []
     page.on('pageerror', lambda e: errores.append(str(e)))
-    page.goto(BASE + '/')
+    page.goto(BASE + '/?region=araucania')
     page.wait_for_function("() => !!estado.puntos && !!estado.laminas && !!estado.areasRiesgo", timeout=60000)
     page.wait_for_function("() => estado.mapa && estado.mapa.isStyleLoaded()", timeout=60000)
 
@@ -162,7 +162,7 @@ with sync_playwright() as pw:
     print('--- 10 geo:', R['10_geo_dentro']['estado'], '|', R['10_geo_fuera']['estado'])
     ctx2 = nav.new_context(viewport={'width': 1280, 'height': 900})
     p2 = ctx2.new_page()
-    p2.goto(BASE + '/')
+    p2.goto(BASE + '/?region=araucania')
     p2.wait_for_function("() => !!estado.puntos", timeout=60000)
     p2.click('#btn-ubicacion')
     try:
@@ -271,7 +271,7 @@ with sync_playwright() as pw:
     page.wait_for_function(
         "() => caches.open('riesgomapas-v21-app').then(c => c.keys()).then(k => k.length >= 20)", timeout=60000)
     ctx.set_offline(True)
-    page.goto(BASE + '/')
+    page.goto(BASE + '/?region=araucania')
     page.wait_for_function("() => !!estado.puntos", timeout=30000)
     off = {}
     off['cargadas'] = page.evaluate(
@@ -290,7 +290,7 @@ with sync_playwright() as pw:
     page.wait_for_function("() => document.querySelectorAll('#sugerencias li').length > 0", timeout=5000)
     off['sugerencias'] = page.locator('#sugerencias').inner_text()
     page.screenshot(path=str(EVID / '15_offline.png'))
-    page.goto(BASE + '/documentos.html')
+    page.goto(BASE + '/documentos.html?region=araucania')
     page.wait_for_function(
         "() => document.querySelector('#resumen').innerText.length > 0 || document.querySelector('#lista').innerText.length > 0",
         timeout=15000)

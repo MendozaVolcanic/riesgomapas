@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     print("### 118 — geolocalización denegada")
     ctx = b.new_context(viewport={"width": 400, "height": 800})   # sin permiso
     page = ctx.new_page()
-    page.goto(f"{BASE}/index.html", wait_until="networkidle")
+    page.goto(f"{BASE}/index.html?region=araucania", wait_until="networkidle")
     page.wait_for_function("() => !!window.estado && !!estado.puntos", timeout=30000)
     page.click("#btn-ubicacion")
     page.wait_for_timeout(3000)
@@ -33,7 +33,7 @@ with sync_playwright() as pw:
     print("  idioma de la página:", page.evaluate("() => document.documentElement.lang"))
 
     print("\n### 109 — enlaces del catálogo con URL vacía")
-    page.goto(f"{BASE}/documentos.html", wait_until="networkidle")
+    page.goto(f"{BASE}/documentos.html?region=araucania", wait_until="networkidle")
     page.wait_for_timeout(1500)
     r = page.evaluate("""() => {
       const as = [...document.querySelectorAll('a')];
@@ -47,7 +47,7 @@ with sync_playwright() as pw:
     print("  ", r)
 
     print("\n### 214/112 — sin red DE VERDAD (se apaga el servidor)")
-    page.goto(f"{BASE}/index.html", wait_until="networkidle")
+    page.goto(f"{BASE}/index.html?region=araucania", wait_until="networkidle")
     page.wait_for_function("() => navigator.serviceWorker.controller !== null", timeout=20000)
     print("  service worker:", page.evaluate(
         "() => navigator.serviceWorker.controller ? 'activo' : 'sin controlador'"))

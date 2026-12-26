@@ -78,7 +78,7 @@ def main() -> int:
         ctx.route("**/nominatim.openstreetmap.org/**", nominatim)
         pg = ctx.new_page()
         pg.on("pageerror", lambda e: errores.append(str(e)))
-        pg.goto(base)
+        pg.goto(base.rstrip("/") + "/?region=araucania")
         try:
             pg.wait_for_function("() => estado.puntos && estado.sarIndice && estado.mapa", timeout=30000)
         except Exception:

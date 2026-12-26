@@ -147,7 +147,7 @@ def test_el_circulo_tiene_el_radio_del_error():
 
 def test_la_capa_no_entra_a_evaluar():
     js = APP.read_text(encoding="utf-8")
-    assert "${DATOS}documentadas/inundaciones-documentadas.geojson" in js
+    assert "opcional('documentadas/inundaciones-documentadas.geojson')" in js
     assert not menciona_documentadas(cuerpo_de_evaluar(js)), \
         "evaluar() lee la capa documentada: no puede entrar al veredicto"
 
@@ -161,6 +161,5 @@ def test_control_evaluar_que_la_leyera_se_detecta():
 
 
 def test_sw_guarda_el_archivo_offline():
-    sw = SW.read_text(encoding="utf-8")
-    armazon = sw[sw.index("const ARMAZON"):sw.index("];", sw.index("const ARMAZON"))]
-    assert f"'{RUTA_WEB}'" in armazon, "sw.js no precachea la capa documentada"
+    from test_regiones import archivos_guardados
+    assert RUTA_WEB in archivos_guardados("araucania"), "no se guarda la capa documentada"

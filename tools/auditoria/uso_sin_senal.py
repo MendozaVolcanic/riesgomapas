@@ -52,7 +52,7 @@ with sync_playwright() as pw:
     nav = pw.chromium.launch(headless=True)
     ctx = nav.new_context(viewport={'width': 1280, 'height': 900})
     page = ctx.new_page()
-    page.goto(BASE + '/')
+    page.goto(BASE + '/?region=araucania')
     page.wait_for_function(CARGA_TERMINADA, timeout=60000)
     R['con_red'] = page.evaluate(FLAGS)
     page.wait_for_function("() => navigator.serviceWorker && navigator.serviceWorker.controller !== null", timeout=30000)
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
     print('CACHÉ:', json.dumps(R['cache'], ensure_ascii=False)[:1500])
 
     ctx.set_offline(True)
-    page.goto(BASE + '/')
+    page.goto(BASE + '/?region=araucania')
     page.wait_for_function(CARGA_TERMINADA, timeout=60000)
     R['sin_red'] = page.evaluate(FLAGS)
     R['sin_red_estado'] = page.locator('#estado').inner_text()
@@ -96,7 +96,7 @@ with sync_playwright() as pw:
     page.wait_for_timeout(2500)   # ausencia: tiempo acotado
     R['teselas_fallidas_satelite'] = len([u for u in fallidas if 'arcgisonline' in u])
     page.screenshot(path=str(EVID / '15_offline_satelite.png'))
-    page.goto(BASE + '/documentos.html')
+    page.goto(BASE + '/documentos.html?region=araucania')
     page.wait_for_function("() => document.querySelector('#resumen').innerText.length > 0 || document.querySelector('#lista').innerText.length > 0", timeout=15000)
     R['catalogo'] = page.locator('#resumen').inner_text() or page.locator('#lista').inner_text()[:200]
     ctx.set_offline(False)
