@@ -144,6 +144,7 @@ const REGIONES = {
    "territorio/localidades.json",
    "poblacion-expuesta.json",
    "inventario.json",
+   "laminas/vectorizadas.geojson",
    "jrc/rp100.geojson",
    "sar/huella-observada.geojson",
    "sar/cobertura-sar.geojson",

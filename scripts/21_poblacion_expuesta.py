@@ -231,10 +231,17 @@ def main() -> None:
         p0 = sel.iloc[0]
         anio = str(int(p0["anio"]))
         fuente = p0["fuente"] if anio in str(p0["fuente"]) else f"{p0['fuente']} ({anio})"
+        # Una sigla del plano («ARD») no le dice nada a nadie: si la zona declara su
+        # fenómeno, va con el nombre que le da el plano.
+        clases = sorted(set(sel["clase"]))
+        if str(p0.get("tipo_hidrico")) in NOMBRE_FENOMENO:
+            nombre = f"{fuente}: {p0['descripcion'].lower()} ({', '.join(clases)})"
+        else:
+            nombre = f"{fuente}, clases {', '.join(clases)}"
         capas.append({
             "capa_evidencia": "A_derivado",
             "subcapa": origen,
-            "nombre": f"{fuente}, clases {', '.join(sorted(set(sel['clase'])))}",
+            "nombre": nombre,
             "poligonos": int(len(sel)),
             "incertidumbre_borde_m": float(err.max()),
             "comunas": {c: _bloque_comuna(r, (menos, mas), c) for c, r in res.items()},

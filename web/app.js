@@ -482,6 +482,16 @@ function listaEnEspanol(xs) {
 const instrumentoDe = (laminas) =>
   laminas.find((f) => f.properties.efecto_legal)?.properties.instrumento || 'plan regulador';
 
+/** Un plan intercomunal no es «de tu comuna»: lo aprueba la región y abarca varias. */
+const esIntercomunal = (laminas) => /intercomunal/i.test(instrumentoDe(laminas));
+
+/** Qué fenómeno declara la lámina con efecto legal. Sólo dice «anegamiento» si ninguna
+ *  de las que contienen el punto es de río (REGLAS §1.4). */
+function fenomenoDe(laminas) {
+  const ts = laminas.filter((f) => f.properties.efecto_legal).map((f) => f.properties.tipo_hidrico);
+  return ts.length && ts.every((t) => t && t !== 'fluvial') ? FENOMENO_CORTO[ts[0]] || ts[0] : 'inundación';
+}
+
 /** Clase alta o con efecto legal de una lámina derivada (F-107). */
 function laminaAlta(f) {
   const p = f.properties || {};
@@ -603,7 +613,7 @@ function evaluar(lon, lat) {
     // el área de riesgo de un plan regulador aprobado —traen `efecto_legal`— y
     // el resto son levantamientos de riesgo sin efecto normativo propio.
     titulo = laminas.some((f) => f.properties.efecto_legal)
-      ? `Estás en un área de riesgo por inundación del ${instrumentoDe(laminas)}`
+      ? `Estás en un área de riesgo por ${fenomenoDe(laminas)} del ${instrumentoDe(laminas)}`
       : altas.length
         ? 'Estás dentro de la zona que el estudio de riesgo de tu comuna marcó como inundable'
         : 'Estás en una zona que el estudio de riesgo de tu comuna marcó con peligro medio';
@@ -973,7 +983,7 @@ function porQue(res) {
  *  trazado nuestro o agua medida, y eso cambia cuánto pesa. */
 const QUE_BORDE = {
   normativa: 'un área de riesgo del plan regulador',
-  derivada: 'una zona que la cartografía de tu comuna marca como inundable (trazado nuestro, desde la lámina impresa)',
+  derivada: 'una zona que la cartografía de un documento oficial marca como inundable (trazado nuestro, desde la lámina impresa)',
   observada: 'una mancha donde el satélite midió agua',
 };
 
@@ -1023,11 +1033,11 @@ function porQueBase(res) {
       const p = (res.laminas.find(laminaAlta) || res.laminas[0]).properties;
       const norma = res.laminas.some((f) => f.properties.efecto_legal);
       return `${norma
-        ? `El plano del ${esc(instrumentoDe(res.laminas))} de tu comuna marca esta zona como
-           <strong>área de riesgo por inundación</strong>`
+        ? `El plano del ${esc(instrumentoDe(res.laminas))}${esIntercomunal(res.laminas) ? '' : ' de tu comuna'} marca esta zona como
+           <strong>área de riesgo por ${esc(fenomenoDe(res.laminas))}</strong>`
         : `El estudio de riesgo de tu comuna (${esc(p.anio)}) marcó esta zona como
            <strong>${esc(String(p.clase).toLowerCase())}</strong>`}.
-        Ese documento existe sólo en papel: la mancha la dibujamos nosotros desde
+        Ese plano está publicado sólo como imagen: la mancha la dibujamos nosotros desde
         la lámina impresa, con ±${esc(num(incertidumbreBorde(res.laminas[0])))} m
         de incertidumbre en el borde.`;
     }
@@ -1374,7 +1384,7 @@ function render(res, etiqueta, lon, lat) {
       ? res.borde : null;
     html += res.laminas.length
       ? `<p>Este punto no está en el vectorial que publica el MINVU. Sí está
-         dentro de la cartografía del propio documento comunal, que aparece más
+         dentro de la cartografía de otro documento oficial, que aparece más
          abajo: el organismo todavía no la publica en formato consultable.</p>`
       : bordeA
         ? `<p>Este punto queda a <strong>${metros(bordeA.d)}</strong>
@@ -1427,11 +1437,12 @@ function render(res, etiqueta, lon, lat) {
     const p = res.laminas[0].properties;
     const norma = res.laminas.some((f) => f.properties.efecto_legal);
     html += `<div class="evidencia">
-      <h3>Cartografía del documento comunal
+      <h3>${esIntercomunal(res.laminas) ? 'Cartografía del plan intercomunal' : 'Cartografía del documento comunal'}
           <span class="etiqueta">A · DERIVADO</span></h3>
       <p>Este punto cae dentro de <strong>${res.laminas.length}</strong>
          ${res.laminas.length === 1 ? 'zona marcada' : 'zonas marcadas'} como
-         inundable en la cartografía de tu comuna:</p><ul>`;
+         ${fenomenoDe(res.laminas) === 'inundación' ? 'inundable' : 'anegable'} en la cartografía ${
+           esIntercomunal(res.laminas) ? 'de un plan que abarca más de una comuna' : 'de tu comuna'}:</p><ul>`;
     for (const f of res.laminas) {
       const q = f.properties;
       html += `<li><strong>${esc(q.clase)}</strong>`;
@@ -1450,7 +1461,7 @@ function render(res, etiqueta, lon, lat) {
     }
     html += `</ul>
       <p class="incert"><strong>Qué es nuestro y qué no.</strong> El contenido es
-      del documento de tu comuna, con su año y su método${norma
+      del documento original, con su año y su método${norma
         ? `, y su efecto legal rige: es el plano de un ${esc(instrumentoDe(res.laminas))} aprobado`
         : `; es un levantamiento de riesgo, no una norma`}. Lo que construimos
       nosotros es el <strong>trazado</strong>: esa cartografía existe sólo como
@@ -1847,7 +1858,7 @@ function textoFicha() {
     l.push('');
   }
   if (res.laminas.length) {
-    l.push('Cartografía del documento comunal (trazado derivado: la dibujamos nosotros',
+    l.push(`Cartografía del ${esIntercomunal(res.laminas) ? 'plan intercomunal' : 'documento comunal'} (trazado derivado: la dibujamos nosotros`,
            `desde la lámina impresa, con ±${num(incertidumbreBorde(res.laminas[0]))} m en el borde):`);
     // Cada zona con su propia fuente: en Angol se superponen el plano del plan
     // regulador y el estudio de 2013, y no dicen lo mismo.
@@ -3003,13 +3014,19 @@ function renderInventario() {
     el dato no declara su resolución: ${lista(norm.sin_resolucion_declarada)}.` : ''}</li>`);
   const der = inv.derivado;
   if (der.poligonos) {
-    const docs = der.documentos.map((d) =>
-      `${esc(d.comuna)}, ${esc(d.anio || 'año no declarado')} (${n(d.poligonos)} polígonos, borde
-       ±${Number(d.incertidumbre_borde_m).toLocaleString('es-CL')} m)`);
-    filas.push(`<li><strong>Estudios de riesgo que trazamos nosotros desde sus láminas:</strong>
-      ${n(der.poligonos)} polígonos de ${n(der.documentos.length)} documentos:
-      ${listaEnEspanol(docs)}. No son planes reguladores vigentes y el borde es nuestro,
-      con su error en metros.</li>`);
+    const fila = (ds, titulo, cierre) => {
+      if (!ds.length) return;
+      const docs = ds.map((d) =>
+        `${esc(d.comuna)}, ${esc(d.anio || 'año no declarado')} (${n(d.poligonos)} polígonos, borde
+         ±${Number(d.incertidumbre_borde_m).toLocaleString('es-CL')} m)`);
+      filas.push(`<li><strong>${titulo}:</strong>
+        ${n(ds.reduce((s, d) => s + d.poligonos, 0))} polígonos de ${n(ds.length)}
+        ${ds.length === 1 ? 'documento' : 'documentos'}: ${listaEnEspanol(docs)}. ${cierre}</li>`);
+    };
+    fila(der.documentos.filter((d) => d.rige), 'Planos vigentes que trazamos nosotros desde su imagen',
+         'El plan rige; el borde es nuestro, con su error en metros.');
+    fila(der.documentos.filter((d) => !d.rige), 'Estudios de riesgo que trazamos nosotros desde sus láminas',
+         'No son planes reguladores vigentes y el borde es nuestro, con su error en metros.');
   }
   const pl = inv.planos;
   if (pl.planos) {

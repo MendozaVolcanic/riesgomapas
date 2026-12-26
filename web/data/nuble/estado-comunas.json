@@ -7,7 +7,7 @@
   "incertidumbre": "Es un inventario de LO QUE ENCONTRAMOS, no de lo que existe. Que una comuna aparezca sin cartografía significa que no la hallamos en fuentes públicas consultables, no que no se inunde ni que el municipio no la tenga en papel. AUSENCIA DE DATO NO ES AUSENCIA DE RIESGO.",
   "escala_original": null,
   "fecha_dato": "cruce al día de la corrida",
-  "generado": "2026-12-26T19:38:18+00:00"
+  "generado": "2026-12-26T19:58:27+00:00"
  },
  "fuente": "varias",
  "anio": "no declarado por la fuente",
@@ -48,7 +48,7 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
-   "poligonos_vectorizados_por_nosotros": 0,
+   "poligonos_vectorizados_por_nosotros": 124,
    "le_falta": [
     "tiene 19 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
     "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
@@ -69,7 +69,7 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
-   "poligonos_vectorizados_por_nosotros": 0,
+   "poligonos_vectorizados_por_nosotros": 56,
    "le_falta": [
     "tiene 17 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
     "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"

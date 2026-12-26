@@ -13,9 +13,16 @@ estima (borde a mano). No es el error de la zona: ésa la decidió quien hizo el
 Sin grilla impresa (Galvarino, Curarrehue) se ubica con `cruces`: puntos que se
 reconocen en la imagen y en las calles de OpenStreetMap del fondo de mapa propio.
 
-Requiere: config/planos_escaneados.yaml; los JPG y PDF de data/raw/levantamiento_2026-12/
+El plano de Chillán (Ñuble) trae `contornos`: su estudio de riesgos dibuja las mismas
+zonas como líneas del PDF. Se usan esas líneas, y no el achurado del escaneo, sólo porque
+se comprobó tramo a tramo que calzan con el plano firmado, que es el que manda
+(tools/auditoria/prich_plano_vs_estudio.py).
+
+Requiere: config/planos_escaneados.yaml; los JPG y PDF de data/raw/levantamiento_2026-12*/;
+        con `contornos`, además 24 (límite de las comunas)
 Salida: data/processed/<region>/planos_escaneados/<id>.geojson y <id>.png para revisar a ojo.
-        data/processed/<region>/laminas/<id>.geojson de los que llevan `publicar`: el 19 los lleva al visor.
+        data/processed/<region>/laminas/<id>.geojson de los que llevan `publicar` (uno por fenómeno si
+        el plano trae `contornos`): el 19 los lleva al visor.
 """
 from __future__ import annotations
 
@@ -30,13 +37,16 @@ from PIL import Image, ImageDraw
 from pyproj import Geod, Transformer
 from rasterio.features import shapes
 from scipy import ndimage as nd
-from shapely.geometry import Polygon, mapping, shape
+from shapely import make_valid, union_all
+from shapely.geometry import LineString, Polygon, mapping, shape
+from shapely.ops import polygonize, transform
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import solo_para, DATA_PROC, DATA_RAW, RAIZ, log, procedencia  # noqa: E402
+from comun import DATA_PROC, DATA_RAW, RAIZ, REGION, WEB_DATA, log, procedencia, solo_para  # noqa: E402
 
 BORDE_PX = 3          # estimación de cuánto se aparta el dibujo a mano del borde impreso
+FUERA_MIN_M2 = 10_000 # un retazo menor fuera de la comuna es diferencia de dibujo entre límites
 MAXIMO_M = 25         # sobre esto el plano sólo sirve de contexto (georref.UMBRAL_MANZANA)
 
 
@@ -87,13 +97,16 @@ def ubicar(p: dict) -> tuple[np.ndarray, np.ndarray, np.ndarray, float, str]:
 
 
 def imagen(p: dict) -> Image.Image:
-    ruta = DATA_RAW / "levantamiento_2026-12" / p["archivo"]
+    ruta = DATA_RAW / p.get("carpeta", "levantamiento_2026-12") / p["archivo"]
     if "pagina" not in p:
         return Image.open(ruta).convert("RGB")
     import fitz
     with fitz.open(ruta) as doc:
         mayor = max(doc[p["pagina"] - 1].get_images(), key=lambda i: i[2] * i[3])
-        return Image.open(io.BytesIO(doc.extract_image(mayor[0])["image"])).convert("RGB")
+        # El plano de Chillán tiene 64 millones de píxeles: pasa el aviso de Pillow, no es un ataque.
+        Image.MAX_IMAGE_PIXELS = None
+        im = Image.open(io.BytesIO(doc.extract_image(mayor[0])["image"])).convert("RGB")
+        return im.rotate(p["rotar"], expand=True) if "rotar" in p else im
 
 
 def zonas_por_color(im: Image.Image, colores: list) -> list[dict]:
@@ -120,6 +133,103 @@ def zonas_por_color(im: Image.Image, colores: list) -> list[dict]:
         anillos = [shape(g).simplify(1.0) for g, _ in shapes(m.astype("uint8"), mask=m, connectivity=4)]
         out.append({**k, "anillos": [list(g.exterior.coords)[:-1] for g in anillos if g.area > 150]})
     return out
+
+
+def eje(lineas: list, rotulos: dict) -> np.ndarray:
+    """Recta posición en la hoja a metros, desde las líneas de grilla y sus rótulos."""
+    pares = [(min(lineas, key=lambda v: abs(v - x)), m) for m, x in rotulos.items()]
+    r = np.polyfit(*zip(*pares), 1)
+    malo = max(abs(np.polyval(r, x) - m) for x, m in pares)
+    if len(pares) < 3 or malo > 5:
+        raise SystemExit(f"la grilla de la figura no calza: {len(pares)} rótulos, {malo:.0f} m")
+    return r
+
+
+def contornos_del_pdf(c: dict) -> list[Polygon]:
+    """Las zonas de una figura del estudio, en metros, desde las líneas del PDF.
+
+    El contorno viene en trazos largos y el achurado en segmentos sueltos. La leyenda es
+    una caja con el mismo color y el mismo achurado: mide 324 ha a esta escala, y se saca
+    por ubicación (`sur_minimo`). Las caras sin achurado dentro de otra son huecos.
+    """
+    import fitz
+    with fitz.open(DATA_RAW / c["carpeta"] / c["archivo"]) as doc:
+        hoja = doc[c["pagina"] - 1]
+        trazos, palabras = hoja.get_drawings(), hoja.get_text("words")
+    trazos = [t for t in trazos if t["type"] == "s"]
+    grilla = [i for t in trazos if np.allclose(t["color"], c["color_grilla"], atol=.01) for i in t["items"] if i[0] == "l"]
+    rot = lambda i, d: {float(w[4]): (w[d] + w[d + 2]) / 2 for w in palabras  # noqa: E731
+                        if w[4].isdigit() and len(w[4]) == i and w[4].endswith("0000")}
+    ex = eje([(i[1].x + i[2].x) / 2 for i in grilla if abs(i[1].x - i[2].x) < .01], rot(6, 0))
+    ey = eje([(i[1].y + i[2].y) / 2 for i in grilla if abs(i[1].y - i[2].y) < .01], rot(7, 1))
+    m = lambda q: (np.polyval(ex, q.x), np.polyval(ey, q.y))  # noqa: E731
+    borde, achurado = [], []
+    for t in trazos:
+        if not np.allclose(t["color"], c["color"], atol=.02):
+            continue
+        borde += [LineString([m(q) for q in (i[1].ul, i[1].ur, i[1].lr, i[1].ll, i[1].ul)])
+                  for i in t["items"] if i[0] == "qu"]
+        s = [i for i in t["items"] if i[0] == "l"]
+        if len(s) > 1 and all(abs(a[2] - b[1]) < .01 for a, b in zip(s, s[1:])):
+            borde.append(LineString([m(s[0][1]), *[m(i[2]) for i in s]]))
+        else:
+            achurado += [LineString([m(i[1]), m(i[2])]) for i in s]
+    caras = [g for g in polygonize(union_all(borde))
+             if g.area > c["area_minima_m2"] and g.representative_point().y > c["sur_minimo"]]
+    hat = union_all(achurado)
+    llenas = [g for g in caras if hat.intersection(g).length / g.area > .004]
+    con_huecos = union_all([Polygon(g.exterior) for g in llenas])
+    return llenas + [g for g in caras if not any(g is x for x in llenas)
+                     and not g.representative_point().within(con_huecos)]
+
+
+def por_comuna(g, comunas: dict) -> list[tuple[str, bool, Polygon]]:
+    """Parte una zona entre las comunas del plan: (comuna, dentro del límite del INE, trozo).
+
+    El límite de planificación del plano pasa del límite comunal del INE en los ríos. Ese
+    trozo se conserva y se marca: botarlo sería callar algo que el plano sí dibuja.
+    """
+    fuera, out = g.difference(union_all(list(comunas.values()))), []
+    trozos = {c: [g.intersection(l)] for c, l in comunas.items()}
+    for x in partes(fuera):
+        cerca = min(comunas, key=lambda c: x.representative_point().distance(comunas[c]))
+        if x.area < FUERA_MIN_M2:
+            trozos[cerca].append(x)
+        else:
+            out.append((cerca, False, x))
+    for c, xs in trozos.items():
+        out += [(c, True, x) for x in partes(union_all(xs)) if x.area > 100]
+    return out
+
+
+def partes(g) -> list[Polygon]:
+    return [x for x in getattr(g, "geoms", [g]) if x.geom_type == "Polygon" and not x.is_empty]
+
+
+def rasgos_de_contornos(p: dict, ubicacion: float, geod: Geod) -> tuple[list, list]:
+    """Rasgos de un plano con `contornos`, y sus líneas en UTM para dibujarlas encima."""
+    com = json.loads((WEB_DATA / "territorio/comunas.geojson").read_text(encoding="utf-8"))["features"]
+    a_m = Transformer.from_crs(4326, p["epsg"], always_xy=True).transform
+    a_geo = Transformer.from_crs(p["epsg"], 4326, always_xy=True).transform
+    com = {f["properties"]["comuna"]: make_valid(transform(a_m, shape(f["geometry"])))
+           for f in com if f["properties"]["comuna"] in p["comunas"]}
+    if set(com) != set(p["comunas"]):
+        raise SystemExit(f"{p['id']}: faltan límites de {set(p['comunas']) - set(com)}")
+    fs, dibujo = [], []
+    for z in p["contornos"]:
+        for g in contornos_del_pdf(p["figuras"] | z["figura"]):
+            dibujo += [(z["clase"], np.array(r.coords)) for r in (g.exterior, *g.interiors)]
+            for comuna, dentro, x in por_comuna(g, com):
+                x = make_valid(transform(lambda a, b: np.round(a_geo(a, b), 6), x.simplify(4)))
+                for y in partes(x):
+                    fs.append({"type": "Feature", "geometry": mapping(y), "properties": {
+                        "comuna": comuna, "zona": z["clase"], "significado": z["significado"],
+                        "estado_plan": p["estado"], "anio": p["anio"], "url": p["url"],
+                        "hectareas": round(abs(geod.geometry_area_perimeter(y)[0]) / 1e4, 2),
+                        "error_ubicacion_m": round(ubicacion, 1), "error_borde_estimado_m": p["borde_m"],
+                        "en_limite_ine": dentro, "tipo_hidrico": z["tipo_hidrico"],
+                        "metodo_original": z["metodo_original"]}})
+    return fs, dibujo
 
 
 def a_utm(px, X, o) -> np.ndarray:
@@ -149,19 +259,26 @@ def para_visor(f: dict, p: dict) -> dict:
         "anio": str(q["anio"]), "hectareas": q["hectareas"], "estado_tramite": "derivado",
         # Son dos errores distintos y el visor muestra uno: se suman, no se promedian.
         "incertidumbre_borde_m": round(q["error_ubicacion_m"] + q["error_borde_estimado_m"]),
-        **{k: str(v) for k, v in p["publicar"].items()}}}
+        **{k: str(v) for k, v in p["publicar"].items()},
+        **{k: q[k] for k in ("tipo_hidrico", "metodo_original") if k in q},
+        **({"efecto_legal": f"{p['publicar']['efecto_legal']} {p['nota_fuera']}"}
+           if q.get("en_limite_ine") is False else {})}}
 
 
 def procesar(p: dict) -> dict:
     X, o, mover, ubicacion, detalle = ubicar(p)
     im = imagen(p)
     m_px = float(np.sqrt(abs(np.linalg.det(X[1:]))))
-    borde = p.get("borde_px", BORDE_PX) * m_px
+    borde = p.get("borde_m") or p.get("borde_px", BORDE_PX) * m_px
     if ubicacion > MAXIMO_M:
         raise SystemExit(f"{p['id']}: {ubicacion:.0f} m de error de ubicación, no se deriva")
     T, geod = Transformer.from_crs(p["epsg"], 4326, always_xy=True), Geod(ellps="WGS84")
     fs, dibujo = [], []
-    for z in p.get("zonas") or zonas_por_color(im, p["colores"]):
+    if "contornos" in p:
+        fs, dibujo = rasgos_de_contornos(p, ubicacion, geod)
+        inv = np.linalg.inv(X[1:])
+        dibujo = [(c, (q - o - X[0]) @ inv) for c, q in dibujo]
+    for z in [] if "contornos" in p else p.get("zonas") or zonas_por_color(im, p["colores"]):
         for a in z["anillos"]:
             px = np.array(a, float) / z.get("factor", 1) + z.get("origen", [0, 0])
             dibujo.append((z["clase"], px))
@@ -181,7 +298,7 @@ def procesar(p: dict) -> dict:
         metodo=p.get("metodo", "Grilla UTM impresa (PSAD56), corregida contra calles de OpenStreetMap. "
                                "Borde de cada zona dibujado a mano."),
         incertidumbre=f"Ubicación medida: {ubicacion:.0f} m ({detalle}). "
-                      f"Borde{'' if 'colores' in p else ' a mano'}, estimado: {borde:.0f} m. El plano y la ordenanza mandan sobre este dibujo."),
+                      f"Borde{', medido' if 'contornos' in p else ', estimado' if 'colores' in p else ' a mano, estimado'}: {borde:.0f} m. El plano y la ordenanza mandan sobre este dibujo."),
         "features": fs}
     (sal / f"{p['id']}.geojson").write_text(json.dumps(fc, ensure_ascii=False), encoding="utf-8")
     d = ImageDraw.Draw(im)
@@ -191,9 +308,15 @@ def procesar(p: dict) -> dict:
     if "publicar" in p:
         lam = DATA_PROC / "laminas"
         lam.mkdir(parents=True, exist_ok=True)
-        (lam / f"{p['id']}.geojson").write_text(json.dumps(
-            {"type": "FeatureCollection", "features": [para_visor(f, p) for f in fs]},
-            ensure_ascii=False), encoding="utf-8")
+        # Un archivo por fenómeno: aguas abajo cada archivo es una capa, y desborde y
+        # anegamiento no se suman en una sola cifra de gente (REGLAS §1.4).
+        por_archivo = ({f"{p['id']}-{z['clase'].lower()}": z["clase"] for z in p["contornos"]}
+                       if "contornos" in p else {p["id"]: None})
+        for nombre, clase in por_archivo.items():
+            (lam / f"{nombre}.geojson").write_text(json.dumps(
+                {"type": "FeatureCollection", "features": [
+                    para_visor(f, p) for f in fs if clase in (None, f["properties"]["zona"])]},
+                ensure_ascii=False), encoding="utf-8")
     por = {c: round(sum(f["properties"]["hectareas"] for f in fs if f["properties"]["zona"] == c), 1)
            for c in {f["properties"]["zona"] for f in fs}}
     log(f"  {p['id']}: {len(fs)} polígonos {por} ha; ubicación {ubicacion:.1f} m "
@@ -202,9 +325,10 @@ def procesar(p: dict) -> dict:
 
 
 def main() -> None:
-    solo_para("araucania")
+    solo_para("araucania", "nuble")
     for p in yaml.safe_load((RAIZ / "config/planos_escaneados.yaml").read_text(encoding="utf-8"))["planos"]:
-        procesar(p)
+        if p.get("region", "araucania") == REGION:
+            procesar(p)
 
 
 if __name__ == "__main__":
