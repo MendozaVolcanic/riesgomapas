@@ -49,6 +49,7 @@ from __future__ import annotations
 import collections
 import importlib
 import json
+import re
 import sys
 import unicodedata
 from datetime import datetime, timezone
@@ -243,10 +244,17 @@ ZONAS_GEOIDE = _T.ZONAS_GEOIDE
 EXCLUIDAS_GEOIDE = _T.EXCLUIDAS_GEOIDE
 ZONAS_SUPERADAS = _T.ZONAS_SUPERADAS
 INSTRUMENTO_DE_CAPA = getattr(_T, "INSTRUMENTO_DE_CAPA", {})
+# (capa, ZONA) -> texto. Sólo donde hizo falta: qué más nombra la zona, y qué quedó en duda.
+OTRAS_AMENAZAS = getattr(_T, "OTRAS_AMENAZAS", {})
+NOTAS_DUDA = getattr(_T, "NOTAS_DUDA", {})
+# La Araucanía publica cinco áreas repetidas; corregirlo cambia sus cifras y va aparte.
+REPETIDOS_UNA_VEZ = getattr(_T, "REPETIDOS_UNA_VEZ", False)
 
 
 def comunas_con_prc_en_geoide(nombres: list[str]) -> list[str]:
     """Comunas con al menos una capa de plan regulador en GeoIDE."""
+    # Algunas capas traen un espacio al final del nombre.
+    nombres = [n if n in COMUNA_DE_CAPA_SIN_HIDRICO else n.strip() for n in nombres]
     desconocidas = [n for n in nombres if n not in COMUNA_DE_CAPA
                     and n not in COMUNA_DE_CAPA_SIN_HIDRICO and n not in CAPAS_GEOIDE_NO_PRC]
     if desconocidas:
@@ -276,6 +284,19 @@ def tipo_geoide(capa: str, zona: str | None, nom: str | None) -> str | None:
     return v[0] if v else None
 
 
+def fecha_del_ipt(texto: str | None) -> tuple[str, str] | None:
+    """(documento, dd/mm/aaaa) del campo IPT, que algunas capas traen en vez de P_DO.
+
+    «Publicacion PRC Penco. Decreto Alc. N° 1200. Fecha de promulgacion 12.04.2007. Fecha
+    de publicacion D.O. 30.05.2007.» Es texto de la fuente, no una deducción: si la frase
+    no está completa, no hay fecha.
+    """
+    m = re.fullmatch(r"(.+?)\.? Fecha (?:de )?promulgacion [\d.]+\.? "
+                     r"Fecha (?:de )?publicacion D\.O\.? (\d\d)\.(\d\d)\.(\d{4})\.?",
+                     " ".join((texto or "").split()), re.IGNORECASE)
+    return (m[1], f"{m[2]}/{m[3]}/{m[4]}") if m else None
+
+
 def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
     """Features ArcGIS de GeoIDE (en EPSG:4326) → polígonos hídricos GeoJSON.
 
@@ -285,6 +306,7 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
     """
     desconocidas, vistas = set(), set()
     capas_vistas = set()
+    dibujados: dict[tuple, str] = {}
     out = []
     for capa, feats in capas:
         capa = capa.strip()
@@ -308,6 +330,9 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
                 continue
             doc = " ".join(str(a.get(c) or "").strip() for c in ("T_DO", "N_DOC")).strip()
             p_do = (a.get("P_DO") or "").strip()
+            anio_de = "P_DO"
+            if not p_do and (ipt := fecha_del_ipt(a.get("IPT"))):
+                doc, p_do, anio_de = *ipt, "IPT"
             props = {
                 "comuna": COMUNA_DE_CAPA[capa],
                 "sector": (a.get("LOCALIDAD") or a.get("LOC") or a.get("SECTOR") or "").strip() or None,
@@ -333,7 +358,7 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
                         p_do[-4:] if len(p_do) >= 4 else None),
             }
             if p_do:
-                props["anio_fuente"] = "GeoIDE MINVU, fecha de publicación en el Diario Oficial (P_DO)"
+                props["anio_fuente"] = "GeoIDE MINVU, fecha de publicación en el Diario Oficial (" + anio_de + ")"
             if "ZONA dice" in base:
                 props["nota_fuente"] = ("la fuente se contradice: el campo ZONA dice "
                                         f"{props['zona']} y el nombre dice AR-1; se clasificó por el nombre")
@@ -345,6 +370,20 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
                 props["anio_fuente"] = (f"publicación del plan en el Diario Oficial del {publicado} "
                                         f"({donde}); misma fecha y número en Limite_urbano de "
                                         "GeoIDE MINVU. No es el año del estudio de riesgo")
+            corta = (capa, llave[1])
+            if corta in OTRAS_AMENAZAS:
+                props["otras_amenazas"] = OTRAS_AMENAZAS[corta]
+            if corta in NOTAS_DUDA:
+                # La nota explica de dónde sale el fenómeno: el título queda con el nombre.
+                props["nota_fuente"] = NOTAS_DUDA[corta]
+                props["clasificacion"] = props["nombre"]
+            # El mismo polígono en dos capas (un plan y su seccional) se publica una vez.
+            anillo = g["coordinates"][0] if g["type"] == "Polygon" else g["coordinates"][0][0]
+            huella = (tipo, centroide(g), len(anillo))
+            if REPETIDOS_UNA_VEZ and huella in dibujados:
+                log(f"  {capa} {props['zona']}: repetido de {dibujados[huella]}, no se duplica")
+                continue
+            dibujados[huella] = capa
             out.append({"type": "Feature", "geometry": g, "properties": props})
     faltan = {k for k in ZONAS_GEOIDE if k[0] in capas_vistas} - vistas
     if desconocidas or faltan:
@@ -433,6 +472,13 @@ def reemplazar_por_geoide(agregado: list[dict], geoide: list[dict]) -> tuple[lis
             "O falta en ZONAS_GEOIDE, o el plan la cambió y va en ZONAS_SUPERADAS "
             "con su razón.")
     return quedan + geoide, retiradas
+
+
+def redondear(geom: dict, decimales: int = 6) -> dict:
+    def r(c):
+        return ([round(v, decimales) for v in c] if isinstance(c[0], (int, float))
+                else [r(x) for x in c])
+    return {**geom, "coordinates": r(geom["coordinates"])}
 
 
 def centroide(geom: dict) -> tuple[float, float]:
@@ -677,7 +723,10 @@ def main() -> None:
             "Agrégalos a TIPO_HIDRICO. Publicarlos sin tipo los haría aparecer "
             "como inundación fluvial, que es la mezcla que este proyecto existe "
             "para no hacer.")
-    escribir_geojson(inund, WEB_DATA / "areas-riesgo-inundacion.geojson", meta)
+    # Seis decimales son 11 cm, muy por debajo del error de un plano. Los catorce que trae
+    # el servicio hacían pesar más del doble lo que baja cada celular.
+    escribir_geojson([{**f, "geometry": redondear(f["geometry"])} for f in inund],
+                     WEB_DATA / "areas-riesgo-inundacion.geojson", meta)
     por_tipo = collections.Counter(f["properties"]["tipo_hidrico"] for f in inund)
     log(f"  publicados por fenómeno: {dict(por_tipo)}")
 

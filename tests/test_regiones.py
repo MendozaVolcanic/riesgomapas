@@ -110,8 +110,61 @@ def test_nuble_publica_lo_medido_en_el_servicio():
     assert sum(c["personas"] for c in web("nuble", "estado-comunas.json")["comunas"]) == 508_206
 
 
-def test_donde_no_se_busco_no_se_dice_que_no_hay():
-    for c in web("nuble", "estado-comunas.json")["comunas"]:
+def test_biobio_publica_lo_medido_en_el_servicio():
+    """Puntos, personas y zonas contados en los servicios el 25 y el 26-dic-2026."""
+    assert len(web("biobio", "puntos-criticos-inundacion.geojson")["features"]) == 532
+    fs = [f["properties"] for f in web("biobio", "areas-riesgo-inundacion.geojson")["features"]]
+    por = {}
+    for p in fs:
+        por[p["tipo_hidrico"]] = por.get(p["tipo_hidrico"], 0) + 1
+    assert por == {"fluvial": 435, "anegamiento": 90, "litoral": 84, "napa_freatica": 5}
+    assert len({p["comuna"] for p in fs}) == 22
+    assert sum(c["personas"] for c in web("biobio", "estado-comunas.json")["comunas"]) == 1_606_060
+
+
+def _m06(region):
+    codigo = ("import importlib.util, json; s = importlib.util.spec_from_file_location('m06', 'scripts/06_areas_riesgo_prc.py');"
+              "m = importlib.util.module_from_spec(s); s.loader.exec_module(m);")
+    def correr(expr):
+        r = subprocess.run([sys.executable, "-c", codigo + f"print(json.dumps({expr}))", "--region", region],
+                           cwd=RAIZ, env={**os.environ, "PYTHONPATH": str(RAIZ / "scripts")}, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+        return json.loads(r.stdout.splitlines()[-1])
+    return correr
+
+
+def test_la_fecha_del_plan_sale_del_texto_de_la_fuente_o_no_sale():
+    m = _m06("biobio")
+    bueno = "Publicacion PRC Penco. Decreto Alc. N° 1200. Fecha de promulgacion 12.04.2007. Fecha de publicacion D.O. 30.05.2007."
+    sin = "Publicacion PRC Penco. Decreto Alc. N° 1200. Fecha de promulgacion 12.04.2007."
+    assert m(f"[m.fecha_del_ipt({bueno!r}), m.fecha_del_ipt({sin!r}), m.fecha_del_ipt(None)]") == [
+        ["Publicacion PRC Penco. Decreto Alc. N° 1200", "30/05/2007"], None, None]
+
+
+def test_un_poligono_en_dos_capas_se_publica_una_vez():
+    """El lago Lanalhue está en el plan de Cañete y en su seccional."""
+    anillo = [[0, 0], [0, 1], [1, 1], [0, 0]]
+    def zona(nombre):
+        return [{"attributes": {"ZONA": "ZR-2", "NOMBRE": nombre}, "geometry": {"rings": [anillo]}}]
+    # Las demás zonas de PRC_Canete tienen que estar, o el script se detiene.
+    otra = {"attributes": {"ZONA": "ZR-1", "NOMBRE": "Zona de restriccion por riesgo de inundaciones, anegamientos y deslizamientos"},
+            "geometry": {"rings": [[[5, 5], [5, 6], [6, 6], [5, 5]]]}}
+    capas = [["PRC_Canete", [*zona("ZR-2"), otra]], ["Seccional_Lago_Lanalhue_Canete", zona("Zona ZR-2")]]
+    fs = [f["properties"] for f in _m06("biobio")(f"m.seleccionar_geoide({capas!r})")]
+    assert [(p["comuna"], p["zona"]) for p in fs] == [("Cañete", "ZR-2"), ("Cañete", "ZR-1")]
+    assert fs[1]["otras_amenazas"] == "anegamiento y deslizamientos" and "nota_fuente" in fs[0]
+
+
+def test_lo_que_sale_solo_de_la_capa_nacional_lleva_su_duda():
+    for f in web("biobio", "areas-riesgo-inundacion.geojson")["features"]:
+        p = f["properties"]
+        if p["tipo_hidrico_segun"].startswith("capa nacional"):
+            assert p.get("nota_fuente"), (p["comuna"], p["zona"])
+
+
+@pytest.mark.parametrize("r", ["nuble", "biobio"])
+def test_donde_no_se_busco_no_se_dice_que_no_hay(r):
+    for c in web(r, "estado-comunas.json")["comunas"]:
         assert c["laminas_localizadas"] is None
         assert not any("no le encontramos ninguna lámina" in x for x in c["le_falta"])
 
@@ -159,3 +212,31 @@ def test_las_descargas_de_cada_region_existen():
             assert (RAIZ / "web" / ruta).exists(), ruta
         for c in i["capas"]:
             assert c["elementos"] == len(json.loads((RAIZ / "web" / c["geojson"]).read_text(encoding="utf-8"))["features"])
+
+
+def test_un_lago_se_saca_de_la_huella_y_sin_archivo_no_cambia_nada(tmp_path):
+    import importlib.util
+    import numpy as np
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    s = importlib.util.spec_from_file_location("m14", RAIZ / "scripts/14_sar_huella_observada.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    rejilla = m.Rejilla([0, 0, 10, 10], 1)
+    region = np.ones((10, 10), dtype=bool)
+    igual, saco = m.sin_lagos(region, rejilla, tmp_path / "no_hay.geojson")
+    assert igual.all() and not saco
+    lago = {"type": "Polygon", "coordinates": [[[2.2, 2.2], [2.2, 4.8], [4.8, 4.8], [4.8, 2.2], [2.2, 2.2]]]}
+    (tmp_path / "l.geojson").write_text(json.dumps({"features": [{"geometry": lago}]}), encoding="utf-8")
+    sin, saco = m.sin_lagos(region, rejilla, tmp_path / "l.geojson")
+    assert saco and (~sin).sum() == 9 and not sin[5:8, 2:5].any()
+
+
+def test_la_huella_del_biobio_no_cuenta_embalses():
+    """Ralco se llenaba en junio de 2023: eran 495 de las 914 ha de esa crecida."""
+    from shapely.geometry import shape
+    from shapely.ops import unary_union
+    lagos = json.loads((RAIZ / "data/processed/biobio/lagos_embalses.geojson").read_text(encoding="utf-8"))["features"]
+    assert {"Embalse Ralco", "Embalse Pangue", "Embalse Angostura"} <= {f["properties"]["nombre"] for f in lagos}
+    agua = unary_union([shape(f["geometry"]).buffer(0) for f in lagos])
+    huella = [shape(f["geometry"]).buffer(0) for f in web("biobio", "sar/huella-observada.geojson")["features"]]
+    assert sum(h.intersection(agua).area for h in huella) < .005 * sum(h.area for h in huella)

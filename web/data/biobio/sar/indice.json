@@ -1,0 +1,403 @@
+{
+ "evento": {
+  "id": "2026-07-27_sistema_frontal",
+  "nombre": "Sistema frontal de julio y agosto de 2026",
+  "fecha_inicio": "2026-07-27",
+  "fecha_fin": "2026-08-04",
+  "rios": [
+   "Biobío",
+   "Laja",
+   "Curanilahue",
+   "Pichilo",
+   "estero Hualqui"
+  ]
+ },
+ "generado": "2026-12-26T20:55:15+00:00",
+ "resolucion_m": 50,
+ "tracks": [
+  {
+   "track": "83D",
+   "plataforma": "sentinel-1d",
+   "fecha_observacion": "2026-08-04",
+   "fechas_referencia": [
+    "2026-06-29",
+    "2026-07-05",
+    "2026-07-11",
+    "2026-07-23"
+   ],
+   "umbral_agua_db": -20.06,
+   "umbral_crudo_db": -20.06,
+   "px_agua_permanente": 8451,
+   "px_cobertura": 2039635,
+   "px_agua_nueva": 1300,
+   "px_descartados_por_terreno": 471361,
+   "px_agua_fuera_de_la_region": 4306,
+   "poligonos": 48,
+   "km2": 1.75
+  },
+  {
+   "track": "156D",
+   "plataforma": "sentinel-1c",
+   "fecha_observacion": "2026-08-03",
+   "fechas_referencia": [
+    "2026-06-28",
+    "2026-07-04",
+    "2026-07-10",
+    "2026-07-22"
+   ],
+   "umbral_agua_db": -22.0,
+   "umbral_crudo_db": -22.2,
+   "px_agua_permanente": 80375,
+   "px_cobertura": 3786000,
+   "px_agua_nueva": 3895,
+   "px_descartados_por_terreno": 14046,
+   "px_agua_fuera_de_la_region": 6841,
+   "poligonos": 155,
+   "km2": 6.23
+  },
+  {
+   "track": "164A",
+   "plataforma": "sentinel-1c",
+   "fecha_observacion": "2026-08-03",
+   "fechas_referencia": [
+    "2026-06-28",
+    "2026-07-04",
+    "2026-07-10",
+    "2026-07-22"
+   ],
+   "umbral_agua_db": -22.0,
+   "umbral_crudo_db": -23.56,
+   "px_agua_permanente": 93041,
+   "px_cobertura": 2569244,
+   "px_agua_nueva": 3475,
+   "px_descartados_por_terreno": 276784,
+   "px_agua_fuera_de_la_region": 8927,
+   "poligonos": 142,
+   "km2": 5.13
+  }
+ ],
+ "resumen": {
+  "tracks": 3,
+  "poligonos": 345,
+  "km2": 11.85,
+  "hectareas": 1185.0,
+  "km2_observados": 7693.8,
+  "total_es": "unión de las 3 órbitas, dentro del límite regional del INE; la suma por track cuenta más de una vez el territorio donde se solapan"
+ },
+ "procedencia": {
+  "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
+  "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+  "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024). Se saca el interior de lagos y embalses (OpenStreetMap): un embalse que se llena se ve igual que una inundación.",
+  "capa_evidencia": "B_observado",
+  "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea. En el Biobío, el 16 % de la huella de junio de 2024 y el 13 % de la de 2026 están a menos de 2 m de altitud, casi todo entre Laraquete y Arauco. Parte del agua está dentro del cauce ancho de los ríos, sobre bancos de arena: el 61 % en agosto de 2023, el 32 % en junio de 2023, el 12 % en 2026 y el 5 % en junio de 2024. En la cola del embalse Ralco, sobre 700 m, quedan manchas que pueden ser del embalse y no del río. Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+  "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
+  "fecha_dato": "Sistema frontal de julio y agosto de 2026 — pasadas 2026-08-04, 2026-08-03, 2026-08-03",
+  "generado": "2026-12-26T20:55:14+00:00"
+ },
+ "eventos": [
+  {
+   "evento": {
+    "id": "2026-07-27_sistema_frontal",
+    "nombre": "Sistema frontal de julio y agosto de 2026",
+    "fecha_inicio": "2026-07-27",
+    "fecha_fin": "2026-08-04",
+    "rios": [
+     "Biobío",
+     "Laja",
+     "Curanilahue",
+     "Pichilo",
+     "estero Hualqui"
+    ]
+   },
+   "generado": "2026-12-26T20:55:15+00:00",
+   "resolucion_m": 50,
+   "tracks": [
+    {
+     "track": "83D",
+     "plataforma": "sentinel-1d",
+     "fecha_observacion": "2026-08-04",
+     "fechas_referencia": [
+      "2026-06-29",
+      "2026-07-05",
+      "2026-07-11",
+      "2026-07-23"
+     ],
+     "umbral_agua_db": -20.06,
+     "umbral_crudo_db": -20.06,
+     "px_agua_permanente": 8451,
+     "px_cobertura": 2039635,
+     "px_agua_nueva": 1300,
+     "px_descartados_por_terreno": 471361,
+     "px_agua_fuera_de_la_region": 4306,
+     "poligonos": 48,
+     "km2": 1.75
+    },
+    {
+     "track": "156D",
+     "plataforma": "sentinel-1c",
+     "fecha_observacion": "2026-08-03",
+     "fechas_referencia": [
+      "2026-06-28",
+      "2026-07-04",
+      "2026-07-10",
+      "2026-07-22"
+     ],
+     "umbral_agua_db": -22.0,
+     "umbral_crudo_db": -22.2,
+     "px_agua_permanente": 80375,
+     "px_cobertura": 3786000,
+     "px_agua_nueva": 3895,
+     "px_descartados_por_terreno": 14046,
+     "px_agua_fuera_de_la_region": 6841,
+     "poligonos": 155,
+     "km2": 6.23
+    },
+    {
+     "track": "164A",
+     "plataforma": "sentinel-1c",
+     "fecha_observacion": "2026-08-03",
+     "fechas_referencia": [
+      "2026-06-28",
+      "2026-07-04",
+      "2026-07-10",
+      "2026-07-22"
+     ],
+     "umbral_agua_db": -22.0,
+     "umbral_crudo_db": -23.56,
+     "px_agua_permanente": 93041,
+     "px_cobertura": 2569244,
+     "px_agua_nueva": 3475,
+     "px_descartados_por_terreno": 276784,
+     "px_agua_fuera_de_la_region": 8927,
+     "poligonos": 142,
+     "km2": 5.13
+    }
+   ],
+   "resumen": {
+    "tracks": 3,
+    "poligonos": 345,
+    "km2": 11.85,
+    "hectareas": 1185.0,
+    "km2_observados": 7693.8,
+    "total_es": "unión de las 3 órbitas, dentro del límite regional del INE; la suma por track cuenta más de una vez el territorio donde se solapan"
+   },
+   "procedencia": {
+    "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+    "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024). Se saca el interior de lagos y embalses (OpenStreetMap): un embalse que se llena se ve igual que una inundación.",
+    "capa_evidencia": "B_observado",
+    "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea. En el Biobío, el 16 % de la huella de junio de 2024 y el 13 % de la de 2026 están a menos de 2 m de altitud, casi todo entre Laraquete y Arauco. Parte del agua está dentro del cauce ancho de los ríos, sobre bancos de arena: el 61 % en agosto de 2023, el 32 % en junio de 2023, el 12 % en 2026 y el 5 % en junio de 2024. En la cola del embalse Ralco, sobre 700 m, quedan manchas que pueden ser del embalse y no del río. Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+    "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
+    "fecha_dato": "Sistema frontal de julio y agosto de 2026 — pasadas 2026-08-04, 2026-08-03, 2026-08-03",
+    "generado": "2026-12-26T20:55:14+00:00"
+   }
+  },
+  {
+   "evento": {
+    "id": "2024-06-11_sistema_frontal",
+    "nombre": "Sistema frontal de junio de 2024",
+    "fecha_inicio": "2024-06-11",
+    "fecha_fin": "2024-06-14",
+    "rios": [
+     "Pichilo",
+     "Curanilahue",
+     "Vergara",
+     "Biobío"
+    ]
+   },
+   "generado": "2026-12-26T20:54:20+00:00",
+   "resolucion_m": 50,
+   "tracks": [
+    {
+     "track": "156D",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2024-06-13",
+     "fechas_referencia": [
+      "2024-04-26",
+      "2024-05-08",
+      "2024-05-20"
+     ],
+     "umbral_agua_db": -17.45,
+     "umbral_crudo_db": -17.45,
+     "px_agua_permanente": 82683,
+     "px_cobertura": 3786626,
+     "px_agua_nueva": 11165,
+     "px_descartados_por_terreno": 14048,
+     "px_agua_fuera_de_la_region": 9537,
+     "poligonos": 406,
+     "km2": 17.71
+    }
+   ],
+   "resumen": {
+    "tracks": 1,
+    "poligonos": 406,
+    "km2": 17.71,
+    "hectareas": 1771.0,
+    "km2_observados": 7541.6,
+    "total_es": "unión de las 1 órbitas, dentro del límite regional del INE; la suma por track cuenta más de una vez el territorio donde se solapan"
+   },
+   "procedencia": {
+    "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+    "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024). Se saca el interior de lagos y embalses (OpenStreetMap): un embalse que se llena se ve igual que una inundación.",
+    "capa_evidencia": "B_observado",
+    "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea. En el Biobío, el 16 % de la huella de junio de 2024 y el 13 % de la de 2026 están a menos de 2 m de altitud, casi todo entre Laraquete y Arauco. Parte del agua está dentro del cauce ancho de los ríos, sobre bancos de arena: el 61 % en agosto de 2023, el 32 % en junio de 2023, el 12 % en 2026 y el 5 % en junio de 2024. En la cola del embalse Ralco, sobre 700 m, quedan manchas que pueden ser del embalse y no del río. Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+    "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
+    "fecha_dato": "Sistema frontal de junio de 2024 — pasadas 2024-06-13",
+    "generado": "2026-12-26T20:54:19+00:00"
+   }
+  },
+  {
+   "evento": {
+    "id": "2023-08-18_sistema_frontal",
+    "nombre": "Sistema frontal de agosto de 2023",
+    "fecha_inicio": "2023-08-18",
+    "fecha_fin": "2023-08-25",
+    "rios": [
+     "Laja",
+     "Andalién",
+     "estero Hualqui",
+     "Biobío"
+    ]
+   },
+   "generado": "2026-12-26T20:56:07+00:00",
+   "resolucion_m": 50,
+   "tracks": [
+    {
+     "track": "83D",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2023-08-25",
+     "fechas_referencia": [
+      "2023-06-14",
+      "2023-07-08",
+      "2023-07-20",
+      "2023-08-13"
+     ],
+     "umbral_agua_db": -20.99,
+     "umbral_crudo_db": -20.99,
+     "px_agua_permanente": 11234,
+     "px_cobertura": 2036069,
+     "px_agua_nueva": 91,
+     "px_descartados_por_terreno": 61419,
+     "px_agua_fuera_de_la_region": 464,
+     "poligonos": 3,
+     "km2": 0.05
+    },
+    {
+     "track": "91A",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2023-08-25",
+     "fechas_referencia": [
+      "2023-06-02",
+      "2023-06-14",
+      "2023-07-08",
+      "2023-07-20"
+     ],
+     "umbral_agua_db": -20.45,
+     "umbral_crudo_db": -20.45,
+     "px_agua_permanente": 32611,
+     "px_cobertura": 3194017,
+     "px_agua_nueva": 2822,
+     "px_descartados_por_terreno": 145416,
+     "px_agua_fuera_de_la_region": 3699,
+     "poligonos": 119,
+     "km2": 3.6
+    }
+   ],
+   "resumen": {
+    "tracks": 2,
+    "poligonos": 122,
+    "km2": 3.65,
+    "hectareas": 365.0,
+    "km2_observados": 6361.4,
+    "total_es": "unión de las 2 órbitas, dentro del límite regional del INE; la suma por track cuenta más de una vez el territorio donde se solapan"
+   },
+   "procedencia": {
+    "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+    "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024). Se saca el interior de lagos y embalses (OpenStreetMap): un embalse que se llena se ve igual que una inundación.",
+    "capa_evidencia": "B_observado",
+    "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea. En el Biobío, el 16 % de la huella de junio de 2024 y el 13 % de la de 2026 están a menos de 2 m de altitud, casi todo entre Laraquete y Arauco. Parte del agua está dentro del cauce ancho de los ríos, sobre bancos de arena: el 61 % en agosto de 2023, el 32 % en junio de 2023, el 12 % en 2026 y el 5 % en junio de 2024. En la cola del embalse Ralco, sobre 700 m, quedan manchas que pueden ser del embalse y no del río. Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+    "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
+    "fecha_dato": "Sistema frontal de agosto de 2023 — pasadas 2023-08-25, 2023-08-25",
+    "generado": "2026-12-26T20:56:06+00:00"
+   }
+  },
+  {
+   "evento": {
+    "id": "2023-06-20_sistema_frontal",
+    "nombre": "Sistema frontal de junio de 2023",
+    "fecha_inicio": "2023-06-20",
+    "fecha_fin": "2023-06-26",
+    "rios": [
+     "Biobío",
+     "Laja",
+     "Andalién",
+     "estero Hualqui"
+    ]
+   },
+   "generado": "2026-12-26T20:55:39+00:00",
+   "resolucion_m": 50,
+   "tracks": [
+    {
+     "track": "83D",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2023-06-26",
+     "fechas_referencia": [
+      "2023-04-27",
+      "2023-05-09",
+      "2023-06-02",
+      "2023-06-14"
+     ],
+     "umbral_agua_db": -18.14,
+     "umbral_crudo_db": -18.14,
+     "px_agua_permanente": 10343,
+     "px_cobertura": 2035166,
+     "px_agua_nueva": 1490,
+     "px_descartados_por_terreno": 50746,
+     "px_agua_fuera_de_la_region": 1677,
+     "poligonos": 74,
+     "km2": 1.9
+    },
+    {
+     "track": "91A",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2023-06-26",
+     "fechas_referencia": [
+      "2023-05-09",
+      "2023-05-21",
+      "2023-06-02",
+      "2023-06-14"
+     ],
+     "umbral_agua_db": -16.56,
+     "umbral_crudo_db": -16.56,
+     "px_agua_permanente": 29320,
+     "px_cobertura": 3193365,
+     "px_agua_nueva": 2182,
+     "px_descartados_por_terreno": 157395,
+     "px_agua_fuera_de_la_region": 11030,
+     "poligonos": 110,
+     "km2": 2.6
+    }
+   ],
+   "resumen": {
+    "tracks": 2,
+    "poligonos": 184,
+    "km2": 4.5,
+    "hectareas": 450.0,
+    "km2_observados": 6360.1,
+    "total_es": "unión de las 2 órbitas, dentro del límite regional del INE; la suma por track cuenta más de una vez el territorio donde se solapan"
+   },
+   "procedencia": {
+    "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+    "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024). Se saca el interior de lagos y embalses (OpenStreetMap): un embalse que se llena se ve igual que una inundación.",
+    "capa_evidencia": "B_observado",
+    "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea. En el Biobío, el 16 % de la huella de junio de 2024 y el 13 % de la de 2026 están a menos de 2 m de altitud, casi todo entre Laraquete y Arauco. Parte del agua está dentro del cauce ancho de los ríos, sobre bancos de arena: el 61 % en agosto de 2023, el 32 % en junio de 2023, el 12 % en 2026 y el 5 % en junio de 2024. En la cola del embalse Ralco, sobre 700 m, quedan manchas que pueden ser del embalse y no del río. Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+    "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
+    "fecha_dato": "Sistema frontal de junio de 2023 — pasadas 2023-06-26, 2023-06-26",
+    "generado": "2026-12-26T20:55:39+00:00"
+   }
+  }
+ ]
+}

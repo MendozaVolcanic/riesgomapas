@@ -1,0 +1,146 @@
+# Configuración territorial: Región del Biobío (código DPA 08).
+# Lo común a todas las regiones está en config/comun.yaml.
+
+region:
+  nombre: "BIOBÍO"
+  titulo: "Biobío"
+  de: "del Biobío"
+  ejemplo: "Boca Sur, San Pedro de la Paz"
+  inicio: [-72.47, -37.47, 7.2]
+  busca: "biob"                 # sin la última parte: en el MINVU lleva tilde y no calzaría
+  codigo_dpa: "08"
+  # Límite del INE (Censo 2024): -73.961, -38.493, -70.983, -36.443, con holgura. Incluye
+  # las islas Santa María y Mocha.
+  bbox: [-74.01, -38.54, -70.93, -36.40]
+  utm:
+    principal: "EPSG:32718"
+    cordillera: "EPSG:32719"
+    limite_lon: -72.0
+
+vista: [-74.30, -38.80, -70.70, -36.15]
+
+# Cartografía censal del INE, bajada el 25-dic-2026.
+censo:
+  sha256: "76474d9cd2550bb155e5b5ee56fa87179c2f40dc86eaf6ababa7d3570ec63209"
+  esperado:                     # [polígonos, personas] por unidad
+    manzana_urbana: [20460, 1391265]
+    manzana_aldea: [562, 26530]
+    entidad_rural: [2244, 188265]
+  localidades_min: 1500
+
+# El agregado del MINVU sólo tiene servicio regional para el plan intercomunal
+# (08_PRI_Biobio); los planes comunales están en la capa nacional (revisado el 26-dic-2026).
+minvu:
+  geoide: "PRC_Biobio"
+  regional: null
+
+# Los documentos de los planes están indexados, pero nadie los ha abierto buscando
+# láminas. El visor lo dice así: «no buscadas», no «no encontradas».
+laminas_buscadas: false
+
+# Qué tiene otra región y aquí no existe. Se muestra tal cual en la ficha.
+no_disponible:
+  - "un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+
+provincias:
+  Arauco:
+    - ARAUCO
+    - CAÑETE
+    - CONTULMO
+    - CURANILAHUE
+    - LEBU
+    - LOS ÁLAMOS
+    - TIRÚA
+  Biobio:
+    - ALTO BIOBÍO
+    - ANTUCO
+    - CABRERO
+    - LAJA
+    - LOS ÁNGELES
+    - MULCHÉN
+    - NACIMIENTO
+    - NEGRETE
+    - QUILACO
+    - QUILLECO
+    - SAN ROSENDO
+    - SANTA BÁRBARA
+    - TUCAPEL
+    - YUMBEL
+  Concepcion:
+    - CHIGUAYANTE
+    - CONCEPCIÓN
+    - CORONEL
+    - FLORIDA
+    - HUALPÉN
+    - HUALQUI
+    - LOTA
+    - PENCO
+    - SAN PEDRO DE LA PAZ
+    - SANTA JUANA
+    - TALCAHUANO
+    - TOMÉ
+
+# Cuatro crecidas, cada una por separado. Nunca se unen en una sola mancha.
+# Ninguna órbita cubre la región entera: la 91 y la 156 cubren cerca del 80 %, la 83 y la
+# 164 algo más de la mitad (medido el 26-dic-2026 contra el límite del INE).
+eventos_validacion:
+  - id: "2026-07-27_sistema_frontal"
+    nombre: "Sistema frontal de julio y agosto de 2026"
+    fecha_inicio: "2026-07-27"
+    fecha_fin: "2026-08-04"
+    rios: ["Biobío", "Laja", "Curanilahue", "Pichilo", "estero Hualqui"]
+    fuente: "SENAPRED, alertas rojas del 28-jul (Hualqui y Arauco) y del 1-ago de 2026 (regional), en BioBioChile"
+    sar:
+      # La provincia de Arauco se anegó también el 17-jul: esas pasadas no sirven de referencia.
+      pre_desde: "2026-06-01"
+      pre_excluir: ["2026-07-16", "2026-07-17", "2026-07-18"]
+      post_desde: "2026-08-02"
+      post_hasta: "2026-08-04"
+  - id: "2024-06-11_sistema_frontal"
+    nombre: "Sistema frontal de junio de 2024"
+    fecha_inicio: "2024-06-11"
+    fecha_fin: "2024-06-14"
+    rios: ["Pichilo", "Curanilahue", "Vergara", "Biobío"]
+    fuente: "SENAPRED, alerta roja regional del 11-jun y de Nacimiento por el río Vergara del 12-jun de 2024, en CNN Chile y BioBioChile"
+    sar:
+      pre_desde: "2024-04-15"
+      post_desde: "2024-06-12"
+      post_hasta: "2024-06-14"
+  - id: "2023-08-18_sistema_frontal"
+    nombre: "Sistema frontal de agosto de 2023"
+    fecha_inicio: "2023-08-18"
+    fecha_fin: "2023-08-25"
+    rios: ["Laja", "Andalién", "estero Hualqui", "Biobío"]
+    fuente: "SENAPRED, alerta roja regional por desborde desde el 20-ago de 2023, en T13 y El Dínamo"
+    sar:
+      # Mismas pasadas que en Ñuble. Cuatro a cinco días después del máximo: lo que se ve
+      # es lo que quedaba. La del 26-jun vio la crecida anterior y no sirve de referencia.
+      pre_desde: "2023-06-01"
+      pre_excluir: ["2023-06-26"]
+      post_desde: "2023-08-22"
+      post_hasta: "2023-08-25"
+  - id: "2023-06-20_sistema_frontal"
+    nombre: "Sistema frontal de junio de 2023"
+    fecha_inicio: "2023-06-20"
+    fecha_fin: "2023-06-26"
+    rios: ["Biobío", "Laja", "Andalién", "estero Hualqui"]
+    fuente: "SENAPRED, alerta roja de la provincia de Biobío del 24-jun y regional del 25-jun de 2023, en BioBioChile"
+    sar:
+      pre_desde: "2023-04-20"
+      post_desde: "2023-06-24"
+      post_hasta: "2023-06-26"
+
+# Va en la incertidumbre de la huella (script 14). Medido el 26-dic-2026 con
+# tools/auditoria/bB_huella_biobio.py y los contornos de río de OpenStreetMap.
+nota_sar_costa: >-
+  En el Biobío, el 16 % de la huella de junio de 2024 y el 13 % de la de 2026 están a menos de
+  2 m de altitud, casi todo entre Laraquete y Arauco. Parte del agua está dentro del cauce ancho
+  de los ríos, sobre bancos de arena: el 61 % en agosto de 2023, el 32 % en junio de 2023, el
+  12 % en 2026 y el 5 % en junio de 2024. En la cola del embalse Ralco, sobre 700 m, quedan
+  manchas que pueden ser del embalse y no del río.
+
+anio_instrumento_comuna: {}
+
+correcciones_nombre_comuna: {}
+
+laminas_de_respaldo: {}

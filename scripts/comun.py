@@ -371,6 +371,14 @@ def escribir_geojson(features: list[dict], destino: Path, meta: dict) -> Path:
     return destino
 
 
+def nombre_comuna(t: str) -> str:
+    """«PADRE LAS CASAS» → «Padre Las Casas», como la escribe el resto del visor,
+    pero con las tildes del INE: la solicitud a la autoridad lleva este nombre.
+    Lo que sigue a un «de» va en minúscula: «San Pedro de la Paz»."""
+    nombre = " ".join(p[:1].upper() + p[1:] for p in str(t).lower().split())
+    return nombre.replace(" De La ", " de la ").replace(" De ", " de ")
+
+
 def slug(texto: str) -> str:
     """Normaliza un nombre de comuna a identificador de archivo."""
     import unicodedata

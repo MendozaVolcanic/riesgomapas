@@ -32,7 +32,7 @@ import unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 
-from comun import WEB_DATA, cargar_config, log, procedencia
+from comun import WEB_DATA, cargar_config, log, nombre_comuna, procedencia
 
 WEB = WEB_DATA
 SALIDA = WEB / "inventario.json"
@@ -138,14 +138,14 @@ def main() -> None:
         # Un plano separado por fenómeno son dos archivos y un solo documento.
         doc = p["fuente"] if p.get("tipo_hidrico") else p["origen_lamina"]
         d = docs_der.setdefault(doc, {
-            "comuna": p["comuna"].title(), "fuente": p["fuente"], "anio": p.get("anio"),
+            "comuna": nombre_comuna(p["comuna"]), "fuente": p["fuente"], "anio": p.get("anio"),
             "estado_tramite": p.get("estado_tramite"), "poligonos": 0,
             "incertidumbre_borde_m": p.get("incertidumbre_borde_m")})
         d["poligonos"] += 1
         # Un plan intercomunal abarca varias comunas, y uno vigente no es un estudio.
         suyas = comunas_der.setdefault(doc, [])
-        if p["comuna"].title() not in suyas:
-            suyas.append(p["comuna"].title())
+        if nombre_comuna(p["comuna"]) not in suyas:
+            suyas.append(nombre_comuna(p["comuna"]))
             d["comuna"] = " y ".join(sorted(suyas))
         if p.get("efecto_legal"):
             d["rige"] = True
@@ -183,7 +183,7 @@ def main() -> None:
         "laminas_buscadas": cfg["laminas_buscadas"],
     }
 
-    nombres = ({f["properties"]["comuna"].title() for f in puntos}
+    nombres = ({nombre_comuna(f["properties"]["comuna"]) for f in puntos}
                | {f["properties"]["comuna"] for f in areas})
     resumen_sar = sar.get("resumen") or {}
     salida = {
