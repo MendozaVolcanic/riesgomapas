@@ -79,10 +79,9 @@ def test_agrupar_une_cajas_y_omite_lo_indeterminado():
 
 
 def test_funciona_sin_senal():
-    sw = (RAIZ / "web/sw.js").read_text(encoding="utf-8")
-    armazon = sw[sw.index("const ARMAZON"):sw.index("];")]
-    assert "data/araucania/territorio/comunas.geojson" in armazon
-    assert "data/araucania/territorio/localidades.json" in armazon
+    from test_regiones import archivos_guardados
+    assert {"data/araucania/territorio/comunas.geojson",
+            "data/araucania/territorio/localidades.json"} <= archivos_guardados("araucania")
 
 
 def test_lo_que_se_escribe_no_viaja_solo():
@@ -94,9 +93,8 @@ def test_lo_que_se_escribe_no_viaja_solo():
 
 def test_el_recuadro_del_visor_contiene_toda_la_region():
     """Con el este en -70,90 una franja de Lonquimay respondía «fuera del alcance»."""
-    js = (RAIZ / "web/app.js").read_text(encoding="utf-8")
-    caja = lambda k: [float(x) for x in re.search(k + r": \[([-\d., ]+)\]", js).group(1).split(",")]
-    bbox, vista = caja("bbox"), caja("vista")
+    from test_regiones import regiones_js
+    bbox, vista = (regiones_js()["araucania"][k] for k in ("bbox", "vista"))
     for _n, g in _comunas():
         o, s, e, n = g.bounds
         assert bbox[0] <= o and bbox[1] <= s and e <= bbox[2] and n <= bbox[3]

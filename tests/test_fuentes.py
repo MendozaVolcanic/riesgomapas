@@ -107,5 +107,5 @@ def test_lumaco_no_se_duplica_ni_se_pierde():
 
 
 def test_funciona_sin_senal():
-    sw = (RAIZ / "web/sw.js").read_text(encoding="utf-8")
-    assert "data/araucania/fuentes.json" in sw and "data/araucania/originales.json" in sw
+    from test_regiones import archivos_guardados
+    assert {"data/araucania/fuentes.json", "data/araucania/originales.json"} <= archivos_guardados("araucania")

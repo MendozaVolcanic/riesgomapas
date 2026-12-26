@@ -16,11 +16,13 @@
 'use strict';
 
 const CACHE_ZONAS = 'riesgomapas-zonas';
-const FONDO_DIR = 'data/araucania/fondo/';
+const fondoDir = () => `data/${Region.id}/fondo/`;
+// Las zonas guardadas antes de que hubiera regiones no la traen: eran de ésta.
+const regionDeZona = (q) => q.region || 'araucania';
 const FONDO = { indice: null, base: null, detalle: null, zonas: [] };
 
 const fondoIndice = () => {
-  FONDO.indice = FONDO.indice || fetch(`${FONDO_DIR}indice.json`).then((r) => {
+  FONDO.indice = FONDO.indice || fetch(`${fondoDir()}indice.json`).then((r) => {
     if (!r.ok) throw new Error(`fondo: HTTP ${r.status}`);
     return r.json();
   }).catch((e) => { FONDO.indice = null; throw e; });
@@ -48,7 +50,7 @@ function fuentePorRango(url) {
  *  que nadie sepa responder rangos desde una caché. */
 function abrirBase() {
   FONDO.base = FONDO.base || (async () => {
-    const url = FONDO_DIR + (await fondoIndice()).base.archivo;
+    const url = fondoDir() + (await fondoIndice()).base.archivo;
     const r = await fetch(url);
     if (!r.ok) throw new Error(`fondo: HTTP ${r.status}`);
     const b = await r.arrayBuffer();
@@ -61,7 +63,7 @@ function abrirBase() {
 }
 
 async function abrirDetalle() {
-  const url = FONDO_DIR + (await fondoIndice()).detalle.archivo;
+  const url = fondoDir() + (await fondoIndice()).detalle.archivo;
   FONDO.detalle = FONDO.detalle || new pmtiles.PMTiles(fuentePorRango(url));
   return FONDO.detalle;
 }
@@ -81,7 +83,7 @@ async function teselaDeZonas(id, z, x, y, zonas) {
 async function teselaDetalle(z, x, y, signal) {
   const id = pmtiles.zxyToTileId(z, x, y);
   const archivo = (await fondoIndice()).detalle.archivo;
-  const alDia = FONDO.zonas.filter((q) => q.archivo === archivo);
+  const alDia = FONDO.zonas.filter((q) => regionDeZona(q) === Region.id && q.archivo === archivo);
   const guardada = await teselaDeZonas(id, z, x, y, alDia);
   if (guardada) return guardada;
   try {
@@ -332,7 +334,7 @@ async function guardarZona({ id, nombre, caja }, plan, avance) {
   };
   await Promise.all([obrero(), obrero(), obrero(), obrero()]);
   const c = await caches.open(CACHE_ZONAS);
-  const meta = { id, nombre, caja, archivo: plan.archivo, bytes: plan.bytes, indice: plan.indice,
+  const meta = { id, nombre, caja, region: Region.id, archivo: plan.archivo, bytes: plan.bytes, indice: plan.indice,
                  fecha: new Date().toISOString().slice(0, 10) };
   await c.put(`zona/${id}.bin`, new Response(new Blob(partes)));
   await c.put(`zona/${id}.json`, new Response(JSON.stringify(meta)));
@@ -468,8 +470,11 @@ async function iniciarZonas({ mapa, limites, localidades, region }) {
     lista.replaceChildren(...FONDO.zonas.map((q) => {
       const li = document.createElement('li');
       const t = document.createElement('span');
-      t.textContent = `${q.nombre}: ${enMB(q.bytes)}, guardada el ${q.fecha.split('-').reverse().join('-')}`
-        + (actual && q.archivo !== actual ? '. Hay un mapa más nuevo: guárdala otra vez.' : '');
+      // Las zonas de todas las regiones se listan juntas: quien cambia de región
+      // tiene que ver que las otras siguen guardadas.
+      const otra = regionDeZona(q) !== Region.id && REGIONES[regionDeZona(q)];
+      t.textContent = `${q.nombre}${otra ? ` (${otra.nombre})` : ''}: ${enMB(q.bytes)}, guardada el ${q.fecha.split('-').reverse().join('-')}`
+        + (!otra && actual && q.archivo !== actual ? '. Hay un mapa más nuevo: guárdala otra vez.' : '');
       const hacer = (texto, fn) => {
         const b = document.createElement('button');
         b.type = 'button';
@@ -481,7 +486,8 @@ async function iniciarZonas({ mapa, limites, localidades, region }) {
       };
       const [o, s, e, n] = q.caja;
       li.append(t,
-        hacer('Ver', () => mapa.fitBounds([[o, s], [e, n]], { padding: 20 })),
+        hacer('Ver', () => (otra ? cambiarRegion(regionDeZona(q), { caja: q.caja })
+          : mapa.fitBounds([[o, s], [e, n]], { padding: 20 }))),
         hacer('Borrar', async () => {
           await borrarZona(q.id);
           peso.textContent = `${q.nombre} se borró de este aparato.`;

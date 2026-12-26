@@ -1,4 +1,4 @@
-/* riesgomapas — prototipo Araucanía
+/* riesgomapas: el visor
  *
  * REGLA DE DECISIÓN (explícita a propósito: si el sitio le dice a alguien que su
  * casa está en riesgo, tiene que poder mostrar exactamente por qué lo dijo).
@@ -17,30 +17,26 @@
 // Va en los textos que se reenvían: sin el enlace, quien recibe la ficha no
 // puede comprobarla ni mirar su propia casa.
 const SITIO = 'https://mendozavolcanic.github.io/riesgomapas/';
+/** Con la región: sin ella, a quien lo recibe se le pregunta antes de mostrar nada. */
+const enlaceSitio = () => `${SITIO}?region=${Region.id}`;
 
 const RADIOS = { cercano: 300, medio: 500, contexto: 1500 };
 
-/* Alcance del prototipo. Una sola definición: antes el bbox estaba copiado a
- * mano en las dos URL del geocodificador y no lo conocía nadie más, así que el
- * mapa se dejaba desplazar hasta Arica y un clic allá devolvía una ficha entera
- * vacía. Eso es lo peor que puede hacer este visor: «sin registros» leído como
- * «no se inunda» es exactamente el error que el resto del sitio se esfuerza en
- * evitar. Fuera del recuadro no se responde nada — se dice que no se sabe.
+/* Alcance: la región elegida (region.js). Su nombre, su recuadro y su lista de
+ * archivos salen de regiones.js, que escribe scripts/30_regiones.py desde
+ * config/regiones/. Fuera del recuadro no se responde nada, se dice que no se sabe:
+ * «sin registros» leído como «no se inunda» es el error que el resto del sitio se
+ * esfuerza en evitar.
  *
- * El bbox es el mismo de config/regiones/araucania.yaml. Si la región cambia, se cambia
- * acá y en el YAML.
+ * `bbox` es el alcance de las respuestas; `vista`, hasta dónde se desplaza el mapa,
+ * que es el recorte del fondo propio. Los dos son [oeste, sur, este, norte].
  */
+let REGION = null;
 /** Carpeta de datos de la región. */
-const DATOS = 'data/araucania/';
+let DATOS = '';
 
-const REGION = {
-  nombre: 'La Araucanía',
-  bbox: [-73.70, -39.65, -70.80, -37.35],   // [oeste, sur, este, norte]
-  // Hasta dónde se desplaza el mapa: el recorte del fondo propio (RECUADRO de
-  // scripts/27_fondo_mapa.py). Más allá no hay calles que mostrar. No amplía el
-  // alcance: `dentroDeRegion` usa el bbox.
-  vista: [-74.00, -39.95, -70.60, -37.05],
-};
+/** Si la región publica ese archivo. No es lo mismo que no haya podido bajar. */
+const tiene = (archivo) => REGION.archivos.includes(archivo);
 
 /** Holgura del límite comunal: la simplificación del script 24 lo mueve hasta
  *  141 m. A menos de esto del borde no se afirma que un punto quedó afuera. */
@@ -101,76 +97,61 @@ async function cargarJSON(ruta) {
   return r.json();
 }
 
+/** Una capa que puede no estar. Si la región no la tiene, ni se pide. */
+async function opcional(archivo) {
+  if (!tiene(archivo)) return null;
+  try { return await cargarJSON(DATOS + archivo); } catch { return null; }
+}
+
 async function cargarDatos() {
   const [puntos, comunas] = await Promise.all([
     cargarJSON(`${DATOS}puntos-criticos-inundacion.geojson`),
     cargarJSON(`${DATOS}indice-comunas.json`),
   ]);
+  // Todo lo demás es opcional: si una capa falta, el sitio funciona igual y lo dice.
+  // `estado.puntos` se fija al final: es la señal de que ya se puede consultar, y
+  // responder con las capas a medio cargar diría «no cae» de algo que no se miró.
+  const [jrc, limites, localidades, gore, pesos, areasRiesgo, planos, laminas, estadoComunas,
+    expuesta, inventario, campamentos, documentadas, sar, sarCobertura, sarIndice] = await Promise.all([
+    opcional('jrc/rp100.geojson'),
+    opcional('territorio/comunas.geojson'),
+    opcional('territorio/localidades.json'),
+    opcional('gore/amenaza-inundacion.geojson'),
+    // Pesos medidos contra inundaciones documentadas (ver modeloValidado()). Sin
+    // el archivo ninguna capa de modelo sube el nivel: es la opción conservadora.
+    opcional('pesos-capas.json'),
+    opcional('areas-riesgo-inundacion.geojson'),
+    // Sólo el índice de planos: las imágenes pesan ~900 KB cada una y se cargan
+    // cuando hacen falta (ver `mostrarPlano`).
+    opcional('planos/indice.json'),
+    // Capa A DERIVADA: láminas que convertimos nosotros desde documentos impresos.
+    // Va aparte de `areasRiesgo` a propósito y nunca se fusiona: el vectorial del
+    // MINVU tiene efecto legal y esto no.
+    opcional('laminas/vectorizadas.geojson'),
+    // Inventario del vacío por comuna. Es lo que se comparte: «en mi comuna no hay
+    // ningún mapa de inundación» es verificable y no empuja a nadie a una mala
+    // decisión. Ver docs/DIFUSION.md §0b.
+    opcional('estado-comunas.json'),
+    // Cuánta gente vive dentro de cada mapa (script 21). Cada cifra pertenece a una
+    // capa de evidencia y no se suman entre capas.
+    opcional('poblacion-expuesta.json'),
+    // Qué tiene el visor y con qué peso legal (script 22). Si no está, la sección no
+    // se muestra: mejor callar que mostrar un inventario a medias.
+    opcional('inventario.json'),
+    opcional('campamentos-inundacion.geojson'),
+    opcional('documentadas/inundaciones-documentadas.geojson'),
+    // Capa B, en tres piezas separadas a propósito: la cobertura vale por sí sola
+    // aunque no haya huella («el satélite miró y no vio agua»), y el índice sólo
+    // aporta el resumen de cada crecida.
+    opcional('sar/huella-observada.geojson'),
+    opcional('sar/cobertura-sar.geojson'),
+    opcional('sar/indice.json'),
+  ]);
+  Object.assign(estado, { jrc, limites, gore, pesos, areasRiesgo, laminas, expuesta, inventario,
+    campamentos, documentadas, sar, sarCobertura, sarIndice, comunas,
+    localidades: localidades?.localidades || [], planos: planos?.planos || [],
+    estadoComunas: estadoComunas?.comunas || [] });
   estado.puntos = puntos;
-  estado.comunas = comunas;
-  // Capas opcionales: si aún no se generaron, el sitio funciona igual.
-  try { estado.jrc = await cargarJSON(`${DATOS}jrc/rp100.geojson`); } catch { estado.jrc = null; }
-  try { estado.limites = await cargarJSON(`${DATOS}territorio/comunas.geojson`); }
-  catch { estado.limites = null; }
-  try {
-    estado.localidades = (await cargarJSON(`${DATOS}territorio/localidades.json`)).localidades || [];
-  } catch { estado.localidades = []; }
-  try { estado.gore = await cargarJSON(`${DATOS}gore/amenaza-inundacion.geojson`); }
-  catch { estado.gore = null; }
-  // Pesos medidos contra inundaciones documentadas (ver modeloValidado()). Sin
-  // el archivo ninguna capa de modelo sube el nivel: es la opción conservadora.
-  try { estado.pesos = await cargarJSON(`${DATOS}pesos-capas.json`); } catch { estado.pesos = null; }
-  try {
-    estado.areasRiesgo = await cargarJSON(`${DATOS}areas-riesgo-inundacion.geojson`);
-  } catch { estado.areasRiesgo = null; }
-  // Índice de planos de plan regulador georreferenciados. Sólo el índice: las
-  // imágenes pesan ~900 KB cada una y se cargan cuando hacen falta (ver
-  // `mostrarPlano`), no al abrir el sitio.
-  try {
-    estado.planos = (await cargarJSON(`${DATOS}planos/indice.json`)).planos || [];
-  } catch { estado.planos = []; }
-
-  // Inventario del vacío por comuna. Es lo que se comparte: «en mi comuna no
-  // hay ningún mapa de inundación» es un hecho verificable que no predice nada
-  // y no asusta a nadie hacia una mala decisión, al revés que un veredicto
-  // sobre una casa. Ver docs/DIFUSION.md §0b.
-  // Capa A DERIVADA: láminas que convertimos nosotros desde documentos
-  // impresos. Va aparte de `areasRiesgo` a propósito y nunca se fusiona: el
-  // vectorial del MINVU tiene efecto legal y esto no.
-  try {
-    estado.laminas = await cargarJSON(`${DATOS}laminas/vectorizadas.geojson`);
-  } catch { estado.laminas = null; }
-
-  try {
-    estado.estadoComunas =
-      (await cargarJSON(`${DATOS}estado-comunas.json`)).comunas || [];
-  } catch { estado.estadoComunas = []; }
-  // Cuánta gente vive dentro de cada mapa, por comuna y capa por capa (script
-  // 21). Va aparte del inventario porque cada cifra pertenece a una capa de
-  // evidencia y no se suman entre capas.
-  try { estado.expuesta = await cargarJSON(`${DATOS}poblacion-expuesta.json`); }
-  catch { estado.expuesta = null; }
-  // Qué tiene el visor y con qué peso legal (script 22). Si no está, la sección
-  // no se muestra: mejor callar que mostrar un inventario a medias.
-  try { estado.inventario = await cargarJSON(`${DATOS}inventario.json`); }
-  catch { estado.inventario = null; }
-  try {
-    estado.campamentos = await cargarJSON(`${DATOS}campamentos-inundacion.geojson`);
-  } catch { estado.campamentos = null; }
-  try {
-    estado.documentadas =
-      await cargarJSON(`${DATOS}documentadas/inundaciones-documentadas.geojson`);
-  } catch { estado.documentadas = null; }
-  // Capa B — huella observada por Sentinel-1. Las tres piezas se cargan por
-  // separado a propósito: la cobertura vale por sí sola aunque no haya ninguna
-  // huella (sirve para responder "el satélite miró y no vio agua"), y el índice
-  // sólo aporta el resumen del evento.
-  try { estado.sar = await cargarJSON(`${DATOS}sar/huella-observada.geojson`); }
-  catch { estado.sar = null; }
-  try { estado.sarCobertura = await cargarJSON(`${DATOS}sar/cobertura-sar.geojson`); }
-  catch { estado.sarCobertura = null; }
-  try { estado.sarIndice = await cargarJSON(`${DATOS}sar/indice.json`); }
-  catch { estado.sarIndice = null; }
 
   const p = puntos.procedencia || {};
   $('#sello-datos').textContent =
@@ -466,6 +447,29 @@ function fechasDePasada(features) {
     .map((d) => fechaLarga(d) || d);
 }
 
+/** Las crecidas que miró el satélite, cada una con su nombre y sus fechas. Nunca se
+ *  juntan: son inundaciones distintas (REGLAS §1.3). */
+const crecidas = () => estado.sarIndice?.eventos || (estado.sarIndice ? [estado.sarIndice] : []);
+
+/** Los elementos de una crecida. Con una sola, el dato puede no traer su nombre. */
+const deCrecida = (features, c) => (crecidas().length < 2 ? features
+  : features.filter((f) => f.properties.evento === c.evento.nombre));
+
+/** Cuándo hubo agua acá: una fecha por crecida, la más antigua primero. */
+function fechasDeAgua(sar) {
+  const dias = crecidas().length < 2 ? [sar[0].properties.fecha_observacion]
+    : crecidas().map((c) => deCrecida(sar, c)[0]?.properties.fecha_observacion);
+  return listaEnEspanol(dias.filter(Boolean).sort().map(fechaLarga).filter(Boolean));
+}
+
+/** Una mancha por cada crecida que mojó este punto. */
+const aguaPorCrecida = (sar) => (crecidas().length < 2 ? sar.slice(0, 1)
+  : crecidas().map((c) => deCrecida(sar, c)[0]).filter(Boolean));
+
+/** Las crecidas en que el satélite pasó por acá y no vio agua. */
+const crecidasSinAgua = (res) => (crecidas().length < 2 ? [] : crecidas().filter((c) =>
+  !deCrecida(res.sar, c).length && deCrecida(res.coberturaSar, c).length));
+
 function listaEnEspanol(xs) {
   if (xs.length <= 1) return xs[0] || '';
   return `${xs.slice(0, -1).join(', ')} y ${xs[xs.length - 1]}`;
@@ -572,7 +576,7 @@ function evaluar(lon, lat) {
   if (sar.length >= 1) {
     nivel = 'alto';
     decide = 'observada';
-    const f = fechaLarga(sar[0].properties.fecha_observacion);
+    const f = fechasDeAgua(sar);
     titulo = f ? `El agua llegó hasta acá el ${f}`
                : 'El agua llegó hasta acá: huella observada por satélite';
   } else if (areas.length >= 1) {
@@ -819,12 +823,15 @@ function bloqueComuna(c) {
     ${bloqueExpuesta(c)}
     ${tiene.length
       ? `<p><strong>Qué hay:</strong></p><ul><li>${tiene.join('</li><li>')}</li></ul>`
-      : '<p><strong>No encontramos nada consultable para esta comuna.</strong></p>'}
+      : REGION.laminas_buscadas
+        ? '<p><strong>No encontramos nada consultable para esta comuna.</strong></p>'
+        : `<p><strong>Todavía no tenemos un mapa de inundación consultable para esta comuna.</strong>
+           Falta revisar sus documentos.</p>`}
     ${c.le_falta.length
       ? `<p><strong>Qué falta:</strong></p><ul class="falta"><li>${
           c.le_falta.map(esc).join('</li><li>')}</li></ul>`
       : '<p>No detectamos vacíos en las fuentes que revisamos.</p>'}
-    <p><a href="documentos.html#${esc(normalizaTexto(c.comuna).replace(/ /g, '-'))}">En qué está el
+    <p><a href="documentos.html?region=${Region.id}#${esc(normalizaTexto(c.comuna).replace(/ /g, '-'))}">En qué está el
        plan regulador de ${esc(c.comuna)} y dónde están los originales</a></p>
     <div class="acciones">
       <button type="button" class="secundario" id="btn-compartir-comuna">
@@ -859,7 +866,7 @@ function textoSolicitud(c) {
     `Solicitud de acceso a información pública (Ley N° 20.285)`,
     ``,
     `Materia: cartografía de amenaza y áreas de riesgo por inundación en la `
-    + `comuna de ${c.comuna}, Región de La Araucanía.`,
+    + `comuna de ${c.comuna}, Región ${REGION.de}.`,
     ``,
     `De acuerdo a la Ley N° 20.285 sobre Acceso a la Información Pública, `
     + `solicito la siguiente información:`,
@@ -935,7 +942,7 @@ function textoComuna(c) {
     'Proyecto abierto de Nicolás Mendoza y Roberto Laregla, geólogos.',
     'A título personal, sin respaldo institucional.',
     'No es información oficial ni un pronóstico.',
-    `Revisa tu comuna en ${SITIO}`);
+    `Revisa tu comuna en ${enlaceSitio()}`);
   return l.join('\n');
 }
 
@@ -999,7 +1006,7 @@ function fraseModelo(res) {
 function porQueBase(res) {
   switch (res.decide) {
     case 'observada': {
-      const f = fechaLarga(res.sar[0].properties.fecha_observacion);
+      const f = fechasDeAgua(res.sar);
       return `Un satélite midió agua sobre este punto${f ? ` el ${f}` : ''}. No es un
               modelo: es agua que estuvo ahí.`;
     }
@@ -1463,47 +1470,52 @@ function render(res, etiqueta, lon, lat) {
     <h3>Huella de inundación observada por satélite
         <span class="etiqueta">B · OBSERVADO</span></h3>`;
   if (res.sar.length) {
-    const p = res.sar[0].properties;
-    const f = fechaLarga(p.fecha_observacion);
-    html += `<p>El radar del satélite <strong>detectó agua justo en este
-             punto</strong>${f ? ` el <strong>${esc(f)}</strong>` : ''}.</p>`;
-    if (p.evento) {
-      html += `<p>Corresponde al evento <strong>${esc(p.evento)}</strong>. Esto no
-               es una zonificación ni un modelo: es agua medida desde el espacio
-               ese día.</p>`;
+    for (const { properties: p } of aguaPorCrecida(res.sar)) {
+      const f = fechaLarga(p.fecha_observacion);
+      html += `<p>El radar del satélite <strong>detectó agua justo en este
+               punto</strong>${f ? ` el <strong>${esc(f)}</strong>` : ''}.</p>`;
+      if (p.evento) {
+        html += `<p>Corresponde al evento <strong>${esc(p.evento)}</strong>. Esto no
+                 es una zonificación ni un modelo: es agua medida desde el espacio
+                 ese día.</p>`;
+      }
+      html += `<ul>`;
+      if (p.hectareas != null) {
+        html += `<li>La mancha de agua que contiene este punto mide
+                 <strong>${esc(Number(p.hectareas).toLocaleString('es-CL',
+                   { maximumFractionDigits: 1 }))} hectáreas</strong>.</li>`;
+      }
+      if (p.track) {
+        // La dirección de la órbita se traduce, pero sólo si se reconoce: si la
+        // fuente trae otra cosa se muestra tal cual, sin inventarle significado.
+        const dir = { descending: 'descendente', ascending: 'ascendente' }[p.direccion]
+                    || p.direccion;
+        const detalle = [
+          p.orbita_relativa != null ? `órbita relativa ${p.orbita_relativa}` : null,
+          dir || null,
+        ].filter(Boolean).join(', ');
+        html += `<li>Pasada <strong>${esc(p.track)}</strong>` +
+                (detalle ? ` (${esc(detalle)})` : '') +
+                (p.plataforma ? ` del satélite ${esc(p.plataforma.toUpperCase())}` : '') +
+                `.</li>`;
+      }
+      const refs = (p.fechas_referencia || []).map((d) => fechaLarga(d) || d);
+      if (refs.length && p.caida_db != null && p.umbral_agua_db != null) {
+        html += `<li>Se comparó con ${refs.length}
+                 ${refs.length === 1 ? 'pasada previa' : 'pasadas previas'} de la misma
+                 órbita (${esc(listaEnEspanol(refs))}): para contar como agua, el
+                 eco del radar tenía que caer al menos
+                 ${esc(String(Math.abs(p.caida_db)).replace('.', ','))} dB y quedar bajo
+                 ${esc(String(p.umbral_agua_db).replace('.', ','))} dB, que es la firma
+                 del agua abierta —lisa, devuelve la señal lejos de la antena y por eso
+                 se ve negra.</li>`;
+      }
+      html += `</ul>`;
     }
-    html += `<ul>`;
-    if (p.hectareas != null) {
-      html += `<li>La mancha de agua que contiene este punto mide
-               <strong>${esc(Number(p.hectareas).toLocaleString('es-CL',
-                 { maximumFractionDigits: 1 }))} hectáreas</strong>.</li>`;
+    for (const c of crecidasSinAgua(res)) {
+      html += `<p>También pasó sobre esta zona durante otra crecida (<strong>${esc(c.evento.nombre)}</strong>)
+               y esa vez <strong>no detectó agua</strong>. Eso no quiere decir que no la hubiera.</p>`;
     }
-    if (p.track) {
-      // La dirección de la órbita se traduce, pero sólo si se reconoce: si la
-      // fuente trae otra cosa se muestra tal cual, sin inventarle significado.
-      const dir = { descending: 'descendente', ascending: 'ascendente' }[p.direccion]
-                  || p.direccion;
-      const detalle = [
-        p.orbita_relativa != null ? `órbita relativa ${p.orbita_relativa}` : null,
-        dir || null,
-      ].filter(Boolean).join(', ');
-      html += `<li>Pasada <strong>${esc(p.track)}</strong>` +
-              (detalle ? ` (${esc(detalle)})` : '') +
-              (p.plataforma ? ` del satélite ${esc(p.plataforma.toUpperCase())}` : '') +
-              `.</li>`;
-    }
-    const refs = (p.fechas_referencia || []).map((d) => fechaLarga(d) || d);
-    if (refs.length && p.caida_db != null && p.umbral_agua_db != null) {
-      html += `<li>Se comparó con ${refs.length}
-               ${refs.length === 1 ? 'pasada previa' : 'pasadas previas'} de la misma
-               órbita (${esc(listaEnEspanol(refs))}): para contar como agua, el
-               eco del radar tenía que caer al menos
-               ${esc(String(Math.abs(p.caida_db)).replace('.', ','))} dB y quedar bajo
-               ${esc(String(p.umbral_agua_db).replace('.', ','))} dB, que es la firma
-               del agua abierta —lisa, devuelve la señal lejos de la antena y por eso
-               se ve negra.</li>`;
-    }
-    html += `</ul>`;
     html += atribucion(estado.sar, res.sar[0]);
     html += `<p class="incert">Es la foto del instante en que pasó el satélite, no
              el máximo del evento: donde el agua subió y bajó entre dos pasadas,
@@ -1544,22 +1556,23 @@ function render(res, etiqueta, lon, lat) {
                    evento. El agua que subió y bajó entre dos pasadas no aparece en
                    ninguna de las dos.</li>
              </ul>
-             <p class="incert">Un caso real de este mismo evento, para que se
+             ${Region.id !== 'araucania' ? '' : `<p class="incert">Un caso real de este mismo evento, para que se
              entienda cuánto pesa el último límite: en <strong>Angol</strong> el
              estero Rehue se desbordó la madrugada del <strong>2 de agosto</strong>
              y el agua superó 1,5 m dentro de las casas. Las dos pasadas satelitales
              sobre Angol fueron el <strong>3</strong>, y no vieron nada: el agua ya
              había bajado. Esta capa registra 7,7 ha en esa comuna, y la inundación
-             fue de las peores de la región.</p>`;
+             fue de las peores de la región.</p>`}`;
     html += atribucion(estado.sarCobertura, res.coberturaSar[0]);
   } else if (estado.sarCobertura) {
-    const ev = estado.sarIndice?.evento || {};
-    const desde = fechaLarga(ev.fecha_inicio);
-    const hasta = fechaLarga(ev.fecha_fin);
+    const ventanas = crecidas().map((c) => [c.evento.fecha_inicio, c.evento.fecha_fin].map(fechaLarga))
+      .filter(([a, b]) => a && b).map(([a, b]) => `entre el ${esc(a)} y el ${esc(b)}`);
     html += `<p><strong>El satélite no pasó por acá</strong>` +
-            (desde && hasta
-              ? ` entre el ${esc(desde)} y el ${esc(hasta)}, que es la ventana del evento`
-              : ' en la ventana del evento') +
+            (ventanas.length === 1
+              ? ` ${ventanas[0]}, que es la ventana del evento`
+              : ventanas.length
+                ? ` ${listaEnEspanol(ventanas)}, que son las crecidas que revisamos`
+                : ' en la ventana del evento') +
             `, o pasó con una geometría que no alcanza a cubrir este punto.</p>
              <p><strong>No observado no es lo mismo que no inundado.</strong> Este
              visor puede decir dónde vio agua; donde el radar no miró no tiene nada
@@ -1643,6 +1656,13 @@ function render(res, etiqueta, lon, lat) {
              así que no incorpora obras fluviales ni cambios de uso de suelo
              posteriores. Sirve como contexto regional, <strong>no</strong> para
              decidir sobre una propiedad concreta.</p>`;
+    // El acierto de los modelos se midió con inundaciones de La Araucanía. No se
+    // traslada: se dice que acá no está comprobado.
+    if (!tiene('pesos-capas.json')) {
+      html += `<p class="incert">No hemos comparado este modelo con inundaciones ocurridas en
+               ${esc(REGION.nombre)}: <strong>no sabemos cuánto acierta acá</strong>. Por eso no
+               cambia el nivel de la respuesta.</p>`;
+    }
   }
   // Segundo modelo, treinta veces más fino y de la propia región. Va en el mismo
   // bloque C porque es la misma clase de evidencia, y se muestra aparte porque
@@ -1663,8 +1683,11 @@ function render(res, etiqueta, lon, lat) {
              SENAPRED, que no participaron en su elaboración: el 39,5 % de los
              desbordes reales cae en la clase máxima, que ocupa el 8,2 % del
              territorio. El estudio que lo encargó nunca llegó a aprobarse.</p>`;
-  } else {
-    html += `<p class="incert">Capa no disponible en esta instalación.</p>`;
+  } else if (tiene('gore/amenaza-inundacion.geojson')) {
+    html += `<p class="incert">El modelo regional no se pudo cargar.</p>`;
+  }
+  for (const x of REGION.no_disponible) {
+    html += `<p class="incert">En ${esc(REGION.nombre)} no encontramos ${esc(x)}.</p>`;
   }
   html += `</div>`;
 
@@ -1772,7 +1795,7 @@ function enlazarBloqueComuna(c) {
         await navigator.clipboard.writeText(texto);
         elEstado().textContent =
           'Solicitud copiada. Pégala en portaltransparencia.cl, dirigida al '
-          + 'MINVU (SEREMI de La Araucanía), a la DGA o a tu municipalidad.';
+          + `MINVU (SEREMI ${REGION.de}), a la DGA o a tu municipalidad.`;
       } catch {
         elEstado().textContent = 'No se pudo copiar automáticamente.';
       }
@@ -1792,12 +1815,16 @@ function textoFicha() {
   // La huella observada va arriba: es el dato más concreto de la ficha —una
   // fecha en que hubo agua acá— y es el que la gente reenvía.
   if (res.sar.length) {
-    const p = res.sar[0].properties;
-    const f = fechaLarga(p.fecha_observacion) || p.fecha_observacion || 'fecha no declarada';
-    l.push(`Huella de inundación OBSERVADA por satélite: el agua llegó hasta acá el ${f}.`);
-    if (p.evento) l.push(`• Evento: ${p.evento}`);
-    l.push(`  Fuente: ${p.fuente || estado.sar?.procedencia?.fuente || 'fuente no declarada'}` +
-           ` (año: ${p.anio || 'no declarado'})`);
+    for (const { properties: p } of aguaPorCrecida(res.sar)) {
+      const f = fechaLarga(p.fecha_observacion) || p.fecha_observacion || 'fecha no declarada';
+      l.push(`Huella de inundación OBSERVADA por satélite: el agua llegó hasta acá el ${f}.`);
+      if (p.evento) l.push(`• Evento: ${p.evento}`);
+      l.push(`  Fuente: ${p.fuente || estado.sar?.procedencia?.fuente || 'fuente no declarada'}` +
+             ` (año: ${p.anio || 'no declarado'})`);
+    }
+    for (const c of crecidasSinAgua(res)) {
+      l.push(`En otra crecida (${c.evento.nombre}) el satélite pasó y no detectó agua: no prueba que no la hubiera.`);
+    }
     l.push('');
   } else if (res.enCoberturaSar) {
     const fechas = fechasDePasada(res.coberturaSar);
@@ -1880,7 +1907,7 @@ function textoFicha() {
   for (const t of pasos(res, estado.ultimo.comuna)) l.push(`• ${textoPlano(t)}`);
   l.push('', 'Esto NO es información oficial ni un pronóstico.',
          'En emergencia: SENAPRED y tu municipio.',
-         `Mira tu propia casa en ${SITIO}`);
+         `Mira tu propia casa en ${enlaceSitio()}`);
   return l.join('\n');
 }
 
@@ -1932,6 +1959,14 @@ function lugares(texto, exacto = false) {
   const t = normalizaTexto(texto).replace(/\s*,\s*/g, ', ');
   if (t.length < 2) return [];
   const calza = (n) => (exacto ? n === t : n.includes(t));
+  // Las comunas de las otras regiones se reconocen sin preguntarle a nadie: están en
+  // regiones.js. Van al final, y elegirlas cambia de región.
+  const ajenas = Object.entries(REGIONES).filter(([id]) => id !== Region.id)
+    .flatMap(([id, r]) => r.comunas.filter((n) => calza(normalizaTexto(n))).map((n) => ({
+      tipo: 'comuna', titulo: n,
+      detalle: Region.id ? `comuna ${r.de}: cambia el visor a esa región` : `comuna ${r.de}`,
+      accion: () => { cerrarSugerencias(); cambiarRegion(id, { comuna: n }); },
+    })));
   const comunas = (estado.comunas?.comunas || [])
     .filter((c) => calza(normalizaTexto(c.comuna)))
     .map((c) => ({
@@ -1954,7 +1989,7 @@ function lugares(texto, exacto = false) {
         renderLugar(`${l.n}, ${l.c}`, l.b, l.c);
       },
     }));
-  return [...comunas, ...locs];
+  return [...comunas, ...locs, ...ajenas];
 }
 
 function sugerenciasLocales(texto) {
@@ -2041,10 +2076,10 @@ async function consultar(lon, lat, etiqueta, precision = null) {
     return;
   }
   // Fuera del alcance no se evalúa. Si se dejara pasar, `evaluar` devolvería
-  // «SIN DATO» —que es una afirmación sobre La Araucanía— para un punto de
+  // «SIN DATO», que es una afirmación sobre la región elegida, para un punto de
   // Antofagasta, y la ficha se leería como que ahí no se inunda.
   if (!dentroDeRegion(lon, lat)) {
-    renderFuera(etiqueta, lon, lat);
+    renderFuera(etiqueta, lon, lat, precision);
     return;
   }
   const res = evaluar(lon, lat);
@@ -2055,10 +2090,10 @@ async function consultar(lon, lat, etiqueta, precision = null) {
 
 /** Respuesta para un punto fuera del prototipo. No dice «sin riesgo»: dice que
  *  este sitio no tiene nada que decir sobre ese lugar, que es distinto. */
-function renderFuera(etiqueta, lon, lat) {
+async function renderFuera(etiqueta, lon, lat, precision = null) {
   const cont = $('#respuesta');
   $('#detalle-ficha').innerHTML =
-    '<p class="nota">El punto que elegiste queda fuera de La Araucanía, '
+    `<p class="nota">El punto que elegiste queda fuera de ${esc(REGION.nombre)}, `
     + 'así que no hay evidencia que mostrar.</p>';
   cont.innerHTML = `
     <div class="veredicto v-fuera">
@@ -2067,8 +2102,8 @@ function renderFuera(etiqueta, lon, lat) {
     </div>
     <p class="direccion">📍 ${esc(etiqueta)}</p>
     <div class="evidencia">
-      <p>Este visor cubre <strong>sólo la Región de ${esc(REGION.nombre)}</strong>,
-         y el punto que elegiste queda afuera.</p>
+      <p>Ahora estás viendo <strong>sólo la Región ${esc(REGION.de)}</strong>,
+         y el punto que elegiste queda afuera.<span id="fuera-extra"></span></p>
       <p class="incert"><strong>Eso no dice nada sobre el riesgo de ese lugar.</strong>
          No es que no se inunde: es que acá no hay dato para responder. El resto
          de Chile tampoco tiene un mapa nacional de inundaciones — esa es
@@ -2081,6 +2116,30 @@ function renderFuera(etiqueta, lon, lat) {
   cont.focus({ preventScroll: true });
   traerRespuesta();
   estado.ultimo = null;   // no hay ficha que compartir
+  if (!Number.isFinite(lon)) return;
+  // ¿Lo cubre otra de las regiones? Se responde primero y se averigua después: puede
+  // haber que bajar su límite. Si mientras tanto se consultó otra cosa, se descarta.
+  const mia = cont.firstElementChild;
+  const id = await regionDePunto(lon, lat, Region.id);
+  if (cont.firstElementChild !== mia) return;
+  if (id === undefined) {
+    $('#fuera-extra').textContent = ' No pudimos revisar si queda en otra región de este visor: parece que no hay señal.';
+  }
+  if (!id) return;
+  const r = REGIONES[id];
+  cont.innerHTML = `
+    <div class="veredicto v-comuna">
+      <span class="icono" aria-hidden="true">🧭</span>
+      <h2>Este punto está en la Región ${esc(r.de)}</h2>
+    </div>
+    <p class="direccion">📍 ${esc(etiqueta)}</p>
+    <p class="por-que">Ahora estás viendo ${esc(REGION.nombre)}. Para tener la respuesta de este
+       punto hay que cambiar de región: se bajan sus datos.</p>
+    <div class="acciones"><button type="button" id="btn-otra-region">Ver este punto en ${esc(r.nombre)}</button></div>`;
+  $('#btn-otra-region').addEventListener('click', () =>
+    cambiarRegion(id, { punto: [lon, lat], etiqueta, precision }));
+  elEstado().textContent = '';
+  traerRespuesta();
 }
 
 /** Busca lo escrito. Primero entre comunas y localidades, que no necesitan red;
@@ -2089,6 +2148,12 @@ function renderFuera(etiqueta, lon, lat) {
 async function buscar(comoDireccion = false) {
   const q = $('#q').value.trim();
   if (!q) return;
+  if (!Region.id) {
+    const l = comoDireccion ? [] : lugares(q, true);
+    if (l.length) l[0].accion();
+    else elEstado().textContent = 'Primero elige la región, acá arriba. Con eso buscamos la dirección de inmediato.';
+    return;
+  }
   if (!estado.puntos) {
     elEstado().textContent = 'Todavía se están cargando los datos. Un momento…';
     return;
@@ -2110,9 +2175,14 @@ async function buscar(comoDireccion = false) {
   try {
     const hit = await geocodificar(q);
     if (!hit) {
-      elEstado().textContent = 'No se encontró esa dirección en La Araucanía. '
+      elEstado().textContent = `No se encontró esa dirección en ${REGION.nombre}. `
         + 'Toca el mapa sobre el lugar o prueba con el nombre de la localidad.';
-      if (parecidos().length) renderOpciones('¿Será alguno de estos lugares?', parecidos());
+      // El geocodificador sólo busca en la región elegida: se ofrece buscar en las otras.
+      const otras = Object.entries(REGIONES).filter(([id]) => id !== Region.id).map(([id, r]) => ({
+        titulo: `Buscar «${q}» en ${r.nombre}`, detalle: 'cambia el visor a esa región',
+        accion: () => cambiarRegion(id, { texto: q }) }));
+      const p = parecidos();
+      renderOpciones(p.length ? '¿Será alguno de estos lugares?' : '¿Queda en otra región?', [...p, ...otras]);
       return;
     }
     elEstado().textContent = '';
@@ -2153,7 +2223,7 @@ function renderOpciones(titulo, items) {
  *  corrigió al elegir una comuna, y seguía vivo al escribir y tocar «Buscar». */
 function renderLugar(etiqueta, caja, comuna, pidioNumero = false) {
   const inv = estadoDeComuna(comuna);
-  if (!inv) { renderFuera(etiqueta); return; }
+  if (!inv) { renderFuera(etiqueta, (caja[0] + caja[2]) / 2, (caja[1] + caja[3]) / 2); return; }
   if (estado.marcador) { estado.marcador.remove(); estado.marcador = null; }
   estado.precisionPos = null;
   estado.ultimo = null;
@@ -2205,8 +2275,8 @@ function ubicarme() {
       // Se avisa ANTES de consultar: quien abre esto desde otra región merece
       // saber por qué no obtiene respuesta, en vez de deducirlo de una ficha
       // vacía.
-      elEstado().textContent = dentroDeRegion(lon, lat) ? ''
-        : `Estás fuera de ${REGION.nombre}: este prototipo sólo cubre esa región.`;
+      if (!Region.id) { ubicarSinRegion(lon, lat, accuracy); return; }
+      elEstado().textContent = dentroDeRegion(lon, lat) ? '' : `Estás fuera de ${REGION.nombre}.`;
       consultar(lon, lat, 'Tu ubicación actual', accuracy);
     },
     (err) => {
@@ -2223,6 +2293,33 @@ function ubicarme() {
     },
     { enableHighAccuracy: true, timeout: 12000 }
   );
+}
+
+/** La primera vez, con la ubicación basta: se deduce la región sin preguntar. */
+async function ubicarSinRegion(lon, lat, precision) {
+  const id = await regionDePunto(lon, lat);
+  if (Region.id) return;
+  if (id) { cambiarRegion(id, { punto: [lon, lat], etiqueta: 'Tu ubicación actual', precision }); return; }
+  elEstado().textContent = id === undefined
+    ? 'No pudimos saber en qué región estás: parece que no hay señal. Elígela acá arriba.'
+    : `Estás fuera de las regiones que cubre este visor: ${listaEnEspanol(Object.values(REGIONES).map((r) => r.nombre))}. `
+      + 'Eso no dice nada sobre el riesgo de tu lugar.';
+}
+
+/** Lo que se estaba haciendo al cambiar de región. */
+function retomarPendiente() {
+  const p = Region.pendiente;
+  Region.pendiente = null;
+  if (!p) return;
+  if (p.punto) consultar(p.punto[0], p.punto[1], p.etiqueta, p.precision);
+  else if (p.comuna) {
+    zoomComuna((estado.comunas.comunas || [])
+      .find((c) => normalizaTexto(c.comuna) === normalizaTexto(p.comuna)) || { comuna: p.comuna });
+  } else if (p.texto) { $('#q').value = p.texto; buscar(); }
+  else if (p.caja && estado.mapa) {
+    const [o, s, e, n] = p.caja;
+    verEnMapa((m) => m.fitBounds([[o, s], [e, n]], { padding: 20 }));
+  }
 }
 
 /* -------------------------------------------------------------- pestañas */
@@ -2362,11 +2459,18 @@ function ponerMarcador(lon, lat) {
     .setLngLat([lon, lat]).addTo(estado.mapa);
 }
 
+/** Un tono por crecida, del mismo color de la capa: la más reciente, el de siempre. */
+const TONOS_CRECIDA = ['#c9268f', '#f6a5d6', '#6d1048'];
+const tonoCrecida = () => (crecidas().length < 2 ? TONOS_CRECIDA[0]
+  : ['match', ['get', 'evento'],
+    ...crecidas().flatMap((c, i) => [c.evento.nombre, TONOS_CRECIDA[i % TONOS_CRECIDA.length]]),
+    TONOS_CRECIDA[0]]);
+
 function iniciarMapa() {
   registrarFondo();
   const m = new maplibregl.Map({
     container: 'mapa', style: ESTILO,
-    center: [-72.6, -38.75], zoom: 7.2, attributionControl: true,
+    center: REGION.inicio.slice(0, 2), zoom: REGION.inicio[2], attributionControl: true,
     // El prototipo es regional: no se deja salir del recuadro ni alejar hasta
     // ver el país entero. Además de acotar el alcance, evita que alguien
     // termine tocando Santiago y reciba una ficha vacía. Ver REGION.
@@ -2441,12 +2545,13 @@ function iniciarMapa() {
       m.addLayer({
         id: 'sar-fill', type: 'fill', source: 'sar',
         layout: { visibility: 'none' },
-        paint: { 'fill-color': '#c9268f', 'fill-opacity': 0.5 },
+        paint: { 'fill-color': tonoCrecida(), 'fill-opacity': 0.5 },
       });
       m.addLayer({
         id: 'sar-line', type: 'line', source: 'sar',
         layout: { visibility: 'none' },
-        paint: { 'line-color': '#ff5fc0', 'line-width': 1.6 },
+        // De lejos el borde tapa el relleno: con varias crecidas lleva el mismo tono.
+        paint: { 'line-color': crecidas().length < 2 ? '#ff5fc0' : tonoCrecida(), 'line-width': 1.6 },
       });
       // Sin popup a propósito: tocar la huella tiene que consultar el punto, que
       // es lo que responde "el agua llegó hasta acá el tal día" con toda la ficha
@@ -2844,17 +2949,21 @@ function renderCifras() {
     { n: estado.areasRiesgo?.features.length || 0,
       t: `áreas de riesgo de planes reguladores publicadas por el MINVU, en ${comunasConArea} comunas`
         + (comunasConArea ? `: ${desgloseFenomeno(porFenomeno)}` : '') },
-    { n: estado.planos?.length || 0,
-      t: 'planos de plan regulador ubicados sobre el mapa' },
   ];
+  if (estado.planos.length) {
+    datos.push({ n: estado.planos.length, t: 'planos de plan regulador ubicados sobre el mapa' });
+  }
   // Hectáreas con agua observada. Salen del resumen del propio índice SAR, no
   // de un recuento del frontend ni de un número escrito a mano: si el pipeline
   // reprocesa el evento, la portada cambia sola.
-  const haObservadas = Math.round(estado.sarIndice?.resumen?.hectareas || 0);
-  if (haObservadas) {
-    const ev = estado.sarIndice?.evento?.nombre;
-    datos.push({ n: haObservadas,
-      t: `hectáreas donde el satélite vio agua${ev ? ` — ${ev}` : ''}` });
+  // Con más de una crecida va una cifra por cada una: sumarlas contaría dos veces
+  // el mismo potrero.
+  for (const c of crecidas()) {
+    const ha = Math.round(c.resumen?.hectareas || 0);
+    if (ha) {
+      datos.push({ n: ha,
+        t: `hectáreas donde el satélite vio agua${c.evento?.nombre ? `: ${c.evento.nombre}` : ''}` });
+    }
   }
   // La cifra de hogares va sólo si hay dato: es la que le da peso humano al
   // resto, y una cifra en cero acá se leería como "no hay nadie expuesto".
@@ -2915,8 +3024,9 @@ function renderInventario() {
   const porEstado = dc.por_estado.map((g) =>
     `<li>${n(g.documentos)} ${esc(g.rotulo)}, en ${comunas(g.comunas)}</li>`).join('');
   filas.push(`<li><strong>Documentos de planificación en el catálogo:</strong>
-    ${n(dc.documentos)} de ${n(dc.comunas)} comunas, con ${n(dc.laminas)} láminas de
-    inundación localizadas en ${n(dc.comunas_con_lamina)}. Por su estado:
+    ${n(dc.documentos)} de ${n(dc.comunas)} comunas${dc.laminas_buscadas === false
+      ? '. Todavía no los abrimos para buscar mapas de inundación'
+      : `, con ${n(dc.laminas)} láminas de inundación localizadas en ${n(dc.comunas_con_lamina)}`}. Por su estado:
     <ul>${porEstado}</ul></li>`);
   if (inv.sin_cartografia.length) {
     filas.push(`<li><strong>Sin ninguna cartografía de inundación que hayamos encontrado:</strong>
@@ -2930,10 +3040,13 @@ function renderInventario() {
   const o = inv.otras_capas;
   filas.push(`<li><strong>Lo que no es un plan:</strong>
     ${n(o.puntos_criticos.puntos)} puntos críticos de SENAPRED en ${n(o.puntos_criticos.comunas)}
-    comunas; ${n(o.campamentos.campamentos)} campamentos con ${n(o.campamentos.hogares)} hogares en
-    área de riesgo; ${n(Math.round(o.sar.hectareas_con_agua))} hectáreas donde el satélite vio agua
-    sobre ${n(Math.round(o.sar.km2_observados))} km² mirados${o.sar.evento ? ` (${esc(o.sar.evento)})` : ''};
-    el modelo regional del GORE y el modelo global del JRC (${n(o.jrc.periodos_de_retorno)}
+    comunas; ${o.campamentos.campamentos
+      ? `${n(o.campamentos.campamentos)} campamentos con ${n(o.campamentos.hogares)} hogares en área de riesgo`
+      : 'ningún campamento que el catastro del MINVU ubique en área de riesgo por inundación'}; ${
+      (o.sar.eventos || [o.sar]).map((s) => `${n(Math.round(s.hectareas_con_agua))} hectáreas donde el
+      satélite vio agua sobre ${n(Math.round(s.km2_observados))} km² mirados${
+        s.evento ? ` (${esc(s.evento)})` : ''}`).join('; ')};
+    ${tiene('gore/amenaza-inundacion.geojson') ? 'el modelo regional del GORE y ' : ''}el modelo global del JRC (${n(o.jrc.periodos_de_retorno)}
     períodos de retorno, a cerca de 1 km).</li>`);
   // La frase de arriba es el resumen que se lee de un vistazo; la lista, el detalle.
   const resumen = [
@@ -2944,7 +3057,7 @@ function renderInventario() {
   ].filter(Boolean);
   cuerpo.innerHTML =
     `<p class="inventario-resumen">${listaEnEspanol(resumen)}.</p>
-     <p class="nota">De las ${n(inv.total_comunas)} comunas de La Araucanía. Cada línea
+     <p class="nota">De las ${n(inv.total_comunas)} comunas ${esc(REGION.de)}. Cada línea
       es una fuente distinta y una comuna puede estar en varias: no se suman.</p>
      <ul class="inventario-lista">${filas.join('')}</ul>`;
   sec.classList.remove('oculto');
@@ -2961,14 +3074,17 @@ function notaSar() {
       'publicada en este visor. Que no esté observada no significa que no se inunde.';
     return;
   }
-  const ev = estado.sarIndice?.evento || {};
-  const km2 = estado.sarIndice?.resumen?.km2;
-  const fechas = fechasDePasada(estado.sar.features);
-  el.textContent =
-    `Huella observada${ev.nombre ? ` del ${ev.nombre}` : ''}` +
-    (fechas.length ? `, pasadas del ${listaEnEspanol(fechas)}` : '') +
-    (km2 ? ` · ${Number(km2).toLocaleString('es-CL', { maximumFractionDigits: 1 })} km² con agua detectada` : '') +
-    '. Donde el satélite no pasó no hay huella, y eso no es lo mismo que no inundado.';
+  const varias = crecidas().length > 1;
+  const lineas = crecidas().map((c, i) => {
+    const km2 = c.resumen?.km2;
+    const fechas = fechasDePasada(deCrecida(estado.sar.features, c));
+    return (varias ? `<span class="tono" style="background:${TONOS_CRECIDA[i % TONOS_CRECIDA.length]}"></span>` : '') +
+      `Huella observada${c.evento?.nombre ? ` del ${esc(c.evento.nombre)}` : ''}` +
+      (fechas.length ? `, pasadas del ${esc(listaEnEspanol(fechas))}` : '') +
+      (km2 ? ` · ${Number(km2).toLocaleString('es-CL', { maximumFractionDigits: 1 })} km² con agua detectada` : '') + '.';
+  });
+  el.innerHTML = [...lineas, (varias ? 'Son inundaciones distintas y no se suman. ' : '')
+    + 'Donde el satélite no pasó no hay huella, y eso no es lo mismo que no inundado.'].join(varias ? '<br>' : ' ');
 }
 
 function zoomComuna(c) {
@@ -3068,7 +3184,7 @@ function enlazarInterfaz() {
   const todas = (encender) => {
     for (const id of CASILLAS_CAPAS) {
       const el = $(`#${id}`);
-      if (!el || el.checked === encender) continue;
+      if (!el || el.checked === encender || el.closest('.chip').hidden) continue;
       el.checked = encender;
       el.dispatchEvent(new Event('change'));   // reusa la lógica de cada capa
     }
@@ -3096,6 +3212,26 @@ function enlazarInterfaz() {
 }
 
 
+/** Una casilla de algo que la región no tiene no se ofrece: encenderla no haría nada
+ *  y se leería como visor roto. Si la capa existe y no bajó, la casilla queda y avisa. */
+function esconderCapasQueNoHay() {
+  const vacia = {
+    'cap-derivadas': !tiene('laminas/vectorizadas.geojson'),
+    'cap-planos': !tiene('planos/indice.json'),
+    'cap-sar': !tiene('sar/huella-observada.geojson'),
+    'cap-gore': !tiene('gore/amenaza-inundacion.geojson'),
+    'cap-doc': !tiene('documentadas/inundaciones-documentadas.geojson'),
+    'cap-camp': !tiene('campamentos-inundacion.geojson')
+      || estado.campamentos?.features.length === 0,
+  };
+  for (const [id, sin] of Object.entries(vacia)) $(`#${id}`).closest('.chip').hidden = sin;
+  for (const g of document.querySelectorAll('.grupo-capas')) {
+    g.hidden = ![...g.querySelectorAll('.chip')].some((c) => !c.hidden);
+  }
+  $('#nota-planos').hidden = vacia['cap-planos'];
+  $('#nota-pesos-legales').hidden = vacia['cap-planos'] && vacia['cap-derivadas'];
+}
+
 async function inicio() {
   // Los controles se enlazan ANTES de esperar los datos.
   //
@@ -3105,6 +3241,13 @@ async function inicio() {
   // es buena parte del público de esto. Ahora el botón responde desde el primer
   // instante, y si los datos aún no están, lo dice.
   enlazarInterfaz();
+  // El service worker se registra antes de saber la región: quien duda y se va igual
+  // queda con la página para cuando no haya señal.
+  registrarServiceWorker();
+  REGION = REGIONES[await Region.elegida];
+  DATOS = `data/${Region.id}/`;
+  document.title = `¿Se inunda donde vivo? ${REGION.nombre}`;
+  $('#q').placeholder = `Ej: ${REGION.ejemplo}`;
   elEstado().textContent = 'Cargando los datos de la región…';
   try {
     await cargarDatos();
@@ -3113,6 +3256,7 @@ async function inicio() {
     elEstado().textContent = `No se pudieron cargar los datos: ${e.message}`;
     return;
   }
+  esconderCapasQueNoHay();
   // El mapa es secundario: lo que importa es la respuesta. Si el dispositivo no
   // soporta WebGL —gama baja, que es justo el público objetivo— el sitio tiene
   // que seguir funcionando por buscador y por ubicación.
@@ -3129,9 +3273,7 @@ async function inicio() {
   renderInventario();
   renderComunas();
   notaSar();
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => { /* offline opcional */ });
-  }
+  retomarPendiente();
 }
 
 inicio();

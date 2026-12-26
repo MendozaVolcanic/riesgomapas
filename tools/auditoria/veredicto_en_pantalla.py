@@ -43,7 +43,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         page = b.new_page()
-        page.goto(f"{a.base}/index.html", wait_until="networkidle")
+        page.goto(f"{a.base}/index.html?region=araucania", wait_until="networkidle")
         page.wait_for_function("() => estado.puntos && estado.areasRiesgo", timeout=30000)
         cargadas = page.evaluate("() => ({areas: !!estado.areasRiesgo, laminas: !!estado.laminas, "
                                  "gore: !!estado.gore, jrc: !!estado.jrc, sar: !!estado.sar})")

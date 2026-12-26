@@ -1,0 +1,155 @@
+/* Lo escribe scripts/30_regiones.py. No se edita a mano. */
+const REGIONES = {
+ "araucania": {
+  "nombre": "La Araucanía",
+  "de": "de La Araucanía",
+  "ejemplo": "Balmaceda 500, Temuco",
+  "inicio": [
+   -72.6,
+   -38.75,
+   7.2
+  ],
+  "bbox": [
+   -73.7,
+   -39.65,
+   -70.8,
+   -37.35
+  ],
+  "vista": [
+   -74.0,
+   -39.95,
+   -70.6,
+   -37.05
+  ],
+  "comunas": [
+   "Angol",
+   "Carahue",
+   "Cholchol",
+   "Collipulli",
+   "Cunco",
+   "Curacautín",
+   "Curarrehue",
+   "Ercilla",
+   "Freire",
+   "Galvarino",
+   "Gorbea",
+   "Lautaro",
+   "Loncoche",
+   "Lonquimay",
+   "Los Sauces",
+   "Lumaco",
+   "Melipeuco",
+   "Nueva Imperial",
+   "Padre Las Casas",
+   "Perquenco",
+   "Pitrufquén",
+   "Pucón",
+   "Purén",
+   "Renaico",
+   "Saavedra",
+   "Temuco",
+   "Teodoro Schmidt",
+   "Toltén",
+   "Traiguén",
+   "Victoria",
+   "Vilcún",
+   "Villarrica"
+  ],
+  "descargas": "descargas/",
+  "no_disponible": [],
+  "laminas_buscadas": true,
+  "archivos": [
+   "catalogo-documentos.json",
+   "fuentes.json",
+   "originales.json",
+   "puntos-criticos-inundacion.geojson",
+   "areas-riesgo-inundacion.geojson",
+   "campamentos-inundacion.geojson",
+   "indice-comunas.json",
+   "estado-comunas.json",
+   "territorio/comunas.geojson",
+   "territorio/localidades.json",
+   "poblacion-expuesta.json",
+   "inventario.json",
+   "laminas/vectorizadas.geojson",
+   "pesos-capas.json",
+   "documentadas/inundaciones-documentadas.geojson",
+   "jrc/rp100.geojson",
+   "gore/amenaza-inundacion.geojson",
+   "planos/indice.json",
+   "sar/huella-observada.geojson",
+   "sar/cobertura-sar.geojson",
+   "sar/indice.json",
+   "fondo/indice.json",
+   "fondo/base-20261224.pmtiles"
+  ]
+ },
+ "nuble": {
+  "nombre": "Ñuble",
+  "de": "de Ñuble",
+  "ejemplo": "Quinchamalí, Chillán",
+  "inicio": [
+   -71.95,
+   -36.6,
+   7.6
+  ],
+  "bbox": [
+   -72.93,
+   -37.24,
+   -70.96,
+   -35.96
+  ],
+  "vista": [
+   -73.2,
+   -37.5,
+   -70.7,
+   -35.7
+  ],
+  "comunas": [
+   "Bulnes",
+   "Chillán",
+   "Chillán Viejo",
+   "Cobquecura",
+   "Coelemu",
+   "Coihueco",
+   "El Carmen",
+   "Ninhue",
+   "Pemuco",
+   "Pinto",
+   "Portezuelo",
+   "Quillón",
+   "Quirihue",
+   "Ránquil",
+   "San Carlos",
+   "San Fabián",
+   "San Ignacio",
+   "San Nicolás",
+   "Trehuaco",
+   "Yungay",
+   "Ñiquén"
+  ],
+  "descargas": "descargas/nuble/",
+  "no_disponible": [
+   "un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+  ],
+  "laminas_buscadas": false,
+  "archivos": [
+   "catalogo-documentos.json",
+   "puntos-criticos-inundacion.geojson",
+   "areas-riesgo-inundacion.geojson",
+   "campamentos-inundacion.geojson",
+   "indice-comunas.json",
+   "estado-comunas.json",
+   "territorio/comunas.geojson",
+   "territorio/localidades.json",
+   "poblacion-expuesta.json",
+   "inventario.json",
+   "jrc/rp100.geojson",
+   "sar/huella-observada.geojson",
+   "sar/cobertura-sar.geojson",
+   "sar/indice.json",
+   "fondo/indice.json",
+   "fondo/base-20261224.pmtiles"
+  ]
+ }
+};

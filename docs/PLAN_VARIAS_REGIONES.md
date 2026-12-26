@@ -1,6 +1,6 @@
 # Plan: de una región a varias, partiendo por Ñuble
 
-Escrito el 25-dic-2026. **Aprobado por Nicolás el 25-dic-2026.** Etapas 1 y 2 hechas; falta la 3.
+Escrito el 25-dic-2026. **Aprobado por Nicolás el 25-dic-2026.** Etapas 1 a 4 hechas (la 3 y la 4 el 26-dic-2026); falta la 5, Biobío.
 
 ## 1. Qué cambia para quien decide sobre un terreno
 
@@ -119,10 +119,18 @@ Si hay que cortar, se corta entre etapas: cada una deja el sitio funcionando.
 | 2 | ¿Un visor con selector, bajando sólo la región elegida? | Sí: unos 3 MB en Ñuble en vez de cerca de 11 MB por las tres |
 | 3 | La primera vez, ¿preguntar la región o abrir en La Araucanía? | Preguntar: abrir en otra región confunde a quien busca un terreno en Ñuble |
 
-## 8. Etapa 3: diseño listo para escribir
+## 8. Etapa 3: diseño, ya escrito
 
-Pensado el 25-dic-2026 con el código a la vista. `scripts/30_regiones.py` ya está escrito: genera `web/regiones.js` con
-nombre, recuadro, comunas y lista de archivos de cada región. No se ha corrido ni lo lee nadie todavía.
+Escrito el 26-dic-2026 en `web/region.js`, `web/sw.js` y `web/app.js`; lo prueba `tests/auditoria_regiones.py`. En qué se
+apartó del diseño, y por qué:
+- **La herencia va primero.** Al actualizar se copian los datos de la caché vieja antes de pedir los nuevos, y no sólo los que
+  no se puedan bajar: así, si la descarga se corta, no se pierde nada.
+- **Si falta una pieza del programa, la instalación falla a propósito** y sigue la versión anterior completa. Antes se instalaba
+  igual y borraba la anterior.
+- **Sólo se borran cachés propias.** El dominio aloja otros sitios, y hasta la v42 el visor borraba también las de ellos.
+- Una segunda señal de que alguien ya usaba el visor: la preferencia de mapa base guardada. La caché vieja sola no basta, porque
+  puede borrarse mientras la página carga.
+- Un enlace con `?region=` vale para esa pestaña y no cambia la región que la persona había elegido.
 
 **`web/region.js`**, nuevo, cargado antes de `fondo.js`, `app.js` y `catalogo.js`:
 - Región elegida: `?region=` primero, después `localStorage` (`riesgomapas.region`). Define `REGION`, `REGION_ID` y `DATOS`

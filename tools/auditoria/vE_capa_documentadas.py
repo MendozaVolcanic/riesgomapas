@@ -79,7 +79,7 @@ def medir(salida: Path, control: bool) -> list[str]:
                                     "procedencia": fc["procedencia"], "features": []})
                 page.route(f"**/{RUTA}", lambda r: r.fulfill(
                     status=200, content_type="application/geo+json", body=vacia))
-            page.goto(f"{base}/index.html", wait_until="domcontentloaded")
+            page.goto(f"{base}/index.html?region=araucania", wait_until="domcontentloaded")
             page.wait_for_function(
                 "() => window.estado && estado.mapa && estado.mapa.getLayer('pc-circ')",
                 timeout=40000)

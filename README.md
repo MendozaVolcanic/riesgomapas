@@ -1,6 +1,6 @@
 # riesgomapas: ¿se inunda donde vivo?
 
-Visor abierto de exposición a inundaciones. **Prototipo: Región de La Araucanía.**
+Visor abierto de exposición a inundaciones. **Dos regiones: La Araucanía y Ñuble.**
 
 Chile no tiene un mapa nacional de inundaciones. El Visor Chile Preparado cubre
 volcanes, tsunami e incendios, pero no inundación, y no por descuido: no existe

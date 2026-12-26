@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import unicodedata
@@ -34,6 +35,17 @@ def web(r, rel):
 
 def comunas(r):
     return {k(c) for prov in cfg(r)["provincias"].values() for c in prov}
+
+
+def regiones_js() -> dict:
+    """Lo que lee el visor y el service worker (scripts/30_regiones.py)."""
+    t = (RAIZ / "web" / "regiones.js").read_text(encoding="utf-8")
+    return json.loads(t[t.index("{"):t.rindex("}") + 1])
+
+
+def archivos_guardados(r) -> set[str]:
+    """Lo que un celular guarda para ver esa región sin señal."""
+    return {f"data/{r}/{a}" for a in regiones_js()[r]["archivos"]}
 
 
 def _comun(*args):
@@ -115,3 +127,35 @@ def test_cada_crecida_del_satelite_va_con_su_nombre(r):
     for f in fs:
         cuenta[f["properties"]["evento"]] = cuenta.get(f["properties"]["evento"], 0) + 1
     assert cuenta == nombres
+
+
+def test_la_lista_que_baja_cada_celular_esta_al_dia():
+    """Un archivo nuevo que no entra a regiones.js no existe sin señal, y no avisa."""
+    import importlib.util
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    s = importlib.util.spec_from_file_location("m30", RAIZ / "scripts/30_regiones.py")
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    hoy = regiones_js()
+    assert hoy == {r: d for r in m.ORDEN if (m.REGIONES / f"{r}.yaml").exists() and (d := m.region(r))}
+    for r in hoy:
+        for a in archivos_guardados(r):
+            assert (RAIZ / "web" / a).exists(), a
+
+
+def test_el_armazon_existe_y_trae_las_regiones():
+    sw = (RAIZ / "web/sw.js").read_text(encoding="utf-8")
+    armazon = re.findall(r"'([^']+)'", sw.split("const ARMAZON", 1)[1].split("];", 1)[0])
+    assert {"regiones.js", "region.js", "app.js", "que-hacer.html"} <= set(armazon)
+    # La instalación falla si falta uno: un nombre mal escrito dejaría a todos en la versión anterior.
+    for a in armazon:
+        assert (RAIZ / "web" / a).exists(), a
+
+
+def test_las_descargas_de_cada_region_existen():
+    for r, d in regiones_js().items():
+        i = json.loads((RAIZ / "web" / d["descargas"] / "indice.json").read_text(encoding="utf-8"))
+        for ruta in [i["gpkg"], *[c[x] for c in i["capas"] for x in ("kml", "geojson")]]:
+            assert (RAIZ / "web" / ruta).exists(), ruta
+        for c in i["capas"]:
+            assert c["elementos"] == len(json.loads((RAIZ / "web" / c["geojson"]).read_text(encoding="utf-8"))["features"])

@@ -32,11 +32,11 @@
 | 26 | `26_fuentes_y_originales.py` | planes en trámite, dónde se busca y originales guardados | 09, 19; config/planes.yaml y config/fuentes.yaml |
 | 25 | `25_areas_plan_lumaco.py` | áreas de riesgo del plan de Lumaco, desde su SIG | shapefiles del Drive del GORE; 06 las conserva |
 | 24 | `24_territorio.py` | límite de cada comuna y nombres de localidad para el buscador | 16 |
-| 27 | `27_fondo_mapa.py` | fondo de calles propio: base y detalle en PMTiles, desde Protomaps | 24; conexión. Al cambiar la fecha, actualizar `web/sw.js` |
+| 27 | `27_fondo_mapa.py` | fondo de calles propio: base y detalle en PMTiles, desde Protomaps | 24; conexión. Al cambiar la fecha, correr el 30 |
 | 28 | `28_planos_escaneados.py` | zonas inundables de planos escaneados (Loncoche, Trovolhue, Galvarino, Curarrehue); las que llevan `publicar` van al visor por el 19 | config/planos_escaneados.yaml; JPG y PDF de data/raw/ |
 | 29 | `29_descargas.py` | GeoPackage y KML para usar en otros programas | 01, 06, 14, 19 |
 | 22 | `22_inventario_visor.py` | qué tiene el visor: capas, comunas y peso legal | 19 |
-| 30 | `30_regiones.py` | regiones y archivos que baja cada celular → web/regiones.js. **Lo usará la etapa 3** de `docs/PLAN_VARIAS_REGIONES.md` | 01, 06, 19, 24, 27 de cada región |
+| 30 | `30_regiones.py` | regiones y archivos que baja cada celular → web/regiones.js. Correrlo cada vez que aparezca, desaparezca o cambie de nombre un archivo: lo que no está en esa lista no existe sin señal | 01, 06, 19, 24, 27 de cada región |
 | 04 | `04_georreferenciar.py` | planos a mano, con .points de QGIS | cuando 08 rechaza uno |
 
 > La columna «Requiere» se verificó contra el código el 7-sep-2026 y cinco filas
@@ -69,6 +69,7 @@ python scripts/19_estado_comunas.py
 python scripts/21_poblacion_expuesta.py
 python scripts/22_inventario_visor.py
 python scripts/29_descargas.py
+python scripts/30_regiones.py
 ```
 
 ## Lo que se rompe al clonar limpio

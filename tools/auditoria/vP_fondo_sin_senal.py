@@ -88,7 +88,7 @@ def medir(control: bool, capturas: Path | None, base: str | None) -> list[str]:
         pg = ctx.new_page()
         errores: list[str] = []
         pg.on("pageerror", lambda e: errores.append(str(e)))
-        pg.goto(base)
+        pg.goto(base.rstrip("/") + "/?region=araucania")
         pg.wait_for_function("() => navigator.serviceWorker.controller", timeout=60000)
         pg.wait_for_function("() => !document.querySelector('#sin-senal').hidden", timeout=30000)
         pg.click("#sin-senal summary")
@@ -112,7 +112,7 @@ def medir(control: bool, capturas: Path | None, base: str | None) -> list[str]:
             srv.server_close()
         pg = ctx.new_page()
         pg.on("pageerror", lambda e: errores.append(str(e)))
-        pg.goto(base)
+        pg.goto(base.rstrip("/") + "/?region=araucania")
         pg.wait_for_function("() => typeof estado !== 'undefined' && estado.mapa"
                              " && estado.mapa.getLayer('pc-circ')", timeout=30000)
         pg.wait_for_timeout(300)

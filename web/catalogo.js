@@ -10,6 +10,7 @@
 let CATALOGO = null;
 let FUENTES = { planes: [], fuentes: [], documentos: [] };
 let ORIGINALES = {};
+let REGION = null;      // la fija region.js antes de que parta inicio()
 
 const $ = (s) => document.querySelector(s);
 
@@ -79,7 +80,10 @@ function tarjetaDocumento(d) {
              — toca el número de página para abrir el PDF ahí mismo:</p>
              <ul class="laminas">${d.laminas.map((l) => tarjetaLamina(l, d.url)).join('')}</ul>`;
   } else {
-    html += `<p class="doc-meta incert">Sin cartografía de inundación detectada.</p>`;
+    // No es lo mismo haber buscado y no encontrar que no haber abierto el documento.
+    html += `<p class="doc-meta incert">${REGION.laminas_buscadas
+      ? 'Sin cartografía de inundación detectada.'
+      : 'Todavía no abrimos este documento para buscar mapas de inundación.'}</p>`;
   }
   return html + `</div>`;
 }
@@ -150,14 +154,15 @@ function renderFuentes() {
       <p class="doc-meta">${esc(f.como)}</p></div>`).join('')}`).join('');
 }
 
-/** Las 32 comunas, no sólo las que tienen documentos: la que no tiene nada es la
+/** Todas las comunas de la región, no sólo las que tienen documentos: la que no tiene nada es la
  *  que más necesita ver en qué está su plan. */
 function todas() {
   const k = normaliza;
   const doc = CATALOGO.comunas;
   const vacia = { documentos: [], n_laminas: 0, n_documentos: 0, n_georreferenciadas: 0 };
-  const base = FUENTES.planes.map((p) => ({ ...vacia,
-    ...(doc.find((c) => k(c.comuna) === k(p.comuna)) || {}), comuna: p.comuna, plan: p }));
+  const base = REGION.comunas.map((n) => ({ ...vacia,
+    ...(doc.find((c) => k(c.comuna) === k(n)) || {}), comuna: n,
+    plan: FUENTES.planes.find((p) => k(p.comuna) === k(n)) }));
   const sueltas = doc.filter((c) => !base.some((b) => k(b.comuna) === k(c.comuna)));
   return [...base, ...sueltas].map((c) => ({ ...c,
     nuevos: FUENTES.documentos.filter((d) => k(d.comuna) === k(c.comuna)) }));
@@ -171,7 +176,8 @@ function render(filtro = '') {
   const totLam = comunas.reduce((a, c) => a + c.n_laminas, 0);
   const totDoc = comunas.reduce((a, c) => a + c.n_documentos + c.nuevos.length, 0);
   $('#resumen').textContent =
-    `${comunas.length} ${comunas.length === 1 ? 'comuna' : 'comunas'} · ${totDoc} documentos · ${totLam} láminas con contenido de inundación`;
+    `${comunas.length} ${comunas.length === 1 ? 'comuna' : 'comunas'} · ${totDoc} documentos · ${
+      REGION.laminas_buscadas ? `${totLam} láminas con contenido de inundación` : 'falta abrirlos para buscar mapas de inundación'}`;
 
   if (!comunas.length) {
     cont.innerHTML = `<p class="nota">No hay documentos indexados para esa comuna.
@@ -184,7 +190,7 @@ function render(filtro = '') {
       <summary>
         <span class="c-nombre">${esc(c.comuna)}</span>
         <span class="c-cifras">${c.n_documentos + c.nuevos.length
-          ? `${c.n_laminas} láminas · ${c.n_documentos + c.nuevos.length} documentos`
+          ? `${REGION.laminas_buscadas ? `${c.n_laminas} láminas · ` : ''}${c.n_documentos + c.nuevos.length} documentos`
           : 'sin documentos encontrados'}${
           c.n_georreferenciadas ? ` · ${c.n_georreferenciadas} georreferenciadas` : ''}</span>
       </summary>
@@ -205,8 +211,14 @@ function renderDescargas(d) {
 }
 
 async function inicio() {
+  // Se registra antes de saber la región: quien duda y se va igual queda con la página.
+  registrarServiceWorker();
+  const id = await Region.elegida;
+  REGION = REGIONES[id];
+  const DATOS = `data/${id}/`;
+  document.title = `Plan regulador, mapas y documentos de tu comuna: ${REGION.nombre}`;
   try {
-    const r = await fetch('data/araucania/catalogo-documentos.json');
+    const r = await fetch(`${DATOS}catalogo-documentos.json`);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     CATALOGO = await r.json();
   } catch (e) {
@@ -214,22 +226,24 @@ async function inicio() {
     return;
   }
   // Opcionales: si faltan, el índice de documentos funciona igual.
-  try { FUENTES = await (await fetch('data/araucania/fuentes.json')).json(); } catch { /* sin planes */ }
-  try { ORIGINALES = (await (await fetch('data/araucania/originales.json')).json()).originales; } catch { /* sin copias */ }
-  renderFuentes();
-  try { renderDescargas(await (await fetch('descargas/indice.json')).json()); } catch { /* sin archivos */ }
+  if (REGION.archivos.includes('fuentes.json')) {
+    try { FUENTES = await (await fetch(`${DATOS}fuentes.json`)).json(); } catch { /* sin planes */ }
+    try { ORIGINALES = (await (await fetch(`${DATOS}originales.json`)).json()).originales; } catch { /* sin copias */ }
+    renderFuentes();
+  } else {
+    $('#seccion-fuentes').hidden = true;
+    $('#resumen-planes').textContent = `De ${REGION.nombre} están los documentos del registro ambiental de planes. `
+      + 'Todavía no revisamos en qué está el plan regulador de cada comuna.';
+  }
+  try { renderDescargas(await (await fetch(`${REGION.descargas}indice.json`)).json()); } catch { /* sin archivos */ }
   const p = CATALOGO.procedencia || {};
   $('#sello-datos').textContent =
     `${p.fuente || ''} · índice generado ${(p.generado || '').slice(0, 10)}`;
   // documentos.html#angol abre directo en esa comuna: así enlaza la ficha del visor.
-  const pedida = decodeURIComponent(location.hash.slice(1)).replace(/-/g, ' ');
+  const pedida = decodeURIComponent(location.hash.slice(1)).replace(/-/g, ' ') || $('#q').value;
   if (pedida) $('#q').value = pedida;
   render(pedida);
   $('#q').addEventListener('input', (e) => render(e.target.value));
-
-  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
 }
 
 inicio();

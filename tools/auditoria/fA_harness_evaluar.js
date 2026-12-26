@@ -48,7 +48,7 @@ function stub() {
   return p;
 }
 
-async function cargar() {
+async function cargar(region = 'araucania') {
   const capturas = {};   // selector -> elemento que guarda lo escrito
   // El elemento falso tiene que imitar todo lo que render() toca. Desde el PR #1
   // (celular, 5-dic-2026) render() llama a traerRespuesta(), que pregunta
@@ -74,12 +74,14 @@ async function cargar() {
     document: doc,
     window: {},
     navigator: {},
-    location: { protocol: 'file:', hash: '', href: 'file:///web/' }, URL,
+    location: { protocol: 'file:', hash: '', search: `?region=${region}`, href: 'file:///web/' }, URL,
     addEventListener() {}, history: { replaceState() {} },
     matchMedia: () => ({ matches: false }), innerHeight: 800,
     setTimeout, clearTimeout,
-    AbortController,
-    Event: function () {},
+    AbortController, URLSearchParams,
+    localStorage: { getItem: () => null, setItem() {} },
+    sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    Event: function () {}, Option: function () {},
     fetch: async (ruta) => {
       const f = path.join(WEB, ruta);
       if (!fs.existsSync(f)) return { ok: false, status: 404, json: async () => ({}) };
@@ -90,16 +92,20 @@ async function cargar() {
   ctx.window = ctx;
   vm.createContext(ctx);
   // app.js usa ESTILO_FONDO, que está en fondo.js: se cargan en el orden de index.html.
-  const src = ['fondo.js', 'app.js'].map((a) => fs.readFileSync(path.join(WEB, a), 'utf8')).join('\n');
+  const src = ['regiones.js', 'region.js', 'fondo.js', 'app.js'].map((a) => fs.readFileSync(path.join(WEB, a), 'utf8')).join('\n');
   vm.runInContext(src, ctx, { filename: 'web/app.js' });
   // inicio() es async y corre al cargar; se espera a que estado.puntos exista.
   for (let i = 0; i < 400; i++) {
-    const ok = vm.runInContext('estado.puntos && estado.laminas && estado.gore && estado.sar && estado.sarCobertura && estado.campamentos && estado.areasRiesgo && estado.jrc ? 1 : 0', ctx);
-    if (ok) break;
+    if (vm.runInContext('estado.puntos ? 1 : 0', ctx)) break;
     await new Promise((r) => setTimeout(r, 25));
   }
-  const vacias = vm.runInContext(`['puntos','laminas','gore','sar','sarCobertura','campamentos','areasRiesgo','jrc']
-    .filter((k) => !estado[k] || !estado[k].features || !estado[k].features.length)`, ctx);
+  // Sólo se exige lo que la región publica (web/regiones.js).
+  const vacias = vm.runInContext(`Object.entries({ puntos: 'puntos-criticos-inundacion.geojson',
+      laminas: 'laminas/vectorizadas.geojson', gore: 'gore/amenaza-inundacion.geojson',
+      sar: 'sar/huella-observada.geojson', sarCobertura: 'sar/cobertura-sar.geojson',
+      areasRiesgo: 'areas-riesgo-inundacion.geojson', jrc: 'jrc/rp100.geojson',
+      ...(REGION.nombre === 'La Araucanía' ? { campamentos: 'campamentos-inundacion.geojson' } : {}) })
+    .filter(([, a]) => tiene(a)).map(([k]) => k).filter((k) => !estado[k] || !estado[k].features || !estado[k].features.length)`, ctx);
   if (vacias.length) throw new Error('ARNÉS MUERTO: capas vacías o no cargadas: ' + vacias.join(','));
   const api = {
     ctx,

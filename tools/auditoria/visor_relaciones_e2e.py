@@ -94,7 +94,7 @@ def main():
         page = nav.new_page(viewport={"width": 1280, "height": 900})
         errores = []
         page.on("pageerror", lambda e: errores.append(str(e)))
-        page.goto(f"{base}/index.html", wait_until="networkidle")
+        page.goto(f"{base}/index.html?region=araucania", wait_until="networkidle")
         page.wait_for_function("() => window.estado && estado.puntos && estado.laminas")
         n = page.evaluate("() => ({puntos: estado.puntos.features.length, laminas: estado.laminas.features.length, areas: estado.areasRiesgo.features.length, planos: estado.planos.length})")
         print("datos cargados:", n)

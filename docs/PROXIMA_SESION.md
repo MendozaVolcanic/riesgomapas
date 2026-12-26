@@ -1,9 +1,81 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 25-dic-2026, sesión 4: plan aprobado, archivos por región y datos de Ñuble; falta el selector
+## Estado al 26-dic-2026, cierre de la sesión 5: el visor ofrece La Araucanía y Ñuble, en un pull request sin unir
 
-Rama `claude/varias-regiones`, con pull request **sin unir**. Main en `bf1488c`, sitio en v41. El plan para varias regiones
-([`PLAN_VARIAS_REGIONES.md`](PLAN_VARIAS_REGIONES.md)) fue aprobado por Nicolás el 25-dic-2026.
+El selector de región y la descarga sin señal por región están escritos, en la rama `claude/selector-region` (PR #17). **No está
+unido**: hasta que Nicolás diga que sí, el sitio sigue en v42 y sólo con La Araucanía. Al unir queda en v43. La rama trae también
+el cierre de la sesión 4. Sigue la sesión 6.
+
+### a. Todo en una pantalla
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| Carpeta principal ordenada | hecho | 300 archivos (1,7 GB) movidos a `data/processed/araucania/`, sin destino previo y con el mismo tamaño |
+| Lo de Ñuble que sólo estaba en el worktree | copiado, misma huella | `data/processed/nuble/`, `data/raw/senapred/nuble_*.json` |
+| Etapa 3: selector y descarga sin señal por región | hecha, sin unir | `web/region.js`, `web/sw.js`, `tests/auditoria_regiones.py` |
+| Actualizar desde v42 con una zona guardada, cortar la señal y consultar | pasa | caso `actualizar` de esa prueba |
+| Descargas de Ñuble | hechas | `web/descargas/nuble/`, 3 capas |
+| Ficha en `MAPA_WORKSPACE.md` | corregida | el archivo no va en git |
+| `scripts/10_exportar_superposiciones.py` | reparado | vuelve a correr y da los 20 planos publicados, idénticos |
+| Pruebas | navegador 216 en computador y 110 en celular, sin hallazgos (antes de cambiar el color del borde de la huella y una palabra); regiones 37 (`tests/auditoria_regiones.py`), sin hallazgos; pytest 200; `auditoria_datos.py` sin hallazgos graves en las dos regiones | corridas del 26-dic |
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Recomendación |
+|---|---|---|
+| 1 | ¿Unir el pull request del selector? | Sí, después de abrirlo una vez en su celular |
+| 2 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
+| 3 | ¿Borrar `ang.html` de la raíz? | Sí: es la página de una carpeta pública de Google Drive, «Plan Regulador Comunal de Angol», guardada por error. El visor no la usa |
+| 4 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos |
+
+### c. Lo que sigue, en este orden y cada uno en su pull request
+
+1. Año de los planes de Ñuble: `PLAN_VARIAS_REGIONES.md` §9.
+2. Biobío, con el mismo camino que Ñuble. Al terminar los datos, correr 29 y 30 con esa región: el selector la ofrece solo.
+   Agregarla al pie de página y a la descripción, que nombran las regiones a mano.
+3. Digitalizar el plano PRICH-R de Chillán y Chillán Viejo: `INVENTARIO_FUENTES.md` §1.2f, con su trampa de datum.
+4. Quitar el worktree `varias-regiones`: su contenido ya está copiado y comprobado. Leer antes DETALLE, sección Worktrees.
+
+### d. Lo aprendido
+
+- Un archivo de datos nuevo no existe sin señal hasta correr `scripts/30_regiones.py`. Lo caza `tests/test_regiones.py`.
+- El modo sin conexión del navegador no corta los pedidos del service worker: para probar sin señal hay que apagar el servidor.
+- `wait_for_function` de Playwright **no espera** un predicado `async`: toma la promesa como verdadera y sigue al instante. Volvía
+  vacías tres esperas de la prueba nueva, y con ellas un «OK». Para eso está `esperar()` en `tests/auditoria_regiones.py`.
+- Las cachés del navegador son del dominio entero, compartido con los otros sitios de `mendozavolcanic.github.io`. Hasta la v42 el
+  visor borraba también las de ellos.
+- Había dos bajadas distintas de `nuble_*.json`. La de las 17:50 traía «TREGUACO» sin corregir; quedó aparte, intacta, en
+  `data/raw/senapred/_nuble_bajada_1750/`. La vigente es la de las 17:54, que es la que produjo lo publicado.
+
+### e. Problemas abiertos
+
+- CONFIRMADO: el paso de una región a otra recarga la página y necesita señal si esa región no se había abierto antes.
+- Safari en iPhone: sin probar, tampoco el selector.
+- Siguen los del punto e del bloque anterior, salvo el script 10 y la ficha del mapa.
+
+### f. Prompt para la próxima sesión
+
+```
+Título: 6 Riesgomapas: planes de Ñuble y Biobío
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
+1. Verifica: git status -sb; git fetch; git ls-remote origin -h refs/heads/main refs/heads/claude/selector-region; gh pr list;
+   en qué versión responde el sitio (v42 si no se ha unido, v43 si se unió).
+2. Lee CLAUDE.md, REGLAS.md, el primer bloque de docs/PROXIMA_SESION.md y docs/PLAN_VARIAS_REGIONES.md §8 y §9.
+3. Si el pull request del selector sigue abierto, pregunta si se une. Si no, parte desde claude/selector-region.
+4. Sigue con el punto c, en ese orden y cada uno en su pull request.
+5. Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se toca; sin guiones largos; español de Chile con tú;
+   git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU, en segundo plano y con PYTHONIOENCODING=utf-8,
+   sin tocar web/ mientras corre. No unir a main sin el sí de Nicolás. No enviar solicitudes.
+```
+
+---
+
+## Histórico. Estado al 25-dic-2026, cierre de la sesión 4: archivos por región y datos de Ñuble, unidos; falta el selector
+
+PR #16 unido (aprobado por Nicolás el 25-dic-2026): main `2760390`, sitio en v42, comprobado con ocho direcciones que abren.
+El plan para varias regiones ([`PLAN_VARIAS_REGIONES.md`](PLAN_VARIAS_REGIONES.md)) también está aprobado, con dos decisiones
+incluidas: un solo visor con selector, y preguntar la región la primera vez. Este bloque va en la rama
+`claude/cierre-sesion-4`, un commit sobre main. Nada quedó corriendo. Sigue la sesión 5; la 4 no trabaja más.
 
 ### a. Todo en una pantalla
 
@@ -18,7 +90,7 @@ Rama `claude/varias-regiones`, con pull request **sin unir**. Main en `bf1488c`,
 | Etapa 3: selector y descarga sin señal por región | **diseñada, sin escribir** | `PLAN_VARIAS_REGIONES.md` §8 |
 | Cuatro fuentes sin abrir | abiertas | INVENTARIO §1.2f |
 | Áreas de riesgo por fenómeno en la portada | hecho | 118 de río, 32 de napa, 19 de anegamiento y 2 de mar; v42 |
-| Pruebas | navegador 216 en computador y 110 en celular, sin hallazgos; pytest 197; `auditoria_datos.py` 158 OK y 1 aviso medio de antes | corridas del 25-dic |
+| Pruebas | navegador 216 en computador y 110 en celular, sin hallazgos (antes de cambiar el color del borde de la huella y una palabra); pytest 197; `auditoria_datos.py` 158 OK y 1 aviso medio de antes | corridas del 25-dic |
 
 **El visor todavía no ofrece Ñuble.** Los datos están publicables, pero nadie los lee hasta la etapa 3.
 
@@ -26,15 +98,25 @@ Rama `claude/varias-regiones`, con pull request **sin unir**. Main en `bf1488c`,
 
 | # | Pregunta | Recomendación |
 |---|---|---|
-| 1 | ¿Unir la rama ahora o con el selector? | Unir ahora: no cambia nada de lo que se ve, salvo el desglose por fenómeno, y evita que la rama se aleje de main |
-| 2 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
+| 1 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
+| 2 | ¿Borrar `ang.html` de la raíz? | Sí: el visor no lo usa. Mirar antes qué es |
+| 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos |
 
-### c. Al unir, una vez
+### c. Primer paso: ordenar la carpeta principal, una sola vez
 
-Los archivos que no van en git siguen en la copia principal con la ruta antigua. Hay que moverlos, no borrarlos:
-`data/processed/censo/censo-2024-araucania.geojson` a `data/processed/araucania/censo/censo-2024.geojson`; `sar/` y `gore/` a
-`data/processed/araucania/`; `jrc/araucania_rp<N>.tif` a `araucania/jrc/rp<N>.tif`; y los `.tif` de `georreferenciado/`. Sin eso, el
-script 14 baja todo de nuevo.
+La copia principal sigue en la rama `claude/publicar-planos-y-descarga`, ya unida. Los archivos que no van en git están con la
+ruta antigua. Al pasarla a main hay que **moverlos, no borrarlos**, y comprobar que el destino no exista:
+
+| De `data/processed/` | A `data/processed/araucania/` |
+|---|---|
+| `censo/censo-2024-araucania.geojson` | `censo/censo-2024.geojson` |
+| `sar/`, `gore/`, `verificacion/`, `auditoria/`, `paquete_*` | mismo nombre |
+| `jrc/araucania_rp<N>.tif` | `jrc/rp<N>.tif` |
+| `georreferenciado/*.tif` | `georreferenciado/` |
+
+Sin eso, el script 14 baja todo de nuevo. Lo de Ñuble (`censo/` y `sar/`) está sólo en el worktree
+`.claude/worktrees/varias-regiones/data/processed/nuble/`: copiarlo a la principal antes de quitar ese worktree. Se puede
+regenerar, pero el satélite demora unos 20 minutos.
 
 ### d. Lo aprendido
 
@@ -57,21 +139,33 @@ script 14 baja todo de nuevo.
 - SOSPECHA: que en Cobquecura la zona ZRI sea de río y no de mar. Está en desembocaduras y el plan no lo dice; se siguió la clase
   del MINVU.
 - El token de GitHub sigue en `settings.json` y en seis copias. Sólo Nicolás puede revocarlo.
-- `ang.html` en la raíz: borrarlo necesita el sí de Nicolás. Safari en iPhone: sin probar.
+- Safari en iPhone: sin probar.
+- CONFIRMADO: la ficha de riesgomapas en `MAPA_WORKSPACE.md` dice que no tiene repositorio ni sitio. Está vieja.
 
-### f. Prompt para la próxima sesión
+### f. Cerrado, no rehacer
+
+- Las cuatro fuentes de INVENTARIO §1.2f. El análisis del MOP no trae coordenadas: no volver a abrirlo.
+- Las «zonas de protección de drenajes» de nueve planes de Ñuble no son área de riesgo. Decidido zona por zona.
+- Los polígonos de La Araucanía no cambiaron al moverlos: misma huella en todos.
+- Agosto de 2023 con una sola órbita daba 3 ha y era falta de pasadas; con las dos da 103.
+
+### g. Prompt para la próxima sesión
 
 ```
 Título: 5 Riesgomapas: selector de región
 Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
-1. Verifica: git status -sb; git fetch; git ls-remote origin -h refs/heads/main refs/heads/claude/varias-regiones; gh pr list;
-   pytest repartido en 3 procesos.
-2. Lee CLAUDE.md, REGLAS.md, este bloque y docs/PLAN_VARIAS_REGIONES.md, sobre todo §4 y §8.
-3. Si la rama se unió: mover los archivos fuera de git como dice el punto c, y partir desde main. Si no, seguir en ella.
-4. Etapa 3: selector y descarga sin señal por región, según §8. Correr 29 y 30. La prueba que no puede faltar: instalar la
-   versión publicada, guardar una zona, actualizar, cortar la señal y consultar.
-5. Después: año de los planes de Ñuble (§9), digitalizar PRICH-R (INVENTARIO §1.2f) y Biobío en otro pull request.
-6. Reglas: las de siempre en este traspaso. No unir a main sin el sí de Nicolás. No enviar solicitudes.
+1. Verifica: git status -sb; git fetch; git ls-remote origin -h refs/heads/main refs/heads/claude/cierre-sesion-4;
+   gh pr list; que el sitio responda en v42.
+2. Lee CLAUDE.md, REGLAS.md, el primer bloque de docs/PROXIMA_SESION.md (está en claude/cierre-sesion-4) y
+   docs/PLAN_VARIAS_REGIONES.md, sobre todo §4 y §8.
+3. Ordena la carpeta principal como dice el punto c. Trabaja en una rama nueva desde claude/cierre-sesion-4.
+4. Etapa 3, ya aprobada: selector y descarga sin señal por región, según §8. Correr 29 y 30. La prueba que no puede faltar:
+   instalar la versión publicada, guardar una zona, actualizar, cortar la señal y consultar.
+5. Después, en este orden: año de los planes de Ñuble (§9), Biobío en otro pull request, digitalizar PRICH-R.
+6. Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se toca; sin guiones largos; español de Chile
+   con tú; git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU, en segundo plano y con
+   PYTHONIOENCODING=utf-8. No unir a main sin el sí de Nicolás. No enviar solicitudes.
+7. Si no alcanza: corta entre dos etapas y haz /cierre.
 ```
 
 ---
@@ -91,7 +185,7 @@ Sigue la sesión «4 Riesgomapas: Ñuble y Biobío». La sesión 3 no trabaja m�
 | Descarga de polígonos | hecho | `scripts/29_descargas.py`, `tests/test_descargas.py`, página de documentos |
 | Tabla de comunas del README | recontada sobre lo fluvial | README |
 | Biobío y Ñuble | **sólo medido** | INVENTARIO §1.2f |
-| Pruebas | pytest 186; navegador 216 en computador y 110 en celular, sin hallazgos; `auditoria_datos.py` 158 OK y 1 aviso medio de antes | corridas del 25-dic |
+| Pruebas | pytest 186; navegador 216 en computador y 110 en celular, sin hallazgos (antes de cambiar el color del borde de la huella y una palabra); `auditoria_datos.py` 158 OK y 1 aviso medio de antes | corridas del 25-dic |
 
 ### b. Decisiones que espera Nicolás
 

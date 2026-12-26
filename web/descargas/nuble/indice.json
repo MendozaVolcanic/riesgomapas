@@ -1,0 +1,34 @@
+{
+ "gpkg": "descargas/nuble/riesgomapas-nuble.gpkg",
+ "gpkg_kb": 796,
+ "sha256": "f06b3fcd23377ab2a569d6dfa6b4febe21103e235b4627929e59b5738634c8b8",
+ "capas": [
+  {
+   "capa": "a_plan_regulador",
+   "titulo": "Áreas de riesgo de los planes reguladores",
+   "evidencia": "A, normativo",
+   "elementos": 116,
+   "geojson": "data/nuble/areas-riesgo-inundacion.geojson",
+   "kml": "descargas/nuble/a_plan_regulador.kml",
+   "kml_kb": 625
+  },
+  {
+   "capa": "b_huella_satelite",
+   "titulo": "Agua vista por satélite: 26-06-2023, 25-08-2023",
+   "evidencia": "B, observado",
+   "elementos": 249,
+   "geojson": "data/nuble/sar/huella-observada.geojson",
+   "kml": "descargas/nuble/b_huella_satelite.kml",
+   "kml_kb": 567
+  },
+  {
+   "capa": "d_puntos_criticos",
+   "titulo": "Puntos críticos de desborde de SENAPRED",
+   "evidencia": "D, operacional",
+   "elementos": 379,
+   "geojson": "data/nuble/puntos-criticos-inundacion.geojson",
+   "kml": "descargas/nuble/d_puntos_criticos.kml",
+   "kml_kb": 356
+  }
+ ]
+}

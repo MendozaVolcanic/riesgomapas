@@ -266,7 +266,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
             if r.status >= 400 else None)
 
     # ---------------------------------------------------------- portada
-    page.goto(f"{base}/index.html", wait_until="networkidle")
+    page.goto(f"{base}/index.html?region=araucania", wait_until="networkidle")
     page.wait_for_timeout(1500)
 
     if not esperar_mapa(page, aud, f"mapa [{etq}]"):
@@ -515,8 +515,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
 
     # (b) La capa regional del GORE tiene que estar precacheada: sin ella, sin
     #     señal la ficha decía «no disponible» para una capa que sí existe.
-    sw = (WEB / "sw.js").read_text(encoding="utf-8")
-    if "data/araucania/gore/amenaza-inundacion.geojson" in sw:
+    if page.evaluate("() => REGIONES.araucania.archivos.includes('gore/amenaza-inundacion.geojson')"):
         aud.ok(f"la capa regional se precachea para uso sin señal [{etq}]")
     else:
         aud.falla(f"precaché de la capa regional [{etq}]",
@@ -1147,7 +1146,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         aud.ok(f"las {faltantes['total']} imágenes de plano cargan [{etq}]")
 
     # ------------------------------------------------------------ catálogo
-    page.goto(f"{base}/documentos.html", wait_until="networkidle")
+    page.goto(f"{base}/documentos.html?region=araucania", wait_until="networkidle")
     page.wait_for_timeout(1200)
     n = page.locator("details.comuna").count()
     if n > 0:
@@ -1216,7 +1215,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
             aud.ok(f"ningún texto bajo {MIN_LETRA} px [{etq}]")
 
     # ---------------------------------------------------------- contraste
-    page.goto(f"{base}/index.html", wait_until="networkidle")
+    page.goto(f"{base}/index.html?region=araucania", wait_until="networkidle")
     page.wait_for_timeout(1200)
     pares = page.evaluate("""() => {
         const sel = ['body', '.cifra-txt', '.incert', '.eyebrow', '.chip',

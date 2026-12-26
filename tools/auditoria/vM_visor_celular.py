@@ -229,7 +229,7 @@ def correr(base: str, salida: Path | None, control: bool, escritorio: bool) -> R
         page = ctx.new_page()
         errores = []
         page.on("pageerror", lambda e: errores.append(str(e)))
-        page.goto(base + "/", wait_until="domcontentloaded")
+        page.goto(base + "/?region=araucania", wait_until="domcontentloaded")
         if control:
             page.add_style_tag(content=CSS_CONTROL)
         esperar_datos(page)
