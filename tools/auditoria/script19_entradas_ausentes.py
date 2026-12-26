@@ -47,11 +47,11 @@ def escenario(nombre: str, quitar: list[str]) -> dict | str:
     dest = SCRATCH / nombre
     if dest.exists():
         shutil.rmtree(dest)
-    web = dest / "web" / "data"
-    shutil.copytree(RAIZ / "web" / "data", web, ignore=shutil.ignore_patterns("*.png"))
-    # data/processed/laminas se necesita para que E0 reproduzca el publicado
-    proc = dest / "data" / "processed"
-    shutil.copytree(RAIZ / "data" / "processed" / "laminas", proc / "laminas",
+    web = dest / "web" / "data" / "araucania"
+    shutil.copytree(RAIZ / "web" / "data" / "araucania", web, ignore=shutil.ignore_patterns("*.png"))
+    # data/processed/araucania/laminas se necesita para que E0 reproduzca el publicado
+    proc = dest / "data" / "processed" / "araucania"
+    shutil.copytree(RAIZ / "data" / "processed" / "araucania" / "laminas", proc / "laminas",
                     ignore=shutil.ignore_patterns("_*"))
     for q in quitar:
         (web / q).unlink()
@@ -77,7 +77,7 @@ def resumen(d) -> str:
 
 
 def main():
-    pub = json.loads((RAIZ / "web/data/estado-comunas.json").read_text(encoding="utf-8"))
+    pub = json.loads((RAIZ / "web/data/araucania/estado-comunas.json").read_text(encoding="utf-8"))
     print("PUBLICADO :", resumen(pub))
     e0 = escenario("E0_completo", [])
     print("E0 completo:", resumen(e0))
@@ -89,7 +89,7 @@ def main():
     e2 = escenario("E2_sin_indice_comunas", ["indice-comunas.json"])
     print("E2 sin índice de comunas:", resumen(e2))
     if not isinstance(e1, str):
-        print("  E1 escribió estado-comunas.json:", (SCRATCH / "E1_sin_catalogo/web/data/estado-comunas.json").exists())
+        print("  E1 escribió estado-comunas.json:", (SCRATCH / "E1_sin_catalogo/web/data/araucania/estado-comunas.json").exists())
         print("  E1 Angol:", {k: e1["comunas"][0][k] for k in ("comuna", "documentos", "laminas_localizadas", "le_falta")})
 
 

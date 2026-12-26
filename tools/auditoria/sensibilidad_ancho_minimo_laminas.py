@@ -15,7 +15,7 @@ Las dos preguntas del instrumento:
      fila y se vería. Si mandara demasiado, se vería el salto.
  (2) Si el instrumento estuviera muerto (imagen equivocada, máscara vacía), la
      fila con los valores declarados en config/laminas.yaml NO reproduciría las
-     hectáreas que ya publica data/processed/laminas/<id>.geojson; se imprime
+     hectáreas que ya publica data/processed/araucania/laminas/<id>.geojson; se imprime
      esa comparación como control.
 
 Uso:
@@ -72,7 +72,7 @@ def main() -> None:
         tol0 = cfg.get("tolerancia_color", 45)
         ancho0 = int(cfg.get("ancho_minimo_px", 4))
         amin0 = float(cfg.get("area_minima_m2", 0))
-        pub = json.loads((RAIZ / "data" / "processed" / "laminas" / f"{cfg['id']}.geojson")
+        pub = json.loads((RAIZ / "data" / "processed" / "araucania" / "laminas" / f"{cfg['id']}.geojson")
                          .read_text(encoding="utf-8"))
         resumen_pub = (pub.get("procedencia") or pub).get("resumen_por_clase")
         print(f"\n[{cfg['id']}] {a.shape[1]}×{a.shape[0]} px · {s:.3f} m/px · "

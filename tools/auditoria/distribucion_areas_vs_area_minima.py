@@ -32,8 +32,8 @@ from shapely.geometry import shape
 from shapely.ops import transform as sh_transform
 
 RAIZ = Path(__file__).resolve().parents[2]
-VECT = RAIZ / "web" / "data" / "laminas" / "vectorizadas.geojson"
-LAMINAS = RAIZ / "data" / "processed" / "laminas"
+VECT = RAIZ / "web" / "data" / "araucania" / "laminas" / "vectorizadas.geojson"
+LAMINAS = RAIZ / "data" / "processed" / "araucania" / "laminas"
 AREA_MIN = 2000.0     # config/laminas.yaml líneas 70, 107, 156
 
 EPSG = {"ANGOL": 32718, "CURARREHUE": 32719}

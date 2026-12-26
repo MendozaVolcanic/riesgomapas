@@ -1,5 +1,5 @@
-"""fB_cruce_proyecto_vs_geoide.py: por comuna, que dice el proyecto (capa A publicada web/data/areas-riesgo-inundacion.geojson
-y web/data/estado-comunas.json) y que trae GeoIDE (IPT/IPT_AREA_RIESGO capa 0, agregado del propio GeoIDE, filtrado a Araucania,
+"""fB_cruce_proyecto_vs_geoide.py: por comuna, que dice el proyecto (capa A publicada web/data/araucania/areas-riesgo-inundacion.geojson
+y web/data/araucania/estado-comunas.json) y que trae GeoIDE (IPT/IPT_AREA_RIESGO capa 0, agregado del propio GeoIDE, filtrado a Araucania,
 mas el campo de estado "le_falta").
 
 LAS DOS PREGUNTAS DEL INSTRUMENTO
@@ -59,7 +59,7 @@ def cargar_geoide_38():
 
 
 def cargar_proyecto():
-    d = json.loads((P / "web/data/areas-riesgo-inundacion.geojson").read_text(encoding="utf-8"))
+    d = json.loads((P / "web/data/araucania/areas-riesgo-inundacion.geojson").read_text(encoding="utf-8"))
     out = []
     for f in d["features"]:
         p = f["properties"]
@@ -150,7 +150,7 @@ if __name__ == "__main__":
     l0 = cargar_geoide_l0()
     proy = cargar_proyecto()
     filas = por_comuna(geo, proy, l0)
-    est = json.loads((P / "web/data/estado-comunas.json").read_text(encoding="utf-8"))["comunas"]
+    est = json.loads((P / "web/data/araucania/estado-comunas.json").read_text(encoding="utf-8"))["comunas"]
     em = {n(c["comuna"]): c for c in est}
     for f in filas:
         c = em.get(f["comuna"])

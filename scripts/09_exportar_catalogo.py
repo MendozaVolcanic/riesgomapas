@@ -19,7 +19,7 @@ Requiere: 05_eae_documentos.py (araucania.json — obligatorio), 07_buscar_lamin
         municipales (laminas_candidatas_municipales.json, que a su vez
         necesita 12_cosechar_municipios.py); si falta, el catálogo sale sin los
         documentos municipales pero sigue siendo correcto con lo que sí tiene.
-Salida: web/data/catalogo-documentos.json
+Salida: web/data/<region>/catalogo-documentos.json
 """
 from __future__ import annotations
 
@@ -94,9 +94,9 @@ def cargar_georreferenciadas() -> dict[tuple[str, int], dict]:
 
 
 def main() -> None:
-    idx = DATA_PROC / "eae" / "araucania.json"
+    idx = DATA_PROC / "eae" / "region.json"
     if not idx.exists():
-        raise SystemExit("falta data/processed/eae/araucania.json — corre el script 05")
+        raise SystemExit("falta data/processed/<region>/eae/region.json — corre el script 05")
     procs = json.loads(idx.read_text(encoding="utf-8"))
     laminas = cargar_laminas()
     geo = cargar_georreferenciadas()

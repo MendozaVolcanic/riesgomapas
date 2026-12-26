@@ -21,9 +21,9 @@ Es deliberadamente conservador con los sitios del Estado: un hilo, pausa entre
 peticiones y profundidad 2. No es un scraper masivo, es un barrido de cortesía.
 
 Requiere: nada (descubre los dominios municipales solo; sólo relee su propia
-        caché en data/processed/municipios/ si ya existe)
+        caché en data/processed/<region>/municipios/ si ya existe)
 Salida: config/municipios.yaml           (dominios descubiertos, editable a mano)
-        data/processed/municipios/hallazgos.json
+        data/processed/<region>/municipios/hallazgos.json
         data/raw/documentos/<comuna>/<archivo>.pdf
 """
 from __future__ import annotations
@@ -42,7 +42,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import CONFIG, DATA_PROC, DATA_RAW, UA, _CTX, cargar_config, log  # noqa: E402
+from comun import solo_para, CONFIG, DATA_PROC, DATA_RAW, UA, _CTX, cargar_config, log  # noqa: E402
 
 PAUSA = 0.7          # cortesía con sitios municipales, que suelen ser modestos
 PROFUNDIDAD = 2
@@ -328,6 +328,7 @@ def bajar(doc: dict, comuna: str, max_mb: float) -> dict:
 
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser()
     ap.add_argument("--comuna", help="sólo esta comuna")
     ap.add_argument("--redescubrir", action="store_true",

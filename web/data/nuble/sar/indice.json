@@ -1,0 +1,225 @@
+{
+ "evento": {
+  "id": "2023-08-18_sistema_frontal",
+  "nombre": "Sistema frontal de agosto de 2023",
+  "fecha_inicio": "2023-08-18",
+  "fecha_fin": "2023-08-25",
+  "rios": [
+   "Itata",
+   "Ñuble"
+  ]
+ },
+ "generado": "2026-12-25T21:12:20+00:00",
+ "resolucion_m": 50,
+ "tracks": [
+  {
+   "track": "83D",
+   "plataforma": "SENTINEL-1A",
+   "fecha_observacion": "2023-08-25",
+   "fechas_referencia": [
+    "2023-06-14",
+    "2023-07-08",
+    "2023-07-20",
+    "2023-08-13"
+   ],
+   "umbral_agua_db": -21.16,
+   "umbral_crudo_db": -21.16,
+   "px_agua_permanente": 3608,
+   "px_cobertura": 1854383,
+   "px_agua_nueva": 59,
+   "px_descartados_por_terreno": 53695,
+   "px_agua_fuera_de_la_region": 98,
+   "poligonos": 1,
+   "km2": 0.03
+  },
+  {
+   "track": "91A",
+   "plataforma": "SENTINEL-1A",
+   "fecha_observacion": "2023-08-25",
+   "fechas_referencia": [
+    "2023-06-02",
+    "2023-06-14",
+    "2023-07-08",
+    "2023-07-20"
+   ],
+   "umbral_agua_db": -20.56,
+   "umbral_crudo_db": -20.56,
+   "px_agua_permanente": 16692,
+   "px_cobertura": 2955603,
+   "px_agua_nueva": 900,
+   "px_descartados_por_terreno": 155870,
+   "px_agua_fuera_de_la_region": 1122,
+   "poligonos": 40,
+   "km2": 1.0
+  }
+ ],
+ "resumen": {
+  "tracks": 2,
+  "poligonos": 41,
+  "km2": 1.03,
+  "hectareas": 103.0,
+  "km2_observados": 5954.3,
+  "total_es": "unión de las 2 órbitas, dentro del límite regional del INE; la suma por track cuenta más de una vez el territorio donde se solapan"
+ },
+ "procedencia": {
+  "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
+  "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+  "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024).",
+  "capa_evidencia": "B_observado",
+  "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea.  Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+  "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
+  "fecha_dato": "Sistema frontal de agosto de 2023 — pasadas 2023-08-25, 2023-08-25",
+  "generado": "2026-12-25T21:12:20+00:00"
+ },
+ "eventos": [
+  {
+   "evento": {
+    "id": "2023-08-18_sistema_frontal",
+    "nombre": "Sistema frontal de agosto de 2023",
+    "fecha_inicio": "2023-08-18",
+    "fecha_fin": "2023-08-25",
+    "rios": [
+     "Itata",
+     "Ñuble"
+    ]
+   },
+   "generado": "2026-12-25T21:12:20+00:00",
+   "resolucion_m": 50,
+   "tracks": [
+    {
+     "track": "83D",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2023-08-25",
+     "fechas_referencia": [
+      "2023-06-14",
+      "2023-07-08",
+      "2023-07-20",
+      "2023-08-13"
+     ],
+     "umbral_agua_db": -21.16,
+     "umbral_crudo_db": -21.16,
+     "px_agua_permanente": 3608,
+     "px_cobertura": 1854383,
+     "px_agua_nueva": 59,
+     "px_descartados_por_terreno": 53695,
+     "px_agua_fuera_de_la_region": 98,
+     "poligonos": 1,
+     "km2": 0.03
+    },
+    {
+     "track": "91A",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2023-08-25",
+     "fechas_referencia": [
+      "2023-06-02",
+      "2023-06-14",
+      "2023-07-08",
+      "2023-07-20"
+     ],
+     "umbral_agua_db": -20.56,
+     "umbral_crudo_db": -20.56,
+     "px_agua_permanente": 16692,
+     "px_cobertura": 2955603,
+     "px_agua_nueva": 900,
+     "px_descartados_por_terreno": 155870,
+     "px_agua_fuera_de_la_region": 1122,
+     "poligonos": 40,
+     "km2": 1.0
+    }
+   ],
+   "resumen": {
+    "tracks": 2,
+    "poligonos": 41,
+    "km2": 1.03,
+    "hectareas": 103.0,
+    "km2_observados": 5954.3,
+    "total_es": "unión de las 2 órbitas, dentro del límite regional del INE; la suma por track cuenta más de una vez el territorio donde se solapan"
+   },
+   "procedencia": {
+    "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+    "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024).",
+    "capa_evidencia": "B_observado",
+    "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea.  Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+    "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
+    "fecha_dato": "Sistema frontal de agosto de 2023 — pasadas 2023-08-25, 2023-08-25",
+    "generado": "2026-12-25T21:12:20+00:00"
+   }
+  },
+  {
+   "evento": {
+    "id": "2023-06-20_sistema_frontal",
+    "nombre": "Sistema frontal de junio de 2023",
+    "fecha_inicio": "2023-06-20",
+    "fecha_fin": "2023-06-26",
+    "rios": [
+     "Itata",
+     "Ñuble",
+     "Perquilauquén"
+    ]
+   },
+   "generado": "2026-12-25T21:01:42+00:00",
+   "resolucion_m": 50,
+   "tracks": [
+    {
+     "track": "83D",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2023-06-26",
+     "fechas_referencia": [
+      "2023-04-27",
+      "2023-05-09",
+      "2023-06-02",
+      "2023-06-14"
+     ],
+     "umbral_agua_db": -19.53,
+     "umbral_crudo_db": -19.53,
+     "px_agua_permanente": 2371,
+     "px_cobertura": 1853769,
+     "px_agua_nueva": 770,
+     "px_descartados_por_terreno": 10409,
+     "px_agua_fuera_de_la_region": 1901,
+     "poligonos": 37,
+     "km2": 1.11
+    },
+    {
+     "track": "91A",
+     "plataforma": "SENTINEL-1A",
+     "fecha_observacion": "2023-06-26",
+     "fechas_referencia": [
+      "2023-05-09",
+      "2023-05-21",
+      "2023-06-02",
+      "2023-06-14"
+     ],
+     "umbral_agua_db": -17.94,
+     "umbral_crudo_db": -17.94,
+     "px_agua_permanente": 11673,
+     "px_cobertura": 2955603,
+     "px_agua_nueva": 4744,
+     "px_descartados_por_terreno": 45221,
+     "px_agua_fuera_de_la_region": 4968,
+     "poligonos": 171,
+     "km2": 8.15
+    }
+   ],
+   "resumen": {
+    "tracks": 2,
+    "poligonos": 208,
+    "km2": 9.2,
+    "hectareas": 920.0,
+    "km2_observados": 5954.3,
+    "total_es": "unión de las 2 órbitas, dentro del límite regional del INE; la suma por track cuenta más de una vez el territorio donde se solapan"
+   },
+   "procedencia": {
+    "fuente": "Sentinel-1 GRD (Copernicus / ESA), distribuido por Microsoft Planetary Computer",
+    "url": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd",
+    "metodo": "Detección de cambio en σ⁰ VV entre la pasada posterior al evento y la mediana de hasta 4 pasadas previas de la MISMA órbita relativa. Calibración a σ⁰ con la tabla sigmaNought del propio producto; reproyección por los puntos de control del GRD. Se marca agua donde la caída es ≥ 3.0 dB, el valor posterior es tan oscuro como el agua permanente de la propia escena (percentil 50, acotado a [-22.0, -13.0] dB) y la referencia era estable (desviación ≤ 3.5 dB). Se excluye el agua permanente y los grupos menores a 5 píxeles. Se excluye además todo terreno con pendiente > 5.0° o sobre 1200 m (Copernicus GLO-30): es la máscara que separa la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el agua y ningún umbral radiométrico distingue. Se recorta al límite regional del INE (Censo 2024).",
+    "capa_evidencia": "B_observado",
+    "incertidumbre": "Es una FOTO del instante de la pasada, no el máximo del evento: agua que subió y bajó entre pasadas no aparece. El radar NO ve agua bajo dosel cerrado (la copa devuelve la señal antes de llegar al suelo) ni en zona urbana densa (el doble rebote pared-suelo mantiene alta la retrodispersión), así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza y tampoco se detecta. En la costa y en los estuarios el radar tampoco distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, y esta capa no consulta tablas de marea.  Por el otro lado, la NIEVE HÚMEDA es radiométricamente indistinguible del agua, y sólo se descarta por geomorfología: se excluye pendiente > 5.0° y altura > 1200 m. Eso implica que esta capa NO puede afirmar nada sobre inundación en cordillera ni en ladera. Comparar dentro de la misma órbita relativa cancela la sombra de radar por ser estática, pero no se aplica corrección radiométrica por terreno. Resolución de salida ~50 m: no apto para decisión predial.",
+    "escala_original": "Sentinel-1 IW GRDH, 10 m de espaciado, leído 1 de cada 4",
+    "fecha_dato": "Sistema frontal de junio de 2023 — pasadas 2023-06-26, 2023-06-26",
+    "generado": "2026-12-25T21:01:42+00:00"
+   }
+  }
+ ]
+}

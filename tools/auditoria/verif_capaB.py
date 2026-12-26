@@ -5,9 +5,9 @@ from shapely.geometry import shape
 from shapely.ops import unary_union
 from shapely.validation import explain_validity
 R=Path(__file__).resolve().parents[2]
-h=json.loads((R/"web/data/sar/huella-observada.geojson").read_text(encoding="utf-8"))
-c=json.loads((R/"web/data/sar/cobertura-sar.geojson").read_text(encoding="utf-8"))
-idx=json.loads((R/"web/data/sar/indice.json").read_text(encoding="utf-8"))
+h=json.loads((R/"web/data/araucania/sar/huella-observada.geojson").read_text(encoding="utf-8"))
+c=json.loads((R/"web/data/araucania/sar/cobertura-sar.geojson").read_text(encoding="utf-8"))
+idx=json.loads((R/"web/data/araucania/sar/indice.json").read_text(encoding="utf-8"))
 import math
 def area_m2(g):
     # equal-area aprox: proyeccion cilindrica equivalente local

@@ -10,7 +10,7 @@
 |---|---|---|---|
 | 12 | `12_cosechar_municipios.py` | los sitios municipales → data/raw/documentos/ | — |
 | 03 | `03_descargar_documentos.py` | documentos del registro EAE → data/raw/ | — |
-| 05 | `05_eae_documentos.py` | índice nacional EAE → processed/eae/araucania.json | 03 |
+| 05 | `05_eae_documentos.py` | índice nacional EAE → processed/eae/region.json | 03 |
 | 07 | `07_buscar_laminas_riesgo.py` | abre los PDF y localiza las láminas | 05 + los PDF de 03; 12 opcional |
 | 08 | `08_georreferenciar_grilla.py` | planos con retícula vectorial → GeoTIFF | 07 |
 | 10 | `10_exportar_superposiciones.py` | publica los planos al visor | 08 |
@@ -31,11 +31,12 @@
 | 21 | `21_poblacion_expuesta.py` | gente dentro de cada capa A, por comuna, con su rango | 06,16,18,19 |
 | 26 | `26_fuentes_y_originales.py` | planes en trámite, dónde se busca y originales guardados | 09, 19; config/planes.yaml y config/fuentes.yaml |
 | 25 | `25_areas_plan_lumaco.py` | áreas de riesgo del plan de Lumaco, desde su SIG | shapefiles del Drive del GORE; 06 las conserva |
-| 24 | `24_territorio.py` | límite de cada comuna y nombres de localidad para el buscador | 16, 19 |
+| 24 | `24_territorio.py` | límite de cada comuna y nombres de localidad para el buscador | 16 |
 | 27 | `27_fondo_mapa.py` | fondo de calles propio: base y detalle en PMTiles, desde Protomaps | 24; conexión. Al cambiar la fecha, actualizar `web/sw.js` |
 | 28 | `28_planos_escaneados.py` | zonas inundables de planos escaneados (Loncoche, Trovolhue, Galvarino, Curarrehue); las que llevan `publicar` van al visor por el 19 | config/planos_escaneados.yaml; JPG y PDF de data/raw/ |
 | 29 | `29_descargas.py` | GeoPackage y KML para usar en otros programas | 01, 06, 14, 19 |
 | 22 | `22_inventario_visor.py` | qué tiene el visor: capas, comunas y peso legal | 19 |
+| 30 | `30_regiones.py` | regiones y archivos que baja cada celular → web/regiones.js. **Lo usará la etapa 3** de `docs/PLAN_VARIAS_REGIONES.md` | 01, 06, 19, 24, 27 de cada región |
 | 04 | `04_georreferenciar.py` | planos a mano, con .points de QGIS | cuando 08 rechaza uno |
 
 > La columna «Requiere» se verificó contra el código el 7-sep-2026 y cinco filas
@@ -43,6 +44,16 @@
 > los PDF de 03, y 20 usa más capas de las que decía. Cada script declara ahora
 > lo mismo en su propio docstring (`Requiere:`), y una prueba lo exige — así esta
 > tabla deja de ser la única fuente y se puede contrastar.
+
+## Regiones
+
+Cada script trabaja sobre una región: `--region nuble`. Sin eso, La Araucanía. Lee
+`config/comun.yaml` más `config/regiones/<region>.yaml`, y escribe en
+`data/processed/<region>/` y `web/data/<region>/`. Los hechos a mano para La Araucanía
+(04, 07, 08, 10, 11, 12, 15, 18, 20, 23, 25, 26 y 28) se detienen con otra región.
+
+`data/raw/` es una sola. En un worktree, que no la trae, se apunta a la de la copia
+principal con la variable `RIESGOMAPAS_RAW`.
 
 ## Camino corto
 

@@ -125,27 +125,44 @@ Diez comunas no tienen plan regulador, sólo límite urbano. El estado de las 32
 
 ### 1.2f Biobío y Ñuble: qué hay, medido el 25-dic-2026
 
-Todavía no se trabajan. Conteos leídos en el servicio, no en el catálogo; el resto de la fila es estimación nuestra.
+Conteos leídos en el servicio, no en el catálogo. Ñuble ya está en `data/processed/nuble/` y `web/data/nuble/`.
 
 | Fuente | La Araucanía | Biobío | Ñuble |
 |---|---:|---:|---:|
-| Polígonos de riesgo de planes comunales (MINVU, todas las amenazas) | 122 | 1.199 | 193 |
-| Puntos de desborde de cauce (SENAPRED, 2026) | 434 | 509 | 379 |
+| Polígonos de riesgo de planes comunales (capa nacional del MINVU, todas las amenazas) | 122 | 1.199 | 193 |
+| De esos, los que nombran agua | | 531 | 111 |
+| Zonas de agua en GeoIDE, revisadas una por una | 136 | sin revisar | **116** en 7 comunas |
+| Puntos de SENAPRED 2026, desborde y quebradas | 440 | 532 | 379 |
 | Instrumentos en el portal oficial de planes | 146 | 165 | 79 |
 
-- Las dos regiones están en las mismas fuentes que ya leen los scripts 01, 02, 05, 06, 14, 16 y 27. Lo que no se repite
-  solo: el modelo regional a 35 m, que es del Gobierno Regional de La Araucanía, y los planos a mano.
-- **Sin abrir todavía**, salieron de una búsqueda web: tesis de la UCSC con modelo del Laja en Antuco; Estudio Fundado de
-  Riesgos en el sitio del Gobierno Regional de Ñuble (Chillán y Ñuble con Cato, 100 años); mapas de la activación 826 de
-  la Carta Internacional, junio de 2023 (Treguaco y Ñiquén, hechos por CIREN).
-- «Análisis histórico de afectaciones 2015-2025» del MOP: bajan el de Biobío (5,4 MB) y el de Ñuble (4,2 MB). El de La
-  Araucanía da 404 con ese nombre; puede existir con otro. Sin leer.
+- Lo que no se repite solo: el modelo regional a 35 m, que es del Gobierno Regional de La Araucanía, y los planos a mano.
+- En Ñuble, 74 de las 116 zonas son de anegamiento y 42 de desborde. Las «zonas de protección de drenajes» de nueve planes
+  **no** se cuentan: cuidan el cauce, no declaran riesgo de inundación.
 
-**Otras vías para buscar**, sin probar: la Carta Internacional de Desastres y sus mapas por evento; Sentinel-1 para las
-crecidas de junio y agosto de 2023, con el mismo script 14; las tesis de la UdeC y la UCSC; los estudios de cauce que
-Vialidad exige para cada puente; las declaraciones de impacto de centrales, loteos y extracción de áridos, que traen
-eje hidráulico; las sentencias por inundaciones, con peritajes; los planes de emergencia de las 33 y 21 comunas; y las
-fotos aéreas del SAF antes y después de una crecida.
+**Las cuatro fuentes que estaban sin abrir**, abiertas el 25-dic-2026. Los archivos están en
+`data/raw/levantamiento_2026-12_nuble-biobio/`; las láminas se miraron como imagen.
+
+| Fuente | Veredicto | Por qué |
+|---|---|---|
+| Plan Regulador Intercomunal de Chillán y Chillán Viejo, Gobierno Regional de Ñuble | **rinde: la mejor** | [Plano oficial PRICH-R](https://goredenuble.cl/wp-content/uploads/2024/05/06_Plano_de_Areas_Restringidas_PRICH-R_Firma.pdf), 1:30.000, escaneado con grilla. Separa desborde de anegamiento. Vigente desde el 14-feb-2024 (Resolución 174 de 2023). El vectorial del MINVU de ese plan no trae ninguna zona de inundación, así que dibujarlo agrega algo nuevo. [Estudio de riesgos](https://goredenuble.cl/wp-content/uploads/2024/02/02_Estudio_Fundado_de_Riesgos.pdf), páginas 91, 108 y 113 |
+| Carta Internacional, activación 826 (CIREN, jun-2023) | rinde en parte | [Sólo imágenes](https://disasterscharter.org/activations/flood-large-in-chile-activation-826-). Sirven Ñiquén (1:50.000) y Treguaco (1:10.000): contorno del agua y marcas UTM |
+| [Tesis UCSC, río Laja en Antuco](https://tesis.ucsc.cl/handle/25022009/3765) (Monroy, 2023) | rinde en parte | Página 23: mancha de 100 años, sólo como imagen. Usa relieve de satélite, sin batimetría |
+| MOP, afectaciones 2015-2025 | **no rinde** | Una lámina por región: conteos y mapa de calor que mezcla todos los eventos, sin coordenadas |
+
+Cuidados, para no tropezar:
+- **PRICH-R**: la viñeta dice a la vez «elipsoide 1924» y «WGS 84», que se contradicen. Comprobar contra calles antes de
+  publicar. No es una mancha de 100 años pura: los esteros van por geomorfología. No se revisó si el plan cambió después de la
+  Resolución 1151 de 2025.
+- **Carta 826**: las láminas dicen huso 19 y las coordenadas son de huso 18. El contorno incluye el cauce normal. Pide citar
+  al autor y a la Carta, y permiso para uso comercial.
+- **MOP**: el informe de La Araucanía sí existe, [con otro nombre](https://planeamiento.mop.gob.cl/uploads/sites/12/2026/01/La-Araucania_-Analisis-Historico-de-afectaciones-2015-2025.pdf).
+  Los puntos están en el SIEMOP y se podrían pedir por transparencia.
+- Ninguna de estas fuentes chilenas declara licencia.
+
+**Otras vías para buscar**, sin probar: los originales de los estudios PRISMA 2001 y 2008 (100 años, ríos Ñuble, Cato y
+Chillán); las tesis de la UdeC; los estudios de cauce que Vialidad exige para cada puente; las declaraciones de impacto de
+centrales, loteos y extracción de áridos, que traen eje hidráulico; las sentencias por inundaciones, con peritajes; los planes
+de emergencia de las 33 y 21 comunas; y las fotos aéreas del SAF antes y después de una crecida.
 
 ### 1.2e Búsqueda del 25-dic-2026 (segunda parte)
 

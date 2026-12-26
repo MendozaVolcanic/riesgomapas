@@ -25,7 +25,7 @@ import pytest
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 m06 = importlib.import_module("06_areas_riesgo_prc")
-WEB = RAIZ / "web" / "data"
+WEB = RAIZ / "web" / "data" / "araucania"
 
 
 def _cuadrado(x0, y0, d=0.001):
@@ -147,7 +147,7 @@ def test_lamina_de_angol_queda_de_respaldo_y_no_se_publica():
     # el estudio de 2013 no es el plan regulador: sigue publicado
     assert "angol-peligro-inundacion-2013" in origen
     # y el respaldo sigue en disco, trazable
-    assert (RAIZ / "data" / "processed" / "laminas" / "angol-prc-ar2a-lamina1.geojson").exists()
+    assert (RAIZ / "data" / "processed" / "araucania" / "laminas" / "angol-prc-ar2a-lamina1.geojson").exists()
 
 
 def test_inventario_de_angol_ya_no_dice_sin_vectorial():

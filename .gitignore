@@ -3,33 +3,33 @@
 data/raw/
 
 # Derivados pesados
-data/processed/jrc/*.tif
-data/processed/georreferenciado/*.tif
+data/processed/*/jrc/*.tif
+data/processed/*/georreferenciado/*.tif
 
 # Recortes de trabajo del inspector de láminas: se regeneran con
 # `18_vectorizar_laminas.py --inspeccionar` y sólo sirven para que una persona
 # lea los rótulos UTM una vez.
-data/processed/laminas/_inspeccion/
-data/processed/verificacion/
-data/processed/paquete_*/
+data/processed/*/laminas/_inspeccion/
+data/processed/*/verificacion/
+data/processed/*/paquete_*/
 
 # Censo 2024: 73 MB que se regeneran con `scripts/16_censo_2024.py`. El script
 # valida los totales contra el servicio y se cae si cambiaron, así que el archivo
 # no aporta nada en el historial.
-data/processed/censo/
+data/processed/*/censo/
 
 # Derivados del modelo regional del GORE: ~18 MB que se regeneran con
 # `scripts/15_gore_amenaza.py`. Lo que el visor consume es la versión recortada
 # de `web/data/gore/`, que sí se versiona.
-data/processed/gore/
+data/processed/*/gore/
 
 # Caché de la capa B: ~830 MB de σ⁰ por fecha y del DEM. Se regenera con
 # `scripts/14_sar_huella_observada.py`; lo que el visor consume son los GeoJSON
 # de `web/data/sar/`, que sí se versionan.
-data/processed/sar/
+data/processed/*/sar/
 
 # Capturas de la auditoría en navegador: son evidencia de una corrida, no fuente.
-data/processed/auditoria/
+data/processed/*/auditoria/
 
 # Los GeoJSON que el frontend consume en runtime SÍ se versionan: si no están
 # en el repo, el sitio publicado se ve vacío sin dar ningún error.
@@ -56,7 +56,7 @@ tools/auditoria/**/*.pdf
 tools/auditoria/**/*.tif
 tools/auditoria/**/*.geojson
 tools/auditoria/**/*.jpg
-data/processed/paquete_*.zip
+data/processed/*/paquete_*.zip
 
 # Recortes y capturas de las auditorías en docs/: evidencia regenerable con su
 # instrumento (vB_angol_fondo_oscuro.py y similares), no fuente. Ninguna
@@ -64,5 +64,5 @@ data/processed/paquete_*.zip
 docs/auditorias/**/*.png
 
 # Planos con el contorno dibujado encima: se regeneran con scripts/28_planos_escaneados.py.
-data/processed/planos_escaneados/*.png
+data/processed/*/planos_escaneados/*.png
 

@@ -1,6 +1,6 @@
 /* vA_sondas.js : sondas del verificador (frente A) sobre web/app.js REAL.
  *
- * Reutiliza el arnés fA_harness_evaluar.js (carga app.js y web/data/ reales en
+ * Reutiliza el arnés fA_harness_evaluar.js (carga app.js y web/data/araucania/ reales en
  * Node, con DOM y fetch simulados). Lo uso porque ejecutar el archivo real mide
  * el visor y no una copia de su regla.
  *

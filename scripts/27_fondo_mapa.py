@@ -1,4 +1,4 @@
-"""Fondo de mapa propio: recorta La Araucanía del mapa libre de Protomaps.
+"""Fondo de mapa propio: recorta una región del mapa libre de Protomaps.
 
 Por qué: el visor existe para funcionar SIN SEÑAL, y las teselas de
 tile.openstreetmap.org prohíben el uso sin conexión y la descarga anticipada.
@@ -19,8 +19,8 @@ Zoom 14 y no 15: ya trae las calles con nombre, y el 15 agrega edificios y más
 que duplica el peso (medido el 24-dic-2026: 16,5 contra 35,5 MB). Las capas de
 FUERA no ayudan a ubicarse y uso de suelo era casi la mitad del peso.
 
-Requiere: conexión; web/data/territorio/comunas.geojson (script 24).
-Salida: web/data/fondo/*.pmtiles y web/data/fondo/indice.json
+Requiere: conexión; web/data/<region>/territorio/comunas.geojson (script 24).
+Salida: web/data/<region>/fondo/*.pmtiles y web/data/<region>/fondo/indice.json
 
 Uso:
   python scripts/27_fondo_mapa.py --build 20261224 --medir   # pesos, sin bajar teselas
@@ -41,18 +41,18 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from math import asinh, atan, degrees, pi, radians, sinh, tan
 from pathlib import Path
 
-from comun import procedencia
+from comun import WEB_DATA, cargar_config, procedencia
 from shapely.geometry import box, shape
 from shapely.ops import unary_union
 from shapely.prepared import prep
 
-RAIZ = Path(__file__).resolve().parent.parent
-COMUNAS = RAIZ / "web/data/territorio/comunas.geojson"
-SALIDA = RAIZ / "web/data/fondo"
+CFG = cargar_config()
+COMUNAS = WEB_DATA / "territorio/comunas.geojson"
+SALIDA = WEB_DATA / "fondo"
 ORIGEN = "https://build.protomaps.com/{}.pmtiles"
 
-# El mismo recuadro que `limitesMapa()` en web/app.js: REGION.vista.
-RECUADRO = (-74.00, -39.95, -70.60, -37.05)
+# El mismo recuadro que `limitesMapa()` en web/app.js, desde config/regiones/.
+RECUADRO = tuple(CFG["vista"])
 ZOOM_AMPLIO = 11
 ZOOM_MAX = 14
 FUERA = {b"landuse", b"landcover", b"pois"}
@@ -190,8 +190,9 @@ def comunas() -> dict:
     d = json.loads(COMUNAS.read_text(encoding="utf-8"))
     g = {f["properties"]["comuna"]: shape(f["geometry"]).buffer(BORDE_GRADOS)
          for f in d["features"]}
-    if len(g) != 32:
-        raise SystemExit(f"se esperaban 32 comunas y hay {len(g)}")
+    n = sum(len(p) for p in CFG["provincias"].values())
+    if len(g) != n:
+        raise SystemExit(f"se esperaban {n} comunas y hay {len(g)}")
     return g
 
 
@@ -383,7 +384,7 @@ def recortar(build: str) -> None:
     indice = {"procedencia": procedencia(
         fuente="OpenStreetMap, vía Protomaps (ODbL)",
         url=url,
-        metodo="Recorte de La Araucanía sin las capas landuse, landcover ni pois.",
+        metodo=f"Recorte de {CFG['region']['titulo']} sin las capas landuse, landcover ni pois.",
         capa_evidencia="inventario",
         incertidumbre="Fondo para ubicarse, levantado por voluntarios: puede "
                       "faltar una calle o un nombre. No dice nada sobre inundación.",

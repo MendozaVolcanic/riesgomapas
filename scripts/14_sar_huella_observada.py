@@ -34,17 +34,17 @@ condiciones están en `sar.py`, que es donde vive la lógica probable sin red.
 Emparejar por órbita relativa y no por fecha no es un detalle: dos pasadas de
 geometría de vista distinta difieren por el terreno, no por el agua.
 
-Requiere: 24_territorio.py (web/data/territorio/comunas.geojson), el límite del INE
+Requiere: 24_territorio.py (web/data/<region>/territorio/comunas.geojson), el límite del INE
   con que se recorta a la región — opcional: 01_senapred_puntos_criticos.py
-  (web/data/puntos-criticos-inundacion.geojson), sólo si se usa --verificar,
+  (web/data/<region>/puntos-criticos-inundacion.geojson), sólo si se usa --verificar,
   para contrastar contra los puntos críticos; si falta, la verificación se omite.
 
 Salida:
-  data/processed/sar/<evento>/<track>/<fecha>.tif   σ⁰ dB por fecha (caché)
-  data/processed/sar/<evento>/<track>/estadistica_pre.tif
-  web/data/sar/huella-observada.geojson             la huella, capa B
-  web/data/sar/cobertura-sar.geojson                dónde SÍ se pudo mirar
-  web/data/sar/indice.json                          diagnóstico por track
+  data/processed/<region>/sar/<evento>/<track>/<fecha>.tif   σ⁰ dB por fecha (caché)
+  data/processed/<region>/sar/<evento>/<track>/estadistica_pre.tif
+  web/data/<region>/sar/huella-observada.geojson             la huella, capa B
+  web/data/<region>/sar/cobertura-sar.geojson                dónde SÍ se pudo mirar
+  web/data/<region>/sar/indice.json                          diagnóstico por track
 
 Uso:
   python scripts/14_sar_huella_observada.py
@@ -189,7 +189,9 @@ def elegir_pares(grupos: dict, ev: dict, cfg_sar: dict) -> list[dict]:
         post = sorted(f for f in por_fecha if s["post_desde"] <= f <= s["post_hasta"])
         # Referencia: estrictamente anterior al inicio del evento. Una pasada del
         # mismo día en que empezó a llover ya no es «antes».
-        pre = sorted((f for f in por_fecha if s["pre_desde"] <= f < ev["fecha_inicio"]),
+        # `pre_excluir`: pasadas que vieron OTRA inundación y ensuciarían la referencia.
+        pre = sorted((f for f in por_fecha if s["pre_desde"] <= f < ev["fecha_inicio"]
+                      and f not in (s.get("pre_excluir") or [])),
                      reverse=True)[: int(cfg_sar["max_pre"])]
         if not post:
             continue
@@ -501,7 +503,7 @@ def mosaico_dem(rejilla: Rejilla, cfg_sar: dict, destino: Path, forzar: bool) ->
 
 
 def mascara_region(rejilla: Rejilla, ruta: Path | None = None) -> np.ndarray:
-    """Píxeles cuyo centro cae dentro de La Araucanía, según el límite del INE.
+    """Píxeles cuyo centro cae dentro de la región, según el límite del INE.
 
     El área de trabajo es un rectángulo y la región no: sin esto, 184 de 1.075
     manchas publicadas eran de Biobío, Los Ríos y Argentina, y sumaban al total que
@@ -511,11 +513,21 @@ def mascara_region(rejilla: Rejilla, ruta: Path | None = None) -> np.ndarray:
     if not ruta.exists():
         raise SystemExit(f"Falta {ruta}: corre antes scripts/24_territorio.py")
     comunas = json.loads(ruta.read_text(encoding="utf-8"))["features"]
-    if len(comunas) != 32:
-        raise SystemExit(f"El límite trae {len(comunas)} comunas, se esperaban 32")
+    n = sum(len(p) for p in cargar_config()["provincias"].values())
+    if len(comunas) != n:
+        raise SystemExit(f"El límite trae {len(comunas)} comunas, se esperaban {n}")
     return geometry_mask([c["geometry"] for c in comunas], invert=True,
                          out_shape=(rejilla.alto, rejilla.ancho),
                          transform=rejilla.transform)
+
+
+def _previo(ruta: Path, evento: str) -> list[dict]:
+    """Lo ya publicado de las OTRAS crecidas de la región."""
+    if not ruta.exists():
+        return []
+    fs = json.loads(ruta.read_text(encoding="utf-8"))["features"]
+    # La cobertura publicada antes de dic-2026 no traía su evento: era una sola crecida.
+    return [f for f in fs if f["properties"].get("evento", evento) != evento]
 
 
 def detectar_track(par: dict, ruta_post: Path, ruta_pre: Path, ruta_terreno: Path,
@@ -740,8 +752,9 @@ def main() -> None:
     cfg = cargar_config()
     cfg_sar = cfg["sar"]
     eventos = cfg["eventos_validacion"]
-    ev = next((e for e in eventos if e["id"] == args.evento), eventos[0]) \
-        if args.evento else eventos[0]
+    if args.evento and args.evento not in {e["id"] for e in eventos}:
+        raise SystemExit(f"evento desconocido: {args.evento}; hay {[e['id'] for e in eventos]}")
+    ev = next((e for e in eventos if e["id"] == args.evento), eventos[0])
     bbox = args.bbox or cfg["region"]["bbox"]
 
     log(f"evento: {ev['nombre']}")
@@ -836,6 +849,7 @@ def main() -> None:
         cobertura_feats.extend(cobertura_geojson(res["cobertura"], rejilla, {
             **sello(f"Sentinel-1 {par['plataforma'].upper()} GRD", par["fecha_post"][:4]),
             "tipo": "cobertura",
+            "evento": ev["nombre"],
             "track": par["track"],
             "fecha_observacion": par["fecha_post"],
         }))
@@ -895,8 +909,7 @@ def main() -> None:
             "así que SUBESTIMA justo donde vive más gente. El agua con viento se rugosiza "
             "y tampoco se detecta. En la costa y en los estuarios el radar tampoco "
             "distingue una inundación de la PLEAMAR: son agua lisa a nivel del mar, "
-            "y esta capa no consulta tablas de marea — el 16 % de la huella publicada "
-            "está a menos de 2 m de altitud, casi toda en el estuario del Imperial. "
+            "y esta capa no consulta tablas de marea. " + (cfg.get("nota_sar_costa") or "") + " "
             "Por el otro lado, la NIEVE HÚMEDA es radiométricamente "
             "indistinguible del agua, y sólo se descarta por geomorfología: se excluye "
             f"pendiente > {cfg_sar['pendiente_max_grados']}° y altura > "
@@ -919,12 +932,19 @@ def main() -> None:
     # carpeta aparte; la corrida normal (sin --bbox) no cambia.
     if args.bbox:
         salida = WEB_DATA / "sar_prueba_bbox"
-        log(f"  --bbox activo: se escribe en web/data/sar_prueba_bbox/, "
-            "NO en web/data/sar/ (para no pisar la capa B publicada)")
+        log(f"  --bbox activo: se escribe en web/data/{WEB_DATA.name}/sar_prueba_bbox/, "
+            f"NO en web/data/{WEB_DATA.name}/sar/ (para no pisar la capa B publicada)")
     else:
         salida = WEB_DATA / "sar"
-    escribir_geojson(huella_feats, salida / "huella-observada.geojson", meta)
-    escribir_geojson(cobertura_feats, salida / "cobertura-sar.geojson", meta)
+    # Una región puede tener varias crecidas. Van en el mismo archivo, cada polígono con
+    # su evento y su fecha, y se fusiona por evento (REGLAS §3): reprocesar una no borra
+    # las otras. Nunca se unen: son aguas de fechas distintas.
+    previas = {n: _previo(salida / n, ev["nombre"])
+               for n in ("huella-observada.geojson", "cobertura-sar.geojson")}
+    escribir_geojson(huella_feats + previas["huella-observada.geojson"],
+                     salida / "huella-observada.geojson", meta)
+    escribir_geojson(cobertura_feats + previas["cobertura-sar.geojson"],
+                     salida / "cobertura-sar.geojson", meta)
 
     # El total NO es la suma de las órbitas: las tres se solapan sobre el mismo
     # territorio y la misma agua se contaba dos y hasta tres veces. Medido sobre
@@ -951,15 +971,26 @@ def main() -> None:
             "km2_observados": round(
                 float(cobertura_union.sum())
                 * sar.area_pixel_m2(rejilla.res, (rejilla.sur + rejilla.norte) / 2) / 1e6, 1),
-            "total_es": ("unión de las tres órbitas, dentro del límite regional del INE; "
-                         "la suma por track cuenta dos y tres veces el territorio donde "
-                         "se solapan"),
+            "total_es": (f"unión de las {len(diagnostico)} órbitas, dentro del límite "
+                         "regional del INE; la suma por track cuenta más de una vez el "
+                         "territorio donde se solapan"),
         },
         "procedencia": meta,
     }
-    (salida / "indice.json").write_text(
+    # Arriba queda la crecida más reciente; en `eventos`, todas.
+    ruta_indice = salida / "indice.json"
+    otros = []
+    if ruta_indice.exists():
+        viejo = json.loads(ruta_indice.read_text(encoding="utf-8"))
+        otros = [e for e in viejo.get("eventos") or [viejo] if e["evento"]["id"] != ev["id"]]
+    if otros:
+        todos = sorted([indice, *otros], key=lambda e: e["evento"]["fecha_inicio"], reverse=True)
+        for e in todos:
+            e.pop("eventos", None)
+        indice = {**todos[0], "eventos": todos}
+    ruta_indice.write_text(
         json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"  escrito web/data/{salida.name}/indice.json")
+    log(f"  escrito web/data/{WEB_DATA.name}/{salida.name}/indice.json")
 
     log("")
     log(f"TOTAL: {len(huella_feats)} polígonos · {area_total:.1f} km² "

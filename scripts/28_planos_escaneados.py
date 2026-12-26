@@ -14,8 +14,8 @@ Sin grilla impresa (Galvarino, Curarrehue) se ubica con `cruces`: puntos que se
 reconocen en la imagen y en las calles de OpenStreetMap del fondo de mapa propio.
 
 Requiere: config/planos_escaneados.yaml; los JPG y PDF de data/raw/levantamiento_2026-12/
-Salida: data/processed/planos_escaneados/<id>.geojson y <id>.png para revisar a ojo.
-        data/processed/laminas/<id>.geojson de los que llevan `publicar`: el 19 los lleva al visor.
+Salida: data/processed/<region>/planos_escaneados/<id>.geojson y <id>.png para revisar a ojo.
+        data/processed/<region>/laminas/<id>.geojson de los que llevan `publicar`: el 19 los lleva al visor.
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ from shapely.geometry import Polygon, mapping, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, DATA_RAW, RAIZ, log, procedencia  # noqa: E402
+from comun import solo_para, DATA_PROC, DATA_RAW, RAIZ, log, procedencia  # noqa: E402
 
 BORDE_PX = 3          # estimación de cuánto se aparta el dibujo a mano del borde impreso
 MAXIMO_M = 25         # sobre esto el plano sólo sirve de contexto (georref.UMBRAL_MANZANA)
@@ -202,6 +202,7 @@ def procesar(p: dict) -> dict:
 
 
 def main() -> None:
+    solo_para("araucania")
     for p in yaml.safe_load((RAIZ / "config/planos_escaneados.yaml").read_text(encoding="utf-8"))["planos"]:
         procesar(p)
 

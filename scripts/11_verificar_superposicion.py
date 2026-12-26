@@ -13,8 +13,8 @@ Uso:
     python 11_verificar_superposicion.py Vilcún_p007        # por nombre
     python 11_verificar_superposicion.py --todos
 
-Requiere: 10_exportar_superposiciones.py (web/data/planos/indice.json)
-Salida: data/processed/verificacion/verif_<plano>.jpg
+Requiere: 10_exportar_superposiciones.py (web/data/<region>/planos/indice.json)
+Salida: data/processed/<region>/verificacion/verif_<plano>.jpg
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, WEB_DATA, _CTX, UA, log  # noqa: E402
+from comun import solo_para, DATA_PROC, WEB_DATA, _CTX, UA, log  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 TAM_TESELA = 256
@@ -130,6 +130,7 @@ def componer(plano: dict, destino_dir: Path) -> Path | None:
 
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser()
     ap.add_argument("filtro", nargs="?", help="parte del nombre del plano")
     ap.add_argument("--todos", action="store_true")
@@ -138,7 +139,7 @@ def main() -> None:
 
     idx = WEB_DATA / "planos" / "indice.json"
     if not idx.exists():
-        raise SystemExit("falta web/data/planos/indice.json — corre el script 10")
+        raise SystemExit("falta web/data/<region>/planos/indice.json — corre el script 10")
     planos = json.loads(idx.read_text(encoding="utf-8"))["planos"]
 
     if a.filtro:

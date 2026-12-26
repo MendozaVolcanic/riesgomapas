@@ -15,7 +15,7 @@ from pathlib import Path
 from shapely.geometry import shape
 
 RAIZ = Path(__file__).resolve().parents[2]
-CENSO = RAIZ / "data/processed/censo/censo-2024-araucania.geojson"
+CENSO = RAIZ / "data/processed/araucania/censo/censo-2024.geojson"
 
 
 def main() -> int:

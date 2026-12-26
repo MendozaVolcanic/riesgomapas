@@ -18,9 +18,9 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parent.parent
-GEOJSON = RAIZ / "web" / "data" / "documentadas" / "inundaciones-documentadas.geojson"
-RUTA_WEB = "data/documentadas/inundaciones-documentadas.geojson"
-INSUMO = RAIZ / "data" / "processed" / "documentadas" / "eventos.json"
+GEOJSON = RAIZ / "web" / "data" / "araucania" / "documentadas" / "inundaciones-documentadas.geojson"
+RUTA_WEB = "data/araucania/documentadas/inundaciones-documentadas.geojson"
+INSUMO = RAIZ / "data" / "processed" / "araucania" / "documentadas" / "eventos.json"
 APP = RAIZ / "web" / "app.js"
 SW = RAIZ / "web" / "sw.js"
 
@@ -147,7 +147,7 @@ def test_el_circulo_tiene_el_radio_del_error():
 
 def test_la_capa_no_entra_a_evaluar():
     js = APP.read_text(encoding="utf-8")
-    assert "data/documentadas/inundaciones-documentadas.geojson" in js
+    assert "${DATOS}documentadas/inundaciones-documentadas.geojson" in js
     assert not menciona_documentadas(cuerpo_de_evaluar(js)), \
         "evaluar() lee la capa documentada: no puede entrar al veredicto"
 

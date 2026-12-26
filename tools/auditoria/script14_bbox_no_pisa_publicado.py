@@ -2,7 +2,7 @@
 `--bbox`? (auditoría 2026-09-06, familia F-12, sitio 4 de 4)
 
 `--bbox` existe para "probar rápido" sobre un recorte del área de trabajo. Antes
-del arreglo, el bloque final del script escribía SIEMPRE en `web/data/sar/`
+del arreglo, el bloque final del script escribía SIEMPRE en `web/data/araucania/sar/`
 —la ruta que consume el visor—, así que correr una prueba sobre un recorte
 sobrescribía la capa B publicada con la huella de esa fracción, sin ningún
 error que lo delatara.

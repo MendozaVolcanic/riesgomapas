@@ -29,12 +29,12 @@ def control():
     print('control OK')
 
 def main():
-    cen = gpd.read_file(R / 'data/processed/censo/censo-2024-araucania.geojson')
+    cen = gpd.read_file(R / 'data/processed/araucania/censo/censo-2024.geojson')
     n_ald = (cen.unidad_censal == 'aldea').sum()
     cen = cen[cen.unidad_censal != 'aldea'].to_crs(32719)
     pd.set_option('display.width', 250)
     # F-301
-    v = gpd.read_file(R / 'web/data/laminas/vectorizadas.geojson').to_crs(32719)
+    v = gpd.read_file(R / 'web/data/araucania/laminas/vectorizadas.geojson').to_crs(32719)
     for nombre, sel in [('AR-2a', v[v.clase == 'AR-2a']), ('Alto', v[v.clase == 'Alto']),
                         ('Alto+Medio', v[v.clase.isin(['Alto', 'Medio'])]), ('Susc alta (Curarrehue)', v[v.clase == 'Susceptibilidad alta']),
                         ('Susc alta+media', v[v.clase.isin(['Susceptibilidad alta', 'Susceptibilidad media'])])]:
@@ -43,7 +43,7 @@ def main():
         menos = reparto(cen, sel.buffer(-sel.incertidumbre_borde_m).union_all())
         print(f'{nombre:24s} base {base:8.0f} -borde {menos:8.0f} ({(menos/base-1)*100:+.0f}%) +borde {mas:8.0f} ({(mas/base-1)*100:+.0f}%)  ha_disuelta {sel.geometry.union_all().area/1e4:.1f}  borde_m {sorted(sel.incertidumbre_borde_m.unique())}')
     # F-302
-    a = gpd.read_file(R / 'web/data/areas-riesgo-inundacion.geojson').to_crs(32719)
+    a = gpd.read_file(R / 'web/data/araucania/areas-riesgo-inundacion.geojson').to_crs(32719)
     print('tipos', a.groupby('tipo_hidrico').size().to_dict(), 'es_inundacion', a.es_inundacion.value_counts().to_dict())
     tot = reparto(cen, a.geometry.union_all())
     print('A normativo todas reparto', round(tot))

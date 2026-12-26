@@ -10,14 +10,14 @@ sin leer los informes de los auditores:
   C. ¿Qué tan cerca del borde de un polígono de evidencia quedan los puntos que
      el visor declara «sin registros»?
 
-No modifica nada. Sólo lee web/data/.
+No modifica nada. Sólo lee web/data/araucania/.
 """
 import json, math, random, sys
 from pathlib import Path
 from shapely.geometry import shape, Point
 from shapely.validation import make_valid
 
-W = Path(__file__).resolve().parents[2] / "web" / "data"
+W = Path(__file__).resolve().parents[2] / "web" / "data" / "araucania"
 random.seed(20260906)
 
 

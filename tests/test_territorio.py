@@ -16,7 +16,7 @@ from shapely.geometry import Point, shape
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
-TERR = RAIZ / "web" / "data" / "territorio"
+TERR = RAIZ / "web" / "data" / "araucania" / "territorio"
 
 
 def _json(p):
@@ -36,7 +36,7 @@ def _script():
 
 def acierto(comunas):
     """Fracción de puntos de SENAPRED que caen en la comuna que declaran."""
-    pts = _json(RAIZ / "web/data/puntos-criticos-inundacion.geojson")["features"]
+    pts = _json(RAIZ / "web/data/araucania/puntos-criticos-inundacion.geojson")["features"]
     ok = 0
     for f in pts:
         p = Point(f["geometry"]["coordinates"])
@@ -50,7 +50,7 @@ def _comunas():
 
 
 def test_las_32_comunas_calzan_con_el_inventario():
-    inv = {_k(c["comuna"]) for c in _json(RAIZ / "web/data/estado-comunas.json")["comunas"]}
+    inv = {_k(c["comuna"]) for c in _json(RAIZ / "web/data/araucania/estado-comunas.json")["comunas"]}
     assert {_k(n) for n, _ in _comunas()} == inv
     assert len(inv) == 32
 
@@ -81,8 +81,8 @@ def test_agrupar_une_cajas_y_omite_lo_indeterminado():
 def test_funciona_sin_senal():
     sw = (RAIZ / "web/sw.js").read_text(encoding="utf-8")
     armazon = sw[sw.index("const ARMAZON"):sw.index("];")]
-    assert "data/territorio/comunas.geojson" in armazon
-    assert "data/territorio/localidades.json" in armazon
+    assert "data/araucania/territorio/comunas.geojson" in armazon
+    assert "data/araucania/territorio/localidades.json" in armazon
 
 
 def test_lo_que_se_escribe_no_viaja_solo():

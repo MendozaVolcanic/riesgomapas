@@ -27,9 +27,12 @@ const RADIOS = { cercano: 300, medio: 500, contexto: 1500 };
  * «no se inunda» es exactamente el error que el resto del sitio se esfuerza en
  * evitar. Fuera del recuadro no se responde nada — se dice que no se sabe.
  *
- * El bbox es el mismo de config/araucania.yaml. Si la región cambia, se cambia
+ * El bbox es el mismo de config/regiones/araucania.yaml. Si la región cambia, se cambia
  * acá y en el YAML.
  */
+/** Carpeta de datos de la región. */
+const DATOS = 'data/araucania/';
+
 const REGION = {
   nombre: 'La Araucanía',
   bbox: [-73.70, -39.65, -70.80, -37.35],   // [oeste, sur, este, norte]
@@ -100,31 +103,31 @@ async function cargarJSON(ruta) {
 
 async function cargarDatos() {
   const [puntos, comunas] = await Promise.all([
-    cargarJSON('data/puntos-criticos-inundacion.geojson'),
-    cargarJSON('data/indice-comunas.json'),
+    cargarJSON(`${DATOS}puntos-criticos-inundacion.geojson`),
+    cargarJSON(`${DATOS}indice-comunas.json`),
   ]);
   estado.puntos = puntos;
   estado.comunas = comunas;
   // Capas opcionales: si aún no se generaron, el sitio funciona igual.
-  try { estado.jrc = await cargarJSON('data/jrc/rp100.geojson'); } catch { estado.jrc = null; }
-  try { estado.limites = await cargarJSON('data/territorio/comunas.geojson'); }
+  try { estado.jrc = await cargarJSON(`${DATOS}jrc/rp100.geojson`); } catch { estado.jrc = null; }
+  try { estado.limites = await cargarJSON(`${DATOS}territorio/comunas.geojson`); }
   catch { estado.limites = null; }
   try {
-    estado.localidades = (await cargarJSON('data/territorio/localidades.json')).localidades || [];
+    estado.localidades = (await cargarJSON(`${DATOS}territorio/localidades.json`)).localidades || [];
   } catch { estado.localidades = []; }
-  try { estado.gore = await cargarJSON('data/gore/amenaza-inundacion.geojson'); }
+  try { estado.gore = await cargarJSON(`${DATOS}gore/amenaza-inundacion.geojson`); }
   catch { estado.gore = null; }
   // Pesos medidos contra inundaciones documentadas (ver modeloValidado()). Sin
   // el archivo ninguna capa de modelo sube el nivel: es la opción conservadora.
-  try { estado.pesos = await cargarJSON('data/pesos-capas.json'); } catch { estado.pesos = null; }
+  try { estado.pesos = await cargarJSON(`${DATOS}pesos-capas.json`); } catch { estado.pesos = null; }
   try {
-    estado.areasRiesgo = await cargarJSON('data/areas-riesgo-inundacion.geojson');
+    estado.areasRiesgo = await cargarJSON(`${DATOS}areas-riesgo-inundacion.geojson`);
   } catch { estado.areasRiesgo = null; }
   // Índice de planos de plan regulador georreferenciados. Sólo el índice: las
   // imágenes pesan ~900 KB cada una y se cargan cuando hacen falta (ver
   // `mostrarPlano`), no al abrir el sitio.
   try {
-    estado.planos = (await cargarJSON('data/planos/indice.json')).planos || [];
+    estado.planos = (await cargarJSON(`${DATOS}planos/indice.json`)).planos || [];
   } catch { estado.planos = []; }
 
   // Inventario del vacío por comuna. Es lo que se comparte: «en mi comuna no
@@ -135,38 +138,38 @@ async function cargarDatos() {
   // impresos. Va aparte de `areasRiesgo` a propósito y nunca se fusiona: el
   // vectorial del MINVU tiene efecto legal y esto no.
   try {
-    estado.laminas = await cargarJSON('data/laminas/vectorizadas.geojson');
+    estado.laminas = await cargarJSON(`${DATOS}laminas/vectorizadas.geojson`);
   } catch { estado.laminas = null; }
 
   try {
     estado.estadoComunas =
-      (await cargarJSON('data/estado-comunas.json')).comunas || [];
+      (await cargarJSON(`${DATOS}estado-comunas.json`)).comunas || [];
   } catch { estado.estadoComunas = []; }
   // Cuánta gente vive dentro de cada mapa, por comuna y capa por capa (script
   // 21). Va aparte del inventario porque cada cifra pertenece a una capa de
   // evidencia y no se suman entre capas.
-  try { estado.expuesta = await cargarJSON('data/poblacion-expuesta.json'); }
+  try { estado.expuesta = await cargarJSON(`${DATOS}poblacion-expuesta.json`); }
   catch { estado.expuesta = null; }
   // Qué tiene el visor y con qué peso legal (script 22). Si no está, la sección
   // no se muestra: mejor callar que mostrar un inventario a medias.
-  try { estado.inventario = await cargarJSON('data/inventario.json'); }
+  try { estado.inventario = await cargarJSON(`${DATOS}inventario.json`); }
   catch { estado.inventario = null; }
   try {
-    estado.campamentos = await cargarJSON('data/campamentos-inundacion.geojson');
+    estado.campamentos = await cargarJSON(`${DATOS}campamentos-inundacion.geojson`);
   } catch { estado.campamentos = null; }
   try {
     estado.documentadas =
-      await cargarJSON('data/documentadas/inundaciones-documentadas.geojson');
+      await cargarJSON(`${DATOS}documentadas/inundaciones-documentadas.geojson`);
   } catch { estado.documentadas = null; }
   // Capa B — huella observada por Sentinel-1. Las tres piezas se cargan por
   // separado a propósito: la cobertura vale por sí sola aunque no haya ninguna
   // huella (sirve para responder "el satélite miró y no vio agua"), y el índice
   // sólo aporta el resumen del evento.
-  try { estado.sar = await cargarJSON('data/sar/huella-observada.geojson'); }
+  try { estado.sar = await cargarJSON(`${DATOS}sar/huella-observada.geojson`); }
   catch { estado.sar = null; }
-  try { estado.sarCobertura = await cargarJSON('data/sar/cobertura-sar.geojson'); }
+  try { estado.sarCobertura = await cargarJSON(`${DATOS}sar/cobertura-sar.geojson`); }
   catch { estado.sarCobertura = null; }
-  try { estado.sarIndice = await cargarJSON('data/sar/indice.json'); }
+  try { estado.sarIndice = await cargarJSON(`${DATOS}sar/indice.json`); }
   catch { estado.sarIndice = null; }
 
   const p = puntos.procedencia || {};
@@ -361,7 +364,7 @@ function agregarPlano(m, p) {
     // archivos se publican ya normalizados a ASCII (script 10), pero un 404 acá
     // no da error visible: la capa simplemente se ve vacía, que es el peor modo
     // de fallar. Cinturón y tirantes.
-    url: `data/planos/${encodeURIComponent(p.archivo)}`,
+    url: `${DATOS}planos/${encodeURIComponent(p.archivo)}`,
     coordinates: [[w, n], [e, n], [e, s], [w, s]],
   });
   // Debajo de los puntos críticos y de las áreas de riesgo: el plano es el
@@ -1182,6 +1185,18 @@ const FENOMENO = {
   napa_freatica: 'afloramiento de napa',
   litoral: 'inundación litoral (marejada), no fluvial',
 };
+/** El desglose de las áreas de riesgo por fenómeno. Un número solo se lee como
+ *  «inundación», y casi un tercio es napa, drenaje o mar (REGLAS §1.4). Un tipo
+ *  sin nombre acá se muestra tal cual: esconderlo haría que la suma no cuadre. */
+const FENOMENO_AREAS = {
+  fluvial: 'de desborde de cauces',
+  napa_freatica: 'de afloramiento de napa',
+  anegamiento: 'de anegamiento por drenaje',
+  litoral: 'de inundación desde el mar',
+};
+const desgloseFenomeno = (cuenta) => listaEnEspanol(Object.entries(cuenta)
+  .sort((a, b) => b[1] - a[1])
+  .map(([t, k]) => `${k.toLocaleString('es-CL')} ${FENOMENO_AREAS[t] || t}`));
 const CLASE_NIVEL = {
   'Muy Alto': 'p-muyalto', 'Alto': 'p-alto', 'Medio': 'p-medio', 'Bajo': 'p-bajo',
 };
@@ -2815,6 +2830,11 @@ function renderCifras() {
   const cronicos = estado.puntos.features.filter((f) => f.properties.cronico).length;
   const comunasConArea = new Set(
     (estado.areasRiesgo?.features || []).map((f) => f.properties.comuna)).size;
+  const porFenomeno = {};
+  for (const f of estado.areasRiesgo?.features || []) {
+    const t = f.properties.tipo_hidrico || 'sin fenómeno declarado';
+    porFenomeno[t] = (porFenomeno[t] || 0) + 1;
+  }
   const camp = estado.campamentos?.features || [];
   const hogares = camp.reduce((a, f) => a + (f.properties.hogares || 0), 0);
   const datos = [
@@ -2822,7 +2842,8 @@ function renderCifras() {
       t: 'puntos críticos de inundación registrados por SENAPRED' },
     { n: cronicos, t: 'de ellos son crónicos: se repiten temporada tras temporada' },
     { n: estado.areasRiesgo?.features.length || 0,
-      t: `áreas de riesgo de planes reguladores publicadas por el MINVU, en ${comunasConArea} comunas` },
+      t: `áreas de riesgo de planes reguladores publicadas por el MINVU, en ${comunasConArea} comunas`
+        + (comunasConArea ? `: ${desgloseFenomeno(porFenomeno)}` : '') },
     { n: estado.planos?.length || 0,
       t: 'planos de plan regulador ubicados sobre el mapa' },
   ];
@@ -2865,7 +2886,8 @@ function renderInventario() {
   const filas = [];
   filas.push(`<li><strong>Área de riesgo de plan regulador, publicada por el MINVU</strong>
     (su dibujo de los planos oficiales, que el MINVU declara información referencial)<strong>:</strong>
-    ${n(norm.poligonos)} polígonos en ${n(norm.comunas)} comunas.
+    ${n(norm.poligonos)} polígonos en ${n(norm.comunas)} comunas${
+      norm.por_fenomeno ? `: ${esc(desgloseFenomeno(norm.por_fenomeno))}` : ''}.
     ${conRes.length ? `En ${conRes.length} el dato trae la resolución publicada en el
     Diario Oficial: ${listaEnEspanol(conRes)}.` : ''}
     ${norm.sin_resolucion_declarada.length ? `En las otras ${norm.sin_resolucion_declarada.length}

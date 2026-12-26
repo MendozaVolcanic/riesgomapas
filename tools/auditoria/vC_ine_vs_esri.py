@@ -37,7 +37,7 @@ def control():
     print('control OK')
 
 def main():
-    esri = gpd.read_file(R / 'data/processed/censo/censo-2024-araucania.geojson')
+    esri = gpd.read_file(R / 'data/processed/araucania/censo/censo-2024.geojson')
     ine_m = gpd.read_file(P, layer='Manzanas_CPV24'); ine_e = gpd.read_file(P, layer='Entidades_CPV24'); ine_a = gpd.read_file(P, layer='Aldeas_CPV24')
     ine = pd.concat([ine_m, ine_e]); 
     print('INE manzanas+entidades', len(ine), 'aldeas', len(ine_a), 'pob', int(ine.n_per.sum()), int(ine_a.n_per.sum()))

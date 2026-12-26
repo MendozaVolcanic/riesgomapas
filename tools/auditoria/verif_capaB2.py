@@ -7,10 +7,10 @@ from shapely.geometry import shape, Point
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 R=Path(__file__).resolve().parents[2]
-H=json.loads((R/"web/data/sar/huella-observada.geojson").read_text(encoding="utf-8"))["features"]
-C=json.loads((R/"web/data/sar/cobertura-sar.geojson").read_text(encoding="utf-8"))["features"]
-P=json.loads((R/"web/data/puntos-criticos-inundacion.geojson").read_text(encoding="utf-8"))["features"]
-ds=rasterio.open(R/"data/processed/sar/2026-07-30_sistema_frontal/terreno.tif")
+H=json.loads((R/"web/data/araucania/sar/huella-observada.geojson").read_text(encoding="utf-8"))["features"]
+C=json.loads((R/"web/data/araucania/sar/cobertura-sar.geojson").read_text(encoding="utf-8"))["features"]
+P=json.loads((R/"web/data/araucania/puntos-criticos-inundacion.geojson").read_text(encoding="utf-8"))["features"]
+ds=rasterio.open(R/"data/processed/araucania/sar/2026-07-30_sistema_frontal/terreno.tif")
 dem=ds.read(1); pend=ds.read(2)
 geos=[shape(f["geometry"]).buffer(0) for f in H]
 cent=[g.representative_point() for g in geos]

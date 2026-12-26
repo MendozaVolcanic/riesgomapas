@@ -1,0 +1,102 @@
+# Configuración territorial: Región de Ñuble (código DPA 16).
+# Lo común a todas las regiones está en config/comun.yaml.
+
+region:
+  nombre: "ÑUBLE"
+  titulo: "Ñuble"
+  busca: "nuble"
+  codigo_dpa: "16"
+  # Límite del INE (Censo 2024): -72.886, -37.198, -71.007, -36.005, con holgura.
+  bbox: [-72.93, -37.24, -70.96, -35.96]
+  utm:
+    principal: "EPSG:32718"
+    cordillera: "EPSG:32719"
+    limite_lon: -72.0
+
+vista: [-73.20, -37.50, -70.70, -35.70]
+
+# Cartografía censal del INE, bajada el 25-dic-2026.
+censo:
+  sha256: "190941763ee8f55c6d52bc777a9db603bc6ccde995f0c9d925cba2a87679679e"
+  esperado:                     # [polígonos, personas] por unidad
+    manzana_urbana: [5467, 334987]
+    manzana_aldea: [386, 18983]
+    entidad_rural: [1893, 154236]
+  localidades_min: 1000
+
+# El agregado del MINVU no tiene servicio regional propio para Ñuble: PRC_NUBLE trae
+# la zonificación, sin capas de riesgo aparte (revisado el 25-dic-2026).
+minvu:
+  geoide: "PRC_Nuble"
+  regional: null
+
+# Los documentos de los planes están indexados, pero nadie los ha abierto buscando
+# láminas. El visor lo dice así: «no buscadas», no «no encontradas».
+laminas_buscadas: false
+
+# Qué tiene otra región y aquí no existe. Se muestra tal cual en la ficha.
+no_disponible:
+  - "un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+
+provincias:
+  Diguillin:
+    - BULNES
+    - CHILLÁN
+    - CHILLÁN VIEJO
+    - EL CARMEN
+    - PEMUCO
+    - PINTO
+    - QUILLÓN
+    - SAN IGNACIO
+    - YUNGAY
+  Itata:
+    - COBQUECURA
+    - COELEMU
+    - NINHUE
+    - PORTEZUELO
+    - QUIRIHUE
+    - RÁNQUIL
+    - TREHUACO        # así lo escriben el INE y SENAPRED; en el mapa se ve también «Treguaco»
+  Punilla:
+    - COIHUECO
+    - ÑIQUÉN
+    - SAN CARLOS
+    - SAN FABIÁN
+    - SAN NICOLÁS
+
+# Dos crecidas, cada una por separado. Nunca se unen en una sola mancha.
+# Sentinel-1A pasó sobre toda la región (órbita 91) y sobre su parte poniente u
+# oriente (órbita 83) el mismo día en las dos. La órbita 156 pasó el 1-jul y el
+# 30-ago: demasiado después, no se usa.
+eventos_validacion:
+  - id: "2023-08-18_sistema_frontal"
+    nombre: "Sistema frontal de agosto de 2023"
+    fecha_inicio: "2023-08-18"
+    fecha_fin: "2023-08-25"
+    rios: ["Itata", "Ñuble"]
+    fuente: "Decretos 218 y 219 de 2023 (Interior) y prensa, ago-2023"
+    sar:
+      # Al catálogo le faltan las pasadas de la órbita 91 del 1 y del 13 de agosto. Para
+      # tener referencia se retrocede a junio, sin la pasada del 26: ese día la región
+      # estaba inundada por la crecida anterior.
+      pre_desde: "2023-06-01"
+      pre_excluir: ["2023-06-26"]
+      post_desde: "2023-08-22"
+      post_hasta: "2023-08-25"
+  - id: "2023-06-20_sistema_frontal"
+    nombre: "Sistema frontal de junio de 2023"
+    fecha_inicio: "2023-06-20"
+    fecha_fin: "2023-06-26"
+    rios: ["Itata", "Ñuble", "Perquilauquén"]
+    fuente: "Decreto 172 de 2023 (Interior): desde el 20-jun; SENAPRED, alerta roja del 24-jun"
+    sar:
+      pre_desde: "2023-04-20"
+      post_desde: "2023-06-24"
+      post_hasta: "2023-06-26"
+
+anio_instrumento_comuna: {}
+
+correcciones_nombre_comuna:
+  "Treguaco": "Trehuaco"
+
+laminas_de_respaldo: {}

@@ -14,15 +14,15 @@ from shapely.geometry import shape
 R = Path(__file__).resolve().parents[2]
 JS = R / 'tools/auditoria/fA_veredicto_censo.js'
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
-cfg = yaml.safe_load(open(R / 'config/araucania.yaml', encoding='utf-8'))['sar']
-d = json.load(open(R / 'data/processed/censo/censo-2024-araucania.geojson', encoding='utf-8'))
+cfg = yaml.safe_load(open(R / 'config/regiones/araucania.yaml', encoding='utf-8'))['sar']
+d = json.load(open(R / 'data/processed/araucania/censo/censo-2024.geojson', encoding='utf-8'))
 pts = []
 for f in d['features']:
     g = shape(f['geometry'])
     if g.is_empty: continue
     rp = g.representative_point(); p = f['properties']
     pts.append({'lon': rp.x, 'lat': rp.y, 'n': int(p.get('n_per') or 0), 'comuna': p.get('NOM_COMUNA'), 'u': p.get('unidad_censal'), 'rio': int(p.get('n_fuente_agua_rio') or 0)})
-with rasterio.open(R / 'data/processed/sar/2026-07-30_sistema_frontal/terreno.tif') as r:
+with rasterio.open(R / 'data/processed/araucania/sar/2026-07-30_sistema_frontal/terreno.tif') as r:
     vals = list(r.sample([(p['lon'], p['lat']) for p in pts]))
 for p, v in zip(pts, vals):
     dem, pend = float(v[0]), float(v[1])

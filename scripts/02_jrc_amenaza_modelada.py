@@ -19,7 +19,7 @@ Araucanía. Donde no hay estudio local ni huella observada, esto es lo que hay.
 
 Fuente: https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/FLOODS/GlobalMaps/
 Requiere: nada (baja los GeoTIFF globales del JRC)
-Salida: data/processed/jrc/araucania_rp<N>.tif  (+ GeoJSON de contorno para el web)
+Salida: data/processed/<region>/jrc/rp<N>.tif  (+ GeoJSON de contorno para el web)
 """
 from __future__ import annotations
 
@@ -137,14 +137,14 @@ def main() -> None:
             if not extraido.exists():
                 z.extract(tifs[0], destino_raw)
 
-        rec = recortar(extraido, bbox, DATA_PROC / "jrc" / f"araucania_rp{rp}.tif")
+        rec = recortar(extraido, bbox, DATA_PROC / "jrc" / f"rp{rp}.tif")
         if not rec:
             continue
 
         meta = procedencia(
             fuente=f"JRC Global River Flood Hazard Map — período de retorno {rp} años",
             url=f"{BASE}/floodMapGL_rp{rp}y.zip",
-            metodo=f"Recorte al bbox de La Araucanía y vectorización de píxeles con "
+            metodo=f"Recorte al bbox de {cfg['region']['titulo']} y vectorización de píxeles con "
                    f"profundidad > {UMBRAL_M} m",
             capa_evidencia="C_modelado",
             incertidumbre="Resolución ~1 km (30 arcsec): un píxel cubre varias manzanas. "

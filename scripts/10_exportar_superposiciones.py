@@ -13,8 +13,8 @@ las superposiciones de imagen por sus cuatro esquinas en lon/lat, e interpola
 linealmente entre ellas: una imagen en UTM se vería progresivamente corrida hacia
 los bordes de la hoja.
 
-Requiere: 08_georreferenciar_grilla.py (los GeoTIFF de data/processed/georreferenciado/)
-Salida: web/data/planos/<nombre>.png + web/data/planos/indice.json
+Requiere: 08_georreferenciar_grilla.py (los GeoTIFF de data/processed/<region>/georreferenciado/)
+Salida: web/data/<region>/planos/<nombre>.png + web/data/<region>/planos/indice.json
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ from rasterio.warp import calculate_default_transform, reproject, transform_boun
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, WEB_DATA, log, procedencia  # noqa: E402
+from comun import solo_para, DATA_PROC, WEB_DATA, log, procedencia  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -183,6 +183,7 @@ def estado_de_tramite(nombre: str) -> tuple[str, str]:
 
 
 def main() -> None:
+    solo_para("araucania")
     origen = DATA_PROC / "georreferenciado"
     tifs = sorted(origen.glob("*.tif"))
     if not tifs:
@@ -192,7 +193,7 @@ def main() -> None:
             "regenerarlos antes con:\n"
             "    python scripts/08_georreferenciar_grilla.py --todas\n"
             "que a su vez necesita los PDF de data/raw/ (scripts 03 y 12).\n"
-            "No se reescribe web/data/planos/indice.json para no borrar lo que "
+            "No se reescribe web/data/<region>/planos/indice.json para no borrar lo que "
             "ya está publicado.")
 
     log(f"{len(tifs)} planos georreferenciados a publicar")

@@ -35,7 +35,7 @@ Requiere: nada por código — la lámina PNG y los puntos de control se pasan
         03_descargar_documentos.py o 07_buscar_laminas_riesgo.py, y los puntos
         de control se arman a mano (o se exportan desde QGIS): es el camino
         para cuando 08_georreferenciar_grilla.py rechaza una lámina.
-Salida: data/processed/georreferenciado/<lamina>.tif + su .json de procedencia
+Salida: data/processed/<region>/georreferenciado/<lamina>.tif + su .json de procedencia
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ from pyproj import Transformer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, log, procedencia  # noqa: E402
+from comun import solo_para, DATA_PROC, log, procedencia  # noqa: E402
 from georref import (  # noqa: E402,F401  (se reexportan para los tests)
     UMBRAL_MANZANA,
     UMBRAL_PREDIAL,
@@ -116,6 +116,7 @@ PLANTILLA = {
 
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lamina", nargs="?", help="PNG de la lámina")

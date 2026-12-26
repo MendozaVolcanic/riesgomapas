@@ -19,11 +19,11 @@ Qué cuidado tiene:
 - «Sin cartografía» es sólo la comuna que no aparece en ninguna capa cartográfica
   (área de riesgo, trazado derivado, plano ubicado o lámina localizada).
 
-Lee sólo lo que el visor ya publica en `web/data/`, así que el inventario describe
+Lee sólo lo que el visor ya publica en `web/data/<region>/`, así que el inventario describe
 exactamente lo que una persona ve.
 
 Requiere: 19_estado_comunas.py (y, a través de él, 01, 06, 09, 10, 13, 14, 15, 18).
-Salida: web/data/inventario.json (unos 5 kB, va offline en el visor).
+Salida: web/data/<region>/inventario.json (unos 5 kB, va offline en el visor).
 """
 from __future__ import annotations
 
@@ -32,9 +32,9 @@ import unicodedata
 from collections import Counter
 from datetime import datetime, timezone
 
-from comun import RAIZ, log, procedencia
+from comun import WEB_DATA, cargar_config, log, procedencia
 
-WEB = RAIZ / "web" / "data"
+WEB = WEB_DATA
 SALIDA = WEB / "inventario.json"
 
 # Estado en el registro EAE -> grupo. Lista cerrada a propósito (ver docstring).
@@ -91,20 +91,24 @@ def con_tildes(nombre: str, conocidos: set[str]) -> str:
     return nombre
 
 
-def _j(rel: str):
+def _j(rel: str, vacio=None):
+    """Un archivo del visor. Con `vacio`, la capa puede no existir en la región."""
+    if vacio is not None and not (WEB / rel).exists():
+        return vacio
     return json.loads((WEB / rel).read_text(encoding="utf-8"))
 
 
 def main() -> None:
     comunas = _j("estado-comunas.json")["comunas"]
     areas = _j("areas-riesgo-inundacion.geojson")["features"]
-    laminas = _j("laminas/vectorizadas.geojson")["features"]
-    planos = _j("planos/indice.json")["planos"]
+    laminas = _j("laminas/vectorizadas.geojson", {"features": []})["features"]
+    planos = _j("planos/indice.json", {"planos": []})["planos"]
     catalogo = _j("catalogo-documentos.json")["comunas"]
     puntos = _j("puntos-criticos-inundacion.geojson")["features"]
     camp = _j("campamentos-inundacion.geojson")["features"]
-    gore = _j("gore/amenaza-inundacion.geojson")["features"]
-    sar = _j("sar/indice.json")
+    gore = _j("gore/amenaza-inundacion.geojson", {"features": []})["features"]
+    sar = _j("sar/indice.json", {})
+    cfg = cargar_config()
 
     # A normativo: por comuna, con la resolución si el dato la trae.
     por_comuna: dict[str, dict] = {}
@@ -116,6 +120,9 @@ def main() -> None:
         d["instrumento"] = d["instrumento"] or p.get("instrumento")
     normativo = {
         "poligonos": len(areas),
+        # Río, napa, drenaje y mar son fenómenos distintos (REGLAS §1.4).
+        "por_fenomeno": dict(Counter(
+            f["properties"]["tipo_hidrico"] for f in areas).most_common()),
         "comunas": len(por_comuna),
         "con_resolucion": sorted((d for d in por_comuna.values() if d["instrumento"]),
                                  key=lambda d: d["comuna"]),
@@ -163,6 +170,7 @@ def main() -> None:
         "comunas_con_lamina": sum(1 for c in catalogo
                                   if any(d.get("laminas") for d in c["documentos"])),
         "por_estado": por_estado,
+        "laminas_buscadas": cfg["laminas_buscadas"],
     }
 
     nombres = ({f["properties"]["comuna"].title() for f in puntos}
@@ -195,7 +203,12 @@ def main() -> None:
                             "hogares": sum(f["properties"].get("hogares") or 0 for f in camp)},
             "sar": {"hectareas_con_agua": resumen_sar.get("hectareas"),
                     "km2_observados": resumen_sar.get("km2_observados"),
-                    "evento": (sar.get("evento") or {}).get("nombre")},
+                    "evento": (sar.get("evento") or {}).get("nombre"),
+                    # Cada crecida por separado: sus hectáreas no se suman.
+                    "eventos": [{"evento": e["evento"]["nombre"],
+                                 "hectareas_con_agua": e["resumen"]["hectareas"],
+                                 "km2_observados": e["resumen"]["km2_observados"]}
+                                for e in sar.get("eventos") or []]},
             "gore": {"poligonos": len(gore)},
             "jrc": {"periodos_de_retorno": len(list((WEB / "jrc").glob("rp*.geojson")))},
         },

@@ -35,7 +35,7 @@
  *     los eventos o si el bootstrap no produce ninguna réplica válida.
  *
  * Uso: node tools/auditoria/vH_inferencia_pesos.js EVENTOS.json PUNTOS_CENSO.json [--salida RES.json] [--semilla N]
- *        [--pesos web/data/pesos-capas.json] [--costo C_gore_maxima,C_jrc100] [--sin-conglomerados]
+ *        [--pesos web/data/araucania/pesos-capas.json] [--costo C_gore_maxima,C_jrc100] [--sin-conglomerados]
  *      node tools/auditoria/vH_inferencia_pesos.js --control EVENTOS.json PUNTOS_CENSO.json
  */
 'use strict';
@@ -177,7 +177,7 @@ function costo(h, pts, capas) {
   return { sube, tot };
 }
 
-/** Lo que lee el visor: web/data/pesos-capas.json. Una capa de modelo queda
+/** Lo que lee el visor: web/data/araucania/pesos-capas.json. Una capa de modelo queda
  *  «validada» sólo si la cota inferior de su lift supera 1. */
 function pesosParaVisor(tabla, n, grupos, semilla) {
   const capas = {};

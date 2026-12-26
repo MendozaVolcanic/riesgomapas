@@ -1,7 +1,7 @@
 """Pesos de las capas medidos contra inundaciones documentadas.
 
 Por qué: desde el 6-dic-2026 el titular no sube un modelo por una regla escrita
-a mano, sino si su lift medido tiene cota inferior > 1 (web/data/pesos-capas.json,
+a mano, sino si su lift medido tiene cota inferior > 1 (web/data/araucania/pesos-capas.json,
 producido por tools/auditoria/vH_inferencia_pesos.js). Si el archivo dijera
 «validada» sin que el intervalo lo sostenga, el visor subiría el nivel por una
 afirmación que los datos no respaldan. Estas pruebas atan la etiqueta a su número.
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-PESOS = RAIZ / "web" / "data" / "pesos-capas.json"
+PESOS = RAIZ / "web" / "data" / "araucania" / "pesos-capas.json"
 
 
 def cargar() -> dict:
@@ -43,10 +43,10 @@ def test_cada_numero_trae_su_error():
 
 def test_el_service_worker_lo_guarda_offline():
     sw = (RAIZ / "web" / "sw.js").read_text(encoding="utf-8")
-    assert "'data/pesos-capas.json'" in sw
+    assert "'data/araucania/pesos-capas.json'" in sw
 
 
 def test_evaluar_lee_el_archivo_y_no_escribe_pesos_a_mano():
     app = (RAIZ / "web" / "app.js").read_text(encoding="utf-8")
-    assert "cargarJSON('data/pesos-capas.json')" in app
+    assert "cargarJSON(`${DATOS}pesos-capas.json`)" in app
     assert "validada === true" in app

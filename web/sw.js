@@ -15,7 +15,7 @@
  */
 // Subir este número en cada publicación: al activarse, el service worker borra
 // las cachés de versiones anteriores.
-const VERSION = 'riesgomapas-v41';
+const VERSION = 'riesgomapas-v42';
 const CACHE_APP = `${VERSION}-app`;
 // La caché de teselas NO lleva la versión en el nombre, a propósito: son
 // imágenes del mapa base que no cambian cuando cambia el sitio, y son lo más
@@ -38,7 +38,7 @@ const ARMAZON = [
   'fondo.js',
   'catalogo.js',
   'manifest.json',
-  'data/catalogo-documentos.json',
+  'data/araucania/catalogo-documentos.json',
   'vendor/maplibre-gl.js',
   'vendor/maplibre-gl.css',
   'vendor/pmtiles.js',
@@ -46,26 +46,26 @@ const ARMAZON = [
   'vendor/fuentes/Noto Sans Medium/0-255.pbf',
   // El nombre lleva la fecha del mapa: al regenerarlo, actualizar también acá
   // (lo comprueba tests/test_fondo_mapa.py).
-  'data/fondo/indice.json',
-  'data/fondo/base-20261224.pmtiles',
-  'data/puntos-criticos-inundacion.geojson',
-  'data/areas-riesgo-inundacion.geojson',
-  'data/campamentos-inundacion.geojson',
-  'data/indice-comunas.json',
-  'data/estado-comunas.json',
+  'data/araucania/fondo/indice.json',
+  'data/araucania/fondo/base-20261224.pmtiles',
+  'data/araucania/puntos-criticos-inundacion.geojson',
+  'data/araucania/areas-riesgo-inundacion.geojson',
+  'data/araucania/campamentos-inundacion.geojson',
+  'data/araucania/indice-comunas.json',
+  'data/araucania/estado-comunas.json',
   // Límite comunal y nombres de localidad: sin ellos, sin señal el buscador no
   // encuentra el pueblo y la ficha no sabe de qué comuna hablar.
-  'data/territorio/comunas.geojson',
-  'data/territorio/localidades.json',
-  'data/poblacion-expuesta.json',
-  'data/inventario.json',
-  'data/fuentes.json',
-  'data/originales.json',
-  'data/laminas/vectorizadas.geojson',
+  'data/araucania/territorio/comunas.geojson',
+  'data/araucania/territorio/localidades.json',
+  'data/araucania/poblacion-expuesta.json',
+  'data/araucania/inventario.json',
+  'data/araucania/fuentes.json',
+  'data/araucania/originales.json',
+  'data/araucania/laminas/vectorizadas.geojson',
   // Pesos medidos de cada capa (vH_inferencia_pesos.js). Sin ellos el titular
   // no valida ningún modelo: sin señal tiene que responder igual que con señal.
-  'data/pesos-capas.json',
-  'data/documentadas/inundaciones-documentadas.geojson',
+  'data/araucania/pesos-capas.json',
+  'data/araucania/documentadas/inundaciones-documentadas.geojson',
 ];
 
 self.addEventListener('install', (e) => {
@@ -74,19 +74,19 @@ self.addEventListener('install', (e) => {
     // addAll falla entero si un recurso falta; se agregan de a uno para que
     // una capa opcional ausente no impida instalar el service worker.
     await Promise.all(ARMAZON.map((u) => c.add(u).catch(() => null)));
-    await c.add('data/jrc/rp100.geojson').catch(() => null);
+    await c.add('data/araucania/jrc/rp100.geojson').catch(() => null);
     // Capa C regional del GORE. Faltaba, y su ausencia MENTÍA: sin señal la
     // ficha decía «capa no disponible en esta instalación» para una capa que sí
     // está publicada — y es la más fina que tiene el visor.
-    await c.add('data/gore/amenaza-inundacion.geojson').catch(() => null);
-    await c.add('data/planos/indice.json').catch(() => null);
+    await c.add('data/araucania/gore/amenaza-inundacion.geojson').catch(() => null);
+    await c.add('data/araucania/planos/indice.json').catch(() => null);
     // Capa B (huella observada por Sentinel-1). Igual que el JRC: se agregan de
     // a uno y con `.catch`, porque todavía pueden no existir y un 404 dentro de
     // `addAll` dejaría al service worker sin instalar — o sea, sin visor offline,
     // que es justo lo que se necesita durante una inundación.
-    for (const u of ['data/sar/huella-observada.geojson',
-                     'data/sar/cobertura-sar.geojson',
-                     'data/sar/indice.json']) {
+    for (const u of ['data/araucania/sar/huella-observada.geojson',
+                     'data/araucania/sar/cobertura-sar.geojson',
+                     'data/araucania/sar/indice.json']) {
       await c.add(u).catch(() => null);
     }
     self.skipWaiting();

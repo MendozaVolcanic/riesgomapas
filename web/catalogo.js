@@ -206,7 +206,7 @@ function renderDescargas(d) {
 
 async function inicio() {
   try {
-    const r = await fetch('data/catalogo-documentos.json');
+    const r = await fetch('data/araucania/catalogo-documentos.json');
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     CATALOGO = await r.json();
   } catch (e) {
@@ -214,8 +214,8 @@ async function inicio() {
     return;
   }
   // Opcionales: si faltan, el índice de documentos funciona igual.
-  try { FUENTES = await (await fetch('data/fuentes.json')).json(); } catch { /* sin planes */ }
-  try { ORIGINALES = (await (await fetch('data/originales.json')).json()).originales; } catch { /* sin copias */ }
+  try { FUENTES = await (await fetch('data/araucania/fuentes.json')).json(); } catch { /* sin planes */ }
+  try { ORIGINALES = (await (await fetch('data/araucania/originales.json')).json()).originales; } catch { /* sin copias */ }
   renderFuentes();
   try { renderDescargas(await (await fetch('descargas/indice.json')).json()); } catch { /* sin archivos */ }
   const p = CATALOGO.procedencia || {};

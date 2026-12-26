@@ -48,8 +48,8 @@ import yaml
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 RAIZ = Path(__file__).resolve().parents[2]
-CENSO = RAIZ / "data/processed/censo/censo-2024-araucania.geojson"
-TERRENO = RAIZ / "data/processed/sar/2026-07-30_sistema_frontal/terreno.tif"
+CENSO = RAIZ / "data/processed/araucania/censo/censo-2024.geojson"
+TERRENO = RAIZ / "data/processed/araucania/sar/2026-07-30_sistema_frontal/terreno.tif"
 JS = Path(__file__).with_name("fA_veredicto_censo.js")
 
 
@@ -60,7 +60,7 @@ def problemas_geoide(gj: dict, bbox: list[float]) -> list[str]:
     reproyectar, ningún punto del censo (en grados) cae dentro de ningún
     polígono (en metros), y D6 daba 0 sin avisar (6-dic-2026). Se exige
     GeoJSON con `properties` y todas las coordenadas dentro del recuadro de la
-    región, el mismo de config/araucania.yaml.
+    región, el mismo de config/regiones/araucania.yaml.
     """
     if gj.get("type") != "FeatureCollection" or not gj.get("features"):
         return ["no es un FeatureCollection de GeoJSON con features (¿Esri JSON crudo?)"]
@@ -113,7 +113,7 @@ def main() -> int:
     ap.add_argument("--salida", help="JSON intermedio de puntos (fuera del repo)")
     ap.add_argument("--control", action="store_true")
     a = ap.parse_args()
-    bbox = yaml.safe_load(open(RAIZ / "config/araucania.yaml", encoding="utf-8"))["region"]["bbox"]
+    bbox = yaml.safe_load(open(RAIZ / "config/regiones/araucania.yaml", encoding="utf-8"))["region"]["bbox"]
 
     if a.control:
         ok_geoide = control_geoide(bbox)
@@ -128,7 +128,7 @@ def main() -> int:
             print("GEOIDE RECHAZADO: " + "; ".join(p))
             return 2
 
-    cfg = yaml.safe_load(open(RAIZ / "config/araucania.yaml", encoding="utf-8"))["sar"]
+    cfg = yaml.safe_load(open(RAIZ / "config/regiones/araucania.yaml", encoding="utf-8"))["sar"]
     d = json.load(open(CENSO, encoding="utf-8"))
     feats = d["features"]
     pts = []

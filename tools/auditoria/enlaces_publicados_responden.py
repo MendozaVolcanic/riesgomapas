@@ -8,7 +8,7 @@ import io, json, random, sys
 from pathlib import Path
 import requests
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
-W = Path(__file__).resolve().parents[2] / 'web' / 'data'
+W = Path(__file__).resolve().parents[2] / 'web' / 'data' / 'araucania'
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) riesgomapas-auditoria'}
 
 def estado(url):

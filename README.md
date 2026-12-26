@@ -128,7 +128,7 @@ De los 1.374 puntos de SENAPRED en la región, **440 son fluviales**: 434 por
 desborde de cauce y 6 por activación de quebradas. Los otros 934 se conservan en
 `data/processed/` con su etiqueta (quien quiera estudiarlos puede) pero no cuentan
 como inundación. La lista de causas dentro y fuera de alcance vive en
-`config/araucania.yaml`, y **el pipeline se cae si la fuente trae una causa que
+`config/regiones/araucania.yaml`, y **el pipeline se cae si la fuente trae una causa que
 nadie clasificó**: al aplicar esta regla aparecieron cinco causas que se estaban
 yendo en silencio al grupo equivocado.
 
@@ -465,7 +465,7 @@ muestra la ventana del navegador mientras corre.
 
 ```
 riesgomapas/
-├── config/araucania.yaml      # comunas, husos UTM, causas de inundación, eventos
+├── config/regiones/araucania.yaml      # comunas, husos UTM, causas de inundación, eventos
 ├── scripts/
 │   ├── comun.py               # descarga, paginación ArcGIS, procedencia
 │   ├── 01_senapred_...py      # capa D: puntos críticos
@@ -576,7 +576,7 @@ Anclado en el tema, no en una plantilla:
   397 KB con gzip. Hay que asegurarse de que el hosting lo aplique.
 
 - **Capa B: más eventos.** El pipeline está hecho y es reutilizable: basta
-  agregar el evento a `config/araucania.yaml`. Los candidatos naturales son jun-2023
+  agregar el evento a `config/regiones/araucania.yaml`. Los candidatos naturales son jun-2023
   y jul-2006, que darían huellas comparables y permitirían ver qué sectores se
   repiten.
 - **Corrección radiométrica por terreno de la capa B.** Hoy la ladera se descarta

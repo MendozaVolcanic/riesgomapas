@@ -15,9 +15,9 @@ la Ordenanza Local. El SIG es de enero de 2024, anterior a la promulgación.
 
 Requiere: los shapefiles en data/raw/gore_drive/lumaco/ (carpeta pública del
 Gobierno Regional, ids en docs/INVENTARIO_FUENTES.md §1.2c)
-Salida: data/processed/areas_riesgo_lumaco.geojson, y las agrega a
-web/data/areas-riesgo-inundacion.geojson y a
-data/processed/areas_riesgo_prc_araucania.geojson. El script 06 también las lee, para que
+Salida: data/processed/<region>/areas_riesgo_lumaco.geojson, y las agrega a
+web/data/<region>/areas-riesgo-inundacion.geojson y a
+data/processed/<region>/areas_riesgo_prc.geojson. El script 06 también las lee, para que
 regenerar la capa no las pierda.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, DATA_RAW, WEB_DATA, escribir_geojson, log, procedencia  # noqa: E402
+from comun import solo_para, DATA_PROC, DATA_RAW, WEB_DATA, escribir_geojson, log, procedencia  # noqa: E402
 
 RAIZ_RAW = DATA_RAW / "gore_drive" / "lumaco"
 SALIDA = DATA_PROC / "areas_riesgo_lumaco.geojson"
@@ -70,6 +70,7 @@ def combinar(existentes: list[dict], nuevas: list[dict]) -> list[dict]:
 
 
 def main() -> None:
+    solo_para("araucania")
     import geopandas as gpd
     import shapely
 
@@ -96,7 +97,7 @@ def main() -> None:
     # Las dos: la que baja el visor y la base de la que salen el paquete y las
     # auditorías. Agregarla sólo a la publicada las dejaba contando distinto.
     for ruta in (WEB_DATA / "areas-riesgo-inundacion.geojson",
-                 DATA_PROC / "areas_riesgo_prc_araucania.geojson"):
+                 DATA_PROC / "areas_riesgo_prc.geojson"):
         fc = json.loads(ruta.read_text(encoding="utf-8"))
         antes = len(fc["features"])
         fc["features"] = combinar(fc["features"], feats)

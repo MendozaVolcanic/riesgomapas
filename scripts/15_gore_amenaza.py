@@ -41,12 +41,12 @@ ningún canal del Gobierno Regional, así que **no sabemos cómo se construyó**
 Tampoco declara licencia. Antes de publicarlo hay que preguntarle al GORE.
 
 Requiere: nada para el modelo — opcional: 01_senapred_puntos_criticos.py
-  (web/data/puntos-criticos-inundacion.geojson), sólo con --verificar.
+  (web/data/<region>/puntos-criticos-inundacion.geojson), sólo con --verificar.
 
 Salida:
-  data/processed/gore/amenaza-inundacion.geojson
-  data/processed/gore/unidades-geomorfologicas.geojson
-  web/data/gore/amenaza-inundacion.geojson    sólo clases con contenido
+  data/processed/<region>/gore/amenaza-inundacion.geojson
+  data/processed/<region>/gore/unidades-geomorfologicas.geojson
+  web/data/<region>/gore/amenaza-inundacion.geojson    sólo clases con contenido
 
 Uso:
   python scripts/15_gore_amenaza.py
@@ -63,6 +63,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from comun import (  # noqa: E402
+    solo_para,
     DATA_PROC,
     WEB_DATA,
     escribir_geojson,
@@ -151,6 +152,7 @@ def descargar(nombre_servicio: str, donde: str = "1=1") -> list[dict]:
 
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--verificar", action="store_true",

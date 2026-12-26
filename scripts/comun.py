@@ -30,10 +30,38 @@ if sys.stdout.encoding and sys.stdout.encoding.lower() not in ("utf-8", "utf8"):
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
 RAIZ = Path(__file__).resolve().parent.parent
-DATA_RAW = RAIZ / "data" / "raw"
-DATA_PROC = RAIZ / "data" / "processed"
-WEB_DATA = RAIZ / "web" / "data"
 CONFIG = RAIZ / "config"
+REGIONES = CONFIG / "regiones"
+
+
+def _region_pedida(argv: list[str]) -> str:
+    """Región de esta corrida: `--region nuble`, o La Araucanía si no se dice.
+
+    Se lee acá y se saca de `argv`, para que las rutas de abajo queden puestas
+    antes de que ningún script las use. Cada región escribe en su propia carpeta:
+    así una corrida de Ñuble no puede pisar un archivo de La Araucanía.
+    """
+    region = os.environ.get("RIESGOMAPAS_REGION", "araucania")
+    for i, a in enumerate(argv):
+        if a == "--region" or a.startswith("--region="):
+            if a == "--region" and i + 1 == len(argv):
+                raise SystemExit("falta el nombre después de --region")
+            region = argv[i + 1] if a == "--region" else a.split("=", 1)[1]
+            del argv[i:i + (2 if a == "--region" else 1)]
+            break
+    if not (REGIONES / f"{region}.yaml").exists():
+        raise SystemExit(f"no existe config/regiones/{region}.yaml; hay: "
+                         f"{sorted(p.stem for p in REGIONES.glob('*.yaml'))}")
+    return region
+
+
+REGION = _region_pedida(sys.argv)
+# `data/raw` no va en git: un worktree no lo trae y puede leer el de la copia
+# principal con esta variable.
+DATA_RAW = Path(os.environ.get("RIESGOMAPAS_RAW") or RAIZ / "data" / "raw")
+DATA_PROC = RAIZ / "data" / "processed" / REGION
+DATA_NACIONAL = RAIZ / "data" / "processed" / "nacional"
+WEB_DATA = RAIZ / "web" / "data" / REGION
 
 for _d in (DATA_RAW, DATA_PROC, WEB_DATA):
     _d.mkdir(parents=True, exist_ok=True)
@@ -52,9 +80,24 @@ def log(msg: str) -> None:
     print(f"[{datetime.now():%H:%M:%S}] {msg}", flush=True)
 
 
-def cargar_config(nombre: str = "araucania.yaml") -> dict:
-    with open(CONFIG / nombre, encoding="utf-8") as fh:
-        return yaml.safe_load(fh)
+def cargar_config(nombre: str | None = None) -> dict:
+    """Un YAML de config/, o la configuración de la región de esta corrida: lo
+    común a todas (config/comun.yaml) más lo propio (config/regiones/)."""
+    if nombre:
+        return yaml.safe_load((CONFIG / nombre).read_text(encoding="utf-8"))
+    comun = yaml.safe_load((CONFIG / "comun.yaml").read_text(encoding="utf-8"))
+    propia = yaml.safe_load((REGIONES / f"{REGION}.yaml").read_text(encoding="utf-8"))
+    repetidas = set(comun) & set(propia)
+    if repetidas:
+        raise SystemExit(f"claves en comun.yaml y también en {REGION}.yaml: {repetidas}")
+    return comun | propia
+
+
+def solo_para(*regiones: str) -> None:
+    """Frena un script hecho a mano para los documentos de una región."""
+    if REGION not in regiones:
+        raise SystemExit(f"este script sólo está preparado para {', '.join(regiones)}, "
+                         f"no para {REGION}")
 
 
 def _url_ascii(url: str) -> str:

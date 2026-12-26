@@ -16,7 +16,7 @@ import yaml
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
-WEB = RAIZ / "web" / "data"
+WEB = RAIZ / "web" / "data" / "araucania"
 
 
 def _mod(n, nombre):
@@ -108,4 +108,4 @@ def test_lumaco_no_se_duplica_ni_se_pierde():
 
 def test_funciona_sin_senal():
     sw = (RAIZ / "web/sw.js").read_text(encoding="utf-8")
-    assert "data/fuentes.json" in sw and "data/originales.json" in sw
+    assert "data/araucania/fuentes.json" in sw and "data/araucania/originales.json" in sw

@@ -172,7 +172,7 @@ def main() -> int:
     ap.add_argument("--salida", help="además de imprimir, escribe este .md")
     a = ap.parse_args()
 
-    cfg_reg = yaml.safe_load((RAIZ / "config" / "araucania.yaml").read_text(encoding="utf-8"))
+    cfg_reg = yaml.safe_load((RAIZ / "config" / "regiones" / "araucania.yaml").read_text(encoding="utf-8"))
     prov = {nz(k): v for k, v in cfg_reg["provincias"].items()}
     if nz(a.provincia) not in prov:
         raise SystemExit(f"provincia desconocida: {a.provincia}")
@@ -196,7 +196,7 @@ def main() -> int:
     for lid, cfg in laminas.items():
         if nz(cfg["comuna"]) not in comunas:
             continue
-        ruta = RAIZ / "data" / "processed" / "laminas" / f"{lid}.geojson"
+        ruta = RAIZ / "data" / "processed" / "araucania" / "laminas" / f"{lid}.geojson"
         d = cargar(ruta)
         if not d:
             L += [f"## {lid}", "", "⚠️ No existe su GeoJSON: nada que revisar.", ""]
@@ -275,12 +275,12 @@ def main() -> int:
           "a correr varias operaciones encima. **Las del paquete ya vienen",
           "reparadas** —se reparan al armarlo—, así que esta columna debería estar",
           "en cero; si no lo está, algo se agregó después y hay que mirarlo.", ""]
-    pq = RAIZ / "data" / "processed" / f"paquete_{nz(a.provincia).lower()}"
+    pq = RAIZ / "data" / "processed" / "araucania" / f"paquete_{nz(a.provincia).lower()}"
     gpkg = pq / f"capas_{nz(a.provincia).lower()}.gpkg"
     if gpkg.exists():
         import geopandas as gpd
         import fiona
-        pts = cargar(RAIZ / "web" / "data" / "puntos-criticos-inundacion.geojson")
+        pts = cargar(RAIZ / "web" / "data" / "araucania" / "puntos-criticos-inundacion.geojson")
         xs = [f["geometry"]["coordinates"][0] for f in pts["features"]
               if nz(f["properties"].get("comuna")) in comunas]
         ys = [f["geometry"]["coordinates"][1] for f in pts["features"]
@@ -342,14 +342,14 @@ def main() -> int:
     # tener que abrir el GeoPackage ni preguntarle a nadie.
     L += ["## De dónde sale cada capa", "", "| Capa | Fuente | Enlace |", "|---|---|---|"]
     for ruta, nombre in [
-            ("web/data/areas-riesgo-inundacion.geojson", "areas_riesgo_PRC_MINVU"),
-            ("web/data/puntos-criticos-inundacion.geojson", "puntos_criticos_SENAPRED"),
-            ("web/data/sar/huella-observada.geojson", "huella_observada_satelite"),
-            ("web/data/gore/amenaza-inundacion.geojson", "amenaza_modelada_GORE_2016"),
-            ("web/data/jrc/rp100.geojson", "amenaza_modelada_JRC_100a"),
-            ("web/data/campamentos-inundacion.geojson", "campamentos"),
-            ("data/processed/arclim/desbordes-araucania.geojson", "desbordes_ARClim"),
-            ("web/data/laminas/vectorizadas.geojson", "DERIVADO_* (las láminas)")]:
+            ("web/data/araucania/areas-riesgo-inundacion.geojson", "areas_riesgo_PRC_MINVU"),
+            ("web/data/araucania/puntos-criticos-inundacion.geojson", "puntos_criticos_SENAPRED"),
+            ("web/data/araucania/sar/huella-observada.geojson", "huella_observada_satelite"),
+            ("web/data/araucania/gore/amenaza-inundacion.geojson", "amenaza_modelada_GORE_2016"),
+            ("web/data/araucania/jrc/rp100.geojson", "amenaza_modelada_JRC_100a"),
+            ("web/data/araucania/campamentos-inundacion.geojson", "campamentos"),
+            ("data/processed/araucania/arclim/desbordes.geojson", "desbordes_ARClim"),
+            ("web/data/araucania/laminas/vectorizadas.geojson", "DERIVADO_* (las láminas)")]:
         d = cargar(RAIZ / ruta)
         if not d:
             continue

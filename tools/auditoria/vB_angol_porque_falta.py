@@ -4,7 +4,7 @@ Verificación del hallazgo F-200 (frente B, 2026-11-15). No modifica nada del pr
 
 QUÉ MIDE
     G = AR-2a de GeoIDE capa 29 (descarga propia, EPSG:32718 nativo).
-    N = nuestros AR-2a publicados en web/data/laminas/vectorizadas.geojson.
+    N = nuestros AR-2a publicados en web/data/araucania/laminas/vectorizadas.geojson.
     Cobertura de G por N, el faltante G-N en piezas, y para cada pieza la DENSIDAD
     de marcas triangulares de AR-2a que la propia lámina tiene dibujadas en ese
     lugar, comparada con la densidad dentro de G∩N. Con eso separa tres causas:
@@ -48,7 +48,7 @@ from shapely import affinity
 
 RAIZ = Path(__file__).resolve().parents[2]
 G_JSON = RAIZ / "data/raw/geoide_minvu_araucania_verif/capa29_todo_32718.json"
-N_GEOJSON = RAIZ / "web/data/laminas/vectorizadas.geojson"
+N_GEOJSON = RAIZ / "web/data/araucania/laminas/vectorizadas.geojson"
 CFG = RAIZ / "config/laminas.yaml"
 IDS = ["angol-prc-ar2a-lamina1", "angol-prc-ar2a-lamina2"]
 

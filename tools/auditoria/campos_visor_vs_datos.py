@@ -1,5 +1,5 @@
 """Compara los campos que web/app.js LEE con las claves que los archivos de
-web/data/ REALMENTE traen (auditoría 2026-09-06, frente 2, patrón 1).
+web/data/araucania/ REALMENTE traen (auditoría 2026-09-06, frente 2, patrón 1).
 
 Preguntas del instrumento:
   (1) Si el visor leyera un campo que ningún archivo trae, ¿esto lo ve?
@@ -117,7 +117,7 @@ def main():
 
     print("\n== GEOJSON ==")
     for rel, tabla in LECTURAS.items():
-        ruta = RAIZ / "web" / "data" / rel
+        ruta = RAIZ / "web" / "data" / "araucania" / rel
         try:
             d, feats, cnt, nulos = claves_fc(ruta)
         except Exception as e:  # noqa: BLE001
@@ -137,7 +137,7 @@ def main():
 
     print("\n== JSON ==")
     for rel, (lista, tabla) in LECTURAS_JSON.items():
-        ruta = RAIZ / "web" / "data" / rel
+        ruta = RAIZ / "web" / "data" / "araucania" / rel
         d = json.loads(ruta.read_text(encoding="utf-8"))
         items = d[lista]
         n = len(items)
@@ -157,7 +157,7 @@ def main():
 
     # sar/indice.json: el visor lee evento.{nombre,fecha_inicio,fecha_fin} y
     # resumen.{hectareas,km2}
-    si = json.loads((RAIZ / "web/data/sar/indice.json").read_text(encoding="utf-8"))
+    si = json.loads((RAIZ / "web/data/araucania/sar/indice.json").read_text(encoding="utf-8"))
     print("\n## sar/indice.json top=", sorted(si))
     print("   evento=", json.dumps(si.get("evento"), ensure_ascii=False))
     print("   resumen=", json.dumps(si.get("resumen"), ensure_ascii=False))

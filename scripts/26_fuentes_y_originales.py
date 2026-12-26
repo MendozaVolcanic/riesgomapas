@@ -13,7 +13,7 @@ que una persona miró y anotó en config/originales_revision.yaml.
 
 Requiere: 09 (catálogo), config/planes.yaml, config/fuentes.yaml,
           config/originales_revision.yaml; los PDF de data/raw/
-Salida: web/data/fuentes.json, web/data/originales.json
+Salida: web/data/<region>/fuentes.json, web/data/<region>/originales.json
         (con --preparar CARPETA, además deja ahí las copias listas para subir)
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_RAW, RAIZ, WEB_DATA, log, procedencia, slug  # noqa: E402
+from comun import solo_para, DATA_RAW, RAIZ, WEB_DATA, log, procedencia, slug  # noqa: E402
 
 REPO = "MendozaVolcanic/riesgomapas"
 ETIQUETA = "originales"
@@ -108,6 +108,7 @@ def copias_publicadas() -> dict[str, str]:
 
 
 def main() -> None:
+    solo_para("araucania")
     ap = argparse.ArgumentParser()
     ap.add_argument("--preparar", type=Path)
     a = ap.parse_args()

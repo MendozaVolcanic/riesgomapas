@@ -24,7 +24,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "scripts"))
 m22 = importlib.import_module("22_inventario_visor")
-WEB = RAIZ / "web" / "data"
+WEB = RAIZ / "web" / "data" / "araucania"
 
 
 def _j(p):
@@ -117,3 +117,16 @@ def test_sin_cartografia_dice_cuales_tienen_plan_en_geoide():
     assert "Victoria" in inv["sin_cartografia_con_plan_en_geoide"]
     app = (RAIZ / "web" / "app.js").read_text(encoding="utf-8")
     assert "sin_cartografia_con_plan_en_geoide" in app
+
+
+def test_las_areas_se_cuentan_por_fenomeno():
+    """171 áreas a secas se leen como inundación de río, y no todas lo son."""
+    areas = _j("areas-riesgo-inundacion.geojson")["features"]
+    cuenta = _j("inventario.json")["normativo"]["por_fenomeno"]
+    for tipo in {f["properties"]["tipo_hidrico"] for f in areas}:
+        assert cuenta[tipo] == sum(f["properties"]["tipo_hidrico"] == tipo for f in areas)
+    assert sum(cuenta.values()) == len(areas)
+    # Cada fenómeno publicado tiene nombre en pantalla.
+    app = (RAIZ / "web" / "app.js").read_text(encoding="utf-8")
+    nombres = app.split("const FENOMENO_AREAS = {")[1].split("};")[0]
+    assert all(f"{t}:" in nombres for t in cuenta)

@@ -8,7 +8,7 @@ QUÉ MIDE
     Para cada capa de GeoIDE: features por ZONA/NOM, área en EPSG:32718 (las
     tres comunas están al oeste de 72° O, huso 18S), P_DO / N_DOC / T_DO, y
     cuánto de esa área cubre el polígono que el visor publica para la comuna
-    (web/data/areas-riesgo-inundacion.geojson), y al revés.
+    (web/data/araucania/areas-riesgo-inundacion.geojson), y al revés.
 
 LAS DOS PREGUNTAS DEL INSTRUMENTO
     (1) Si el visor ya tuviera esos polígonos, ¿la prueba lo vería? Sí: mide
@@ -36,7 +36,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 DEST = RAIZ / "data/raw/geoide_minvu_araucania_verif"
 BASE = "https://geoide.minvu.cl/server/rest/services/IPT/PRC_Araucania/FeatureServer"
 CAPAS = {9: "Renaico", 31: "Renaico", 33: "Nueva Imperial", 34: "Toltén", 37: "Toltén"}
-PUB = RAIZ / "web/data/areas-riesgo-inundacion.geojson"
+PUB = RAIZ / "web/data/araucania/areas-riesgo-inundacion.geojson"
 
 
 def get(url, params):

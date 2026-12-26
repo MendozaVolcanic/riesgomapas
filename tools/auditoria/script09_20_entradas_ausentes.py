@@ -6,13 +6,13 @@ de 4 — el sitio 1 lo cubre `script19_entradas_ausentes.py`, el sitio 4
 Corre cada script contra una COPIA en el scratchpad (nunca contra el
 repositorio):
 
-  09 sin laminas_candidatas_municipales.json (data/processed/eae/) — es un
+  09 sin laminas_candidatas_municipales.json (data/processed/araucania/eae/) — es un
      barrido OPCIONAL (una corrida aparte de 07 --prioridad municipales), no
      declarado en el Requiere: de scripts/ORDEN.md para el script 09. La
      conducta correcta es degradar: publicar el catálogo igual, sin los
      documentos municipales, y decirlo con log().
 
-  20 sin estado-comunas.json (web/data/) — SÍ está en el Requiere: de 20 en
+  20 sin estado-comunas.json (web/data/araucania/) — SÍ está en el Requiere: de 20 en
      ORDEN.md (01,06,14,15,18,19). La conducta correcta es SystemExit con
      instrucción, porque TAREAS.md saldría diciendo "nada falta en ninguna
      comuna" en vez de fallar.
@@ -50,20 +50,20 @@ def escenario_09(quitar_municipales: bool) -> tuple[str, list[str]]:
     dest = SCRATCH / f"s09_{nombre}"
     if dest.exists():
         shutil.rmtree(dest)
-    eae_dest = dest / "data" / "processed" / "eae"
-    shutil.copytree(RAIZ / "data" / "processed" / "eae", eae_dest)
-    georref_dest = dest / "data" / "processed" / "georreferenciado"
+    eae_dest = dest / "data" / "processed" / "araucania" / "eae"
+    shutil.copytree(RAIZ / "data" / "processed" / "araucania" / "eae", eae_dest)
+    georref_dest = dest / "data" / "processed" / "araucania" / "georreferenciado"
     georref_dest.mkdir(parents=True)
-    for j in (RAIZ / "data" / "processed" / "georreferenciado").glob("*.json"):
+    for j in (RAIZ / "data" / "processed" / "araucania" / "georreferenciado").glob("*.json"):
         shutil.copy(j, georref_dest / j.name)  # sólo los sidecar: los .tif pesan 298 MB
-    web_dest = dest / "web" / "data"
+    web_dest = dest / "web" / "data" / "araucania"
     web_dest.mkdir(parents=True)
 
     if quitar_municipales:
         (eae_dest / "laminas_candidatas_municipales.json").unlink()
 
     mod = cargar_modulo("09_exportar_catalogo.py", "s09")
-    mod.DATA_PROC = dest / "data" / "processed"
+    mod.DATA_PROC = dest / "data" / "processed" / "araucania"
     mod.WEB_DATA = web_dest
     logs: list[str] = []
     mod.log = logs.append
@@ -86,11 +86,11 @@ def escenario_20(quitar_estado: bool) -> str:
     dest = SCRATCH / f"s20_{nombre}"
     if dest.exists():
         shutil.rmtree(dest)
-    web_dest = dest / "web" / "data"
-    shutil.copytree(RAIZ / "web" / "data", web_dest, ignore=shutil.ignore_patterns("*.png"))
-    proc_dest = dest / "data" / "processed"
+    web_dest = dest / "web" / "data" / "araucania"
+    shutil.copytree(RAIZ / "web" / "data" / "araucania", web_dest, ignore=shutil.ignore_patterns("*.png"))
+    proc_dest = dest / "data" / "processed" / "araucania"
     (proc_dest / "laminas").mkdir(parents=True)
-    origen_censo = RAIZ / "data" / "processed" / "laminas" / "_censo_reticulas.json"
+    origen_censo = RAIZ / "data" / "processed" / "araucania" / "laminas" / "_censo_reticulas.json"
     if origen_censo.exists():
         shutil.copy(origen_censo, proc_dest / "laminas" / "_censo_reticulas.json")
 

@@ -37,7 +37,7 @@ un pipeline que publica en silencio números distintos de los documentados es pe
 que uno que falla.
 
 Requiere: nada (baja del ArcGIS de ARClim/MMA)
-Salida: data/processed/arclim/desbordes-araucania.geojson
+Salida: data/processed/<region>/arclim/desbordes.geojson
 """
 from __future__ import annotations
 
@@ -157,7 +157,7 @@ def main() -> None:
         salida.append({"type": "Feature", "geometry": f["geometry"],
                        "properties": props})
 
-    log(f"  {len(salida)} sitios en La Araucanía, "
+    log(f"  {len(salida)} sitios en {cfg['region']['titulo']}, "
         f"{len({s['properties']['nombre_comuna'] for s in salida})} comunas")
 
     meta = procedencia(
@@ -167,7 +167,7 @@ def main() -> None:
                "Naciones Unidas / Centro de Cambio Global UC)",
         url=URL_VISTA,
         metodo="descarga de la API pública de ARClim (/api/datos/sitios_desbordes/"
-               "geojson) y filtro por comuna de La Araucanía. Se EXCLUYEN los "
+               f"geojson) y filtro por comuna de {cfg['region']['titulo']}. Se EXCLUYEN los "
                "índices de amenaza presente (t25/t50/t100) por ser constantes "
                "nacionales de 0,4/0,6/0,8: recodifican el período de retorno y no "
                "distinguen una localidad de otra.",
@@ -178,7 +178,7 @@ def main() -> None:
         escala_original="puntual, un sitio por centro poblado",
         fecha_dato="2022",
     )
-    escribir_geojson(salida, DATA_PROC / "arclim" / "desbordes-araucania.geojson", meta)
+    escribir_geojson(salida, DATA_PROC / "arclim" / "desbordes.geojson", meta)
 
     faltan = sorted(comunas - {norm(s["properties"]["nombre_comuna"]) for s in salida})
     if faltan:

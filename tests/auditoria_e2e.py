@@ -31,7 +31,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 WEB = RAIZ / "web"
-CAPTURAS = RAIZ / "data" / "processed" / "auditoria"
+CAPTURAS = RAIZ / "data" / "processed" / "araucania" / "auditoria"
 
 
 # --------------------------------------------------------------- servidor
@@ -360,7 +360,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # leído del disco, no contra lo que el visor dice: si el visor dejara de
     # cargarlo o mostrara otro número, esta comprobación lo ve. Y el peso legal no
     # puede inflarse: los anteproyectos tienen que decir que no rigen.
-    inv = json.loads((WEB / "data" / "inventario.json").read_text(encoding="utf-8"))
+    inv = json.loads((WEB / "data" / "araucania" / "inventario.json").read_text(encoding="utf-8"))
     page.evaluate("() => irAPestana('detalle', false)")
     page.wait_for_timeout(250)
     sec = page.locator("#inventario")
@@ -373,6 +373,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
             f"{n['poligonos']} polígonos en {n['comunas']} comunas",
             f"{inv['planos']['planos']} planos de {inv['planos']['comunas']} comunas",
             f"{len(inv['sin_cartografia'])} comunas sin ningún mapa",
+            # Cuántas son de río y cuántas de napa, drenaje o mar.
+            *[f"{k} de" for k in n["por_fenomeno"].values()],
             *[d["comuna"] for d in n["con_resolucion"]],
             *inv["sin_cartografia"],
         ]
@@ -514,7 +516,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # (b) La capa regional del GORE tiene que estar precacheada: sin ella, sin
     #     señal la ficha decía «no disponible» para una capa que sí existe.
     sw = (WEB / "sw.js").read_text(encoding="utf-8")
-    if "data/gore/amenaza-inundacion.geojson" in sw:
+    if "data/araucania/gore/amenaza-inundacion.geojson" in sw:
         aud.ok(f"la capa regional se precachea para uso sin señal [{etq}]")
     else:
         aud.falla(f"precaché de la capa regional [{etq}]",
@@ -1131,7 +1133,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     faltantes = page.evaluate("""async () => {
         const malos = [];
         for (const p of (estado.planos || [])) {
-            const r = await fetch('data/planos/' + encodeURIComponent(p.archivo),
+            const r = await fetch('data/araucania/planos/' + encodeURIComponent(p.archivo),
                                   { method: 'HEAD' });
             if (!r.ok) malos.push(p.archivo + ' → HTTP ' + r.status);
         }

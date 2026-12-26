@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """fC_censo_ine_vs_esri.py: compara la cartografía censal 2024 del INE (GPKG oficial,
 R09) contra la copia de Esri Chile que usa el proyecto
-(data/processed/censo/censo-2024-araucania.geojson).
+(data/processed/araucania/censo/censo-2024.geojson).
 
 Pregunta: ¿son las mismas unidades, con la misma geometría y la misma gente? Y si no,
 ¿dónde difieren?
@@ -44,7 +44,7 @@ import shapely
 
 warnings.simplefilter("ignore")
 RAIZ = Path(__file__).resolve().parents[2]
-CENSO = RAIZ / "data" / "processed" / "censo" / "censo-2024-araucania.geojson"
+CENSO = RAIZ / "data" / "processed" / "araucania" / "censo" / "censo-2024.geojson"
 SALIDA = RAIZ / "docs" / "auditorias" / "2026-11-15" / "frente-C"
 CRS_M = 32719
 CAMPOS = ["n_per", "n_fuente_agua_rio", "n_viv_hacinadas", "n_edad_60_mas", "n_edad_0_5",

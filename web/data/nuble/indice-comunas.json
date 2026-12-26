@@ -1,0 +1,245 @@
+{
+ "procedencia": {
+  "fuente": "SENAPRED — Puntos Críticos, Programa Invierno",
+  "url": "https://services5.arcgis.com/i7S5PSnIJAUcWvSE/arcgis/rest/services/compilado_INV_2026/FeatureServer/0",
+  "metodo": "Descarga directa vía ArcGIS REST, filtro por región, clasificación de causa según config/comun.yaml, reincidencia contra series [2020, 2021, 2022, 2026]. Se cuentan como inundación sólo las causas de origen FLUVIAL —desborde de cauce y activación de quebradas—; el anegamiento urbano por drenaje insuficiente queda fuera de alcance por ser otro fenómeno.",
+  "capa_evidencia": "D_operacional",
+  "incertidumbre": "Puntos, no polígonos. Reflejan lo que el municipio reportó: hay sesgo hacia comunas con más capacidad técnica. La ausencia de puntos NO significa ausencia de riesgo. Los puntos de drenaje urbano se conservan en el dato con su etiqueta, pero no cuentan como inundación.",
+  "escala_original": null,
+  "fecha_dato": "temporada 2026",
+  "generado": "2026-12-25T20:54:19+00:00"
+ },
+ "comunas": [
+  {
+   "comuna": "ÑIQUÉN",
+   "slug": "niquen",
+   "puntos_total": 74,
+   "puntos_inundacion": 44,
+   "inundacion_riesgo_alto": 43,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 44
+   }
+  },
+  {
+   "comuna": "SAN CARLOS",
+   "slug": "san-carlos",
+   "puntos_total": 61,
+   "puntos_inundacion": 40,
+   "inundacion_riesgo_alto": 25,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 40
+   }
+  },
+  {
+   "comuna": "COELEMU",
+   "slug": "coelemu",
+   "puntos_total": 78,
+   "puntos_inundacion": 31,
+   "inundacion_riesgo_alto": 21,
+   "cronicos": 12,
+   "causas": {
+    "Inundación por desborde de cauce": 31
+   }
+  },
+  {
+   "comuna": "COBQUECURA",
+   "slug": "cobquecura",
+   "puntos_total": 42,
+   "puntos_inundacion": 24,
+   "inundacion_riesgo_alto": 20,
+   "cronicos": 6,
+   "causas": {
+    "Inundación por desborde de cauce": 24
+   }
+  },
+  {
+   "comuna": "COIHUECO",
+   "slug": "coihueco",
+   "puntos_total": 73,
+   "puntos_inundacion": 22,
+   "inundacion_riesgo_alto": 20,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 22
+   }
+  },
+  {
+   "comuna": "TREHUACO",
+   "slug": "trehuaco",
+   "puntos_total": 52,
+   "puntos_inundacion": 23,
+   "inundacion_riesgo_alto": 18,
+   "cronicos": 11,
+   "causas": {
+    "Inundación por desborde de cauce": 23
+   }
+  },
+  {
+   "comuna": "SAN NICOLÁS",
+   "slug": "san-nicolas",
+   "puntos_total": 45,
+   "puntos_inundacion": 28,
+   "inundacion_riesgo_alto": 14,
+   "cronicos": 10,
+   "causas": {
+    "Inundación por desborde de cauce": 28
+   }
+  },
+  {
+   "comuna": "RÁNQUIL",
+   "slug": "ranquil",
+   "puntos_total": 30,
+   "puntos_inundacion": 12,
+   "inundacion_riesgo_alto": 12,
+   "cronicos": 3,
+   "causas": {
+    "Inundación por desborde de cauce": 12
+   }
+  },
+  {
+   "comuna": "PINTO",
+   "slug": "pinto",
+   "puntos_total": 123,
+   "puntos_inundacion": 24,
+   "inundacion_riesgo_alto": 9,
+   "cronicos": 3,
+   "causas": {
+    "Inundación por desborde de cauce": 24
+   }
+  },
+  {
+   "comuna": "CHILLÁN",
+   "slug": "chillan",
+   "puntos_total": 22,
+   "puntos_inundacion": 17,
+   "inundacion_riesgo_alto": 8,
+   "cronicos": 9,
+   "causas": {
+    "Inundación por desborde de cauce": 17
+   }
+  },
+  {
+   "comuna": "EL CARMEN",
+   "slug": "el-carmen",
+   "puntos_total": 33,
+   "puntos_inundacion": 9,
+   "inundacion_riesgo_alto": 8,
+   "cronicos": 2,
+   "causas": {
+    "Inundación por desborde de cauce": 9
+   }
+  },
+  {
+   "comuna": "QUILLÓN",
+   "slug": "quillon",
+   "puntos_total": 47,
+   "puntos_inundacion": 24,
+   "inundacion_riesgo_alto": 7,
+   "cronicos": 12,
+   "causas": {
+    "Inundación por desborde de cauce": 24
+   }
+  },
+  {
+   "comuna": "QUIRIHUE",
+   "slug": "quirihue",
+   "puntos_total": 30,
+   "puntos_inundacion": 8,
+   "inundacion_riesgo_alto": 7,
+   "cronicos": 3,
+   "causas": {
+    "Inundación por desborde de cauce": 8
+   }
+  },
+  {
+   "comuna": "BULNES",
+   "slug": "bulnes",
+   "puntos_total": 35,
+   "puntos_inundacion": 20,
+   "inundacion_riesgo_alto": 6,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 20
+   }
+  },
+  {
+   "comuna": "CHILLÁN VIEJO",
+   "slug": "chillan-viejo",
+   "puntos_total": 21,
+   "puntos_inundacion": 11,
+   "inundacion_riesgo_alto": 5,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 11
+   }
+  },
+  {
+   "comuna": "NINHUE",
+   "slug": "ninhue",
+   "puntos_total": 18,
+   "puntos_inundacion": 8,
+   "inundacion_riesgo_alto": 5,
+   "cronicos": 2,
+   "causas": {
+    "Inundación por desborde de cauce": 8
+   }
+  },
+  {
+   "comuna": "SAN FABIÁN",
+   "slug": "san-fabian",
+   "puntos_total": 22,
+   "puntos_inundacion": 8,
+   "inundacion_riesgo_alto": 5,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 8
+   }
+  },
+  {
+   "comuna": "YUNGAY",
+   "slug": "yungay",
+   "puntos_total": 20,
+   "puntos_inundacion": 4,
+   "inundacion_riesgo_alto": 3,
+   "cronicos": 0,
+   "causas": {
+    "Inundación por desborde de cauce": 4
+   }
+  },
+  {
+   "comuna": "SAN IGNACIO",
+   "slug": "san-ignacio",
+   "puntos_total": 22,
+   "puntos_inundacion": 8,
+   "inundacion_riesgo_alto": 2,
+   "cronicos": 3,
+   "causas": {
+    "Inundación por desborde de cauce": 8
+   }
+  },
+  {
+   "comuna": "PEMUCO",
+   "slug": "pemuco",
+   "puntos_total": 17,
+   "puntos_inundacion": 8,
+   "inundacion_riesgo_alto": 1,
+   "cronicos": 1,
+   "causas": {
+    "Inundación por desborde de cauce": 8
+   }
+  },
+  {
+   "comuna": "PORTEZUELO",
+   "slug": "portezuelo",
+   "puntos_total": 17,
+   "puntos_inundacion": 6,
+   "inundacion_riesgo_alto": 1,
+   "cronicos": 1,
+   "causas": {
+    "Inundación por desborde de cauce": 6
+   }
+  }
+ ]
+}
