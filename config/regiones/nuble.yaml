@@ -97,6 +97,8 @@ eventos_validacion:
       post_desde: "2023-06-24"
       post_hasta: "2023-06-26"
 
+# Vacío a propósito: esta tabla pone el mismo año a todo lo de una comuna. En Ñuble el
+# año va por capa, con su documento, en INSTRUMENTO_DE_CAPA de scripts/geoide_nuble.py.
 anio_instrumento_comuna: {}
 
 correcciones_nombre_comuna:

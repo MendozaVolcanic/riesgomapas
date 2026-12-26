@@ -91,6 +91,8 @@ def main() -> None:
             "Description": [ficha(titulo, evidencia, fila["incertidumbre"], r)
                             for r in g.drop(columns="geometry").to_dict("records")]},
             geometry=g.geometry, crs=4326)
+        # Sobre un archivo que ya existe, GDAL lo actualiza con otro controlador y pierde el estilo.
+        (SALIDA / f"{capa}.kml").unlink(missing_ok=True)
         k.to_file(SALIDA / f"{capa}.kml", driver="KML")
         procedencias.append(fila)
         indice.append({"capa": capa, "titulo": titulo, "evidencia": evidencia, "elementos": len(g),

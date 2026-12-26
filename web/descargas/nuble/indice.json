@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/nuble/riesgomapas-nuble.gpkg",
- "gpkg_kb": 796,
- "sha256": "f06b3fcd23377ab2a569d6dfa6b4febe21103e235b4627929e59b5738634c8b8",
+ "gpkg_kb": 840,
+ "sha256": "c6473b4b7b461cb6fec57979fa5df3e83f4383b8a4fa67a2ca374880eeb59155",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 116,
    "geojson": "data/nuble/areas-riesgo-inundacion.geojson",
    "kml": "descargas/nuble/a_plan_regulador.kml",
-   "kml_kb": 625
+   "kml_kb": 659
   },
   {
    "capa": "b_huella_satelite",

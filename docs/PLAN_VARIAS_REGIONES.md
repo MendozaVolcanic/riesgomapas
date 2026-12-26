@@ -170,5 +170,6 @@ cargar también `regiones.js` y `region.js`.
 ## 9. Después de la etapa 3
 
 - Digitalizar el plano PRICH-R de Chillán y Chillán Viejo (INVENTARIO §1.2f): es norma vigente y el MINVU no la publica.
-- Año de cada plan de Ñuble: el servicio `PRC_NUBLE` lleva la fecha en el nombre de cada capa y `Limite_urbano` de GeoIDE trae
-  la resolución. Hoy los polígonos de Ñuble dicen «no declarado por la fuente».
+- Año de cada plan de Ñuble: hecho el 26-dic-2026, por capa y con su documento (`INSTRUMENTO_DE_CAPA` en
+  `scripts/geoide_nuble.py`; INVENTARIO §1.2f). El nombre de las capas de `PRC_NUBLE` no basta: el de Coelemu lleva la fecha
+  de una modificación.
