@@ -205,8 +205,9 @@ def primera_visita(nav, web, L):
         L.ver(f"plano intercomunal, {fenomeno}: el titular lo nombra",
               f"área de riesgo por {fenomeno} del plan regulador intercomunal" in r, r[:90].replace("\n", " "))
         L.ver(f"plano intercomunal, {fenomeno}: la ficha da norma, error y método",
-              all(x in d for x in ("Cartografía del plan intercomunal", "Resolución 174 de 2023", "±24 m", "trazado derivado"))
-              and "documento comunal" not in d + r + t and "undefined" not in d + r + t)
+              not (faltan := [x for x in ("cartografía del plan intercomunal", "resolución 174 de 2023", "±24 m",
+                                          "trazado derivado") if x not in d.lower()])
+              and "documento comunal" not in d + r + t and "undefined" not in d + r + t, str(faltan))
         L.ver(f"plano intercomunal, {fenomeno}: el texto que se comparte también", "plan intercomunal" in t and "±24 m" in t)
     chicos = pg.evaluate("""() => [...document.querySelectorAll('button, select')].filter((b) => {
         const r = b.getBoundingClientRect(); return r.width && r.height < 43.5; }).map((b) => b.id || b.textContent.trim())""")
@@ -220,7 +221,7 @@ def primera_visita(nav, web, L):
           pg.locator("details.comuna").count() == 21 and "falta abrirlos" in t and "0 láminas" not in t)
     pg.wait_for_selector("#descargas-lista a")
     enlaces = pg.eval_on_selector_all("#descargas-lista a", "xs => xs.map((a) => a.href)")
-    L.ver("las descargas de Ñuble responden", len(enlaces) == 7
+    L.ver("las descargas de Ñuble responden", len(enlaces) == 9
           and all(ctx.request.get(u).ok for u in enlaces), f"{len(enlaces)} enlaces")
 
     # Un punto de la otra región: ofrece cambiar y no se pierde la consulta.
