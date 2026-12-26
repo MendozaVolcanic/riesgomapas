@@ -1,0 +1,25 @@
+{
+ "gpkg": "descargas/biobio/riesgomapas-biobio.gpkg",
+ "gpkg_kb": 2276,
+ "sha256": "6a271dbaed348181038e671b6c6135dec742c222b366117d8c51a8a7c8d9070c",
+ "capas": [
+  {
+   "capa": "a_plan_regulador",
+   "titulo": "Áreas de riesgo de los planes reguladores",
+   "evidencia": "A, normativo",
+   "elementos": 614,
+   "geojson": "data/biobio/areas-riesgo-inundacion.geojson",
+   "kml": "descargas/biobio/a_plan_regulador.kml",
+   "kml_kb": 4150
+  },
+  {
+   "capa": "d_puntos_criticos",
+   "titulo": "Puntos críticos de desborde de SENAPRED",
+   "evidencia": "D, operacional",
+   "elementos": 532,
+   "geojson": "data/biobio/puntos-criticos-inundacion.geojson",
+   "kml": "descargas/biobio/d_puntos_criticos.kml",
+   "kml_kb": 536
+  }
+ ]
+}

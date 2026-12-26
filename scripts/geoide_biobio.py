@@ -159,17 +159,28 @@ OTRAS_AMENAZAS: dict[tuple[str, str], str] = {
 _COSTA = ("El plan dice «inundaciones» sin decir si son del mar o de un cauce, y la zona está "
           "junto a la costa. Se dejó como el MINVU la clasifica.")
 _RIESGO_SP = ("La ordenanza nombra esta zona como área de riesgo sin decir de qué amenaza. "
-              "El fenómeno es el que le da la capa nacional del MINVU.")
+              "El fenómeno es el que le da la capa nacional del MINVU: {}.")
 _NAC_SOLA = ("El nombre de la zona no dice por qué se restringe. El fenómeno es el que le da "
-             "la capa nacional del MINVU.")
+             "la capa nacional del MINVU: {}.")
+
+
+def _con_clase(nota: str, capa: str, zonas: tuple[str, ...]) -> dict[tuple[str, str], str]:
+    """La nota de cada zona, con la clase que le puso la capa nacional."""
+    clase = {(c, z): base.removeprefix(_NAC) for (c, z, _), (_, base) in ZONAS_GEOIDE.items()
+             if base.startswith(_NAC)}
+    return {(capa, z): nota.format(clase[capa, z].lower().replace("remocion", "remoción")
+                                   .replace("inundacion", "inundación").replace("/", " y "))
+            for z in zonas}
+
+
 NOTAS_DUDA: dict[tuple[str, str], str] = {
-    **{(_SP, z): _RIESGO_SP for z in ("ZE-2", "ZE-3", "ZH-1", "ZH-6", "ZH-8", "ZH-9", "ZH-10",
-                                      "ZH-11", "ZH-12", "ZH-13", "ZH-16", "ZM-5", "ZPH")},
-    **{(_TAL, z): _NAC_SOLA for z in ("ZAV-3", "ZEXEQ-2", "ZEXH-6T", "ZEXI-1", "ZII-2",
-                                      "ZEXPC-1", "ZEXPC-2", "ZIN")},
-    ("PRC_Cabrero", "ZR-2"): _NAC_SOLA,
-    ("PRC_Canete", "ZR-2"): _NAC_SOLA,
-    ("PRC_Mulchen", "ZR"): _NAC_SOLA,
+    **_con_clase(_RIESGO_SP, _SP, ("ZE-2", "ZE-3", "ZH-1", "ZH-6", "ZH-8", "ZH-9", "ZH-10",
+                                   "ZH-11", "ZH-12", "ZH-13", "ZH-16", "ZM-5", "ZPH")),
+    **_con_clase(_NAC_SOLA, _TAL, ("ZAV-3", "ZEXEQ-2", "ZEXH-6T", "ZEXI-1", "ZII-2",
+                                   "ZEXPC-1", "ZEXPC-2", "ZIN")),
+    **_con_clase(_NAC_SOLA, "PRC_Cabrero", ("ZR-2",)),
+    **_con_clase(_NAC_SOLA, "PRC_Canete", ("ZR-2",)),
+    **_con_clase(_NAC_SOLA, "PRC_Mulchen", ("ZR",)),
     ("Seccional_Lago_Lanalhue_Canete", "ZR-2"): (
         "Es del plan seccional del lago Lanalhue, de 1996. El plan de Contulmo de 2022 trae sus "
         "propias zonas de inundación, que en parte cubren el mismo terreno."),

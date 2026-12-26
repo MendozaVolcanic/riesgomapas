@@ -1183,6 +1183,12 @@ const FENOMENO_CORTO = {
   napa_freatica: 'afloramiento de napa',
   litoral: 'inundación desde el mar',
 };
+/** En cuántas comunas hay alguna área de riesgo: cambia mucho de una región a otra. */
+function fraseComunasConArea() {
+  if (!estado.areasRiesgo) return '';
+  const n = new Set(estado.areasRiesgo.features.map((f) => normalizaTexto(f.properties.comuna))).size;
+  return `Además, en esta región sólo ${n} de ${REGION.comunas.length} comunas tienen alguna.`;
+}
 /** Todos los fenómenos de las áreas que cubren el punto. En la costa del Biobío una zona
  *  de río y una de tsunami se montan, y nombrar sólo la primera escondía la otra. */
 function fenomenosDe(areas) {
@@ -1333,7 +1339,7 @@ function render(res, etiqueta, lon, lat) {
       }
       if (p.zona) html += ` <span class="incert">(zona ${esc(p.zona)})</span>`;
       if (p.otras_amenazas) {
-        html += `<br><span class="incert">La misma zona nombra además: ${esc(p.otras_amenazas)}.</span>`;
+        html += `<br><span class="incert">También figura por: ${esc(p.otras_amenazas)}.</span>`;
       }
       if (p.nota_fuente) html += `<br><span class="incert">Ojo: ${esc(p.nota_fuente)}</span>`;
       if (p.usos_prohibidos) {
@@ -1397,8 +1403,7 @@ function render(res, etiqueta, lon, lat) {
            declarada en el plan regulador.</p>`;
     html += `<p class="incert">Que no aparezca no significa que no exista: esta capa
              sólo trae instrumentos ya vigentes y publicados, y va por detrás de las
-             aprobaciones. Además, la mayoría de las comunas de la región no ha
-             declarado ningún área de riesgo. Consulta en la Dirección de Obras de tu
+             aprobaciones. ${fraseComunasConArea()} Consulta en la Dirección de Obras de tu
              municipalidad.</p>`;
   }
   // Sin polígono en el punto no hay año que atribuir: pasarle el primero de la

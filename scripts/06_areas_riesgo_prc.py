@@ -365,7 +365,9 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
             if corta in OTRAS_AMENAZAS:
                 props["otras_amenazas"] = OTRAS_AMENAZAS[corta]
             if corta in NOTAS_DUDA:
+                # La nota explica de dónde sale el fenómeno: el título queda con el nombre.
                 props["nota_fuente"] = NOTAS_DUDA[corta]
+                props["clasificacion"] = props["nombre"]
             # El mismo polígono en dos capas (un plan y su seccional) se publica una vez.
             anillo = g["coordinates"][0] if g["type"] == "Polygon" else g["coordinates"][0][0]
             huella = (tipo, centroide(g), len(anillo))

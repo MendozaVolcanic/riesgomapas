@@ -166,7 +166,7 @@ de emergencia de las 33 y 21 comunas; y las fotos aéreas del SAF antes y despu�
 
 ### 1.2g Biobío: qué se publicó y qué quedó dudoso, 26-dic-2026
 
-Las 614 zonas son 435 de desborde de cauce, 90 de anegamiento, 84 desde el mar (casi todas de tsunami) y 5 de napa.
+Las 614 zonas son 435 de desborde de cauce, 90 de anegamiento, 84 desde el mar (28 nombran tsunami; las otras 56 no dicen qué) y 5 de napa.
 Reemplazan a los 531 polígonos de la capa nacional. La diferencia es el plan de Contulmo de 2022 (78 zonas nuevas), el plan
 nuevo de Hualpén, y Tirúa, donde la nacional pone 5 zonas de río como remoción en masa. La tabla, con el motivo de cada
 decisión, está en `scripts/geoide_biobio.py`.

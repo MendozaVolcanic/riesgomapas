@@ -151,5 +151,82 @@ const REGIONES = {
    "fondo/indice.json",
    "fondo/base-20261224.pmtiles"
   ]
+ },
+ "biobio": {
+  "nombre": "Biobío",
+  "de": "del Biobío",
+  "ejemplo": "Boca Sur, San Pedro de la Paz",
+  "inicio": [
+   -72.47,
+   -37.47,
+   7.2
+  ],
+  "bbox": [
+   -74.01,
+   -38.54,
+   -70.93,
+   -36.4
+  ],
+  "vista": [
+   -74.3,
+   -38.8,
+   -70.7,
+   -36.15
+  ],
+  "comunas": [
+   "Alto Biobío",
+   "Antuco",
+   "Arauco",
+   "Cabrero",
+   "Cañete",
+   "Chiguayante",
+   "Concepción",
+   "Contulmo",
+   "Coronel",
+   "Curanilahue",
+   "Florida",
+   "Hualpén",
+   "Hualqui",
+   "Laja",
+   "Lebu",
+   "Los Álamos",
+   "Los Ángeles",
+   "Lota",
+   "Mulchén",
+   "Nacimiento",
+   "Negrete",
+   "Penco",
+   "Quilaco",
+   "Quilleco",
+   "San Pedro de la Paz",
+   "San Rosendo",
+   "Santa Bárbara",
+   "Santa Juana",
+   "Talcahuano",
+   "Tirúa",
+   "Tomé",
+   "Tucapel",
+   "Yumbel"
+  ],
+  "descargas": "descargas/biobio/",
+  "no_disponible": [
+   "un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+  ],
+  "laminas_buscadas": false,
+  "archivos": [
+   "catalogo-documentos.json",
+   "puntos-criticos-inundacion.geojson",
+   "areas-riesgo-inundacion.geojson",
+   "campamentos-inundacion.geojson",
+   "indice-comunas.json",
+   "estado-comunas.json",
+   "territorio/comunas.geojson",
+   "territorio/localidades.json",
+   "poblacion-expuesta.json",
+   "inventario.json",
+   "jrc/rp100.geojson",
+   "fondo/indice.json",
+   "fondo/base-20261224.pmtiles"
+  ]
  }
 };
