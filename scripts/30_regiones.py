@@ -54,6 +54,9 @@ def region(rid: str) -> dict | None:
     archivos.append(f"fondo/{fondo['base']['archivo']}")
     return {
         "nombre": cfg["region"]["titulo"],
+        "de": cfg["region"]["de"],
+        "ejemplo": cfg["region"]["ejemplo"],
+        "inicio": cfg["region"]["inicio"],   # [lon, lat, zoom]
         "bbox": cfg["region"]["bbox"],       # [oeste, sur, este, norte]
         "vista": cfg["vista"],
         "comunas": sorted(f["properties"]["comuna"] for f in limites["features"]),

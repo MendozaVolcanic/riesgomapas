@@ -4,6 +4,9 @@
 region:
   nombre: "ÑUBLE"
   titulo: "Ñuble"
+  de: "de Ñuble"
+  ejemplo: "Quinchamalí, Chillán"
+  inicio: [-71.95, -36.60, 7.6]
   busca: "nuble"
   codigo_dpa: "16"
   # Límite del INE (Censo 2024): -72.886, -37.198, -71.007, -36.005, con holgura.

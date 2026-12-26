@@ -10,7 +10,7 @@ se baja mejor desde su origen.
 
 Requiere: 01, 06, 14, 19 (los GeoJSON de web/data/<region>/)
 Salida: web/descargas/riesgomapas-la-araucania.gpkg, web/descargas/<capa>.kml,
-        web/descargas/indice.json
+        web/descargas/indice.json. Las otras regiones, en web/descargas/<region>/
 """
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ CAPAS = {
                          "A, normativo", ["comuna", "clasificacion"]),
     "a_trazado_nuestro": ("laminas/vectorizadas.geojson", "Zonas que dibujamos nosotros desde láminas impresas",
                           "A, derivado", ["comuna", "clase"]),
-    "b_huella_satelite": ("sar/huella-observada.geojson", "Agua vista por satélite, 3 y 4 de agosto de 2026",
+    "b_huella_satelite": ("sar/huella-observada.geojson", "Agua vista por satélite",
                           "B, observado", ["fecha_observacion", "track"]),
     "d_puntos_criticos": ("puntos-criticos-inundacion.geojson", "Puntos críticos de desborde de SENAPRED",
                           "D, operacional", ["comuna", "sector"]),
@@ -55,6 +55,13 @@ def leer(archivo: str) -> tuple[gpd.GeoDataFrame, dict]:
     return g, fc.get("procedencia") or {}
 
 
+def dias_de_satelite() -> str:
+    """Las fechas de las pasadas, desde el dato: cada región tiene sus crecidas."""
+    fs = json.loads((WEB_DATA / "sar/huella-observada.geojson").read_text(encoding="utf-8"))["features"]
+    dias = sorted({f["properties"]["fecha_observacion"] for f in fs})
+    return ", ".join("-".join(reversed(d.split("-"))) for d in dias)
+
+
 def ficha(titulo: str, evidencia: str, incertidumbre: str, campos: dict) -> str:
     lineas = [f"{titulo} (evidencia {evidencia})"]
     lineas += [f"{c}: {v}" for c, v in campos.items() if v not in (None, "") and v == v]
@@ -69,6 +76,8 @@ def main() -> None:
         if not (WEB_DATA / archivo).exists():
             log(f"  {capa}: la región no tiene esta capa")
             continue
+        if capa == "b_huella_satelite":
+            titulo = f"{titulo}: {dias_de_satelite()}"
         g, p = leer(archivo)
         fila = {"capa": capa, "titulo": titulo, "evidencia": evidencia,
                 **{k: p.get(k) for k in ("fuente", "url", "metodo", "incertidumbre", "fecha_dato")}}

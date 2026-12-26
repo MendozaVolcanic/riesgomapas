@@ -5,6 +5,9 @@
 region:
   nombre: "LA ARAUCANÍA"
   titulo: "La Araucanía"        # como se escribe en pantalla y en los metadatos
+  de: "de La Araucanía"         # como va en una frase: «Región de La Araucanía»
+  ejemplo: "Balmaceda 500, Temuco"   # lo que se sugiere escribir en el buscador
+  inicio: [-72.60, -38.75, 7.2] # centro y acercamiento con que abre el mapa
   busca: "araucan"              # trozo sin tildes con que cada servicio nombra la región
   codigo_dpa: "09"
   # bbox aproximado en EPSG:4326 (lon_min, lat_min, lon_max, lat_max)
