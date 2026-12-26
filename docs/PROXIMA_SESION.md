@@ -34,14 +34,15 @@ Cada uno lo lleva una sesión lateral de la 5, en su worktree. Estado al 26-dic-
 | Trabajo | Pull request | Estado |
 |---|---|---|
 | Año de los planes de Ñuble (v44) | #19 | terminado y revisado: geometría idéntica, sólo cambian `anio`, `instrumento` y `anio_fuente`, y las fechas calzan con `Limite_urbano` de `PRC_Nuble` |
-| Biobío (v45) | #18, borrador | faltan la huella del satélite y las pruebas de navegador |
-| Plano PRICH-R de Chillán (v46) | por abrir | falta la prueba de navegador |
+| Biobío (v45) | #18, borrador | recalculando el satélite: la primera huella contaba embalses que se llenaban como inundación (Ralco, 495 de 914 ha en junio de 2023). Ahora se descuentan. Después van las pruebas de navegador |
+| Plano PRICH-R de Chillán (v46) | #20 | terminado y revisado: 180 polígonos, datum WGS 84, ±24 m. El desborde sigue los ríos; contiene el 78 % del agua vista en junio de 2023 dentro de las dos comunas (azar 11 %; son sólo 63 ha), y corrido 430 m baja a 62 o 65 %. Los puntos de SENAPRED no lo confirman |
 
 Al juntarlos:
 1. Orden: #19, después PRICH-R (los dos regeneran datos de Ñuble) y al final Biobío.
 2. Chocan `scripts/06_areas_riesgo_prc.py`, `web/sw.js` y `web/regiones.js`. Los generados no se resuelven a mano: se corre de
    nuevo 19, 21, 22, 29 y 30 con `--region nuble`, y 30 al final.
-3. Mirar los polígonos de PRICH-R sobre el mapa y con qué se demostró el datum antes de recomendar unirlo.
+3. De PRICH-R queda por decidir: cerca de 1.800 ha caen en la otra orilla, fuera de las dos comunas (van con aviso), y la Resolución
+   1151 de 2025 modificó el plan en los predios del relleno Las Cruces sin que se encontrara un plano corregido.
 4. Quitar los worktrees de las laterales y `varias-regiones` cuando estén unidos. Leer antes DETALLE, sección Worktrees.
 
 ### d. Lo aprendido
