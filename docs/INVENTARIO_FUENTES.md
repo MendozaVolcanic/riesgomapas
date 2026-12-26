@@ -150,9 +150,20 @@ Conteos leídos en el servicio, no en el catálogo. Ñuble ya está en `data/pro
 | MOP, afectaciones 2015-2025 | **no rinde** | Una lámina por región: conteos y mapa de calor que mezcla todos los eventos, sin coordenadas |
 
 Cuidados, para no tropezar:
-- **PRICH-R**: la viñeta dice a la vez «elipsoide 1924» y «WGS 84», que se contradicen. Comprobar contra calles antes de
-  publicar. No es una mancha de 100 años pura: los esteros van por geomorfología. No se revisó si el plan cambió después de la
-  Resolución 1151 de 2025.
+- **PRICH-R**: publicado el 26-dic-2026 como capa derivada (script 28, `config/planos_escaneados.yaml`).
+  - **Datum: WGS 84**, medido. La viñeta dice a la vez «elipsoide 1924» y «WGS 84». Contra las calles de OpenStreetMap, 33
+    bloques quedan a 5 m leyéndolo como WGS 84, y 31 bloques a 431 m, siempre hacia el mismo lado, como PSAD56.
+  - **El estudio de riesgos trae las zonas como líneas**, en las páginas 113 y 114: no hizo falta leer el achurado. Calzan con el
+    plano firmado (15 m de media cuadrática, 95 % bajo 24 m). Antes de digitalizar una imagen, mirar si el estudio la trae así.
+  - **El MINVU publica otro plan**: sus 100 zonas son de la versión de 2007 (Resolución 14), ya reemplazada.
+  - La Resolución 1151 de 2025 cumple un fallo sobre el relleno sanitario Las Cruces. Deja sin efecto las zonas ARN4 y AVI9 en
+    esos predios y no nombra ARD ni ARA. Hay manchas de anegamiento en ese sector: no se revisó si el plano corregido las cambia.
+  - Contra datos que no participaron: el 88 % del agua que vio el satélite en junio de 2023 (121 ha) cae en el desborde, y por
+    azar sería 13 %. Los 30 puntos de SENAPRED no muestran relación: 27 % a menos de 100 m, y por azar 22 %. Los planes
+    comunales calzan (85 % y 71 % de su desborde), pero el estudio los consultó, así que no son independientes.
+  - No es una mancha de 100 años pura: los esteros van por la forma del cauce. El plano llega a la otra orilla de los ríos y el
+    límite del INE corta por el medio: esos trozos (1.787 ha) van publicados con un aviso.
+  - Se rehace con `tools/auditoria/prich_plano_vs_estudio.py`.
 - **Carta 826**: las láminas dicen huso 19 y las coordenadas son de huso 18. El contorno incluye el cauce normal. Pide citar
   al autor y a la Carta, y permiso para uso comercial.
 - **MOP**: el informe de La Araucanía sí existe, [con otro nombre](https://planeamiento.mop.gob.cl/uploads/sites/12/2026/01/La-Araucania_-Analisis-Historico-de-afectaciones-2015-2025.pdf).
