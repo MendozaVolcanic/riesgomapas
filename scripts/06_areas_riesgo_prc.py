@@ -242,6 +242,7 @@ CAPAS_GEOIDE_NO_PRC = _T.CAPAS_GEOIDE_NO_PRC
 ZONAS_GEOIDE = _T.ZONAS_GEOIDE
 EXCLUIDAS_GEOIDE = _T.EXCLUIDAS_GEOIDE
 ZONAS_SUPERADAS = _T.ZONAS_SUPERADAS
+INSTRUMENTO_DE_CAPA = getattr(_T, "INSTRUMENTO_DE_CAPA", {})
 
 
 def comunas_con_prc_en_geoide(nombres: list[str]) -> list[str]:
@@ -336,6 +337,14 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
             if "ZONA dice" in base:
                 props["nota_fuente"] = ("la fuente se contradice: el campo ZONA dice "
                                         f"{props['zona']} y el nombre dice AR-1; se clasificó por el nombre")
+            if not p_do and capa in INSTRUMENTO_DE_CAPA:
+                documento, publicado, donde = INSTRUMENTO_DE_CAPA[capa]
+                props["instrumento"] = (f"Plan Regulador Comunal de {COMUNA_DE_CAPA[capa]}, "
+                                        f"{documento}, Diario Oficial del {publicado}")
+                props["anio"] = publicado[-4:]
+                props["anio_fuente"] = (f"publicación del plan en el Diario Oficial del {publicado} "
+                                        f"({donde}); misma fecha y número en Limite_urbano de "
+                                        "GeoIDE MINVU. No es el año del estudio de riesgo")
             out.append({"type": "Feature", "geometry": g, "properties": props})
     faltan = {k for k in ZONAS_GEOIDE if k[0] in capas_vistas} - vistas
     if desconocidas or faltan:
@@ -346,6 +355,30 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
             "Revisa cada una y agrégala a ZONAS_GEOIDE o a EXCLUIDAS_GEOIDE: "
             "clasificarla por parecido es poner un área con efecto legal donde no va.")
     return out
+
+
+def comprobar_instrumentos(limites: list[dict], tabla: dict | None = None) -> None:
+    """Se cae si `Limite_urbano` ya no respalda la tabla INSTRUMENTO_DE_CAPA.
+
+    Cada límite urbano dice de qué instrumento es, con su número y su fecha en el
+    Diario Oficial. Sólo se miran los que son del plan regulador comunal: los fijados
+    por la ley general (Campanario, en Yungay) son de otro acto.
+    """
+    tabla = INSTRUMENTO_DE_CAPA if tabla is None else tabla
+    malas = []
+    for capa, (documento, publicado, _) in tabla.items():
+        comuna = norm(COMUNA_DE_CAPA[capa])
+        fuente = {(str(a.get("N_DOC") or "").strip(), (a.get("DO") or "").strip())
+                  for a in (x.get("attributes", {}) for x in limites)
+                  if norm(a.get("COM")) == comuna
+                  and norm(a.get("INSTRUMENT")).startswith("PLAN REGULADOR COMUNAL")}
+        if fuente != {(documento.split()[-1], publicado)}:
+            malas.append(f"{capa}: la tabla dice {documento} del {publicado}, "
+                         f"Limite_urbano dice {sorted(fuente) or 'nada'}")
+    if malas:
+        raise SystemExit("el instrumento de estas capas ya no calza con GeoIDE:\n  "
+                         + "\n  ".join(malas) + "\nRevisa la publicación del Diario Oficial "
+                         "antes de cambiar INSTRUMENTO_DE_CAPA.")
 
 
 def desde_geoide() -> list[dict]:
@@ -366,6 +399,8 @@ def desde_geoide() -> list[dict]:
         "fuente": GEOIDE, "consultado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "comunas_con_prc": con_prc}, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"  {len(con_prc)} comunas con plan regulador en GeoIDE")
+    if INSTRUMENTO_DE_CAPA:
+        comprobar_instrumentos([x for n, feats in capas if n == "Limite_urbano" for x in feats])
     out = seleccionar_geoide(capas)
     log(f"  {len(capas)} capas, {len(out)} polígonos hídricos")
     return out

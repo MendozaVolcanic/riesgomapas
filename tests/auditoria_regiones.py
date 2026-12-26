@@ -39,6 +39,7 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 PUNTO_NUBLE = [-71.99970483870966, -36.2297677419355]      # agua vista en junio de 2023
+PUNTO_PLAN = [-72.69091, -36.48924]      # zona S8 del plan de Coelemu
 PUNTO_TEMUCO = [-72.5904, -38.7359]
 
 
@@ -192,6 +193,13 @@ def primera_visita(nav, web, L):
     L.ver("dice en cuál crecida pasó y no vio", "durante otra crecida" in d and "agosto de 2023" in d)
     L.ver("dice que el modelo no está comprobado acá", "no sabemos cuánto acierta" in d)
     L.ver("dice qué no encontramos en Ñuble", "no encontramos un modelo de inundación de toda la región" in d)
+
+    pg.evaluate("(p) => consultar(p[0], p[1], 'Prueba')", PUNTO_PLAN)
+    pg.evaluate("() => irAPestana('detalle', false)")
+    d = texto(pg, "#detalle-ficha")
+    L.ver("la zona del plan dice su año y su instrumento",
+          "Año: 2010" in d and "Plan Regulador Comunal de Coelemu, Resolución 163" in d
+          and "El año del plan regulador no está declarado" not in d)
     todo = texto(pg, "main")
     L.ver("no menciona Angol ni textos rotos", "Angol" not in todo
           and not re.search(r"undefined|\bnull\b|NaN", todo))

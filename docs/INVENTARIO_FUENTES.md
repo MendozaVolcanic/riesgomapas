@@ -159,6 +159,15 @@ Cuidados, para no tropezar:
   Los puntos están en el SIEMOP y se podrían pedir por transparencia.
 - Ninguna de estas fuentes chilenas declara licencia.
 
+**De qué instrumento es cada plan de Ñuble**, medido el 26-dic-2026:
+- `PRC_NUBLE` (services3) trae `DOC`, `N_DOC` y `DO` en cada polígono, y `Limite_urbano` de GeoIDE los mismos datos por límite.
+  Dos trampas: la capa `PRC_Coelemu_20160121` lleva en el nombre la fecha de una modificación (Resolución 189, sólo la zona S2A)
+  y en el campo la del plan (3-feb-2010); Yungay trae `DO` vacío. En Ránquil los dos servicios dan números distintos (66 y 113).
+- Los PDF de `instrumentosdeplanificacion.minvu.cl` **sí se bajan**, con la publicación completa del Diario Oficial. El
+  servidor no manda su certificado intermedio: Python lo rechaza y el `curl.exe` de Windows completa la cadena y lo verifica.
+  No hace falta desactivar la verificación.
+- El portal describe mal la modificación de Coelemu («deja sin efecto declaratoria»): manda el Diario Oficial.
+
 **Otras vías para buscar**, sin probar: los originales de los estudios PRISMA 2001 y 2008 (100 años, ríos Ñuble, Cato y
 Chillán); las tesis de la UdeC; los estudios de cauce que Vialidad exige para cada puente; las declaraciones de impacto de
 centrales, loteos y extracción de áridos, que traen eje hidráulico; las sentencias por inundaciones, con peritajes; los planes
