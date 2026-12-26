@@ -196,6 +196,15 @@ def main() -> None:
             "No se reescribe web/data/<region>/planos/indice.json para no borrar lo que "
             "ya está publicado.")
 
+    # El reporte de cada plano trae su error en metros: ilegible, se para (REGLAS §2).
+    reportes = {}
+    for j in origen.glob("*.json"):
+        try:
+            reportes[j.stem] = json.loads(j.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            raise SystemExit(f"{j} no se puede leer ({e}): regenerarlo con el script 08") from e
+    destino_dir = WEB_DATA / "planos"
+
     log(f"{len(tifs)} planos georreferenciados a publicar")
     items = []
     # Un mismo plano puede venir repetido en el expediente: el anteproyecto se
