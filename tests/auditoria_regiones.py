@@ -315,7 +315,7 @@ def tercera_region(nav, v43, web, L):
           or ("cauce" in t and "desde el mar" in t), t[:90].replace("\n", " "))
     pg.evaluate("() => irAPestana('detalle', false)")
     d = texto(pg, "#detalle-ficha")
-    L.ver("el tsunami no se presenta como río ni sólo como marejada", "tsunami o marejada" in d)
+    L.ver("el tsunami no se presenta como río ni sólo como marejada", "tsunami o marejada" in d.lower())
     pg.evaluate("(p) => { consultar(p[0], p[1], 'San Pedro'); irAPestana('detalle', false); }", PUNTO_SAN_PEDRO)
     d = texto(pg, "#detalle-ficha")
     L.ver("dice qué más nombra la zona y qué quedó dudoso", "incendio forestal y remoción en masa" in d
