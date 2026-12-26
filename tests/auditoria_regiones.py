@@ -39,6 +39,8 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 PUNTO_NUBLE = [-71.99970483870966, -36.2297677419355]      # agua vista en junio de 2023
+PUNTO_DESBORDE = [-72.19592, -36.56291]    # sólo en el plano intercomunal: ni MINVU ni satélite
+PUNTO_ANEGA = [-72.15831, -36.62895]       # lo mismo, en un área de anegamiento
 PUNTO_TEMUCO = [-72.5904, -38.7359]
 
 
@@ -172,10 +174,10 @@ def primera_visita(nav, web, L):
            ("cap-areas", "cap-derivadas", "cap-planos", "cap-sar", "cap-gore", "cap-jrc", "cap-puntos",
             "cap-camp", "cap-doc")}
     L.ver("ofrece sólo las capas que hay", {c for c, v in vis.items() if v}
-          == {"cap-areas", "cap-sar", "cap-jrc", "cap-puntos"}, str(sorted(c for c, v in vis.items() if v)))
+          == {"cap-areas", "cap-derivadas", "cap-sar", "cap-jrc", "cap-puntos"}, str(sorted(c for c, v in vis.items() if v)))
     pg.click("#btn-capas-todas")
     L.ver("«Encender todo» no marca las escondidas",
-          pg.evaluate("() => document.querySelectorAll('.capas input[type=checkbox]:checked').length") == 4)
+          pg.evaluate("() => document.querySelectorAll('.capas input[type=checkbox]:checked').length") == 5)
     nota = texto(pg, "#nota-sar")
     L.ver("la leyenda separa las dos crecidas", "junio de 2023" in nota and "agosto de 2023" in nota
           and pg.locator("#nota-sar .tono").count() == 2)
@@ -195,6 +197,17 @@ def primera_visita(nav, web, L):
     todo = texto(pg, "main")
     L.ver("no menciona Angol ni textos rotos", "Angol" not in todo
           and not re.search(r"undefined|\bnull\b|NaN", todo))
+    # Un plan intercomunal: rige, no es «de tu comuna» y no llama inundación al anegamiento.
+    for p, fenomeno in ((PUNTO_DESBORDE, "inundación"), (PUNTO_ANEGA, "anegamiento")):
+        pg.evaluate("(p) => { consultar(p[0], p[1], 'Prueba'); irAPestana('detalle', false); }", p)
+        r, d = texto(pg, "#respuesta"), texto(pg, "#detalle-ficha")
+        t = pg.evaluate("() => textoFicha(estado.ultimo)")
+        L.ver(f"plano intercomunal, {fenomeno}: el titular lo nombra",
+              f"área de riesgo por {fenomeno} del plan regulador intercomunal" in r, r[:90].replace("\n", " "))
+        L.ver(f"plano intercomunal, {fenomeno}: la ficha da norma, error y método",
+              all(x in d for x in ("Cartografía del plan intercomunal", "Resolución 174 de 2023", "±24 m", "trazado derivado"))
+              and "documento comunal" not in d + r + t and "undefined" not in d + r + t)
+        L.ver(f"plano intercomunal, {fenomeno}: el texto que se comparte también", "plan intercomunal" in t and "±24 m" in t)
     chicos = pg.evaluate("""() => [...document.querySelectorAll('button, select')].filter((b) => {
         const r = b.getBoundingClientRect(); return r.width && r.height < 43.5; }).map((b) => b.id || b.textContent.trim())""")
     L.ver("los botones se aciertan con el dedo", not chicos, str(chicos[:4]))

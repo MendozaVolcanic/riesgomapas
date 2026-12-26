@@ -168,3 +168,62 @@ planos:
   - clase: Susceptibilidad media
     significado: Susceptibilidad media de inundación por desborde, según el estudio
     rojo: [66, 255]
+- id: chillan-prich-r-2023
+  region: nuble
+  comuna: Chillán
+  comunas: [Chillán, Chillán Viejo]
+  carpeta: levantamiento_2026-12_nuble-biobio/2_gore-nuble-estudio-riesgos
+  archivo: 06_Plano_de_Areas_Restringidas_PRICH-R_Firma_2024-05.pdf
+  pagina: 1
+  rotar: -90
+  titulo: Plano PRICH-R del Plan Regulador Intercomunal de Chillán y Chillán Viejo
+  anio: 2023
+  estado: vigente desde el 14 de febrero de 2024
+  url: https://goredenuble.cl/wp-content/uploads/2024/05/06_Plano_de_Areas_Restringidas_PRICH-R_Firma.pdf
+  # WGS 84 (huso 18), medido y no leído: la viñeta dice «elipsoide internacional 1924» y «datum WGS 84». Contra las
+  # calles de OpenStreetMap, 33 bloques dan 6 m de diferencia leyéndolo como WGS 84 y unos 430 m, siempre hacia el
+  # mismo lado, leyéndolo como PSAD56. Se rehace con tools/auditoria/prich_plano_vs_estudio.py.
+  epsg: 32718
+  metodo: Datum WGS 84, comprobado contra calles de OpenStreetMap. Contornos tomados del dibujo vectorial del estudio de riesgos del mismo plan (figuras 10.3.7 y 10.3.8), comprobados tramo a tramo contra el plano firmado.
+  # Cruces de la retícula impresa. Faltan 13 de 66: tapados por un pliegue o por otra línea.
+  grilla: [[1076, 279, 730000, 5955000], [1074, 3936, 730000, 5935000], [1993, 281, 735000, 5955000], [1992, 1195, 735000, 5950000], [1991, 2108, 735000, 5945000],
+    [1989, 3023, 735000, 5940000], [1989, 3937, 735000, 5935000], [1988, 4852, 735000, 5930000], [2909, 282, 740000, 5955000], [2908, 1196, 740000, 5950000],
+    [2906, 2110, 740000, 5945000], [2905, 3024, 740000, 5940000], [2905, 3938, 740000, 5935000], [2903, 4853, 740000, 5930000], [3824, 284, 745000, 5955000],
+    [3824, 1198, 745000, 5950000], [3823, 2111, 745000, 5945000], [3821, 3025, 745000, 5940000], [3821, 3939, 745000, 5935000], [3819, 4854, 745000, 5930000],
+    [4741, 285, 750000, 5955000], [4740, 1199, 750000, 5950000], [4739, 2113, 750000, 5945000], [4737, 3027, 750000, 5940000], [4737, 3941, 750000, 5935000],
+    [4734, 4856, 750000, 5930000], [5658, 287, 755000, 5955000], [5655, 2115, 755000, 5945000], [6573, 1203, 760000, 5950000], [6571, 2116, 760000, 5945000],
+    [6571, 3949, 760000, 5935000], [7491, 290, 765000, 5955000], [7490, 1204, 765000, 5950000], [7489, 2118, 765000, 5945000], [7486, 3032, 765000, 5940000],
+    [7481, 4862, 765000, 5930000], [8406, 1205, 770000, 5950000], [8403, 2120, 770000, 5945000], [8401, 3035, 770000, 5940000], [8401, 3949, 770000, 5935000],
+    [8398, 4864, 770000, 5930000], [9324, 293, 775000, 5955000], [9323, 1208, 775000, 5950000], [9321, 2122, 775000, 5945000], [9319, 3037, 775000, 5940000],
+    [9318, 3951, 775000, 5935000], [9315, 4866, 775000, 5930000], [10239, 295, 780000, 5955000], [10238, 1209, 780000, 5950000], [10235, 2124, 780000, 5945000],
+    [10234, 3038, 780000, 5940000], [10233, 3953, 780000, 5935000], [10231, 4868, 780000, 5930000]]
+  # [este, sur] que mejor calza las calles en 33 bloques; quedaron fuera 17 sin señal clara. No se corrige nada.
+  corrimientos_m: [[5, -5], [5, 0], [5, 0], [5, 0], [5, 0], [5, 0], [11, -5], [0, 5], [0, 5], [0, 5], [-5, 0], [0, 0],
+    [0, 5], [0, 0], [5, 5], [-5, 5], [-5, 5], [-5, 0], [-5, 5], [0, 5], [-5, 0], [0, 0], [0, -5], [0, 0],
+    [0, 0], [-5, 5], [0, 5], [0, 0], [0, 0], [11, -5], [5, 5], [0, 0], [5, -5]]
+  # Medido, no estimado: diferencia cuadrática media entre el contorno del estudio y la línea del plano en 1.186
+  # tramos de unos 870 m o menos. El 95 % queda bajo 24 m.
+  borde_m: 15
+  publicar:
+    instrumento: plan regulador intercomunal
+    efecto_legal: Plan Regulador Intercomunal de Chillán y Chillán Viejo, Resolución 174 de 2023 del Gobierno Regional de Ñuble, publicada en el Diario Oficial el 14 de febrero de 2024.
+    escala_original: "1:30.000"
+  nota_fuera: "Ojo: este trozo queda dentro del límite de planificación del plano, pero fuera de las dos comunas según el límite del INE. Confirma en la Dirección de Obras si el plan rige aquí."
+  figuras:
+    carpeta: levantamiento_2026-12_nuble-biobio/2_gore-nuble-estudio-riesgos
+    archivo: 02_Estudio_Fundado_de_Riesgos.pdf
+    color_grilla: [0.43, 0.43, 0.43]
+    # La caja de la leyenda cae en el norte 5.922.900, con el color y el achurado de la zona.
+    sur_minimo: 5926000
+    area_minima_m2: 300
+  contornos:
+  - clase: ARD
+    tipo_hidrico: fluvial
+    significado: Área de riesgo de inundaciones por desborde de cauces
+    metodo_original: crecida de 100 años en los ríos Ñuble, Cato y Chillán, según estudios de ingeniería anteriores; forma del cauce en los esteros rurales, sin caudal ni período de retorno
+    figura: {pagina: 113, color: [0, 0.44, 1]}
+  - clase: ARA
+    tipo_hidrico: anegamiento
+    significado: Área de riesgo de anegamiento
+    metodo_original: en la ciudad, plan maestro de aguas lluvias de Chillán y Chillán Viejo; en el campo, catastro de humedales, forma del terreno e interpretación de imágenes
+    figura: {pagina: 114, color: [0, 1, 0.77]}
