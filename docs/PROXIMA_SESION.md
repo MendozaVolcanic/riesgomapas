@@ -17,7 +17,7 @@ El permiso automático de la app no dejó que Claude lo uniera. La v50 (crecida 
 | Dónde se corta cada carta del SHOA | hecho, PR 30 | `donde_termina_la_carta` en `tsunami-shoa.geojson`, línea magenta en el mapa |
 | Pruebas de la v49 | celular 141, computador 278, regiones 61, pytest 316, sin fallas; datos sin hallazgos altos | `D:\claude\riesgomapas\s8\*.log` |
 | Crecida del Itata de junio de 2015 | v50, `claude/s8-itata` | `scripts/41_crecida_itata.py`: Coelemu 457 ha, Trehuaco 367 ha, ±30 m |
-| Pruebas de la v50 | celular 142, computador 280, regiones 61, sin fallas | `D:\claude\riesgomapas\s8\v50-*.log` |
+| Pruebas de la v50 | celular 142, computador 280, regiones 61, sin hallazgos. pytest en la copia: 1 falla porque ahí no está el censo; repetirlo en la carpeta principal al unir | `D:\claude\riesgomapas\s8\v50-*.log` |
 
 Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\v50\`.
 
@@ -50,6 +50,7 @@ El uso de los datos del SHOA está aprobado por Nicolás el 27-dic-2026. No volv
 - «Unas 120 personas; entre 0 y 7.736» no se entiende en el detalle de la comuna. Tampoco se entiende la portada fuera de las tres regiones.
 - CONFIRMADO: 128 de las 614 zonas de Biobío y 2 de las 171 de La Araucanía no traen año. PRICH-R: unas 1.800 ha fuera de sus comunas, con aviso.
 - CONFIRMADO: después del script 32 en Ñuble hay que correr el 38, o Pinto desaparece. Del Andalién no sabemos qué se construyó después de 2015.
+- CONFIRMADO: `test_fondo_mapa.py` falla si corre después de `test_tsunami_shoa.py`: la región queda en la memoria del proceso. En el orden normal pasa.
 - CONFIRMADO: `pC_capas_se_entienden.py` se cuelga a veces. No usarlo como aprobación.
 - SOSPECHA: Nacimiento, 114 ha sin nombre. El límite de Quirihue.
 - Sin hacer: Yungay (mezcla inundación y barro). Safari en iPhone y Google Earth, sin probar.
