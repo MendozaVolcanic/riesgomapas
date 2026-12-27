@@ -109,8 +109,8 @@ regulador, satélite o trazado nuestro. Las zonas se llaman «CHILLÁN, ARA» o 
 |---|---|---|---|
 | Área de riesgo del plan regulador | A medias: en Biobío no tiene explicación junto a la casilla | Con «prohibido construir», y con inundación donde es ladera (4) | **Sí, la más útil.** Mejorar el toque (7) |
 | Láminas que vectorizamos | **No.** «Vectorizamos» y «derivado» son palabras nuestras. La nota dice «achurada y no rellena» y en el mapa va rellena | Con una capa de menor valor legal: en Chillán es un plan **vigente** | Sí. Llamarla «Zonas que dibujamos desde planos en papel» y encenderla al inicio donde rige |
-| Huella observada por satélite | Sí | Con el máximo de la crecida. La mancha más grande de Biobío está pegada al río Lebu | Sí, como prueba de que llegó agua. Decir «al menos hasta acá» |
-| Inundaciones documentadas | Sí, la mejor explicada | El círculo parece la extensión del agua, aunque la nota lo aclara. Va en verde | Sí |
+| Huella observada por satélite | Sí | Con el máximo de la crecida. Buena parte cae en islas y orillas del río: ver Nacimiento (`biobio-375/nacimiento_cap-sar.png`) | Sí, como prueba de que llegó agua. Decir «al menos hasta acá» |
+| Inundaciones documentadas | Sí, la mejor explicada | El círculo parece la extensión del agua, aunque la nota lo aclara. En Nueva Imperial un círculo **verde** tapa la ciudad entera (`araucania-375/imperial_todas.png`) | Sí |
 | Modelo regional | No tiene explicación | Con un mapa de detalle (6) | Poco a escala de sitio |
 | Modelo global 100 años (~1 km) | No: «100 años» se lee como «falta mucho» | Con el río del fondo: azul sobre celeste | **Sobra a escala de sitio.** Es útil de lejos |
 | Puntos críticos SENAPRED | A medias: no dice qué es un punto crítico | Con seguridad, por el verde (8) | Sí |
