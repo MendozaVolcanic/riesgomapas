@@ -37,9 +37,11 @@ ZONAS_GEOIDE: dict[tuple[str, str, str], tuple[str, str]] = {
     # esta zona de la de anegamiento. La capa nacional del MINVU la da como INUNDACION.
     ("PRC_Chillan_Viejo", "ZRID", "ZRID ZONA DE RIESGO DE INUNDACION POR DRENAJE"): ("fluvial", "NOM; capa nacional MINVU: INUNDACION"),
     ("PRC_Cobquecura", "ZRA", "ZRA ZONA DE CULTIVOS DE VEGA CON RIESGO DE ANEGAMIENTO"): ("anegamiento", "NOM"),
-    # Junto al mar, en desembocaduras. La fuente no dice si es río o mar; el MINVU usa
-    # INUNDACION LITORAL para el mar y a éstas les puso INUNDACION.
-    ("PRC_Cobquecura", "ZRI", "ZRI ZONA DE RESTRICCION POR INUNDACION"): ("fluvial", "NOM; capa nacional MINVU: INUNDACION"),
+    # Junto al mar, en desembocaduras, pero es de río: la memoria del plan (página 43, sección
+    # 4.3) la define por «crecidas y desbordes de los cursos de agua de los valles costeros,
+    # próximas a los ríos Buchupureo, Cobquecura, Taucú y estero Colmuyao». La ordenanza no lo
+    # dice. Memoria: instrumentosdeplanificacion.minvu.cl/files/maps/3240/4.132b01m.16202.pdf
+    ("PRC_Cobquecura", "ZRI", "ZRI ZONA DE RESTRICCION POR INUNDACION"): ("fluvial", "memoria del plan, página 43; capa nacional MINVU: INUNDACION"),
     ("PRC_Coelemu", "S8", "S8 ZONA INUNDABLE POR CRECIDAS DE RIOS Y ESTEROS, Y ZONA DE MITIGACION DE RUIDOS"): ("fluvial", "NOM"),
     # Junta dos amenazas; el agua que nombra es anegamiento.
     ("PRC_Coelemu", "S19", "S19 ZONA DE RESTRICCION POR RIESGO DE ANEGAMIENTO Y REMOCION EN MASA"): ("anegamiento", "NOM"),
