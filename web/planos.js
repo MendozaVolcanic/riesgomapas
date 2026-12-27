@@ -72,7 +72,7 @@ const enlacePdf = (p) => (p.pdf_url
 function htmlZona(p, info, lectura) {
   const cab = `<strong>${esc(p.titulo)}</strong><br>`
     + `<span class="globo-chico">${esc(p.situacion)}.</span>`;
-  const pie = `<p class="globo-chico">El color es un uso de suelo, no un riesgo de inundación. `
+  const pie = `<p class="globo-chico">Los colores de las zonas son usos de suelo, no riesgo de inundación. `
     + `Es una lectura automática del plano: confírmala en el ${enlacePdf(p) || 'documento oficial'}.</p>`;
   if (!info || !lectura) {
     return `${cab}<p>No se pudo cargar la lectura de este plano.
@@ -145,7 +145,8 @@ function htmlLeyenda(p, info) {
     <h3 id="lp-titulo">${esc(p.titulo)}
       <span class="sello sello-anteproyecto">${esc(p.situacion)}</span></h3>
     <p class="lp-aviso">Los colores son <strong>usos de suelo</strong> (vivienda, industria,
-      áreas verdes). <strong>No son riesgo de inundación.</strong></p>
+      áreas verdes). <strong>No son riesgo de inundación.</strong>${agua
+    ? ' Lo que el plano marca por agua está en el recuadro azul.' : ''}</p>
     ${info ? `<div class="lp-agua">${agua || `<h4>${GRUPO_PLANO.agua}</h4>
       <p>Este plano no trae áreas inundables ni de protección de cauces.
          <strong>Eso no significa que acá no se inunde.</strong></p>`}</div>
