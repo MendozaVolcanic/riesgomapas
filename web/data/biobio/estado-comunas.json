@@ -7,7 +7,7 @@
   "incertidumbre": "Es un inventario de LO QUE ENCONTRAMOS, no de lo que existe. Que una comuna aparezca sin cartografía significa que no la hallamos en fuentes públicas consultables, no que no se inunde ni que el municipio no la tenga en papel. AUSENCIA DE DATO NO ES AUSENCIA DE RIESGO.",
   "escala_original": null,
   "fecha_dato": "cruce al día de la corrida",
-  "generado": "2026-12-26T23:10:41+00:00"
+  "generado": "2026-12-27T10:38:50+00:00"
  },
  "fuente": "varias",
  "anio": "no declarado por la fuente",
@@ -27,11 +27,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "tiene 1 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -49,10 +52,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -70,10 +76,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 6 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -91,10 +100,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 3 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -112,10 +124,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 2 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -133,11 +148,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "tiene 10 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -155,11 +173,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "tiene 11 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -177,10 +198,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 7 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -198,10 +222,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 30 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -219,11 +246,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "tiene 6 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -241,11 +271,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -263,10 +296,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 27 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -284,10 +320,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 14 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -305,10 +344,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -326,10 +368,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 12 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -347,10 +392,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 2 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -368,10 +416,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -389,11 +440,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "tiene 14 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -411,10 +465,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -432,10 +489,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 11 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -453,10 +513,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 10 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -474,10 +537,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 19 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -495,11 +561,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -517,11 +586,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "tiene 5 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -539,10 +611,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 12 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -560,11 +635,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 2,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -582,10 +660,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -603,11 +684,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 2,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "tiene 10 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -625,10 +709,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 13 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -646,10 +733,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 2 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -667,10 +757,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "tiene 21 documentos de planificación en el registro ambiental que todavía no abrimos para buscar mapas de inundación",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -688,11 +781,14 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 0,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene su área de riesgo por inundación en el vectorial público del MINVU",
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   },
   {
@@ -710,10 +806,13 @@
    "laminas_localizadas": null,
    "planos_georreferenciados": 0,
    "planos_por_estado": {},
+   "zonas_dga": 1,
+   "zonas_agua_propuestas": 0,
+   "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
     "no tiene documentos en el registro ambiental de planes, y todavía no revisamos el sitio de su municipio",
-    "no encontramos un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+    "no encontramos un modelo de inundación de toda la región"
    ]
   }
  ]

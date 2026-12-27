@@ -1,0 +1,2957 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc"><name>Calles que se anegan con la lluvia, según SENAPRED</name><Style id="c6b46a8"><IconStyle><color>ffa8466b</color><scale>0.8</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle><LabelStyle><scale>0</scale></LabelStyle><LineStyle><color>ffa8466b</color><width>2</width></LineStyle><PolyStyle><color>59a8466b</color></PolyStyle></Style>
+<Folder><name>Calles que se anegan con la lluvia, según SENAPRED</name>
+  <Placemark id="d_calles_que_se_anegan.1">
+	<name>Calle que se anega: El Progreso (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: El Progreso
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.311101,-36.732804</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.2">
+	<name>Calle que se anega: El Lucero (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: El Lucero
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.170349,-36.797901</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.3">
+	<name>Calle que se anega: Calle Jerusalén (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Calle Jerusalén
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.298414,-36.735975</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.4">
+	<name>Calle que se anega: Tres Esquinas (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Tres Esquinas
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.206271,-36.789211</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.5">
+	<name>Calle que se anega: Pje Ladislao Anabalon, Población Matias Madariaga III (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Pje Ladislao Anabalon, Población Matias Madariaga III
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.301721,-36.73386</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.6">
+	<name>Calle que se anega: Vegas de Libuy (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Vegas de Libuy
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.414008,-36.774001</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.7">
+	<name>Calle que se anega: Calle Blanco Encalada con Baltazar (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Calle Blanco Encalada con Baltazar
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.299617,-36.733506</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.8">
+	<name>Calle que se anega: Calle Los Placeres (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Calle Los Placeres
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.323647,-36.814914</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.9">
+	<name>Calle que se anega: Calle Blanco Encalada con Eleuterio Ramirez (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Calle Blanco Encalada con Eleuterio Ramirez
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.301521,-36.736379</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.10">
+	<name>Calle que se anega: Villa Fresia (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Villa Fresia
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.306163,-36.737426</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.11">
+	<name>Calle que se anega: Villa Don Renato (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Villa Don Renato
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.298719,-36.734522</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.12">
+	<name>Calle que se anega: Camino a Chillán Viejo (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Camino a Chillán Viejo
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.279661,-36.726716</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.13">
+	<name>Calle que se anega: Calle Manuel Montt con Carlos Palacio (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: BULNES
+sector: Calle Manuel Montt con Carlos Palacio
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.295458,-36.744505</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.14">
+	<name>Calle que se anega: Doña Francisca 1 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN
+sector: Doña Francisca 1
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.078034,-36.629895</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.15">
+	<name>Calle que se anega: Avenida Argentina con calle Maipón (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN
+sector: Avenida Argentina con calle Maipón
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.094292,-36.612192</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.16">
+	<name>Calle que se anega: Av. Ecuador con Carrera (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN
+sector: Av. Ecuador con Carrera
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.103192,-36.599342</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.17">
+	<name>Calle que se anega: Don Bernardo con Los Gladiadores (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN
+sector: Don Bernardo con Los Gladiadores
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.10826,-36.619323</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.18">
+	<name>Calle que se anega: Alonso de Ercilla con Barros Arana (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN
+sector: Alonso de Ercilla con Barros Arana
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.097903,-36.623657</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.19">
+	<name>Calle que se anega: General Velásquez c/ Cabildo (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN VIEJO
+sector: General Velásquez c/ Cabildo
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.126873,-36.619182</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.20">
+	<name>Calle que se anega: Calle Las Canoas - Villa Las Amapolas (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN VIEJO
+sector: Calle Las Canoas - Villa Las Amapolas
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.117265,-36.627565</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.21">
+	<name>Calle que se anega: Villa Esperanza (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN VIEJO
+sector: Villa Esperanza
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.143403,-36.630001</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.22">
+	<name>Calle que se anega: Camino interior Quillay (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN VIEJO
+sector: Camino interior Quillay
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.215826,-36.65365</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.23">
+	<name>Calle que se anega: Camino Caserío Linares (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN VIEJO
+sector: Camino Caserío Linares
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.290603,-36.67448</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.24">
+	<name>Calle que se anega: Antonio Varas (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: CHILLÁN VIEJO
+sector: Antonio Varas
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.137563,-36.625365</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.25">
+	<name>Calle que se anega: Urbano (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: EL CARMEN
+sector: Urbano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.020922,-36.892983</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.26">
+	<name>Calle que se anega: Andrés Bello / Maipú (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: EL CARMEN
+sector: Andrés Bello / Maipú
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.022414,-36.896157</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.27">
+	<name>Calle que se anega: Arturo Prat c/ General Baquedano (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: EL CARMEN
+sector: Arturo Prat c/ General Baquedano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.032599,-36.89739</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.28">
+	<name>Calle que se anega: Juvenal Hernández / Gral. Baquedano (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: EL CARMEN
+sector: Juvenal Hernández / Gral. Baquedano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.027085,-36.897789</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.29">
+	<name>Calle que se anega: Prolongación Independencia norte (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: EL CARMEN
+sector: Prolongación Independencia norte
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.020874,-36.894722</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.30">
+	<name>Calle que se anega: Capilla Norte (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: EL CARMEN
+sector: Capilla Norte
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.775951,-36.926376</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.31">
+	<name>Calle que se anega: San Martín Sur Poniente (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: EL CARMEN
+sector: San Martín Sur Poniente
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.029384,-36.901301</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.32">
+	<name>Calle que se anega: Valle Hermoso N-759 (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PEMUCO
+sector: Valle Hermoso N-759
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.254811,-36.944034</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.33">
+	<name>Calle que se anega: Av. Méndez (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PEMUCO
+sector: Av. Méndez
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.103079,-36.971125</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.34">
+	<name>Calle que se anega: Av. Pacifico (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PEMUCO
+sector: Av. Pacifico
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.104596,-36.976116</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.35">
+	<name>Calle que se anega: Estero  Rio seco (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PEMUCO
+sector: Estero  Rio seco
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.098752,-36.970283</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.36">
+	<name>Calle que se anega: General Cruz (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PEMUCO
+sector: General Cruz
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.351628,-36.936962</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.37">
+	<name>Calle que se anega: El Rosal. Frente a Callejón La Aguada (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: El Rosal. Frente a Callejón La Aguada
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.849996,-36.719217</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.38">
+	<name>Calle que se anega: Pinto. Esquina Av. Arturo Prat con JJ Pérez (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Esquina Av. Arturo Prat con JJ Pérez
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.897896,-36.707013</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.39">
+	<name>Calle que se anega: Las Vegas (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Las Vegas
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.816881,-36.748735</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.40">
+	<name>Calle que se anega: Los Rastrojos. 300 metros al interior (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Los Rastrojos. 300 metros al interior
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.91428,-36.732309</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.41">
+	<name>Calle que se anega: Pinto. Villa Primera esquina El Rincón con Av. O’Higgins (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Villa Primera esquina El Rincón con Av. O’Higgins
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.902166,-36.704877</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.42">
+	<name>Calle que se anega: Pinto. Esquina Sargento Aldea Con Vicuña Mackenna (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Esquina Sargento Aldea Con Vicuña Mackenna
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.890905,-36.701839</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.43">
+	<name>Calle que se anega: Vuela el Álamo (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Vuela el Álamo
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.89081,-36.736285</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.44">
+	<name>Calle que se anega: Villa Primera (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Villa Primera
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.902515,-36.699991</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.45">
+	<name>Calle que se anega: Pinto. Esquina JJ Pérez Con Sargento Aldea (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Esquina JJ Pérez Con Sargento Aldea
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.89331,-36.708142</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.46">
+	<name>Calle que se anega: Pinto. Villa Primera esquina El Rincón con El Olivo (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Villa Primera esquina El Rincón con El Olivo
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.903534,-36.704477</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.47">
+	<name>Calle que se anega: Detrás de Planta ESSBIO (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Detrás de Planta ESSBIO
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.904279,-36.704386</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.48">
+	<name>Calle que se anega: El Rosal Ruta N-55 frente a Cocina de Eva (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: El Rosal Ruta N-55 frente a Cocina de Eva
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.851599,-36.718729</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.49">
+	<name>Calle que se anega: Calle J.J. Pérez (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Calle J.J. Pérez
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.895824,-36.707841</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.50">
+	<name>Calle que se anega: Camino a San Ignacio, Cruce El Cardal (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Camino a San Ignacio, Cruce El Cardal
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.926923,-36.741547</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.51">
+	<name>Calle que se anega: Pinto. Calle Manuel J. Orella. Antes de llegar a Callejón Figueroa (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Calle Manuel J. Orella. Antes de llegar a Callejón Figueroa
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.885274,-36.705306</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.52">
+	<name>Calle que se anega: Pinto. Balmaceda Esq. Juan José de Latorre (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Balmaceda Esq. Juan José de Latorre
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.88655,-36.704308</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.53">
+	<name>Calle que se anega: Pinto. Villa Manuel Rodríguez al fondo del pasaje (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Villa Manuel Rodríguez al fondo del pasaje
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.912922,-36.70341</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.54">
+	<name>Calle que se anega: Vulcanización (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Vulcanización
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.880074,-36.708518</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.55">
+	<name>Calle que se anega: Los Pedernales (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Los Pedernales
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.888214,-36.730464</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.56">
+	<name>Calle que se anega: Sargento Aldea Interior (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Sargento Aldea Interior
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.894823,-36.709744</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.57">
+	<name>Calle que se anega: Pinto. Callejón Cementerio. (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Callejón Cementerio.
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.904219,-36.69549</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.58">
+	<name>Calle que se anega: Camino a San Ignacio km 2 (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Camino a San Ignacio km 2
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.905032,-36.716768</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.59">
+	<name>Calle que se anega: Pinto. Esquina JJ Pérez Con Ignacio Serrano (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Esquina JJ Pérez Con Ignacio Serrano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.896465,-36.707359</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.60">
+	<name>Calle que se anega: El Rosal. Ruta N55. Frente a negocio La Golondrina (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: El Rosal. Ruta N55. Frente a negocio La Golondrina
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.852546,-36.718563</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.61">
+	<name>Calle que se anega: El Rosal. Ruta N55. Frente a Callejón Los Álamos. (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: El Rosal. Ruta N55. Frente a Callejón Los Álamos.
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.845222,-36.721548</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.62">
+	<name>Calle que se anega: Ciruelito. Callejón Los Lingues, 200 metros antes de llegar a la escuela. (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Ciruelito. Callejón Los Lingues, 200 metros antes de llegar a la escuela.
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.835638,-36.789118</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.63">
+	<name>Calle que se anega: Pinto. Esquina JJ Pérez Con Ernesto Riquelme (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Esquina JJ Pérez Con Ernesto Riquelme
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.894882,-36.707746</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.64">
+	<name>Calle que se anega: Las Vegas (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Las Vegas
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.815191,-36.744681</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.65">
+	<name>Calle que se anega: Pinto. Camino vecinal, terminando el pavimento hasta el final del camino (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Pinto. Camino vecinal, terminando el pavimento hasta el final del camino
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.903511,-36.708036</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.66">
+	<name>Calle que se anega: Callejón Los Ramírez (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PINTO
+sector: Callejón Los Ramírez
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.66848,-36.838424</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.67">
+	<name>Calle que se anega: Puente sobre estero Quillón (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Puente sobre estero Quillón
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.476792,-36.740601</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.68">
+	<name>Calle que se anega: Población San Francisco (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Población San Francisco
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.456791,-36.739009</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.69">
+	<name>Calle que se anega: El Roble esq. General Cruz (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: El Roble esq. General Cruz
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.478582,-36.743665</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.70">
+	<name>Calle que se anega: Pasaje Las Vertientes (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Pasaje Las Vertientes
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.459674,-36.744464</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.71">
+	<name>Calle que se anega: Las Camelias 1y 2 (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Las Camelias 1y 2
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.435915,-36.750529</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.72">
+	<name>Calle que se anega: Calle 18 de Septiembre esq. Ohiggins (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Calle 18 de Septiembre esq. Ohiggins
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.476518,-36.740797</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.73">
+	<name>Calle que se anega: Diego Portales esq. Paulino Flores (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Diego Portales esq. Paulino Flores
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.470253,-36.7466</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.74">
+	<name>Calle que se anega: Pueblo Seco Los Piches (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: Pueblo Seco Los Piches
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.101083,-36.875713</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.75">
+	<name>Calle que se anega: Pueblo Seco Urbano, acumulacion aguas lluvias (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: Pueblo Seco Urbano, acumulacion aguas lluvias
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.093123,-36.877881</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.76">
+	<name>Calle que se anega: Villa Las Araucarias (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: Villa Las Araucarias
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.099533,-36.875665</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.77">
+	<name>Calle que se anega: Villa Las Araucarias (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: Villa Las Araucarias
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.099205,-36.8757</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.78">
+	<name>Calle que se anega: Camino Paso Largo (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: Camino Paso Largo
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.044026,-36.852485</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.79">
+	<name>Calle que se anega: San Miguel urbano acumulacion de agua en calle (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: San Miguel urbano acumulacion de agua en calle
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.967473,-36.815071</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.80">
+	<name>Calle que se anega: Pueblo Seco - El Manzano (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: Pueblo Seco - El Manzano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.101397,-36.882347</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.81">
+	<name>Calle que se anega: Los Notros c/Los Alerces (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: Los Notros c/Los Alerces
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.094638,-36.880825</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.82">
+	<name>Calle que se anega: San Miguel urbano, ingreso villa Mario Poblete, acumulacion de agua en calle (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: San Miguel urbano, ingreso villa Mario Poblete, acumulacion de agua en calle
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.96421,-36.816472</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.83">
+	<name>Calle que se anega: Planta Tratamiento Simón Bolívar (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN IGNACIO
+sector: Planta Tratamiento Simón Bolívar
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.102325,-36.883793</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.84">
+	<name>Calle que se anega: Campanario (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: YUNGAY
+sector: Campanario
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.212025,-37.127089</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.85">
+	<name>Calle que se anega: San Miguel de Itata N-91-Q (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: YUNGAY
+sector: San Miguel de Itata N-91-Q
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.139852,-37.101228</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.86">
+	<name>Calle que se anega: Santa Lucía Bajo N-933 (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: YUNGAY
+sector: Santa Lucía Bajo N-933
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.66962,-37.137311</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.87">
+	<name>Calle que se anega: Yungay Urbano (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: YUNGAY
+sector: Yungay Urbano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.013268,-37.119989</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.88">
+	<name>Calle que se anega: Yungay Urbano (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: YUNGAY
+sector: Yungay Urbano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.010838,-37.125838</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.89">
+	<name>Calle que se anega: COLMUYAO SUR (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COBQUECURA
+sector: COLMUYAO SUR
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.798173,-36.278456</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.90">
+	<name>Calle que se anega: EL MOLINO -EL CIRUELO (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COBQUECURA
+sector: EL MOLINO -EL CIRUELO
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.768724,-36.116021</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.91">
+	<name>Calle que se anega: Totoral (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COBQUECURA
+sector: Totoral
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.808314,-36.255739</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.92">
+	<name>Calle que se anega: Cementerio Buchupureo (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COBQUECURA
+sector: Cementerio Buchupureo
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.780791,-36.063831</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.93">
+	<name>Calle que se anega: Las Canchas (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COBQUECURA
+sector: Las Canchas
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.772076,-36.07398</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.94">
+	<name>Calle que se anega: S/R-N-214 (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: S/R-N-214
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.794253,-36.495233</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.95">
+	<name>Calle que se anega: Ranguelmo (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Ranguelmo
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.761948,-36.575357</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.96">
+	<name>Calle que se anega: Perales Entrada (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Perales Entrada
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.868291,-36.421762</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.97">
+	<name>Calle que se anega: N-216 (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: N-216
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.847737,-36.417558</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.98">
+	<name>Calle que se anega: Jose Mattus con Samuel Bambach (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Jose Mattus con Samuel Bambach
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.699567,-36.486747</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.99">
+	<name>Calle que se anega: Héroes de la Concepción (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Héroes de la Concepción
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.701175,-36.491196</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.100">
+	<name>Calle que se anega: Población 11 De Septiembre (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Población 11 De Septiembre
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.715078,-36.490291</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.101">
+	<name>Calle que se anega: Los Álamos (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Los Álamos
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.700773,-36.492375</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.102">
+	<name>Calle que se anega: Manuel Antonio Matta (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Manuel Antonio Matta
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.707456,-36.494963</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.103">
+	<name>Calle que se anega: Matta Con O´Higgins (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Matta Con O´Higgins
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.706083,-36.490962</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.104">
+	<name>Calle que se anega: Perales (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Perales
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.871412,-36.425086</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.105">
+	<name>Calle que se anega: Perales - Humedal (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Perales - Humedal
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.858262,-36.417377</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.106">
+	<name>Calle que se anega: Alto Perales (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Alto Perales
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.872063,-36.43455</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.107">
+	<name>Calle que se anega: René Schneider (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: René Schneider
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.693869,-36.48988</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.108">
+	<name>Calle que se anega: Campamento Las Pataguas (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Campamento Las Pataguas
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.708288,-36.490719</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.109">
+	<name>Calle que se anega: Los Tilos con Los Ciruelos (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Los Tilos con Los Ciruelos
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.708041,-36.490359</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.110">
+	<name>Calle que se anega: Perales Población (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Perales Población
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.86703,-36.425803</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.111">
+	<name>Calle que se anega: Villa El Conquistador (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Villa El Conquistador
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.718195,-36.503268</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.112">
+	<name>Calle que se anega: C.Anibal Pinto (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: C.Anibal Pinto
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.706783,-36.488084</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.113">
+	<name>Calle que se anega: Checura (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COELEMU
+sector: Checura
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.644957,-36.57319</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.114">
+	<name>Calle que se anega: Los Cardones (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: NINHUE
+sector: Los Cardones
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.406659,-36.399053</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.115">
+	<name>Calle que se anega: Calle Leopoldo Soto Oviedo (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: NINHUE
+sector: Calle Leopoldo Soto Oviedo
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.396531,-36.395585</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.116">
+	<name>Calle que se anega: Urbano - N-52 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PORTEZUELO
+sector: Urbano - N-52
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.431154,-36.524875</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.117">
+	<name>Calle que se anega: Urbano (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PORTEZUELO
+sector: Urbano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.434982,-36.526801</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.118">
+	<name>Calle que se anega: Urbano (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: PORTEZUELO
+sector: Urbano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.425872,-36.530062</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.119">
+	<name>Calle que se anega: Calle Carrera (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Calle Carrera
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.545732,-36.280956</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.120">
+	<name>Calle que se anega: Calle Freire (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Calle Freire
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.548866,-36.283919</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.121">
+	<name>Calle que se anega: Villa Altos de Quirihue (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Villa Altos de Quirihue
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.550934,-36.276554</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.122">
+	<name>Calle que se anega: Calle Carrera (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Calle Carrera
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.545799,-36.281261</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.123">
+	<name>Calle que se anega: Calle Ortiz de Rozas (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Calle Ortiz de Rozas
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.539997,-36.277004</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.124">
+	<name>Calle que se anega: Avenida Prat (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Avenida Prat
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.545188,-36.283652</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.125">
+	<name>Calle que se anega: Ruta Quirihue Área Urbano (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Ruta Quirihue Área Urbano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.542179,-36.277648</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.126">
+	<name>Calle que se anega: Calle Iquique (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Calle Iquique
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.53512,-36.278703</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.127">
+	<name>Calle que se anega: Población Pablo Neruda (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Población Pablo Neruda
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.532844,-36.27733</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.128">
+	<name>Calle que se anega: Loteo San Damián (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Loteo San Damián
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.55023,-36.278606</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.129">
+	<name>Calle que se anega: Jorge Alesandri (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Jorge Alesandri
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.531095,-36.281056</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.130">
+	<name>Calle que se anega: Juan de la Cruz León (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Juan de la Cruz León
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.545561,-36.274983</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.131">
+	<name>Calle que se anega: Pablo Neruda Calle Gonzalo Rojas (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Pablo Neruda Calle Gonzalo Rojas
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.532152,-36.277017</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.132">
+	<name>Calle que se anega: Pasaje Betania (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUIRIHUE
+sector: Pasaje Betania
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.547885,-36.281045</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.133">
+	<name>Calle que se anega: Manuel Matta (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: RÁNQUIL
+sector: Manuel Matta
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.533866,-36.606076</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.134">
+	<name>Calle que se anega: Arturo Pratt (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: RÁNQUIL
+sector: Arturo Pratt
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.532375,-36.604577</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.135">
+	<name>Calle que se anega: El Centro (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: RÁNQUIL
+sector: El Centro
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.508966,-36.617026</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.136">
+	<name>Calle que se anega: Alto Huape N-120 (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: RÁNQUIL
+sector: Alto Huape N-120
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.535845,-36.615443</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.137">
+	<name>Calle que se anega: Villa Río Itata (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: RÁNQUIL
+sector: Villa Río Itata
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.545333,-36.602207</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.138">
+	<name>Calle que se anega: Paso Hondo N-66 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: RÁNQUIL
+sector: Paso Hondo N-66
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.519031,-36.637975</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.139">
+	<name>Calle que se anega: Camino Vecinal Aníbal Cuadra (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Camino Vecinal Aníbal Cuadra
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.674588,-36.433801</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.140">
+	<name>Calle que se anega: Camino Vecinal Vega De Los Reyes (Goropeumo), 200 mts. (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Camino Vecinal Vega De Los Reyes (Goropeumo), 200 mts.
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.641859,-36.437584</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.141">
+	<name>Calle que se anega: Camino Público, Ruta 126-S, Maitenco Bajo (Empresa Lama) (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Camino Público, Ruta 126-S, Maitenco Bajo (Empresa Lama)
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.688726,-36.439636</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.142">
+	<name>Calle que se anega: Cajón de Mela En 300 Mtrs. (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Cajón de Mela En 300 Mtrs.
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.840149,-36.355313</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.143">
+	<name>Calle que se anega: Prat con Luis Cruz Martínez (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Prat con Luis Cruz Martínez
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.660592,-36.432754</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.144">
+	<name>Calle que se anega: Los Altos de Trehuaco (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Los Altos de Trehuaco
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.679692,-36.435126</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.145">
+	<name>Calle que se anega: Camino Publico Maitenco Bajo (Sra. Martina Pedreros) (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Camino Publico Maitenco Bajo (Sra. Martina Pedreros)
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.688346,-36.444181</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.146">
+	<name>Calle que se anega: Entrada al Cementerio Municipal (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Entrada al Cementerio Municipal
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.680147,-36.433305</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.147">
+	<name>Calle que se anega: Calle Lautaro Con Arturo Prat (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Calle Lautaro Con Arturo Prat
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.666302,-36.432231</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.148">
+	<name>Calle que se anega: Calle Arturo Prat (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Calle Arturo Prat
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.666315,-36.432168</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.149">
+	<name>Calle que se anega: Calle Hermanos Carrera Casas cercas de canal (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Calle Hermanos Carrera Casas cercas de canal
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.670225,-36.433583</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.150">
+	<name>Calle que se anega: Sector Maitenco Lado Norte Bajo (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Sector Maitenco Lado Norte Bajo
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.68961,-36.45457</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.151">
+	<name>Calle que se anega: Calle G. Urrejola (Casa/Escuela/Liceo E Internado) (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Calle G. Urrejola (Casa/Escuela/Liceo E Internado)
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.67032,-36.432194</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.152">
+	<name>Calle que se anega: Entrada Cancha Los Vargas (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: TREHUACO
+sector: Entrada Cancha Los Vargas
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.674735,-36.434902</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.153">
+	<name>Calle que se anega: Salida Coihueco Urbano (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Salida Coihueco Urbano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.824362,-36.630378</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.154">
+	<name>Calle que se anega: TALQUIPEN (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: TALQUIPEN
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.927145,-36.608248</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.155">
+	<name>Calle que se anega: Salida Norte Coihueco (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Salida Norte Coihueco
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.831035,-36.6206</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.156">
+	<name>Calle que se anega: AVENIDA PRAT - LUIS HERMOSILLA (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: AVENIDA PRAT - LUIS HERMOSILLA
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.831036,-36.628512</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.157">
+	<name>Calle que se anega: General Lagos (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: General Lagos
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.0225,-36.591556</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.158">
+	<name>Calle que se anega: TALQUIPEN (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: TALQUIPEN
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.929522,-36.60436</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.159">
+	<name>Calle que se anega: Urbano Luis Hermosilla (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Urbano Luis Hermosilla
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.829155,-36.62102</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.160">
+	<name>Calle que se anega: Bajos de Chilinhue - Psje Evaristo Ferreira (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Bajos de Chilinhue - Psje Evaristo Ferreira
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.898819,-36.643562</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.161">
+	<name>Calle que se anega: Callejon Media Luna (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Callejon Media Luna
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.823633,-36.625813</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.162">
+	<name>Calle que se anega: Niblinto (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Niblinto
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.780658,-36.604909</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.163">
+	<name>Calle que se anega: Urbano (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Urbano
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.843808,-36.625603</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.164">
+	<name>Calle que se anega: Las pataguas (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Las pataguas
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.836316,-36.615427</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.165">
+	<name>Calle que se anega: Parcelas de San Ramón (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Parcelas de San Ramón
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.775376,-36.527978</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.166">
+	<name>Calle que se anega: TALQUIPEN (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: TALQUIPEN
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.922857,-36.607107</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.167">
+	<name>Calle que se anega: La Mocha (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: La Mocha
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.000997,-36.580058</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.168">
+	<name>Calle que se anega: COIHUECO URBANO (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: COIHUECO URBANO
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.828033,-36.620833</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.169">
+	<name>Calle que se anega: TALQUIPEN (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: TALQUIPEN
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.929528,-36.604361</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.170">
+	<name>Calle que se anega: General Lago (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: General Lago
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.021235,-36.602124</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.171">
+	<name>Calle que se anega: General Lagos (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: General Lagos
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.005619,-36.595498</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.172">
+	<name>Calle que se anega: Urbano Luis Hermosilla c/ Quintana (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Urbano Luis Hermosilla c/ Quintana
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.82941,-36.621431</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.173">
+	<name>Calle que se anega: BALMACEDA - MANUEL COFRE (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: BALMACEDA - MANUEL COFRE
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.83233,-36.627096</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.174">
+	<name>Calle que se anega: Las Cabras (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Las Cabras
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.980397,-36.588936</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.175">
+	<name>Calle que se anega: BALMACEDA - COMERCIO (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: BALMACEDA - COMERCIO
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.83289,-36.629616</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.176">
+	<name>Calle que se anega: Cruce Roblería -Ruta N-557 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Cruce Roblería -Ruta N-557
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.874371,-36.647258</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.177">
+	<name>Calle que se anega: Bustamante (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Bustamante
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 2
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.767789,-36.589805</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.178">
+	<name>Calle que se anega: LUIS HERMOSILLA - COMERCIO (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: LUIS HERMOSILLA - COMERCIO
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.831299,-36.629764</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.179">
+	<name>Calle que se anega: Las Taguitas Ruta N-49 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: COIHUECO
+sector: Las Taguitas Ruta N-49
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.999576,-36.597081</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.180">
+	<name>Calle que se anega: Otingue N-240-M (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: ÑIQUÉN
+sector: Otingue N-240-M
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.954465,-36.272611</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.181">
+	<name>Calle que se anega: Las Rosas (Ruta N-151) (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: ÑIQUÉN
+sector: Las Rosas (Ruta N-151)
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.809141,-36.344018</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.182">
+	<name>Calle que se anega: Paque Sur (Ruta S/R-N-253) (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: ÑIQUÉN
+sector: Paque Sur (Ruta S/R-N-253)
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.821961,-36.301513</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.183">
+	<name>Calle que se anega: El Espinal S/R-N-242 (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: ÑIQUÉN
+sector: El Espinal S/R-N-242
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.883016,-36.318626</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.184">
+	<name>Calle que se anega: El Espinal S/R-N-242 (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: ÑIQUÉN
+sector: El Espinal S/R-N-242
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.896584,-36.310152</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.185">
+	<name>Calle que se anega: Paque Sur (Ruta S/R-N-253) (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: ÑIQUÉN
+sector: Paque Sur (Ruta S/R-N-253)
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.81968,-36.294989</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.186">
+	<name>Calle que se anega: El Peumo de Zemita N-261 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: ÑIQUÉN
+sector: El Peumo de Zemita N-261
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.742973,-36.388791</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.187">
+	<name>Calle que se anega: Agua Fria (Estero Mallocaven) (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: ÑIQUÉN
+sector: Agua Fria (Estero Mallocaven)
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.045528,-36.25608</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.188">
+	<name>Calle que se anega: Sumideros La Araucanía (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Sumideros La Araucanía
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.962399,-36.418977</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.189">
+	<name>Calle que se anega: Portal del Sur (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Portal del Sur
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.966788,-36.439254</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.190">
+	<name>Calle que se anega: Verquico (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Verquico
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.981874,-36.356257</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.191">
+	<name>Calle que se anega: San Carlos (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: San Carlos
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.964739,-36.428034</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.192">
+	<name>Calle que se anega: El Mirador (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: El Mirador
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.148077,-36.265616</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.193">
+	<name>Calle que se anega: Callle Luis Acevedo (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Callle Luis Acevedo
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.967167,-36.425563</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.194">
+	<name>Calle que se anega: Independencia (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Independencia
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.957376,-36.425083</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.195">
+	<name>Calle que se anega: Villa Los Jardines, calle Los Claveles (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Villa Los Jardines, calle Los Claveles
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.96172,-36.416016</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.196">
+	<name>Calle que se anega: Lurin (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Lurin
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.972152,-36.42536</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.197">
+	<name>Calle que se anega: Balmaceda (riesgo bajo)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Balmaceda
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Bajo
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.963544,-36.424391</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.198">
+	<name>Calle que se anega: Pomuyeto ruta N31 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Pomuyeto ruta N31
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.796135,-36.447401</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.199">
+	<name>Calle que se anega: Buli Estacion (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Buli Estacion
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.937084,-36.363336</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.200">
+	<name>Calle que se anega: Santa Filomena (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Santa Filomena
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.986853,-36.444002</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.201">
+	<name>Calle que se anega: Cachapoal (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Cachapoal
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.724241,-36.463449</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.202">
+	<name>Calle que se anega: Vilquico 2 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Vilquico 2
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.290156,-36.278335</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.203">
+	<name>Calle que se anega: El Torreon camino vecinal (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: El Torreon camino vecinal
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.854019,-36.491342</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.204">
+	<name>Calle que se anega: Vilquico (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Vilquico
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.294157,-36.28234</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.205">
+	<name>Calle que se anega: Balmaceda c/ Maipu (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: Balmaceda c/ Maipu
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.959066,-36.425269</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.206">
+	<name>Calle que se anega: La Primavera (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN CARLOS
+sector: La Primavera
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.060899,-36.521731</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.207">
+	<name>Calle que se anega: Estero de Piedras (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN FABIÁN
+sector: Estero de Piedras
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Muy Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-71.546243,-36.560822</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.208">
+	<name>Calle que se anega: Manzano Norte (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Manzano Norte
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.118585,-36.50817</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.209">
+	<name>Calle que se anega: Llequen N-520 (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Llequen N-520
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.31466,-36.515987</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.210">
+	<name>Calle que se anega: Santa Laura (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Santa Laura
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.098665,-36.545102</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.211">
+	<name>Calle que se anega: Lajuelas Loteos (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Lajuelas Loteos
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.312328,-36.47069</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.212">
+	<name>Calle que se anega: Monteleón Sur N-544 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Monteleón Sur N-544
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.097409,-36.52495</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.213">
+	<name>Calle que se anega: Quiñihuao Sur (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Quiñihuao Sur
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.296991,-36.476994</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.214">
+	<name>Calle que se anega: Llequen (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Llequen
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.316537,-36.547533</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.215">
+	<name>Calle que se anega: La Piedra ( parcelaciones) (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: La Piedra ( parcelaciones)
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.280292,-36.481026</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.216">
+	<name>Calle que se anega: Portal de la Luna (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Portal de la Luna
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.084675,-36.536939</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.217">
+	<name>Calle que se anega: Dadinco N-540 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Dadinco N-540
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.178305,-36.522548</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.218">
+	<name>Calle que se anega: San Nicolás (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: San Nicolás
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.210552,-36.504296</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.219">
+	<name>Calle que se anega: Lajuelas N-50 (riesgo alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Lajuelas N-50
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.335252,-36.453375</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.220">
+	<name>Calle que se anega: Población Blanca Álamos (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Población Blanca Álamos
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 4
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.216403,-36.497088</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.221">
+	<name>Calle que se anega: Pob. Los Corales (riesgo muy alto)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Pob. Los Corales
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Muy Alto
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.217202,-36.504918</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.222">
+	<name>Calle que se anega: Lajuelas (riesgo medio)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: SAN NICOLÁS
+sector: Lajuelas
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Medio
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.312056,-36.463264</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.223">
+	<name>Calle que se anega: Calle Thomson, población Los Naranjos (solucionado)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Calle Thomson, población Los Naranjos
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Solucionado Periodo Actual
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.465001,-36.739972</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.224">
+	<name>Calle que se anega: KM 1 camino a Nueva Aldea (solucionado)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: KM 1 camino a Nueva Aldea
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Solucionado Periodo Actual
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.460128,-36.733593</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.225">
+	<name>Calle que se anega: Sector Canchillas- Ruta N-828 (solucionado)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Sector Canchillas- Ruta N-828
+causa: Anegamiento de caminos/pasos a desnivel
+nivel: Solucionado Periodo Actual
+temporadas_registrado: 1
+cronico: False
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.462517,-36.853499</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.226">
+	<name>Calle que se anega: Las Mercedes, lado carretera (solucionado)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Las Mercedes, lado carretera
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Solucionado
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.424837,-36.752125</coordinates></Point>
+  </Placemark>
+  <Placemark id="d_calles_que_se_anegan.227">
+	<name>Calle que se anega: Pasaje El Estero (solucionado)</name>
+	<description>Calles que se anegan con la lluvia, según SENAPRED (evidencia D, operacional; no es desborde de un río)
+comuna: QUILLÓN
+sector: Pasaje El Estero
+causa: Colapso colectores de aguas lluvia/alcantarillados
+nivel: Solucionado Periodo Actual
+temporadas_registrado: 3
+cronico: True
+anio: 2026
+Límites del dato: Puntos, no áreas: no dicen hasta dónde llega el agua. Reflejan lo que el municipio reportó, así que la ausencia de puntos no significa que las calles no se aneguen. SENAPRED no declara el error de ubicación.</description><styleUrl>#c6b46a8</styleUrl>
+      <Point><coordinates>-72.45979,-36.745019</coordinates></Point>
+  </Placemark>
+</Folder>
+</Document></kml>

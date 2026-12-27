@@ -150,6 +150,8 @@ def main() -> None:
     ruta = WEB_DATA / "propuestas" / "zonas-agua.geojson"
     propuestas = (json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists()
                   else {"features": [], "sin_agua": []})
+    ruta_dga = WEB_DATA / "zonas-dga.geojson"      # script 33, sólo Biobío
+    zonas_dga = json.loads(ruta_dga.read_text(encoding="utf-8"))["features"] if ruta_dga.exists() else []
     # El estado de tramitación importa: un anteproyecto no rige sobre nadie.
     planos_por_comuna: dict[str, Counter] = {}
     sin_comuna = []
@@ -296,6 +298,8 @@ def main() -> None:
             "laminas_localizadas": dc["laminas"] if buscadas else None,
             "planos_georreferenciados": sum(pl.values()),
             "planos_por_estado": dict(pl),
+            # Las del estudio de la DGA (script 33): otro mapa, sin efecto legal.
+            "zonas_dga": sum(1 for f in zonas_dga if norm(f["properties"]["comuna"]) == k),
             "zonas_agua_propuestas": sum(1 for f in propuestas["features"]
                                          if norm(f["properties"]["comuna"]) == k),
             "planos_sin_agua": [x["localidad"] for x in propuestas["sin_agua"] if norm(x["comuna"]) == k],

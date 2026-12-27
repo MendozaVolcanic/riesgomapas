@@ -40,7 +40,7 @@ laminas_buscadas: false
 
 # Qué tiene otra región y aquí no existe. Se muestra tal cual en la ficha.
 no_disponible:
-  - "un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+  - "un modelo de inundación de toda la región"
 
 provincias:
   Arauco:

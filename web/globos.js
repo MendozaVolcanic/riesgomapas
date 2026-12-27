@@ -18,6 +18,11 @@ const GLOBO_CAPA = {
     Dirección de Obras.<br>
     <span class="globo-chico">En el plan se llama: ${esc(p.clasificacion || p.zona || 'sin nombre')}<br>
     ${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
+  'dga-fill': (p) => `<strong>Zona de riesgo de inundación según la DGA</strong><br>
+    Río ${esc(p.rio)}, en ${esc(p.comuna)}. El borde tiene cerca de ±${esc(num(p.error_m))} m de error: habla del sector, no de
+    una casa.<br><span class="globo-chico">No declara cómo se trazó ni cada cuántos años se inunda. Incluye el cauce.
+    No tiene efecto legal.<br>${esc(p.fuente)}. Documento de ${esc(p.anio_documento)}.<br>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></span>`,
   'calles-circ': (p) => `<strong>Esta calle o paso se anega con la lluvia</strong><br>
     ${esc(p.sector || '')}<br>${/^solucionado/i.test(p.nivel || '') ? 'SENAPRED lo da por solucionado.'
     : `Riesgo, según SENAPRED: <strong>${esc(String(p.nivel || 'no declarado').toLowerCase())}</strong>`}<br>

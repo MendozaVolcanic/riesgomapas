@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/biobio/riesgomapas-biobio.gpkg",
- "gpkg_kb": 3100,
- "sha256": "3fa8fb90b948694a8b8d0201d30e9290fa12d110dd57eb2b0579c688f5afa477",
+ "gpkg_kb": 3256,
+ "sha256": "e275e3f2d0a7beb7dec00849c6781bb3e9ca02b9bda0851545b8d464d50b9803",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 614,
    "geojson": "data/biobio/areas-riesgo-inundacion.geojson",
    "kml": "descargas/biobio/a_plan_regulador.kml",
-   "kml_kb": 4150
+   "kml_kb": 2707
   },
   {
    "capa": "b_huella_satelite",
@@ -19,7 +19,7 @@
    "elementos": 1057,
    "geojson": "data/biobio/sar/huella-observada.geojson",
    "kml": "descargas/biobio/b_huella_satelite.kml",
-   "kml_kb": 2879
+   "kml_kb": 2850
   },
   {
    "capa": "d_puntos_criticos",
@@ -28,7 +28,16 @@
    "elementos": 532,
    "geojson": "data/biobio/puntos-criticos-inundacion.geojson",
    "kml": "descargas/biobio/d_puntos_criticos.kml",
-   "kml_kb": 536
+   "kml_kb": 533
+  },
+  {
+   "capa": "d_calles_que_se_anegan",
+   "titulo": "Calles que se anegan con la lluvia, según SENAPRED",
+   "evidencia": "D, operacional; no es desborde de un río",
+   "elementos": 680,
+   "geojson": "data/biobio/calles-anegadas.geojson",
+   "kml": "descargas/biobio/d_calles_que_se_anegan.kml",
+   "kml_kb": 517
   }
  ]
 }

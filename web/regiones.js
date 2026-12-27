@@ -133,7 +133,7 @@ const REGIONES = {
   ],
   "descargas": "descargas/nuble/",
   "no_disponible": [
-   "un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+   "un modelo de inundación de toda la región"
   ],
   "laminas_buscadas": false,
   "archivos": [
@@ -151,6 +151,7 @@ const REGIONES = {
    "inventario.json",
    "laminas/vectorizadas.geojson",
    "jrc/rp100.geojson",
+   "propuestas/zonas-agua.geojson",
    "sar/huella-observada.geojson",
    "sar/cobertura-sar.geojson",
    "sar/indice.json",
@@ -216,13 +217,14 @@ const REGIONES = {
   ],
   "descargas": "descargas/biobio/",
   "no_disponible": [
-   "un modelo de inundación de toda la región, como el de 35 m de La Araucanía"
+   "un modelo de inundación de toda la región"
   ],
   "laminas_buscadas": false,
   "archivos": [
    "catalogo-documentos.json",
    "puntos-criticos-inundacion.geojson",
    "calles-anegadas.geojson",
+   "zonas-dga.geojson",
    "areas-riesgo-inundacion.geojson",
    "mapas-de-otros.json",
    "campamentos-inundacion.geojson",

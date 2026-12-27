@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/riesgomapas-la-araucania.gpkg",
- "gpkg_kb": 2528,
- "sha256": "f860de536041e871f96ab874503504ddcc49dff01b4179df6988d5a4ade3100a",
+ "gpkg_kb": 2636,
+ "sha256": "3d345e9571aeacd8cf8273e36cb3bd38cae1b7d32d073181cfc2b74cd347ea88",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 171,
    "geojson": "data/araucania/areas-riesgo-inundacion.geojson",
    "kml": "descargas/a_plan_regulador.kml",
-   "kml_kb": 1620
+   "kml_kb": 1134
   },
   {
    "capa": "a_trazado_nuestro",
@@ -19,7 +19,7 @@
    "elementos": 140,
    "geojson": "data/araucania/laminas/vectorizadas.geojson",
    "kml": "descargas/a_trazado_nuestro.kml",
-   "kml_kb": 1305
+   "kml_kb": 908
   },
   {
    "capa": "a_plan_propuesto_no_rige",
@@ -28,7 +28,7 @@
    "elementos": 54,
    "geojson": "data/araucania/propuestas/zonas-agua.geojson",
    "kml": "descargas/a_plan_propuesto_no_rige.kml",
-   "kml_kb": 455
+   "kml_kb": 451
   },
   {
    "capa": "b_huella_satelite",
@@ -37,7 +37,7 @@
    "elementos": 890,
    "geojson": "data/araucania/sar/huella-observada.geojson",
    "kml": "descargas/b_huella_satelite.kml",
-   "kml_kb": 2962
+   "kml_kb": 2255
   },
   {
    "capa": "d_puntos_criticos",
@@ -46,7 +46,16 @@
    "elementos": 440,
    "geojson": "data/araucania/puntos-criticos-inundacion.geojson",
    "kml": "descargas/d_puntos_criticos.kml",
-   "kml_kb": 456
+   "kml_kb": 442
+  },
+  {
+   "capa": "d_calles_que_se_anegan",
+   "titulo": "Calles que se anegan con la lluvia, según SENAPRED",
+   "evidencia": "D, operacional; no es desborde de un río",
+   "elementos": 469,
+   "geojson": "data/araucania/calles-anegadas.geojson",
+   "kml": "descargas/d_calles_que_se_anegan.kml",
+   "kml_kb": 350
   }
  ]
 }

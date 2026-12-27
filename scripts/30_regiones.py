@@ -27,7 +27,7 @@ ORDEN = ("araucania", "nuble", "biobio")
 # lo que cada persona guarda por zona (detalle del fondo) y lo que el visor no lee.
 GUARDAR = (
     "catalogo-documentos.json", "fuentes.json", "originales.json",
-    "puntos-criticos-inundacion.geojson", "calles-anegadas.geojson",
+    "puntos-criticos-inundacion.geojson", "calles-anegadas.geojson", "zonas-dga.geojson",
     "areas-riesgo-inundacion.geojson", "mapas-de-otros.json",
     "campamentos-inundacion.geojson", "indice-comunas.json", "estado-comunas.json",
     "territorio/comunas.geojson", "territorio/localidades.json",

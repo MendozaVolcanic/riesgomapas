@@ -114,7 +114,7 @@ async function cargarDatos() {
   // `estado.puntos` se fija al final: es la señal de que ya se puede consultar, y
   // responder con las capas a medio cargar diría «no cae» de algo que no se miró.
   const [jrc, limites, localidades, gore, pesos, areasRiesgo, planos, propuestas, laminas, estadoComunas,
-    expuesta, inventario, campamentos, documentadas, sar, sarCobertura, sarIndice, calles, mapasDeOtros] = await Promise.all([
+    expuesta, inventario, campamentos, documentadas, sar, sarCobertura, sarIndice, calles, mapasDeOtros, zonasDga] = await Promise.all([
     opcional('jrc/rp100.geojson'),
     opcional('territorio/comunas.geojson'),
     opcional('territorio/localidades.json'),
@@ -155,9 +155,12 @@ async function cargarDatos() {
     opcional('calles-anegadas.geojson'),
     // Mapas que existen y no podemos dibujar por su licencia: se enlazan por comuna.
     opcional('mapas-de-otros.json'),
+    // Estudio de la DGA que declara como método «encuesta» y nada más: se muestra y se
+    // nombra, pero no sube el nivel de la respuesta.
+    opcional('zonas-dga.geojson'),
   ]);
   Object.assign(estado, { propuestas, jrc, limites, gore, pesos, areasRiesgo, laminas, expuesta, inventario,
-    campamentos, documentadas, sar, sarCobertura, sarIndice, comunas, calles,
+    campamentos, documentadas, sar, sarCobertura, sarIndice, comunas, calles, zonasDga,
     mapasDeOtros: mapasDeOtros?.mapas || [],
     areasConAgua: areasRiesgo && { ...areasRiesgo, features: areasRiesgo.features.filter(declaraAgua) },
     localidades: localidades?.localidades || [], planos: planos?.planos || [],
@@ -299,7 +302,7 @@ function planosQueCubren(lon, lat) {
  *  usan dos cosas: el botón «todas / ninguna» y la sincronización que corre
  *  cuando el mapa termina de agregar capas. */
 const CASILLAS_CAPAS = ['cap-areas', 'cap-derivadas', 'cap-propuestas', 'cap-sar', 'cap-gore',
-                        'cap-jrc', 'cap-puntos', 'cap-calles', 'cap-camp', 'cap-doc'];
+                        'cap-jrc', 'cap-puntos', 'cap-calles', 'cap-camp', 'cap-doc', 'cap-dga'];
 
 /* ------------------------------------------------------------------ fechas */
 
@@ -456,6 +459,7 @@ function evaluar(lon, lat) {
   // no obliga a nadie, y subir el nivel por ella le daría el peso de una norma.
   const propuestas = poligonosQueContienen(lon, lat, estado.propuestas);
   const gore = poligonosQueContienen(lon, lat, estado.gore);
+  const dga = poligonosQueContienen(lon, lat, estado.zonasDga);
   const enMancha = dentroDeMancha(lon, lat, estado.jrc);
 
   // Si no cae dentro de nada, ¿cae en la franja donde el dato ya no distingue?
@@ -549,6 +553,10 @@ function evaluar(lon, lat) {
     nivel = 'medio';
     decide = 'modelo_validado';
     titulo = 'Un modelo que acertó en inundaciones pasadas marca este punto';
+  } else if (dga.length) {
+    nivel = 'sindato';
+    decide = 'dga';
+    titulo = 'Un estudio de la DGA marca este sector como inundable';
   } else if (calles.length && !gore.length && !enMancha && !propuestas.length) {
     // No sube el nivel: contra la huella del satélite estos puntos no dicen más que el azar
     // (config/comun.yaml). Pero es agua en la calle, y el titular no puede callarlo.
@@ -583,7 +591,7 @@ function evaluar(lon, lat) {
     titulo = 'Sin registros en las fuentes consultadas';
   }
 
-  return { nivel, titulo, decide, validado, precision: estado.precisionPos || null, cerca, calles, areas, areasAgua, sar, coberturaSar, laminas, propuestas, borde,
+  return { nivel, titulo, decide, validado, precision: estado.precisionPos || null, cerca, calles, areas, areasAgua, sar, coberturaSar, laminas, propuestas, borde, dga,
            enCoberturaSar: coberturaSar.length > 0,
            planos: planosQueCubren(lon, lat),
            campamentos,
@@ -740,6 +748,7 @@ function bloqueComuna(c) {
     tiene.push(`un plano propuesto para ${listaEnEspanol(c.planos_sin_agua.map(esc))} que no trae
                 ninguna zona ligada al agua. Eso no significa que no se inunde`);
   }
+  if (c.zonas_dga) tiene.push('una zona de riesgo de inundación en un estudio de la DGA, sin efecto legal');
   if (c.poligonos_vectorizados_por_nosotros) {
     tiene.push(`${c.poligonos_vectorizados_por_nosotros} polígono(s) que
                 convertimos nosotros desde una lámina impresa`);
@@ -922,8 +931,18 @@ function porQue(res) {
   if ((res.gore.length || res.enMancha) && res.decide === 'propuesta') {
     extra.push(`También ${fraseModelo(res)}.`);
   }
+  if (res.dga.length && res.decide !== 'dga') extra.push(fraseDga(res));
   if (res.calles.length && res.decide !== 'calles') extra.push(`Además, ${fraseCalles(res)}`);
   return [base, ...extra].join(' ');
+}
+
+/** El estudio de la DGA. Lo que no declara se dice: es lo que le quita peso. */
+function fraseDga(res) {
+  const p = res.dga[0].properties;
+  return `La Dirección General de Aguas marca esta zona del río ${esc(p.rio)} como de <strong>riesgo de
+          inundación</strong> (documento de ${esc(p.anio_documento)}). No explica cómo la trazó ni cada cuántos
+          años se inunda, incluye el cauce del río, y su borde tiene cerca de ±${esc(num(p.error_m))} m de error: habla del
+          sector, no de una casa.`;
 }
 
 /** Las calles que se anegan, dichas aparte del desborde. */
@@ -988,6 +1007,7 @@ function porQueBase(res) {
                    Dirección de Obras si ya rige.`
                 : 'Es la única fuente con efecto legal.'}`;
     }
+    case 'dga': return `${fraseDga(res)} Ningún registro cercano ni plan regulador marca este punto.`;
     case 'sin_amenaza': {
       const p = res.areas[0].properties;
       return `Es la zona <strong>${esc(p.nombre || p.zona)}</strong> del plan regulador de ${esc(p.comuna)}.
@@ -1105,6 +1125,7 @@ function pasos(res, c) {
  *  impresa en blanco y negro. No es una escala de alarma: dice cuánto se sabe. */
 function palabraNivel(res) {
   if (res.decide === 'calles') return 'De ríos y esteros no lo sabemos';
+  if (['dga', 'propuesta', 'modelo'].includes(res.decide)) return 'Hay un indicio, sin confirmar';
   return { alto: 'Hay evidencia en este lugar', medio: 'Hay señales, pero no es seguro',
     bajo: 'No lo sabemos', sindato: 'No lo sabemos' }[res.nivel];
 }
@@ -1126,7 +1147,7 @@ function filasFuentes(res, c) {
   if (res.areasAgua.length) pon('si', 'Plan regulador', `Área de riesgo por ${fenomenosDe(res.areasAgua)}`, a.properties.anio);
   else if (legal) pon('si', 'Plan regulador', `Área de riesgo por ${fenomenoDe(res.laminas)}, dibujada por nosotros desde el plano`, legal.properties.anio);
   else if (a) pon('duda', 'Plan regulador', 'Zona restringida por riesgo, sin decir de qué', a.properties.anio);
-  else if (sinMapa) pon('nd', 'Plan regulador', `No encontramos un mapa de riesgo de ${c.comuna}`);
+  else if (sinMapa) pon('nd', 'Plan regulador', `No encontramos el mapa de riesgo del plan de ${c.comuna}`);
   else pon('no', 'Plan regulador', 'No marca este punto');
   const estudio = res.laminas.find((f) => !f.properties.efecto_legal);
   if (estudio) pon('si', 'Estudio de riesgo', `Peligro ${String(estudio.properties.clase).toLowerCase()}, dibujado por nosotros`, estudio.properties.anio);
@@ -1146,6 +1167,10 @@ function filasFuentes(res, c) {
     pon(res.calles.length ? 'si' : 'no', 'Calles que se anegan', res.calles.length
       ? `${res.calles.length} a menos de ${RADIOS.cercano} m, por lluvia` : `Ninguna reportada a menos de ${RADIOS.cercano} m`,
     temporada);
+  }
+  if (estado.zonasDga) {
+    pon(res.dga.length ? 'duda' : 'no', 'Estudio de la DGA', res.dga.length
+      ? `Zona de riesgo del río ${res.dga[0].properties.rio}, sin decir cómo la trazó` : 'No marca este punto', '2019');
   }
   const mod = [res.gore.length ? 'el regional' : '', res.enMancha ? 'el mundial' : ''].filter(Boolean);
   pon(mod.length ? 'si' : 'no', 'Modelos', mod.length
@@ -1785,6 +1810,15 @@ function render(res, etiqueta, lon, lat) {
            municipio reportó. La ausencia de registro no equivale a ausencia de
            riesgo.</p></div>`;
 
+  if (res.dga.length) {
+    const p = res.dga[0].properties;
+    html += `<div class="evidencia"><h3>Zona de un estudio de la DGA <span class="etiqueta">E · DOCUMENTADO</span></h3>
+      <p>${fraseDga(res)}</p>${atribucion(estado.zonasDga, res.dga[0])}
+      <p class="incert">El archivo original declara que se hizo por «${esc(p.metodo_original)}». No tiene efecto legal.
+        De esta mancha, al menos ${esc(num(p.pct_cauce_osm))} % es cauce.
+        <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></p></div>`;
+  }
+
   /* --- Calles que se anegan: el mismo registro, otro fenómeno --- */
   if (estado.calles) {
     html += `<div class="evidencia">
@@ -2033,6 +2067,7 @@ function textoFicha() {
   } else {
     l.push('Sin puntos críticos registrados en 1,5 km.');
   }
+  if (res.dga.length) l.push(textoPlano(fraseDga(res)), `  Fuente: ${res.dga[0].properties.fuente}`, '');
   if (res.calles.length) {
     l.push(`Calles que se anegan con la lluvia (no es desborde de un río), a menos de ${RADIOS.cercano} m: ${res.calles.length}.`,
            `  Fuente: SENAPRED, puntos críticos (temporada ${res.calles[0].f.properties.anio})`);
@@ -2658,6 +2693,8 @@ const LEYENDA = {
       ? [[muestra(TONO_SOL, 'm-circulo'), 'Se desbordó, y SENAPRED lo da por solucionado']] : [])] },
   'cap-calles': { capas: ['calles-circ'], fila: () => [
     [gama(TONO_CALLES), 'Calle que se anega con la lluvia: de riesgo bajo a muy alto']] },
+  'cap-dga': { capas: ['dga-fill'], fila: () => [
+    ['<span class="muestra m-dga"></span>', 'Zona de riesgo según un estudio de la DGA, a grandes rasgos']] },
   'cap-camp': { capas: ['camp-fill'], fila: () => [
     ['<span class="muestra m-camp"></span>', 'Campamento en área de riesgo']] },
 };
@@ -2691,7 +2728,7 @@ function casillasDeLaRespuesta(res) {
   const borde = { normativa: 'cap-areas', derivada: 'cap-derivadas', observada: 'cap-sar' };
   const ids = [{ observada: 'cap-sar', normativa: 'cap-areas', sin_amenaza: 'cap-areas',
     derivada: 'cap-derivadas', registros: 'cap-puntos', lejanos: 'cap-puntos', calles: 'cap-calles',
-    campamento: 'cap-camp', propuesta: 'cap-propuestas', borde: res.borde && borde[res.borde.capa],
+    campamento: 'cap-camp', dga: 'cap-dga', propuesta: 'cap-propuestas', borde: res.borde && borde[res.borde.capa],
     modelo: res.gore.length ? 'cap-gore' : 'cap-jrc',
     modelo_validado: res.validado?.capa === 'C_jrc100' ? 'cap-jrc' : 'cap-gore' }[res.decide]];
   if (res.calles.length) ids.push('cap-calles');
@@ -2769,6 +2806,13 @@ function iniciarMapa() {
           'fill-opacity': ['match', ['get', 'clase'], 'MAXIMA', 0.55, 0.32],
         },
       });
+    }
+    if (estado.zonasDga) {
+      m.addSource('dga', { type: 'geojson', data: estado.zonasDga });
+      m.addLayer({ id: 'dga-fill', type: 'fill', source: 'dga', layout: { visibility: 'none' },
+        paint: { 'fill-color': '#1f5f8b', 'fill-opacity': 0.24 } });
+      m.addLayer({ id: 'dga-line', type: 'line', source: 'dga', layout: { visibility: 'none' },
+        paint: { 'line-color': '#1f5f8b', 'line-width': 1.6, 'line-dasharray': [4, 2] } });
     }
     // Capa B, agregada justo después del JRC: queda SOBRE la mancha modelada y
     // BAJO las áreas normativas y los puntos críticos, que se añaden más abajo.
@@ -3022,6 +3066,8 @@ function iniciarMapa() {
   });
   alternar('#cap-puntos', 'pc-circ');
   alternar('#cap-calles', 'calles-circ');
+  alternar('#cap-dga', 'dga-fill');
+  alternar('#cap-dga', 'dga-line');
   alternar('#cap-jrc', 'jrc-fill');
   alternar('#cap-gore', 'gore-fill');
   // La huella observada son dos capas (relleno y borde), así que no puede usar
@@ -3225,6 +3271,10 @@ function renderInventario() {
       ${n(pl.riesgo)} áreas de riesgo y ${n(pl.proteccion)} zonas de protección, en
       ${comunas(pl.comunas)}. Son anteproyectos: no rigen sobre nadie.</li>`);
   }
+  if (inv.zonas_dga?.comunas) {
+    filas.push(`<li><strong>Zonas de un estudio de la DGA:</strong> en ${comunas(inv.zonas_dga.comunas)}, a orillas de
+      ${inv.zonas_dga.rios.length} ríos. No es un plan regulador y no declara cómo se trazó.</li>`);
+  }
   const dc = inv.documentos;
   const porEstado = dc.por_estado.map((g) =>
     `<li>${n(g.documentos)} ${esc(g.rotulo)}, en ${comunas(g.comunas)}</li>`).join('');
@@ -3258,6 +3308,7 @@ function renderInventario() {
     `${comunas(norm.comunas)} con área de riesgo del MINVU (${n(conRes.length)} con su resolución en el dato)`,
     der.poligonos ? `${comunas(der.comunas)} con un estudio que trazamos nosotros` : null,
     pl.poligonos ? `${comunas(pl.comunas)} con zonas de agua en un plan propuesto` : null,
+    inv.zonas_dga?.comunas ? `${comunas(inv.zonas_dga.comunas)} con zonas de un estudio de la DGA` : null,
     inv.sin_cartografia.length ? `${comunas(inv.sin_cartografia.length)} sin ningún mapa` : null,
   ].filter(Boolean);
   cuerpo.innerHTML =
@@ -3337,6 +3388,8 @@ function renderComuna(c, feats) {
   const deComuna = (f) => normalizaTexto(f.properties.comuna) === normalizaTexto(c.comuna);
   const nCalles = (estado.calles?.features || []).filter(deComuna).length;
   const sinMapa = inv && !inv.poligonos_area_riesgo && !inv.poligonos_vectorizados_por_nosotros;
+  const indicios = inv ? [inv.zonas_dga && 'una zona de un estudio de la DGA',
+    inv.zonas_agua_propuestas && 'las zonas de un plan propuesto, que todavía no rige'].filter(Boolean) : [];
   const otros = inv ? enlacesDeOtros(inv) : '';
   sinSegundaParte();
   const cont = $('#respuesta');
@@ -3350,8 +3403,8 @@ function renderComuna(c, feats) {
          temporadas del Programa Invierno. `
       : ''}${estado.mapa && n ? 'Están marcados en el mapa. ' : ''}${nCalles
       ? `Además, el municipio reportó ${nCalles} ${nCalles === 1 ? 'punto' : 'puntos'} donde se anegan las calles con la lluvia.` : ''}</p>
-    ${sinMapa ? `<p class="por-que"><strong>No encontramos un mapa de riesgo de inundación de ${esc(nombre)} que se
-       pueda consultar acá.</strong></p>` : ''}${otros}
+    ${sinMapa ? `<p class="por-que"><strong>No encontramos el mapa de riesgo de inundación del plan regulador de
+       ${esc(nombre)}.</strong>${indicios.length ? ` Sí hay ${listaEnEspanol(indicios)}: enciéndela en «Cambiar lo que se ve en el mapa».` : ''}</p>` : ''}${otros}
     <p class="aviso-fuerte">Elegiste una comuna, no un lugar: esto no dice si tu
        casa se inunda. Para eso escribe tu dirección, toca el mapa o usa tu
        ubicación. Donde no hay registro <strong>no significa que no se
@@ -3441,6 +3494,7 @@ function esconderCapasQueNoHay() {
     'cap-gore': !tiene('gore/amenaza-inundacion.geojson'),
     'cap-doc': !tiene('documentadas/inundaciones-documentadas.geojson'),
     'cap-calles': !tiene('calles-anegadas.geojson'),
+    'cap-dga': !tiene('zonas-dga.geojson'),
     'cap-camp': !tiene('campamentos-inundacion.geojson')
       || estado.campamentos?.features.length === 0,
   };
