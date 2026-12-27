@@ -146,6 +146,10 @@ def main() -> None:
     planos = requerido(WEB_DATA / "planos" / "indice.json",
                        "10_exportar_superposiciones.py (que a su vez necesita 08)"
                        ).get("planos", []) if buscadas else []
+    # Lo que esos planos dicen sobre el agua (script 32). Una región sin planos no lo trae.
+    ruta = WEB_DATA / "propuestas" / "zonas-agua.geojson"
+    propuestas = (json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists()
+                  else {"features": [], "sin_agua": []})
     # El estado de tramitación importa: un anteproyecto no rige sobre nadie.
     planos_por_comuna: dict[str, Counter] = {}
     sin_comuna = []
@@ -154,7 +158,8 @@ def main() -> None:
         # tres planos de Teodoro Schmidt dicen «Schimdt» y se perdían en silencio
         # (la comuna figuraba con 1 plano de 4). Se corrigen las erratas conocidas
         # y, si un plano igual no encuentra comuna, el script se cae.
-        k = norm(p.get("titulo")).replace("schimdt", "schmidt")
+        # Con la comuna declarada en el índice (script 10) no hay nada que adivinar.
+        k = norm(p.get("comuna") or p.get("titulo")).replace("schimdt", "schmidt")
         hallado = False
         for c in comunas:
             if norm(c) and norm(c) in k:
@@ -291,6 +296,9 @@ def main() -> None:
             "laminas_localizadas": dc["laminas"] if buscadas else None,
             "planos_georreferenciados": sum(pl.values()),
             "planos_por_estado": dict(pl),
+            "zonas_agua_propuestas": sum(1 for f in propuestas["features"]
+                                         if norm(f["properties"]["comuna"]) == k),
+            "planos_sin_agua": [x["localidad"] for x in propuestas["sin_agua"] if norm(x["comuna"]) == k],
             "poligonos_vectorizados_por_nosotros": vect.get(k, 0),
             "le_falta": faltas,
         })

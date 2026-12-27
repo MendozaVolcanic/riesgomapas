@@ -36,6 +36,8 @@ CAPAS = {
                          "A, normativo", ["comuna", "clasificacion"]),
     "a_trazado_nuestro": ("laminas/vectorizadas.geojson", "Zonas que dibujamos nosotros desde láminas impresas",
                           "A, derivado", ["comuna", "clase"]),
+    "a_plan_propuesto_no_rige": ("propuestas/zonas-agua.geojson", "Zonas de agua en planes propuestos (no rigen)",
+                                 "A, propuesta sin efecto legal", ["comuna", "nombre"]),
     "b_huella_satelite": ("sar/huella-observada.geojson", "Agua vista por satélite",
                           "B, observado", ["fecha_observacion", "track"]),
     "d_puntos_criticos": ("puntos-criticos-inundacion.geojson", "Puntos críticos de desborde de SENAPRED",

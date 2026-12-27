@@ -38,7 +38,9 @@ def test_cada_plano_queda_atribuido_a_una_comuna():
     assert atribuidos == len(planos), (
         f"{len(planos)} planos publicados y {atribuidos} atribuidos a una comuna")
     ts = next(c for c in comunas if c["comuna"] == "Teodoro Schmidt")
-    assert ts["planos_georreferenciados"] == 4
+    # Barros Arana, Hualpín y Teodoro Schmidt: una hoja por lugar. La cuarta era una versión
+    # anterior de Barros Arana.
+    assert ts["planos_georreferenciados"] == 3
 
 
 def test_estado_desconocido_no_se_adivina():

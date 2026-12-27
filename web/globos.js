@@ -1,0 +1,68 @@
+/* Qué es cada dibujo del mapa. Una mancha de color no lo dice sola: al tocarla se abre un
+ * globo con lo que es, de quién y cuánto se equivoca. Todo sale del dato; lo único escrito
+ * acá es qué clase de cosa es. */
+
+const GLOBO_CAPA = {
+  'prop-fill': (p) => `<strong>${p.codigo ? `${esc(p.codigo)} · ` : ''}${esc(p.nombre)}</strong><br>
+    <span class="globo-chico"><strong>${p.clase === 'riesgo' ? `Área de riesgo por ${esc(p.fenomeno)}`
+    : 'Zona de protección, no un área de riesgo'}</strong> del ${esc(p.plan.charAt(0).toLowerCase() + p.plan.slice(1))}
+    (${esc(p.localidad)}): <strong>${esc(p.situacion)}</strong>.${p.nota ? ` ${esc(p.nota)}` : ''}<br>
+    El borde tiene ±${esc(num(p.error_m))} m de error.${p.vigente_pct >= 50
+    ? ' El plan vigente ya marca como inundable la mayor parte de esta zona.' : ''}<br>
+    <a href="${esc(encodeURI(p.url))}" target="_blank" rel="noopener noreferrer">PDF oficial, página ${esc(p.pagina)}</a></span>`,
+  'ar-fill': (p) => `<strong>${esc(p.clasificacion || 'Área de riesgo')}</strong><br>
+    <span class="globo-chico">Área de riesgo del Plan Regulador de ${esc(p.comuna || '')}${
+    p.zona ? ` · zona ${esc(p.zona)}` : ''}${
+    p.usos_prohibidos ? `<br>Prohibido: ${esc(p.usos_prohibidos)}` : ''}<br>
+    ${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
+  'camp-fill': (p) => `<strong>${esc(p.nombre)}</strong><br>
+    <span class="globo-chico">Campamento, ${esc(p.hogares)} hogares · ${esc(p.comuna)}<br>
+    Área de riesgo: ${esc(p.tipo_riesgo || 'no declarada')}<br>
+    ${esc(p.fuente)}<br>Catastro: ${esc(p.anio)}</span>`,
+  'lam-fill': (p) => `<strong>${p.efecto_legal ? 'Área de riesgo de un plano oficial'
+    : 'Zona de un estudio de riesgo'}: ${esc(p.clase)}</strong><br>
+    <span class="globo-chico">Por ${esc(fenomenoDe([{ properties: p }]))}. La dibujamos nosotros desde
+    una lámina impresa, con ±${esc(num(incertidumbreBorde({ properties: p })))} m de error en el borde.<br>
+    ${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
+  'sar-fill': (p) => `<strong>Agua que vio un satélite</strong><br>
+    <span class="globo-chico">${esc(p.evento || '')}${fechaLarga(p.fecha_observacion)
+    ? `, imagen del ${fechaLarga(p.fecha_observacion)}` : ''}. Es una medición, no un pronóstico.<br>
+    ${esc(p.fuente || 'fuente no declarada')}</span>`,
+  'gore-fill': (p) => `<strong>Modelo regional: amenaza ${esc(claseGore(p.clase))}</strong><br>
+    <span class="globo-chico">Es el cálculo de un estudio, no agua observada ni una norma.<br>
+    ${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
+  'jrc-fill': (p) => `<strong>Modelo global: crecida de ${esc(p.periodo_retorno_anios || 100)} años</strong><br>
+    <span class="globo-chico">Es un cálculo a grandes rasgos (celdas de 1 km), no agua observada ni
+    una norma.<br>${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
+};
+
+/** Un globo con todo lo que hay dibujado bajo el toque, cada fuente por separado, y un
+ *  botón para consultar el punto. Devuelve false si no hay nada dibujado ahí. */
+function globoDelPunto(m, punto, lngLat, consultarPunto) {
+  const capas = Object.keys(GLOBO_CAPA).filter((c) => m.getLayer(c));
+  const partes = [];
+  for (const f of m.queryRenderedFeatures(punto, { layers: capas })) {
+    const h = GLOBO_CAPA[f.layer.id](f.properties);
+    if (!partes.includes(h)) partes.push(h);
+  }
+  if (!partes.length) return false;
+  const caja = document.createElement('div');
+  caja.className = 'globo';
+  caja.innerHTML = partes.map((h) => `<div class="globo-parte">${h}</div>`).join('')
+    + '<button type="button" class="globo-consultar">¿Se inunda este punto?</button>';
+  const globo = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(lngLat)
+    .setDOMContent(caja).addTo(m);
+  // En un celular el globo no cabe bajo el dedo y el borde del mapa le cortaba el botón:
+  // se corre el mapa lo justo para que se vea entero.
+  const g = globo.getElement().getBoundingClientRect();
+  const marco = m.getContainer().getBoundingClientRect();
+  const sobra = (ini, fin, a, b) => (fin > b - 8 ? fin - b + 8 : ini < a + 8 ? ini - a - 8 : 0);
+  const dx = sobra(g.left, g.right, marco.left, marco.right);
+  const dy = sobra(g.top, g.bottom, marco.top, marco.bottom);
+  if (dx || dy) m.panBy([dx, dy], { duration: 250 });
+  caja.querySelector('.globo-consultar').addEventListener('click', () => {
+    globo.remove();
+    consultarPunto();
+  });
+  return true;
+}

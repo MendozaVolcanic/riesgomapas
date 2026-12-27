@@ -66,3 +66,7 @@ docs/auditorias/**/*.png
 # Planos con el contorno dibujado encima: se regeneran con scripts/28_planos_escaneados.py.
 data/processed/*/planos_escaneados/*.png
 
+
+# Hojas de planos de anteproyecto: el visor ya no las muestra (v47), sólo sus zonas de agua.
+# El script 10 las regenera para el control visual del 11; dos hojas están corridas 24 y 31 m.
+web/data/*/planos/*.png

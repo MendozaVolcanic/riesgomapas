@@ -72,6 +72,7 @@ const estado = {
   ultimo: null,        // último resultado, para compartir
   base: 'calles',      // mapa base activo: 'calles' o 'satelite'
   estadoComunas: null, // qué tiene y qué le falta a cada comuna
+  propuestas: null,    // zonas de agua de planes propuestos: no rigen (script 32)
   laminas: null,       // capa A DERIVADA: láminas que vectorizamos nosotros
   areasRiesgo: null,   // capa A normativa (MINVU)
   planos: null,        // planos de PRC georreferenciados
@@ -111,7 +112,7 @@ async function cargarDatos() {
   // Todo lo demás es opcional: si una capa falta, el sitio funciona igual y lo dice.
   // `estado.puntos` se fija al final: es la señal de que ya se puede consultar, y
   // responder con las capas a medio cargar diría «no cae» de algo que no se miró.
-  const [jrc, limites, localidades, gore, pesos, areasRiesgo, planos, laminas, estadoComunas,
+  const [jrc, limites, localidades, gore, pesos, areasRiesgo, planos, propuestas, laminas, estadoComunas,
     expuesta, inventario, campamentos, documentadas, sar, sarCobertura, sarIndice] = await Promise.all([
     opcional('jrc/rp100.geojson'),
     opcional('territorio/comunas.geojson'),
@@ -121,9 +122,11 @@ async function cargarDatos() {
     // el archivo ninguna capa de modelo sube el nivel: es la opción conservadora.
     opcional('pesos-capas.json'),
     opcional('areas-riesgo-inundacion.geojson'),
-    // Sólo el índice de planos: las imágenes pesan ~900 KB cada una y se cargan
-    // cuando hacen falta (ver `mostrarPlano`).
+    // Qué planos propuestos hay, para enlazar su PDF oficial en la ficha.
     opcional('planos/indice.json'),
+    // Las zonas de esos planos ligadas al agua. Aparte de `areasRiesgo` y nunca unidas:
+    // aquéllas rigen y éstas son una propuesta.
+    opcional('propuestas/zonas-agua.geojson'),
     // Capa A DERIVADA: láminas que convertimos nosotros desde documentos impresos.
     // Va aparte de `areasRiesgo` a propósito y nunca se fusiona: el vectorial del
     // MINVU tiene efecto legal y esto no.
@@ -147,7 +150,7 @@ async function cargarDatos() {
     opcional('sar/cobertura-sar.geojson'),
     opcional('sar/indice.json'),
   ]);
-  Object.assign(estado, { jrc, limites, gore, pesos, areasRiesgo, laminas, expuesta, inventario,
+  Object.assign(estado, { propuestas, jrc, limites, gore, pesos, areasRiesgo, laminas, expuesta, inventario,
     campamentos, documentadas, sar, sarCobertura, sarIndice, comunas,
     localidades: localidades?.localidades || [], planos: planos?.planos || [],
     estadoComunas: estadoComunas?.comunas || [] });
@@ -284,144 +287,11 @@ function planosQueCubren(lon, lat) {
   });
 }
 
-// Zoom mínimo para cargar la imagen de un plano. Por debajo de esto la hoja
-// mide menos de 50 px en pantalla —a zoom regional son 9x7 px, invisibles— y
-// cargar 23 imágenes de ~870 KB para no mostrar nada es lo peor de los dos
-// mundos: el usuario cree que el control no funciona mientras baja 19 MB.
 /** Las nueve casillas que encienden capas del mapa. Vive acá arriba porque la
  *  usan dos cosas: el botón «todas / ninguna» y la sincronización que corre
  *  cuando el mapa termina de agregar capas. */
-const CASILLAS_CAPAS = ['cap-areas', 'cap-derivadas', 'cap-planos', 'cap-sar',
+const CASILLAS_CAPAS = ['cap-areas', 'cap-derivadas', 'cap-propuestas', 'cap-sar',
                         'cap-gore', 'cap-jrc', 'cap-puntos', 'cap-camp', 'cap-doc'];
-
-const ZOOM_MIN_PLANO = 11;
-const MAX_PLANOS_SIMULTANEOS = 6;
-
-/** Rectángulos con la extensión de cada plano. Son 23 polígonos: se pueden
- *  mostrar a cualquier zoom y sirven para que se VEA dónde hay plano
- *  disponible, en vez de dejar al usuario adivinando. */
-function huellasGeoJSON() {
-  return {
-    type: 'FeatureCollection',
-    features: (estado.planos || []).map((p, i) => {
-      const [w, s, e, n] = p.bounds_wgs84;
-      return {
-        type: 'Feature',
-        geometry: { type: 'Polygon', coordinates: [[[w, s], [e, s], [e, n], [w, n], [w, s]]] },
-        properties: { i, titulo: p.titulo, rmse: p.rmse_loo_m, archivo: p.archivo },
-      };
-    }),
-  };
-}
-
-/** Agrega la imagen del plano al mapa. Se carga acá y no al inicio: cada plano
- *  pesa cerca de 1 MB y cargarlos todos volvería inusable el sitio en 3G. */
-function mostrarPlano(p) {
-  const m = estado.mapa;
-  if (!m) return false;
-  // Sin guarda `isStyleLoaded()`: en MapLibre 4.7.1 da falso mientras carga
-  // cualquier tesela, y si el `moveend` llegaba en ese momento el plano no se
-  // agregaba ni se reintentaba (falla intermitente del e2e «plano sobre el
-  // mapa [móvil]», 15-nov). Se intenta; si el estilo todavía no acepta capas,
-  // se reintenta una vez cuando el mapa queda quieto.
-  try {
-    return agregarPlano(m, p);
-  } catch {
-    m.once('idle', () => { try { agregarPlano(m, p); } catch { /* sin estilo: nada que hacer */ } });
-    return true;
-  }
-}
-
-function agregarPlano(m, p) {
-  const id = `plano-${p.archivo.replace(/[^\w]/g, '')}`;
-  if (m.getLayer(id)) {
-    m.setLayoutProperty(id, 'visibility', 'visible');
-    return true;
-  }
-  const [w, s, e, n] = p.bounds_wgs84;
-  m.addSource(id, {
-    type: 'image',
-    // encodeURIComponent por si algún nombre trae caracteres no-ASCII. Los
-    // archivos se publican ya normalizados a ASCII (script 10), pero un 404 acá
-    // no da error visible: la capa simplemente se ve vacía, que es el peor modo
-    // de fallar. Cinturón y tirantes.
-    url: `${DATOS}planos/${encodeURIComponent(p.archivo)}`,
-    coordinates: [[w, n], [e, n], [e, s], [w, s]],
-  });
-  // Debajo de los puntos críticos y de las áreas de riesgo: el plano es el
-  // fondo documental, no debe tapar las capas de datos.
-  const primera = ['ar-fill', 'pc-circ'].find((c) => m.getLayer(c));
-  m.addLayer({ id, type: 'raster', source: id,
-               paint: { 'raster-opacity': 0.9, 'raster-fade-duration': 200 } }, primera);
-  return true;
-}
-
-function ocultarPlanos() {
-  const m = estado.mapa;
-  if (!m) return;
-  // Se LIBERAN, no se ocultan. Cada plano es una textura de ~870 KB en memoria
-  // de video, y `MAX_PLANOS_SIMULTANEOS` limita cuántos se ven a la vez, no
-  // cuántos quedan cargados: al panear la región se llegaban a acumular las 20.
-  // El público objetivo son celulares de gama baja, donde eso es la diferencia
-  // entre un mapa que anda y una pestaña que el sistema mata.
-  //
-  // ⚠️ NO se pone `isStyleLoaded()` como guardián.
-  //
-  // Apagar la capa ocurre justo después de cargar una imagen, que es cuando el
-  // estilo está ocupado y `isStyleLoaded()` devuelve false. Con esa guarda la
-  // limpieza se saltaba ENTERA y en silencio: no había error, sólo texturas que
-  // quedaban vivas para siempre. `getLayer`/`removeLayer` funcionan igual
-  // mientras el estilo exista; si todavía no existe, se reintenta al quedar
-  // quieto el mapa.
-  let listo = true;
-  for (const p of estado.planos || []) {
-    const id = `plano-${p.archivo.replace(/[^\w]/g, '')}`;
-    try {
-      if (m.getLayer(id)) m.removeLayer(id);
-      if (m.getSource(id)) m.removeSource(id);
-    } catch { listo = false; }
-  }
-  if (!listo) m.once('idle', ocultarPlanos);
-}
-
-function planosEnVista() {
-  const m = estado.mapa;
-  if (!m) return [];
-  const b = m.getBounds();
-  return (estado.planos || []).filter((p) => {
-    const [w, s, e, n] = p.bounds_wgs84;
-    return e >= b.getWest() && w <= b.getEast() && n >= b.getSouth() && s <= b.getNorth();
-  });
-}
-
-/** Carga los planos de la vista, con guardas de zoom y de cantidad. */
-function actualizarPlanos(avisar = false) {
-  const m = estado.mapa;
-  const casilla = $('#cap-planos');
-  if (!m || !casilla || !casilla.checked || !m.isStyleLoaded()) return;
-
-  if (m.getZoom() < ZOOM_MIN_PLANO) {
-    ocultarPlanos();
-    if (avisar) {
-      elEstado().textContent =
-        'Los recuadros marcan dónde hay plano. Acerca el mapa a uno (o tócalo) ' +
-        'para verlo: a esta escala la hoja mide unos pocos píxeles.';
-    }
-    return;
-  }
-  const enVista = planosEnVista();
-  if (!enVista.length) {
-    if (avisar) {
-      elEstado().textContent = 'No hay planos de plan regulador en esta zona.';
-    }
-    return;
-  }
-  const cargar = enVista.slice(0, MAX_PLANOS_SIMULTANEOS);
-  cargar.forEach(mostrarPlano);
-  elEstado().textContent = enVista.length > cargar.length
-    ? `Mostrando ${cargar.length} de ${enVista.length} planos; acerca más para el resto.`
-    : '';
-}
 
 /* ------------------------------------------------------------------ fechas */
 
@@ -559,6 +429,9 @@ function evaluar(lon, lat) {
   // queda de respaldo; esta rama sigue sirviendo a Curarrehue y a los estudios
   // de riesgo, que no son plan regulador.
   const laminas = poligonosQueContienen(lon, lat, estado.laminas);
+  // Lo que marca un plan PROPUESTO. Se muestra y no manda: una propuesta puede cambiar y
+  // no obliga a nadie, y subir el nivel por ella le daría el peso de una norma.
+  const propuestas = poligonosQueContienen(lon, lat, estado.propuestas);
   const gore = poligonosQueContienen(lon, lat, estado.gore);
   const enMancha = dentroDeMancha(lon, lat, estado.jrc);
 
@@ -652,6 +525,12 @@ function evaluar(lon, lat) {
     nivel = 'bajo';
     decide = 'lejanos';
     titulo = 'Registros de inundación a cierta distancia';
+  } else if (propuestas.length) {
+    // Mismo caso que el modelo de abajo: no sube el nivel, pero «sin registros en las
+    // fuentes consultadas» sería falso.
+    nivel = 'sindato';
+    decide = 'propuesta';
+    titulo = 'Sin registros ni norma vigente, pero un plan propuesto marca este punto';
   } else if (gore.length || enMancha) {
     // No hay registro NI norma, pero un modelo sí dice algo de este punto.
     // «Sin registros en las fuentes consultadas» era falso acá: el modelo
@@ -668,7 +547,7 @@ function evaluar(lon, lat) {
     titulo = 'Sin registros en las fuentes consultadas';
   }
 
-  return { nivel, titulo, decide, validado, precision: estado.precisionPos || null, cerca, areas, sar, coberturaSar, laminas, borde,
+  return { nivel, titulo, decide, validado, precision: estado.precisionPos || null, cerca, areas, sar, coberturaSar, laminas, propuestas, borde,
            enCoberturaSar: coberturaSar.length > 0,
            planos: planosQueCubren(lon, lat),
            campamentos,
@@ -806,11 +685,13 @@ function bloqueComuna(c) {
     tiene.push(`${c.laminas_localizadas} lámina(s) de cartografía localizadas
                 dentro de ${c.documentos} documento(s) públicos`);
   }
-  if (c.planos_georreferenciados) {
-    const est = Object.entries(c.planos_por_estado || {})
-      .map(([k, v]) => `${v} ${k.toLowerCase()}`).join(', ');
-    tiene.push(`${c.planos_georreferenciados} plano(s) ubicados sobre el mapa
-                (${esc(est)})`);
+  if (c.zonas_agua_propuestas) {
+    tiene.push(`${c.zonas_agua_propuestas} zona(s) ligadas al agua en su plan
+                propuesto, que no rige`);
+  }
+  if ((c.planos_sin_agua || []).length) {
+    tiene.push(`un plano propuesto para ${listaEnEspanol(c.planos_sin_agua.map(esc))} que no trae
+                ninguna zona ligada al agua. Eso no significa que no se inunde`);
   }
   if (c.poligonos_vectorizados_por_nosotros) {
     tiene.push(`${c.poligonos_vectorizados_por_nosotros} polígono(s) que
@@ -960,6 +841,18 @@ function textoComuna(c) {
  *  Nombra la evidencia que MANDÓ, no todas: quien pregunta si se le inunda la
  *  casa necesita una razón, no un inventario. El inventario está a un toque.
  */
+/** Qué dice de este punto un plan que no rige. Área de riesgo y protección de un cauce o
+ *  un humedal no son lo mismo: cada una va con su nombre. */
+function frasePropuesta(res) {
+  const p = res.propuestas[0].properties;
+  const riesgo = res.propuestas.filter((f) => f.properties.clase === 'riesgo');
+  const que = riesgo.length
+    ? `área de riesgo por ${listaEnEspanol([...new Set(riesgo.map((f) => esc(f.properties.fenomeno)))])}`
+    : `zona de protección (${esc(p.nombre)}), que no es un área de riesgo`;
+  return `el ${esc(p.plan.charAt(0).toLowerCase() + p.plan.slice(1))} lo marca como
+          <strong>${que}</strong>. Es una ${esc(p.situacion)}.`;
+}
+
 function porQue(res) {
   const base = porQueBase(res);
   // Lo que acompaña a la razón principal sin cambiar el nivel. Las capas no se
@@ -972,6 +865,12 @@ function porQue(res) {
       ['registros', 'borde', 'lejanos', 'campamento'].includes(res.decide)) {
     extra.push(`Por otra parte, ${fraseModelo(res)}. Un modelo no es un
                 registro: dice dónde podría llegar el agua, no dónde llegó.`);
+  }
+  if (res.propuestas.length && res.decide !== 'propuesta') {
+    extra.push(`Además, ${frasePropuesta(res)}`);
+  }
+  if ((res.gore.length || res.enMancha) && res.decide === 'propuesta') {
+    extra.push(`También ${fraseModelo(res)}.`);
   }
   return [base, ...extra].join(' ');
 }
@@ -1059,6 +958,9 @@ function porQueBase(res) {
     case 'lejanos':
       return `El registro más cercano de inundación está a
               ${Math.round(res.cerca[0].d)} metros.`;
+    case 'propuesta':
+      return `Ningún registro observado ni norma vigente alcanza este punto, pero
+              ${frasePropuesta(res)}`;
     // Antes esta frase se mostraba también cuando el modelo regional clasificaba
     // el punto como amenaza máxima cuatro párrafos más abajo, en la misma ficha.
     case 'modelo':
@@ -1613,28 +1515,35 @@ function render(res, etiqueta, lon, lat) {
   }
   html += `</div>`;
 
-  /* --- El plano original, si lo tenemos georreferenciado --- */
-  if (res.planos.length) {
-    const p = res.planos[0];
-    // El estado de tramitación va en el ENCABEZADO, no en la letra chica: es la
-    // diferencia entre «esto rige tu terreno» y «esto es una propuesta», y quien
-    // sólo lee el título tiene que enterarse igual.
-    const anteproyecto = (p.estado_tramite || '').toLowerCase() === 'anteproyecto';
-    html += `<div class="evidencia">
-      <h3>El plano de tu comuna
-        <span class="sello ${anteproyecto ? 'sello-anteproyecto' : 'sello-vigente'}"
-              >${esc(p.estado_tramite || 'estado no declarado')}</span></h3>
-      <p>Tenemos el plano del plan regulador que cubre este punto, ubicado sobre el
-         mapa a partir de su propia grilla de coordenadas impresa.</p>
-      <ul><li><strong>${esc(p.titulo)}</strong><br>
-        <span class="incert">${p.puntos_control} puntos de control ·
-        ajuste con ${p.rmse_loo_m} m de residuo · ${p.resolucion_m_px} m por píxel</span>
-      </li></ul>
-      <p class="${anteproyecto ? 'aviso-fuerte' : 'incert'}">
-        ${esc(p.estado_tramite_nota || '')}</p>
-      <button type="button" class="secundario" id="btn-plano">Ver el plano sobre el mapa</button>
-      <p class="incert">Es el documento tal cual, sin retocar. Lo único que hicimos
-         fue darle coordenadas.</p></div>`;
+  /* --- Lo que propone un plan que todavía no rige --- */
+  if (res.propuestas.length || res.planos.length) {
+    const hoja = res.planos[0];
+    const p = res.propuestas[0]?.properties || hoja;
+    html += `<div class="evidencia" id="bloque-propuesta">
+      <h3>Lo que propone un plan que no rige
+        <span class="sello sello-anteproyecto">${esc(p.situacion)}</span></h3>`;
+    if (res.propuestas.length) {
+      html += `<p>El plan regulador propuesto de ${esc(p.comuna)} marca este punto como:</p>
+        <ul>${res.propuestas.map((f) => {
+        const q = f.properties;
+        return `<li>${q.codigo ? `<strong>${esc(q.codigo)}</strong> · ` : ''}<strong>${esc(q.nombre)}</strong><br>
+          <span class="incert">${q.clase === 'riesgo' ? 'Área de riesgo propuesta.'
+          : 'Es una protección, no un área de riesgo.'} ${q.nota ? esc(q.nota) : ''}
+          El borde tiene ±${esc(num(q.error_m))} m de error.${q.vigente_pct >= 50
+          ? ' El plan vigente ya marca como inundable la mayor parte de esta zona.' : ''}</span></li>`;
+      }).join('')}</ul>`;
+    } else if (estado.propuestas?.sin_agua?.some((x) => x.localidad === hoja.localidad)) {
+      html += `<p>El plano propuesto para ${esc(hoja.localidad)} no trae ninguna zona ligada al agua.
+        <strong>Eso no significa que acá no se inunde</strong>: significa que esa propuesta no lo dice.</p>`;
+    } else {
+      html += `<p>Hay un plano propuesto para ${esc(hoja.localidad)}, y no marca este punto con ninguna
+        zona ligada al agua. <strong>Eso no significa que no se inunde.</strong></p>`;
+    }
+    const url = p.pdf_url || p.url;
+    html += `<p class="aviso-fuerte">Una propuesta puede cambiar y no obliga a nadie: no la uses como norma.</p>
+      <p class="incert">${p.fecha ? `Plano de ${esc(p.fecha)}, del` : 'Plano sin fecha, del'} ${esc(p.informe)}.
+        ${hoja?.tramite ? `En qué está el plan: ${esc(hoja.tramite.texto)}` : ''}
+        <a href="${esc(encodeURI(url))}" target="_blank" rel="noopener noreferrer">Abrir el PDF oficial, página ${esc(p.pagina)}</a>.</p></div>`;
   }
 
   /* --- Capa D: registro municipal --- */
@@ -1762,35 +1671,6 @@ function render(res, etiqueta, lon, lat) {
 
   enlazarBloqueComuna(comuna);
 
-  const btnPlano = $('#btn-plano');
-  if (btnPlano) {
-    btnPlano.addEventListener('click', () => {
-      const p = res.planos[0];
-      btnPlano.disabled = true;
-      btnPlano.textContent = 'Cargando el plano…';
-      const casilla = $('#cap-planos');
-      if (casilla && !casilla.checked) {
-        // Se dispara el evento, no sólo se marca la casilla: si no, las huellas
-        // no se encienden y el estado del control queda mintiendo.
-        casilla.checked = true;
-        casilla.dispatchEvent(new Event('change'));
-      }
-      if (estado.mapa) {
-        const [w, s, e, n] = p.bounds_wgs84;
-        verEnMapa((m) => {
-          m.fitBounds([[w, s], [e, n]], { padding: 30 });
-          m.once('moveend', () => mostrarPlano(p));
-        });
-      }
-      const ok = mostrarPlano(p);
-      // «Cargado» sería una promesa sobre algo que todavía no ocurre:
-      // mostrarPlano agrega la capa, la imagen se baja después. Si esa descarga
-      // falla —sin señal, por ejemplo— el mapa avisa por su evento de error y
-      // el texto se corrige solo (ver el manejador en crearMapa).
-      btnPlano.textContent = ok ? 'Plano agregado al mapa'
-                                : 'El mapa no está disponible en este dispositivo';
-    });
-  }
 }
 
 /* --------------------------------------------------------------- acciones */
@@ -1882,6 +1762,14 @@ function textoFicha() {
       l.push(`• ${q.clase}${q.efecto_legal ? ` (${instrumentoDe([f])}, con efecto legal)`
                                             : ' (estudio de riesgo, sin efecto legal)'}`,
              `  Fuente: ${q.fuente} (año: ${q.anio || 'no declarado'})`);
+    }
+    l.push('');
+  }
+  if (res.propuestas.length) {
+    l.push('Lo que propone un plan que no rige:');
+    for (const { properties: q } of res.propuestas) {
+      l.push(`• ${q.codigo ? `${q.codigo}, ` : ''}${q.nombre} (${q.situacion}; borde ±${num(q.error_m)} m)`,
+             `  Fuente: ${q.plan}, ${q.url} (página ${q.pagina})`);
     }
     l.push('');
   }
@@ -2504,19 +2392,6 @@ function iniciarMapa() {
   });
   estado.mapa = m;
 
-  // Que una imagen de plano no llegue tiene que verse. Sin esto, sin señal el
-  // botón decía «Plano cargado sobre el mapa» mientras el mapa seguía vacío:
-  // el peor modo de falla del proyecto, un resultado plausible y equivocado.
-  m.on('error', (ev) => {
-    const id = ev && ev.sourceId;
-    if (!id || !String(id).startsWith('plano-')) return;
-    const btn = $('#btn-plano');
-    if (btn) btn.textContent = 'No se pudo cargar la imagen del plano';
-    elEstado().textContent =
-      'La imagen del plano no se pudo cargar. Si estás sin señal, sólo están '
-      + 'los planos que ya habías abierto antes.';
-  });
-
   m.addControl(new maplibregl.NavigationControl(), 'top-right');
   m.addControl(new maplibregl.ScaleControl({ unit: 'metric' }));
 
@@ -2579,9 +2454,6 @@ function iniciarMapa() {
         // De lejos el borde tapa el relleno: con varias crecidas lleva el mismo tono.
         paint: { 'line-color': crecidas().length < 2 ? '#ff5fc0' : tonoCrecida(), 'line-width': 1.6 },
       });
-      // Sin popup a propósito: tocar la huella tiene que consultar el punto, que
-      // es lo que responde "el agua llegó hasta acá el tal día" con toda la ficha
-      // detrás. Un globo con menos información sería un peor destino del clic.
     }
     if (estado.laminas) {
       m.addSource('lam', { type: 'geojson', data: estado.laminas });
@@ -2602,6 +2474,22 @@ function iniciarMapa() {
         paint: { 'line-color': '#c98a1e', 'line-width': 1.4, 'line-dasharray': [3, 2] },
       });
     }
+    if (estado.propuestas) {
+      // Punteado y sin relleno fuerte: se tiene que ver que no es lo que rige. Riesgo en
+      // naranjo y protección en verde agua, que no son lo mismo.
+      m.addSource('prop', { type: 'geojson', data: estado.propuestas });
+      const tono = ['match', ['get', 'clase'], 'riesgo', '#d9541e', '#0d8f7f'];
+      m.addLayer({
+        id: 'prop-fill', type: 'fill', source: 'prop',
+        layout: { visibility: 'none' },
+        paint: { 'fill-color': tono, 'fill-opacity': 0.2 },
+      });
+      m.addLayer({
+        id: 'prop-line', type: 'line', source: 'prop',
+        layout: { visibility: 'none' },
+        paint: { 'line-color': tono, 'line-width': 1.8, 'line-dasharray': [1.5, 1.5] },
+      });
+    }
     if (estado.areasRiesgo) {
       m.addSource('ar', { type: 'geojson', data: estado.areasRiesgo });
       m.addLayer({
@@ -2611,19 +2499,6 @@ function iniciarMapa() {
       m.addLayer({
         id: 'ar-line', type: 'line', source: 'ar',
         paint: { 'line-color': '#e5484d', 'line-width': 1.2 },
-      });
-      m.on('click', 'ar-fill', (e) => {
-        const p = e.features[0].properties;
-        new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(e.lngLat).setHTML(
-          `<strong>${esc(p.clasificacion || 'Área de riesgo')}</strong><br>` +
-          `<span style="font-size:.85em">Plan Regulador de ${esc(p.comuna || '')}` +
-          (p.zona ? ` · zona ${esc(p.zona)}` : '') + `</span>` +
-          (p.usos_prohibidos
-            ? `<br><span style="font-size:.8em">Prohibido: ${esc(p.usos_prohibidos)}</span>`
-            : '') +
-          `<hr style="margin:.4em 0"><span style="font-size:.75em">` +
-          `${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}` +
-          `</span>`).addTo(m);
       });
     }
     if (estado.campamentos) {
@@ -2637,15 +2512,6 @@ function iniciarMapa() {
         id: 'camp-line', type: 'line', source: 'camp',
         layout: { visibility: 'none' },
         paint: { 'line-color': '#6a3fa0', 'line-width': 1.5 },
-      });
-      m.on('click', 'camp-fill', (e) => {
-        const p = e.features[0].properties;
-        new maplibregl.Popup({ maxWidth: '290px' }).setLngLat(e.lngLat).setHTML(
-          `<strong>${esc(p.nombre)}</strong><br>` +
-          `<span style="font-size:.85em">${p.hogares} hogares · ${esc(p.comuna)}<br>` +
-          `Área de riesgo: ${esc(p.tipo_riesgo || '')}</span>` +
-          `<hr style="margin:.4em 0"><span style="font-size:.75em">` +
-          `${esc(p.fuente)}<br>Catastro: ${esc(p.anio)}</span>`).addTo(m);
       });
       m.on('mouseenter', 'camp-fill', () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', 'camp-fill', () => { m.getCanvas().style.cursor = ''; });
@@ -2689,10 +2555,8 @@ function iniciarMapa() {
           // solo globo aunque el toque caiga en el círculo y en su punto.
           if (capa === 'doc-fill' && m.queryRenderedFeatures(e.point,
             { layers: ['doc-punto'] }).length) return;
-          // El área de riesgo o el campamento de abajo abren su globo en el
-          // mismo toque (sus manejadores se registraron antes) y quedaban dos
-          // globos encimados e ilegibles. Con la capa E encendida y un círculo
-          // bajo el dedo, el globo que queda es el de la fuente documentada.
+          // Con un círculo bajo el dedo, el globo que queda es el de la fuente
+          // documentada: dos encimados no se leen.
           for (const el of m.getContainer().querySelectorAll('.maplibregl-popup')) el.remove();
           const vistos = new Map();
           for (const f of e.features) vistos.set(f.properties.id, f.properties);
@@ -2737,47 +2601,20 @@ function iniciarMapa() {
     m.on('mouseenter', 'pc-circ', () => { m.getCanvas().style.cursor = 'pointer'; });
     m.on('mouseleave', 'pc-circ', () => { m.getCanvas().style.cursor = ''; });
 
-    // Huellas de los planos: rectángulos con la extensión de cada hoja.
-    if ((estado.planos || []).length) {
-      m.addSource('huellas', { type: 'geojson', data: huellasGeoJSON() });
-      m.addLayer({
-        id: 'huellas-fill', type: 'fill', source: 'huellas',
-        layout: { visibility: 'none' },
-        paint: { 'fill-color': '#4cc2e0', 'fill-opacity': 0.12 },
-      });
-      m.addLayer({
-        id: 'huellas-line', type: 'line', source: 'huellas',
-        layout: { visibility: 'none' },
-        paint: { 'line-color': '#4cc2e0', 'line-width': 2, 'line-dasharray': [2, 1] },
-      });
-      m.on('click', 'huellas-fill', (e) => {
-        const i = e.features[0].properties.i;
-        const p = estado.planos[i];
-        if (!p) return;
-        const [w, s, ee, n] = p.bounds_wgs84;
-        m.fitBounds([[w, s], [ee, n]], { padding: 25 });
-        m.once('moveend', () => { mostrarPlano(p); elEstado().textContent = ''; });
-      });
-      m.on('mouseenter', 'huellas-fill', () => { m.getCanvas().style.cursor = 'zoom-in'; });
-      m.on('mouseleave', 'huellas-fill', () => { m.getCanvas().style.cursor = ''; });
-    }
-
-    // Al mover o hacer zoom se recalcula qué planos corresponde cargar.
-    m.on('moveend', () => actualizarPlanos(false));
-
     // Tocar el mapa consulta ese punto: alternativa al buscador cuando la
     // dirección no existe en OSM, que en zonas rurales es lo habitual.
     m.on('click', (e) => {
-      // Las capas que abren su propio popup no disparan además la consulta
-      // completa: un toque daba dos respuestas a la vez, el popup y la ficha,
-      // y la segunda tapaba a la primera. Faltaban las áreas de riesgo y los
-      // campamentos, que sí tienen popup desde antes.
-      const capas = ['pc-circ', 'huellas-fill', 'ar-fill', 'camp-fill',
-                     'doc-fill', 'doc-punto']
-        .filter((c) => m.getLayer(c));
-      if (m.queryRenderedFeatures(e.point, { layers: capas }).length) return;
-      consultar(e.lngLat.lng, e.lngLat.lat,
+      // Los puntos críticos y las fuentes documentadas abren su propio globo.
+      const hay = (capas) => m.queryRenderedFeatures(e.point,
+        { layers: capas.filter((c) => m.getLayer(c)) }).length > 0;
+      if (hay(['pc-circ', 'doc-fill', 'doc-punto'])) return;
+      const consultarPunto = () => consultar(e.lngLat.lng, e.lngLat.lat,
         `Punto seleccionado (${e.lngLat.lat.toFixed(4)}, ${e.lngLat.lng.toFixed(4)})`);
+      // Todo dibujo dice qué es al tocarlo, y desde ahí se consulta el punto. Antes la
+      // huella, los modelos y las láminas consultaban directo: la ficha respondía por
+      // el lugar, pero nadie decía qué era esa mancha. Dos respuestas a la vez tampoco
+      // sirven, porque la ficha tapa al globo.
+      if (!globoDelPunto(m, e.point, e.lngLat, consultarPunto)) consultarPunto();
     });
   };
 
@@ -2893,29 +2730,15 @@ function iniciarMapa() {
         + 'instalación: corre el script 23 para publicarlas.';
     }
   });
-  $('#cap-planos').addEventListener('change', (e) => {
-    const ver = e.target.checked ? 'visible' : 'none';
-    for (const capa of ['huellas-fill', 'huellas-line']) {
-      if (m.getLayer(capa)) m.setLayoutProperty(capa, 'visibility', ver);
+  $('#cap-propuestas').addEventListener('change', (e) => {
+    for (const capa of ['prop-fill', 'prop-line']) {
+      if (m.getLayer(capa)) {
+        m.setLayoutProperty(capa, 'visibility', e.target.checked ? 'visible' : 'none');
+      }
     }
-    if (!e.target.checked) {
-      ocultarPlanos();
-      elEstado().textContent = '';
-      return;
+    if (e.target.checked && !estado.propuestas) {
+      elEstado().textContent = 'Las zonas de los planes propuestos no se pudieron cargar.';
     }
-    if (!m.isStyleLoaded()) {
-      // Pedirle al usuario que reintente es trasladarle un problema nuestro:
-      // se espera al estilo y se continúa solo.
-      elEstado().textContent = 'Preparando el mapa…';
-      m.once('idle', () => {
-        for (const capa of ['huellas-fill', 'huellas-line']) {
-          if (m.getLayer(capa)) m.setLayoutProperty(capa, 'visibility', 'visible');
-        }
-        actualizarPlanos(true);
-      });
-      return;
-    }
-    actualizarPlanos(true);
   });
   $('#cap-areas').addEventListener('change', (e) => {
     for (const capa of ['ar-fill', 'ar-line']) {
@@ -2976,8 +2799,9 @@ function renderCifras() {
       t: `áreas de riesgo de planes reguladores publicadas por el MINVU, en ${comunasConArea} comunas`
         + (comunasConArea ? `: ${desgloseFenomeno(porFenomeno)}` : '') },
   ];
-  if (estado.planos.length) {
-    datos.push({ n: estado.planos.length, t: 'planos de plan regulador ubicados sobre el mapa' });
+  if (estado.propuestas) {
+    datos.push({ n: estado.propuestas.features.length,
+      t: 'zonas ligadas al agua en planes propuestos, que todavía no rigen' });
   }
   // Hectáreas con agua observada. Salen del resumen del propio índice SAR, no
   // de un recuento del frontend ni de un número escrito a mano: si el pipeline
@@ -3043,14 +2867,12 @@ function renderInventario() {
     fila(der.documentos.filter((d) => !d.rige), 'Estudios de riesgo que trazamos nosotros desde sus láminas',
          'No son planes reguladores vigentes y el borde es nuestro, con su error en metros.');
   }
-  const pl = inv.planos;
-  if (pl.planos) {
-    const est = Object.entries(pl.por_estado).map(([k, v]) => `${n(v)} ${esc(k.toLowerCase())}`);
-    const todosAnte = Object.keys(pl.por_estado).length === 1 && pl.por_estado.Anteproyecto;
-    filas.push(`<li><strong>Planos de plan regulador ubicados sobre el mapa:</strong>
-      ${n(pl.planos)} planos de ${n(pl.comunas)} comunas${todosAnte
-        ? '. Todos son anteproyectos: todavía no rigen sobre nadie.'
-        : `: ${listaEnEspanol(est)}.`}</li>`);
+  // Una región sin planos en trámite no trae este recuento.
+  const pl = inv.propuestas || {};
+  if (pl.poligonos) {
+    filas.push(`<li><strong>Zonas ligadas al agua en planes propuestos:</strong>
+      ${n(pl.riesgo)} áreas de riesgo y ${n(pl.proteccion)} zonas de protección, en
+      ${comunas(pl.comunas)}. Son anteproyectos: no rigen sobre nadie.</li>`);
   }
   const dc = inv.documentos;
   const porEstado = dc.por_estado.map((g) =>
@@ -3084,7 +2906,7 @@ function renderInventario() {
   const resumen = [
     `${comunas(norm.comunas)} con área de riesgo del MINVU (${n(conRes.length)} con su resolución en el dato)`,
     der.poligonos ? `${comunas(der.comunas)} con un estudio que trazamos nosotros` : null,
-    pl.planos ? `${comunas(pl.comunas)} con anteproyectos ubicados en el mapa` : null,
+    pl.poligonos ? `${comunas(pl.comunas)} con zonas de agua en un plan propuesto` : null,
     inv.sin_cartografia.length ? `${comunas(inv.sin_cartografia.length)} sin ningún mapa` : null,
   ].filter(Boolean);
   cuerpo.innerHTML =
@@ -3249,7 +3071,7 @@ function enlazarInterfaz() {
 function esconderCapasQueNoHay() {
   const vacia = {
     'cap-derivadas': !tiene('laminas/vectorizadas.geojson'),
-    'cap-planos': !tiene('planos/indice.json'),
+    'cap-propuestas': !tiene('propuestas/zonas-agua.geojson'),
     'cap-sar': !tiene('sar/huella-observada.geojson'),
     'cap-gore': !tiene('gore/amenaza-inundacion.geojson'),
     'cap-doc': !tiene('documentadas/inundaciones-documentadas.geojson'),
@@ -3260,8 +3082,8 @@ function esconderCapasQueNoHay() {
   for (const g of document.querySelectorAll('.grupo-capas')) {
     g.hidden = ![...g.querySelectorAll('.chip')].some((c) => !c.hidden);
   }
-  $('#nota-planos').hidden = vacia['cap-planos'];
-  $('#nota-pesos-legales').hidden = vacia['cap-planos'] && vacia['cap-derivadas'];
+  $('#nota-propuestas').hidden = vacia['cap-propuestas'];
+  $('#nota-pesos-legales').hidden = vacia['cap-propuestas'] && vacia['cap-derivadas'];
 }
 
 async function inicio() {

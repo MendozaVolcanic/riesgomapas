@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/riesgomapas-la-araucania.gpkg",
- "gpkg_kb": 2176,
- "sha256": "852b6c86179b397834e942fb9737470c5132458ffa4467e2ccf6935ab65cea6b",
+ "gpkg_kb": 2528,
+ "sha256": "f860de536041e871f96ab874503504ddcc49dff01b4179df6988d5a4ade3100a",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 171,
    "geojson": "data/araucania/areas-riesgo-inundacion.geojson",
    "kml": "descargas/a_plan_regulador.kml",
-   "kml_kb": 1590
+   "kml_kb": 1620
   },
   {
    "capa": "a_trazado_nuestro",
@@ -19,16 +19,25 @@
    "elementos": 140,
    "geojson": "data/araucania/laminas/vectorizadas.geojson",
    "kml": "descargas/a_trazado_nuestro.kml",
-   "kml_kb": 1281
+   "kml_kb": 1305
+  },
+  {
+   "capa": "a_plan_propuesto_no_rige",
+   "titulo": "Zonas de agua en planes propuestos (no rigen)",
+   "evidencia": "A, propuesta sin efecto legal",
+   "elementos": 54,
+   "geojson": "data/araucania/propuestas/zonas-agua.geojson",
+   "kml": "descargas/a_plan_propuesto_no_rige.kml",
+   "kml_kb": 455
   },
   {
    "capa": "b_huella_satelite",
-   "titulo": "Agua vista por satélite, 3 y 4 de agosto de 2026",
+   "titulo": "Agua vista por satélite: 03-08-2026, 04-08-2026",
    "evidencia": "B, observado",
    "elementos": 890,
    "geojson": "data/araucania/sar/huella-observada.geojson",
    "kml": "descargas/b_huella_satelite.kml",
-   "kml_kb": 2906
+   "kml_kb": 2962
   },
   {
    "capa": "d_puntos_criticos",
@@ -37,7 +46,7 @@
    "elementos": 440,
    "geojson": "data/araucania/puntos-criticos-inundacion.geojson",
    "kml": "descargas/d_puntos_criticos.kml",
-   "kml_kb": 445
+   "kml_kb": 456
   }
  ]
 }

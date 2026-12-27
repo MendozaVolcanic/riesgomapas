@@ -178,7 +178,7 @@ def primera_visita(nav, web, L):
     # Lo que Ñuble no tiene no se ofrece, y lo que tiene, sí.
     pg.evaluate("() => { document.querySelector('.capas-plegable').open = true; }")
     vis = {c: pg.locator(f"#{c}").is_visible() for c in
-           ("cap-areas", "cap-derivadas", "cap-planos", "cap-sar", "cap-gore", "cap-jrc", "cap-puntos",
+           ("cap-areas", "cap-derivadas", "cap-propuestas", "cap-sar", "cap-gore", "cap-jrc", "cap-puntos",
             "cap-camp", "cap-doc")}
     L.ver("ofrece sólo las capas que hay", {c for c, v in vis.items() if v}
           == {"cap-areas", "cap-derivadas", "cap-sar", "cap-jrc", "cap-puntos"}, str(sorted(c for c, v in vis.items() if v)))
@@ -413,7 +413,7 @@ def actualizar(nav, antes, web, L):
         const t = await teselaDetalle(a, b, c, new AbortController().signal);
         return regionDeZona(z) === 'araucania' && t && t.byteLength > 0; }"""))
     L.ver("las capas de La Araucanía siguen todas", pg.evaluate(
-        "() => !!(estado.gore && estado.laminas && estado.planos.length && estado.documentadas && estado.pesos)"))
+        "() => !!(estado.gore && estado.laminas && estado.planos.length && estado.propuestas && estado.documentadas && estado.pesos)"))
     pg.goto(s.base + "que-hacer.html")
     L.ver("la guía abre sin señal", "ahora qué hago" in texto(pg, "h1"))
     ctx.close()
