@@ -1,8 +1,9 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 27-dic-2026, cierre de la sesión 7: @@TITULO@@
+## Estado al 27-dic-2026, cierre de la sesión 7: v48 publicada
 
-@@RESUMEN@@
+Main en `a1428ee` y el sitio en v48, comprobado: los 55 archivos cambiados son iguales a main. El PR #27 reúne los #24, #25 y #26, que quedaron
+unidos. La sesión 7 no trabaja más; sigue la 8. La autorización para trabajar sin consultas venció a las 10:00 del 27-dic-2026.
 
 ### a. Todo en una pantalla
 
@@ -15,7 +16,7 @@
 | Río Andalién: Concepción, Penco y Talcahuano | crecida de 100 años, ±15 m contra calles | `scripts/36_estudio_andalien.py`, `tools/auditoria/andalien_corrimiento.py` |
 | Pinto | 8 zonas propuestas, 39 ha, ±7 m, no rigen | `scripts/38_pinto_estudio.py` |
 | Caída de la línea 255 de la auditoría | era el equipo cargado | la prueba ya no depende de que el navegador dibuje un cuadro |
-| Pruebas | @@PRUEBAS@@ | |
+| Pruebas | pytest 283 de 284 y la restante corregida y pasada aparte; datos sin hallazgos altos en las tres regiones; computador 236 bien, celular 120 bien, regiones 54 bien más el caso «actualizar» repetido, 7 de 7 | |
 
 ### b. Decisiones que espera Nicolás
 
@@ -67,8 +68,8 @@
 ```
 Título: 8 Riesgomapas: coordinadora
 Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
-1. Verifica: git status -sb; git fetch; gh pr list; que https://mendozavolcanic.github.io/riesgomapas/sw.js responda en @@VERSION@@.
-2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
+1. Verifica: git status -sb; git fetch; gh pr list; que https://mendozavolcanic.github.io/riesgomapas/sw.js responda en v48.
+2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md, que está en main.
 3. Pregunta por las decisiones del punto b antes de abrir trabajo nuevo.
 4. Por valor: desembocadura del Itata para Trehuaco, la advertencia del satélite en ciudad y ladera, y Yungay si se separan sus láminas.
 Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
