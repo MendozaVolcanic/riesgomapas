@@ -2826,14 +2826,16 @@ function pintarLeyenda() {
   if (!el || !m || !estado.puntos) return;
   const filas = [];
   const ausentes = [];
+  // A medio mover o a medio cargar no se sabe qué hay a la vista. Decir «no hay nada» sería
+  // falso, y listar todo bajo «lo que ves», también: se dice que es lo que está encendido.
+  const quieto = !m.isMoving() && m.areTilesLoaded();
   for (const [id, l] of Object.entries(LEYENDA)) {
     const capas = l.capas.filter((c) => m.getLayer(c));
     if (!$(`#${id}`)?.checked || !capas.length) continue;
-    // A medio mover o a medio cargar no se sabe: decir «no hay nada acá» sería falso.
-    const hay = m.isMoving() || !m.areTilesLoaded() || m.queryRenderedFeatures({ layers: capas }).length > 0;
+    const hay = !quieto || m.queryRenderedFeatures({ layers: capas }).length > 0;
     for (const [mu, texto] of l.fila()) (hay ? filas : ausentes).push([mu, texto]);
   }
-  const html = `<p class="leyenda-titulo">Lo que ves en el mapa</p>${
+  const html = `<p class="leyenda-titulo">${quieto ? 'Lo que ves en el mapa' : 'Lo que está encendido en el mapa'}</p>${
     filas.length ? `<ul>${filas.map(([mu, t]) => `<li>${mu}<span>${t}</span></li>`).join('')}</ul>`
       : '<p>No hay nada marcado en esta parte del mapa. Eso no significa que no se inunde.</p>'}${
     filas.length && ausentes.length ? `<p class="leyenda-ausente">También encendido, pero sin nada en esta vista: ${
