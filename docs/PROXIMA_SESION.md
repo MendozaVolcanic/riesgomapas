@@ -1,6 +1,83 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 27-dic-2026, 18:15, cierre de la octava jornada: v49 en rama, sin publicar
+## Estado al 27-dic-2026, 19:10, sesión 8: v49 lista en el PR 30, v50 en rama
+
+Main en `47211b6` y el sitio en **v48**. La v49 está en el [PR 30](https://github.com/MendozaVolcanic/riesgomapas/pull/30), probada y sin conflictos: falta unirlo.
+El permiso automático de la app no dejó que Claude lo uniera. La v50 (crecida del Itata) está en `claude/s8-itata`, encima de la v49.
+
+### a. Todo en una pantalla
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| Los seis arreglos vistos en capturas | hechos, PR 30 | `auditar_lo_que_se_vio_en_capturas()` en `tests/auditoria_e2e.py`, una comprobación por arreglo |
+| Nombres que sugiere el buscador, en blanco sobre blanco | corregido, PR 30 | lo vieron dos revisores sin contexto. **La v48 publicada lo tiene** |
+| «No sabemos» cuando un mapa no se pudo cargar | corregido, PR 30 | `avisoIncompleto()` en `web/app.js`. **La v48 publicada lo tiene** |
+| Zonas de riesgo y desbordes que están al lado y no se nombraban | corregido, PR 30 | `planCerca`, `tsunamiCerca` en `evaluar()` |
+| Advertencia del satélite en ciudad, ladera y bajo árboles | hecho, PR 30 | fila «Satélite» de la respuesta |
+| Dónde se corta cada carta del SHOA | hecho, PR 30 | `donde_termina_la_carta` en `tsunami-shoa.geojson`, línea magenta en el mapa |
+| Pruebas de la v49 | celular 141, computador 278, regiones 61, pytest 316, sin fallas; datos sin hallazgos altos | `D:\claude\riesgomapas\s8\*.log` |
+| Crecida del Itata de junio de 2015 | v50, `claude/s8-itata` | `scripts/41_crecida_itata.py`: Coelemu 457 ha, Trehuaco 367 ha, ±30 m |
+| Pruebas de la v50 | celular 142, computador 280, regiones 61, sin fallas | `D:\claude\riesgomapas\s8\v50-*.log` |
+
+Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\v50\`.
+
+### b. Decisiones
+
+| # | Pregunta | Estado o recomendación | Desde |
+|---|---|---|---|
+| 1 | ¿Se une el PR 30 y se publica la v49? | Sí: corrige dos fallas que hoy tiene el sitio | 27-dic |
+| 2 | ¿Se publica después la v50, con el Itata? | Sí, después de comprobar la v49 | 27-dic |
+| 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos | 25-dic |
+| 4 | ¿Quiénes son las 3 a 5 personas que prueban el visor? | Gente que esté por comprar o construir. Es lo que más falta | 26-dic |
+| 5 | ¿Quién firma las solicitudes de información? | Alguien que no trabaje en un organismo público, partiendo por Freire | 25-dic |
+| 6 | Archivar cinco sesiones que la app no dejó archivar sola | A mano: la 3, la 4, «Volcanología riesgomapas documentación», «arreglos de la auditoría del 15-nov» y «Fondo de mapa propio (PMTiles)» | 27-dic |
+| 7 | ¿Se muestra la capa de campamentos? | Dejarla apagada y decidirlo con las pruebas con personas | 27-dic |
+
+El uso de los datos del SHOA está aprobado por Nicolás el 27-dic-2026. No volver a preguntarlo.
+
+### c. Lo aprendido
+
+- **Una falla intermitente se entiende antes de repetir.** Un 504 de la prueba mostró que el visor callaba los mapas que no cargaban.
+- Un `evaluate` que devuelve el mapa cuelga la prueba sin avisar. `typeof estado` es cierto antes de que cargue el programa: hay un elemento con ese id.
+- Regenerar el script 19 en una copia sin `data/processed/<región>/censo` borra la población y no da error.
+- Una figura sin grilla se ubica con las calles, y el error se mide dejando fuera un sector a la vez.
+- **Qué trabó:** otras sesiones usando el procesador, y el permiso para unir.
+
+### d. Problemas abiertos
+
+- La guía `que-hacer.html`: «Si el agua ya está subiendo» da teléfonos y leyes, no pasos cortos. Hay que sacarlos de SENAPRED, con cita, y aparte para tsunami.
+- `documentos.html` en Biobío promete en qué página está cada mapa, y todavía no se abrieron esos documentos.
+- «Unas 120 personas; entre 0 y 7.736» no se entiende en el detalle de la comuna. Tampoco se entiende la portada fuera de las tres regiones.
+- CONFIRMADO: 128 de las 614 zonas de Biobío y 2 de las 171 de La Araucanía no traen año. PRICH-R: unas 1.800 ha fuera de sus comunas, con aviso.
+- CONFIRMADO: después del script 32 en Ñuble hay que correr el 38, o Pinto desaparece. Del Andalién no sabemos qué se construyó después de 2015.
+- CONFIRMADO: `pC_capas_se_entienden.py` se cuelga a veces. No usarlo como aprobación.
+- SOSPECHA: Nacimiento, 114 ha sin nombre. El límite de Quirihue.
+- Sin hacer: Yungay (mezcla inundación y barro). Safari en iPhone y Google Earth, sin probar.
+- Sin mapa y sin nada que enlazar: Padre Las Casas, San Carlos, Victoria, Coihueco, Freire, San Ignacio, Florida, Tucapel y Alto Biobío.
+
+### e. Cerrado, no rehacer
+
+- La carta de Concepción y San Vicente no se corta en línea recta por el sur: su borde es curvo. Por eso ahí sólo se marca el corte de San Pedro de la Paz.
+- El GeoIDE de tsunami de La Araucanía sigue fuera: no dice quién lo calculó ni para qué terremoto.
+- Lo cerrado en los bloques anteriores sigue cerrado.
+
+### f. Prompt para la próxima sesión
+
+```
+Título: 9 Riesgomapas: coordinadora
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
+1. Verifica: git status -sb; git fetch; gh pr list; qué versión responde https://mendozavolcanic.github.io/riesgomapas/sw.js.
+2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
+3. Si el PR 30 sigue abierto, pide el sí para unirlo. Después comprueba la v49 publicada, abre el pull request de claude/s8-itata y haz lo mismo con la v50.
+4. Quita la copia C:\dev\riesgomapas-itata cuando esté unida. Antes, leer DETALLE, sección Worktrees.
+5. Sigue con d, en orden.
+Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
+git add por archivo; navegador por la fila de CPU, sin tocar web/ mientras corre. No enviar solicitudes ni mensajes a terceros.
+```
+
+---
+
+## Histórico. Estado al 27-dic-2026, 18:15, cierre de la octava jornada: v49 en rama, sin publicar
 
 Main en `47211b6` y el sitio en v48. La v49 está en `claude/s8-facil-de-usar`. Se hizo en la sesión que lleva el título 6, reabierta; no trabaja más.
 Sigue la 8. Pedido de Nicolás del 27-dic-2026: revisar todo de nuevo, asegurar que se entienda y facilitar el uso.
