@@ -94,7 +94,7 @@ body {
 main {
   max-width: 74rem;
   margin: 0 auto;
-  padding: 0 1rem 3rem;
+  padding: .9rem 1rem 3rem;
   display: flex;
   flex-direction: column;
   gap: 1.1rem;          /* el layout pone el ritmo, no márgenes sueltos */
@@ -156,13 +156,18 @@ label:focus-within { outline: 3px solid var(--rio); outline-offset: 2px; }
 
 .columnas { display: flex; flex-direction: column; gap: 1rem; }
 .col-respuesta, .col-mapa, .col-pie { min-width: 0; }
-.con-respuesta .para-que { display: none; }
+.con-respuesta .para-que, .con-respuesta .claves { display: none; }
+.claves { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .75rem; }
+.claves li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: .8rem; align-items: start; line-height: 1.4; }
+.clave { display: block; height: 20px; margin-top: .15rem; border-radius: 3px; overflow: hidden; }
+.clave::before { content: ''; display: block; height: 100%; }
 @media (min-width: 900px) {
   .columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-              grid-template-rows: auto 1fr; gap: 1.1rem 1.25rem; align-items: start; }
+              grid-template-rows: auto auto 1fr; gap: 1.1rem 1.25rem; align-items: start; }
   .col-respuesta { grid-area: 1 / 1; }
-  .col-pie { grid-area: 2 / 1; }
-  .col-mapa { grid-area: 1 / 2 / 3 / 3; }
+  .col-sigue { grid-area: 2 / 1; }
+  .col-pie { grid-area: 3 / 1; }
+  .col-mapa { grid-area: 1 / 2 / 4 / 3; }
 }
 
 .leyenda {
@@ -436,9 +441,9 @@ button[disabled] { opacity: .55; cursor: progress; }
 
 .muestra { width: 14px; height: 14px; border-radius: 3px; flex: 0 0 auto;
            border: 1px solid rgba(0, 0, 0, .3); }
-.m-areas  { background: var(--muy-alto); }
+.m-areas  { background: rgba(180, 69, 63, .45); border: 2px solid #c8322f; }
 .m-propuestas { background: rgba(217, 84, 30, .2); border: 2px dashed #d9541e; }
-.m-sin-amenaza { background: #85705f; }
+.m-sin-amenaza { background: rgba(133, 112, 95, .45); border: 2px solid #6b5a4c; }
 .m-circulo { border-radius: 50%; width: 12px; height: 12px; }
 .m-puntos { background: #c4500a; border-radius: 50%; }
 .m-calles { background: #6b46a8; border-radius: 50%; }
@@ -602,7 +607,7 @@ li.lamina .geo {
 
 @media (max-width: 560px) {
   :root { --paso-7: 1.55rem; --paso-6: 1.3rem; }
-  main { gap: .85rem; padding: 0 .75rem 2.5rem; }
+  main { gap: .85rem; padding: .3rem .75rem 2.5rem; }
   .cabecera { padding: .55rem 0 .9rem; }
   .cabecera-interior { padding: 0 .75rem; }
   .cabecera .sub { font-size: var(--paso-2); }
@@ -705,7 +710,8 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
   border-radius: var(--radio); padding: .7rem .85rem;
 }
 
-.pasos { margin: 1rem 0 0; font-size: var(--paso-3); line-height: 1.45; }
+#respuesta > .respuesta-cuerpo > :last-child { margin-bottom: 0; }
+.pasos { margin: 0; font-size: var(--paso-3); line-height: 1.45; }
 .pasos h3 { font-size: var(--paso-3); margin: 0 0 .3rem; }
 .pasos ul, .pasos ol { margin: 0; padding-left: 1.25rem; }
 .pasos li { margin: 0 0 .35rem; }
@@ -832,6 +838,8 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 /* Guía ciudadana (que-hacer.html). La fuente va chica pero visible: cada punto
    tiene que poder comprobarse sin salir de la página. */
 .fuente { font-size: var(--paso-3); color: var(--tinta-suave); }
+/* Dentro de un párrafo la caja se montaba sobre la línea de arriba. */
+span.fuente { display: inline; margin: 0; padding: 0; background: none; border: 0; }
 .guia-numeros { font-size: var(--paso-5); }
 .guia-reclamos dt { font-weight: 700; margin-top: .9rem; }
 .guia-reclamos dd { margin: .2rem 0 0 0; }

@@ -930,7 +930,7 @@ function porQue(res) {
 function fraseCalles(res) {
   const { f, d } = res.calles[0];
   const n = res.calles.length;
-  return `a ${metros(d)} SENAPRED registra
+  return `${d < 15 ? 'justo acá' : `a ${metros(d)}`} SENAPRED registra
           ${/colector/i.test(f.properties.causa) ? 'colectores de lluvia que no dan abasto'
     : 'un camino o paso que se anega'}${
     solucionado(f) ? ' (lo da por solucionado)' : ` (riesgo ${esc(String(f.properties.nivel).toLowerCase())})`}${
@@ -956,6 +956,7 @@ function fraseBorde(res) {
 }
 
 function metros(d) {
+  if (d >= 1000) return `${num((d / 1000).toFixed(1))} km`;
   const n = Math.round(d);
   return `${n} ${n === 1 ? 'metro' : 'metros'}`;
 }
@@ -1173,7 +1174,9 @@ function resumen(res, etiqueta, c) {
              Significa que las fuentes que revisamos no lo dicen: muchas comunas no tienen
              quién lo mida.</p>`;
   }
-  html += `<div class="pasos"><h3>Qué puedes hacer ahora</h3>
+  cont.innerHTML = `${html}</div>`;
+  const sigue = $('#respuesta-sigue');
+  sigue.innerHTML = `<div class="pasos"><h3>Qué puedes hacer ahora</h3>
     <ol><li>${pasos(res, c).join('</li><li>')}</li></ol>
   </div>
   <h3 class="titulo-fuentes">Qué dice cada fuente de este punto</h3>
@@ -1182,10 +1185,9 @@ function resumen(res, etiqueta, c) {
     <button type="button" id="btn-ver-detalle">Ver todo el detalle y las fuentes</button>
     <button type="button" class="secundario" id="btn-compartir-corto">Compartir</button>
   </div>
-  <p class="si-sube"><a href="que-hacer.html#durante">Si el agua ya está subiendo, parte por acá</a></p>
-  </div>`;
-  cont.innerHTML = html;
+  <p class="si-sube"><a href="que-hacer.html#durante">Si el agua ya está subiendo, parte por acá</a></p>`;
   cont.classList.remove('oculto');
+  sigue.classList.remove('oculto');
   document.body.classList.add('con-respuesta');
   $('#btn-ver-detalle').addEventListener('click', () => irAPestana('detalle'));
   $('#btn-compartir-corto').addEventListener('click', compartir);
@@ -1235,6 +1237,13 @@ function armarHoja() {
       estado.base === 'satelite' ? ' e imágenes de Esri, Maxar, Earthstar Geographics' : ''}.
       ${esc(enlaceSitio())}</p>`;
   document.body.classList.add('con-hoja');
+}
+
+/** Las respuestas que no son de un punto no tienen segunda parte: la vieja no puede quedar. */
+function sinSegundaParte() {
+  $('#respuesta-sigue').innerHTML = '';
+  $('#respuesta-sigue').classList.add('oculto');
+  document.body.classList.add('con-respuesta');
 }
 
 /** Lleva el veredicto a la pantalla si quedó fuera de ella.
@@ -2234,6 +2243,7 @@ async function consultar(lon, lat, etiqueta, precision = null) {
 /** Respuesta para un punto fuera del prototipo. No dice «sin riesgo»: dice que
  *  este sitio no tiene nada que decir sobre ese lugar, que es distinto. */
 async function renderFuera(etiqueta, lon, lat, precision = null) {
+  sinSegundaParte();
   const cont = $('#respuesta');
   $('#detalle-ficha').innerHTML =
     `<p class="nota">El punto que elegiste queda fuera de ${esc(REGION.nombre)}, `
@@ -2341,6 +2351,7 @@ async function buscar(comoDireccion = false) {
 
 /** Varias opciones y ninguna respuesta: se muestran para que la persona elija. */
 function renderOpciones(titulo, items) {
+  sinSegundaParte();
   const cont = $('#respuesta');
   estado.ultimo = null;
   cont.innerHTML = `
@@ -2371,6 +2382,7 @@ function renderLugar(etiqueta, caja, comuna, pidioNumero = false) {
   if (estado.mapa) {
     estado.mapa.fitBounds([[caja[0], caja[1]], [caja[2], caja[3]]], { padding: 30, maxZoom: 16 });
   }
+  sinSegundaParte();
   const cont = $('#respuesta');
   cont.innerHTML = `
     <div class="veredicto v-comuna">
@@ -2596,7 +2608,7 @@ function aplicarBase(cual) {
 function ponerMarcador(lon, lat) {
   if (!estado.mapa) return;
   if (estado.marcador) estado.marcador.remove();
-  estado.marcador = new maplibregl.Marker({ color: '#4cc2e0' })
+  estado.marcador = new maplibregl.Marker({ color: '#10242b' })   // celeste se perdía sobre el río
     .setLngLat([lon, lat]).addTo(estado.mapa);
 }
 
@@ -2667,8 +2679,8 @@ function pintarLeyenda() {
   const html = `<p class="leyenda-titulo">Lo que ves en el mapa</p>${
     filas.length ? `<ul>${filas.map(([mu, t]) => `<li>${mu}<span>${t}</span></li>`).join('')}</ul>`
       : '<p>No hay nada marcado en esta parte del mapa. Eso no significa que no se inunde.</p>'}${
-    filas.length && ausentes.length ? `<p class="leyenda-ausente">Encendido, pero sin nada acá: ${
-      listaEnEspanol(ausentes.map(([, t]) => t.split(':')[0].toLowerCase()))}.</p>` : ''}`;
+    filas.length && ausentes.length ? `<p class="leyenda-ausente">También encendido, pero sin nada en esta vista: ${
+      ausentes.map(([, t]) => t.split(':')[0]).join('; ')}.</p>` : ''}`;
   if (el.innerHTML !== html) el.innerHTML = html;
 }
 
@@ -3326,6 +3338,7 @@ function renderComuna(c, feats) {
   const nCalles = (estado.calles?.features || []).filter(deComuna).length;
   const sinMapa = inv && !inv.poligonos_area_riesgo && !inv.poligonos_vectorizados_por_nosotros;
   const otros = inv ? enlacesDeOtros(inv) : '';
+  sinSegundaParte();
   const cont = $('#respuesta');
   cont.innerHTML = `
     <div class="veredicto v-comuna">

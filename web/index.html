@@ -15,7 +15,7 @@
 <header class="cabecera">
   <div class="cabecera-interior">
     <div class="cabecera-fila">
-      <p class="eyebrow">Proyecto abierto de dos geólogos</p>
+      <p class="eyebrow">Proyecto abierto</p>
       <!-- Se llena desde regiones.js. Cambiar de región recarga la página. -->
       <label class="selector-region">Región:
         <select id="region" autocomplete="off"></select></label>
@@ -84,6 +84,15 @@
     <div class="col-respuesta">
   <p class="para-que">Sirve <strong>antes de comprar un sitio, arrendar o construir</strong>. También te
      dice qué estudios <em>no</em> existen, para que puedas pedirlos.</p>
+  <!-- Cómo se lee la respuesta, antes de tenerla. Los mismos tres dibujos que usa la cinta. -->
+  <ul class="claves" aria-label="Las tres respuestas posibles">
+    <li><span class="clave v-alto"></span><span><strong>Hay evidencia en este lugar.</strong> Lo marca un
+      plan regulador, un estudio, un satélite o varios registros.</span></li>
+    <li><span class="clave v-medio"></span><span><strong>Hay señales, pero no es seguro.</strong> Algo pasó
+      cerca, o el mapa no es claro justo ahí.</span></li>
+    <li><span class="clave v-sindato"></span><span><strong>No lo sabemos.</strong> Ninguna fuente lo dice.
+      No es una buena noticia: es un dato que falta.</span></li>
+  </ul>
   <section class="respuesta oculto" id="respuesta" tabindex="-1"></section>
     </div>
 
@@ -229,6 +238,9 @@
   </section>
   </details>
     </div>
+
+    <!-- Qué hacer y qué dice cada fuente. En celular va después del mapa. -->
+    <section class="respuesta oculto col-sigue" id="respuesta-sigue" aria-label="Qué hacer y qué dice cada fuente"></section>
 
     <!-- Siempre visible, no sólo tras una consulta: se necesita también en la emergencia. -->
     <div class="col-pie">

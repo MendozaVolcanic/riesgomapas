@@ -623,8 +623,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # La respuesta corta tiene que ser CORTA: si crece, deja de ser una respuesta
     # y vuelve a ser el expediente que se quiso mover a la otra pestaña.
     # La lista de fuentes se cuenta aparte: son filas que se ven, no un texto que leer.
-    filas = page.locator("#respuesta .fuentes-punto").inner_text()
-    corto = corto.replace(filas.lower(), "")
+    filas = page.locator("#respuesta-sigue .fuentes-punto").inner_text()
+  
     if len(filas.split("\n")) < 5:
         aud.falla(f"fuentes en la respuesta [{etq}]", "no dice qué contestó cada una")
     if len(corto) < 1000:
