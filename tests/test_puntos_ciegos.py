@@ -2,11 +2,13 @@
 declarada contadas como inundación (auditoría del 26-dic-2026)."""
 import importlib
 import json
+import sys
 from pathlib import Path
 
 import pytest
 
 WEB = Path(__file__).resolve().parent.parent / "web" / "data"
+sys.path.insert(0, str(WEB.parent.parent / "scripts"))      # sin esto sólo pasaba junto a otras pruebas
 REGIONES = ("araucania", "nuble", "biobio")
 DUDA = ("La ordenanza nombra esta zona como área de riesgo sin decir",
         "El nombre de la zona no dice por qué se restringe")
