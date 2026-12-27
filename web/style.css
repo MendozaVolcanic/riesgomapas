@@ -429,6 +429,8 @@ button[disabled] { opacity: .55; cursor: progress; }
   box-shadow: var(--sombra);
 }
 
+/* La escala y la atribución del mapa no pueden quedar encima del botón del globo. */
+.maplibregl-popup { z-index: 3; }
 /* Los globos de MapLibre son siempre blancos: el texto no puede seguir al tema oscuro. */
 .globo { color: #10242b; max-height: 46vh; overflow: auto; font-size: .95rem; line-height: 1.35; }
 .globo p { margin: .4rem 0; }

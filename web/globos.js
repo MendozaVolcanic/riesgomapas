@@ -52,6 +52,14 @@ function globoDelPunto(m, punto, lngLat, consultarPunto) {
     + '<button type="button" class="globo-consultar">¿Se inunda este punto?</button>';
   const globo = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(lngLat)
     .setDOMContent(caja).addTo(m);
+  // En un celular el globo no cabe bajo el dedo y el borde del mapa le cortaba el botón:
+  // se corre el mapa lo justo para que se vea entero.
+  const g = globo.getElement().getBoundingClientRect();
+  const marco = m.getContainer().getBoundingClientRect();
+  const sobra = (ini, fin, a, b) => (fin > b - 8 ? fin - b + 8 : ini < a + 8 ? ini - a - 8 : 0);
+  const dx = sobra(g.left, g.right, marco.left, marco.right);
+  const dy = sobra(g.top, g.bottom, marco.top, marco.bottom);
+  if (dx || dy) m.panBy([dx, dy], { duration: 250 });
   caja.querySelector('.globo-consultar').addEventListener('click', () => {
     globo.remove();
     consultarPunto();

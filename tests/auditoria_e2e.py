@@ -278,7 +278,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     aud.ok(f"mapa carga [{etq}]")
 
     capas = page.evaluate("() => estado.mapa.getStyle().layers.map(l => l.id)")
-    for esperada in ["fondo-lienzo", "pc-circ", "ar-fill", "huellas-fill", "camp-fill",
+    for esperada in ["fondo-lienzo", "pc-circ", "ar-fill", "prop-fill", "camp-fill",
                      "sar-fill", "sar-line", "gore-fill"]:
         if esperada in capas:
             aud.ok(f"capa {esperada} [{etq}]")
@@ -388,7 +388,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         else:
             aud.ok(f"el inventario cuadra con inventario.json [{etq}]",
                    f"{n['comunas']} comunas con área, {len(inv['sin_cartografia'])} sin mapa")
-        if "anteproyectos: todavía no rigen" in txt and "no declara su resolución" in txt:
+        if "anteproyectos: no rigen sobre nadie" in txt and "no declara su resolución" in txt:
             aud.ok(f"el inventario no infla el peso legal [{etq}]")
         else:
             aud.falla(f"peso legal en el inventario [{etq}]",
@@ -1100,10 +1100,10 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # Descargas: cada enlace tiene que bajar un archivo de verdad, no una página de error.
     enlaces = page.eval_on_selector_all("#descargas-lista a", "xs => xs.map(a => a.href)")
     malos = [u for u in enlaces if page.request.get(u).status != 200]
-    if len(enlaces) == 9 and not malos:
-        aud.ok(f"los 9 archivos para descargar responden [{etq}]")
+    if len(enlaces) == 11 and not malos:
+        aud.ok(f"los 11 archivos para descargar responden [{etq}]")
     else:
-        aud.falla(f"descargas [{etq}]", f"{len(enlaces)} enlaces (se esperan 9), sin responder: {malos}")
+        aud.falla(f"descargas [{etq}]", f"{len(enlaces)} enlaces (se esperan 11), sin responder: {malos}")
 
     # Texto roto por valores ausentes: "undefined", "null", o frases que quedan
     # cortadas cuando se concatena un dato que no existe ("... ambiental el ·").

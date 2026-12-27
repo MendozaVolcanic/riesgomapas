@@ -2867,7 +2867,8 @@ function renderInventario() {
     fila(der.documentos.filter((d) => !d.rige), 'Estudios de riesgo que trazamos nosotros desde sus láminas',
          'No son planes reguladores vigentes y el borde es nuestro, con su error en metros.');
   }
-  const pl = inv.propuestas;
+  // Una región sin planos en trámite no trae este recuento.
+  const pl = inv.propuestas || {};
   if (pl.poligonos) {
     filas.push(`<li><strong>Zonas ligadas al agua en planes propuestos:</strong>
       ${n(pl.riesgo)} áreas de riesgo y ${n(pl.proteccion)} zonas de protección, en

@@ -80,6 +80,13 @@ def propuestas(page, aud, etq, capturas):
                                    " return t.includes(c) && /no rige/.test(t) && /± ?[0-9,]+ m de error/.test(t); }",
                                    arg=codigo, timeout=20000)
             aud.ok(f"tocar el rótulo {codigo} de {lugar} [{etq}]")
+            page.wait_for_timeout(700)
+            corta = page.evaluate("() => { const b = document.querySelector('.globo-consultar').getBoundingClientRect();"
+                                  " const m = document.querySelector('#mapa').getBoundingClientRect();"
+                                  " const x = document.elementFromPoint((b.left + b.right) / 2, b.bottom - 4);"
+                                  " return b.bottom > m.bottom || b.right > m.right || !x?.closest('.globo-consultar'); }")
+            if corta:
+                aud.falla(f"globo cortado en {lugar} [{etq}]", "el botón queda fuera del mapa o tapado")
             page.screenshot(path=str(capturas / f"globo_{lugar.replace(' ', '_')}_{codigo}_{etq}.png"))
         except Exception:
             aud.falla(f"tocar el rótulo {codigo} de {lugar} [{etq}]", page.evaluate(
