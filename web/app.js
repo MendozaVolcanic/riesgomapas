@@ -939,8 +939,8 @@ function porQue(res) {
 /** El estudio de la DGA. Lo que no declara se dice: es lo que le quita peso. */
 function fraseDga(res) {
   const p = res.dga[0].properties;
-  return `La Dirección General de Aguas marca esta zona del río ${esc(p.rio)} como de <strong>riesgo de
-          inundación</strong> (documento de ${esc(p.anio_documento)}). No explica cómo la trazó ni cada cuántos
+  return `La Dirección General de Aguas marca esta zona como de <strong>riesgo de inundación</strong>
+          (ríos: ${esc(p.rio)}; documento de ${esc(p.anio_documento)}). No explica cómo la trazó ni cada cuántos
           años se inunda, incluye el cauce del río, y su borde tiene cerca de ±${esc(num(p.error_m))} m de error: habla del
           sector, no de una casa.`;
 }
@@ -1170,7 +1170,7 @@ function filasFuentes(res, c) {
   }
   if (estado.zonasDga) {
     pon(res.dga.length ? 'duda' : 'no', 'Estudio de la DGA', res.dga.length
-      ? `Zona de riesgo del río ${res.dga[0].properties.rio}, sin decir cómo la trazó` : 'No marca este punto', '2019');
+      ? `La marca como zona de riesgo (${res.dga[0].properties.rio}), sin decir cómo la trazó` : 'No marca este punto', '2019');
   }
   const mod = [res.gore.length ? 'el regional' : '', res.enMancha ? 'el mundial' : ''].filter(Boolean);
   pon(mod.length ? 'si' : 'no', 'Modelos', mod.length
@@ -1195,9 +1195,10 @@ function resumen(res, etiqueta, c) {
   // al titular, no enterrada, y viaja también en el texto que se comparte por WhatsApp.
   // «Sin registro acá, el más cercano a 784 m» se lee igual de tranquilizador.
   if (['sindato', 'bajo'].includes(res.nivel)) {
-    html += `<p class="aviso-fuerte">Esto <strong>no significa que acá no se inunde</strong>.
-             Significa que las fuentes que revisamos no lo dicen: muchas comunas no tienen
-             quién lo mida.</p>`;
+    html += `<p class="aviso-fuerte">${['dga', 'propuesta', 'modelo'].includes(res.decide)
+      ? 'Que falte una norma vigente o un registro <strong>no significa que acá no se inunde</strong>. Tómalo como un motivo para preguntar más.'
+      : `Esto <strong>no significa que acá no se inunde</strong>. Significa que las fuentes que revisamos
+             no lo dicen: muchas comunas no tienen quién lo mida.`}</p>`;
   }
   cont.innerHTML = `${html}</div>`;
   const sigue = $('#respuesta-sigue');
@@ -2710,7 +2711,8 @@ function pintarLeyenda() {
   for (const [id, l] of Object.entries(LEYENDA)) {
     const capas = l.capas.filter((c) => m.getLayer(c));
     if (!$(`#${id}`)?.checked || !capas.length) continue;
-    const hay = m.queryRenderedFeatures({ layers: capas }).length > 0;
+    // A medio mover o a medio cargar no se sabe: decir «no hay nada acá» sería falso.
+    const hay = m.isMoving() || !m.areTilesLoaded() || m.queryRenderedFeatures({ layers: capas }).length > 0;
     for (const [mu, texto] of l.fila()) (hay ? filas : ausentes).push([mu, texto]);
   }
   const html = `<p class="leyenda-titulo">Lo que ves en el mapa</p>${

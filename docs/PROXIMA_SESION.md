@@ -1,6 +1,101 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 27-dic-2026, cierre de la sesión 5: tres regiones publicadas en v47
+## Estado al 27-dic-2026, 07:55, cierre de la sesión 6: v48 lista en rama, **sin publicar**
+
+Main sigue en `c7424a7` y el sitio en v47. Todo lo nuevo está en `claude/s6-puntos-ciegos-visor`, que ya junta los PR #24, #25 y
+#26 y el cierre de la 5. No se abrió su pull request. La sesión 6 no trabaja más: sigue la 7. Nicolás autorizó el 27-dic-2026
+trabajar sin consultas hasta las 10:00 de ese día, y unir y publicar lo que pase las pruebas y la revisión.
+
+### a. Todo en una pantalla
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| Puntos ciegos 1 a 4 y 6 a 10 | en la rama | sin verde; calles anegadas en capa propia; el mapa enciende lo que decidió; 180 zonas sin amenaza declarada, aparte; hoja de una página con mapa; KML con color |
+| Punto ciego 5, comunas sin mapa | en la rama | cartas del SHOA, tesis de Curanilahue y estudio del Andalién enlazados: `config/mapas_de_otros.yaml` |
+| Estilo visual | en la rama | [`2026-12-27-estilo/DECISION.md`](auditorias/2026-12-27-estilo/DECISION.md), con las tres direcciones |
+| Zonas de la DGA en Biobío | en la rama | 19 zonas de 17 comunas; Santa Juana, Quilaco, San Rosendo y Quilleco no tenían ninguna. Error ±170 m. No suben el nivel |
+| Planes de Quillón y Quirihue | en la rama | 132 zonas, no rigen; error 8,9 m, y 4,9 a 12,4 m |
+| pytest | **pasa** | 269 pasan; la que falló (estilo del KML) se corrigió y pasa |
+| `auditoria_datos.py` | **pasa** | tres regiones, sin hallazgos altos |
+| `auditoria_e2e.py`, celular | 119 bien y 1 hallazgo corregido | contaba 11 descargas y ahora son 13 |
+| `auditoria_e2e.py`, computador | **se cayó, no aprobado** | `Timeout 5000ms` en la línea 255, el punto «Auditoría borde» |
+| `auditoria_regiones.py` | **no corrió** | esperaba en la fila y se retiró |
+| Tres correcciones de texto y leyenda | en la rama, **sin ver en navegador** | se hicieron después de las capturas |
+| Auditoría de lo publicado, con agentes nuevos | lanzada y detenida, sin resultado | [`ENCARGOS.md`](auditorias/2026-12-27-datos-publicados/ENCARGOS.md) |
+| `ang.html` | borrado, commit propio | en la rama |
+
+Capturas de antes y después: `C:\Users\nmend\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_e9e9879f-8e6a-43da-9173-946d8e7f1eb8\estilo\`
+(`antes`, `despues` y `tres_direcciones.png`).
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Recomendación | Desde |
+|---|---|---|---|
+| 1 | ¿Quién firma las solicitudes de información? | Alguien que no trabaje en un organismo público, partiendo por Freire | 25-dic |
+| 2 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos | 25-dic |
+| 3 | ¿Quiénes son las 3 a 5 personas que prueban el visor? | Gente que esté por comprar o construir. Guion: `docs/auditorias/2026-12-26-puntos-ciegos/GUION_PRUEBA_CON_PERSONAS.md` | 26-dic |
+| 4 | Archivar cinco sesiones terminadas que la app no dejó archivar sola | Sí, a mano: la 3, la 4, «Volcanología riesgomapas documentación», «arreglos de la auditoría del 15-nov» y «Fondo de mapa propio (PMTiles)» | 27-dic |
+| 5 | ¿Se muestra la capa de campamentos? Expone a los más vulnerables y no sirve para comprar | Dejarla apagada, como está, y decidirlo con las pruebas con personas | 27-dic |
+| 6 | Pedir permiso al SHOA para publicar sus zonas de tsunami | Sí: es lo que más gente cubre en la costa. Mientras tanto, enlazadas | 27-dic |
+| 7 | Si todo lo cercano está «solucionado» según SENAPRED, el nivel baja de alto a medio. ¿De acuerdo? | Sí: se inundó, pero no es lo mismo que uno pendiente | 27-dic |
+
+### c. Lo aprendido
+
+- **Mirar la captura sigue encontrando lo que las pruebas aprueban.** En Quilaco la leyenda decía «no hay nada marcado» con la
+  mancha a la vista: preguntaba al mapa a medio mover.
+- **Una variable de estilo sin definir no da error.** `--acento` no existía y anulaba varias reglas en silencio.
+- Un archivo por partes: bajar primero la que trae el índice evita bajar todo.
+- Archivar una sesión arrastra a sus laterales terminadas, aunque a esa se le haya negado el permiso.
+- **Qué trabó:** la fila de CPU, con unos 20 trabajos de otros proyectos: tres capturas esperaron más de cuatro horas. La fila no
+  respeta el orden de llegada. Conviene juntar varias comprobaciones en un trabajo y dejarlo en la fila temprano.
+
+### d. Problemas abiertos
+
+- SOSPECHA: la caída en computador es por el equipo cargado; en celular esa comprobación pasó. Falta repetirla.
+- CONFIRMADO: 128 de las 614 zonas de Biobío y 2 de las 171 de La Araucanía no traen año.
+- CONFIRMADO: el instrumento `pC_capas_se_entienden.py` se cuelga a veces y su defecto «toque» no está probado. No usarlo como aprobación.
+- CONFIRMADO: de PRICH-R, unas 1.800 ha caen en la otra orilla, con aviso. La Resolución 1151 de 2025 modificó el plan en Las Cruces
+  y no se encontró un plano corregido.
+- CONFIRMADO: Quirihue tiene informe desfavorable de la SEREMI de Vivienda (junio de 2025). Comprobar que la ficha lo diga.
+- CONFIRMADO: la DGA no declara la licencia de sus zonas. Se muestran y no se ofrecen para descargar, igual que el modelo regional.
+- Sin hacer: Pinto (receta en `planos_nuble.md`) y Yungay, que mezcla inundación con flujos de barro. Concepción, Chiguayante, Lota y
+  Curanilahue siguen sin zona propia: tienen enlaces. El Andalién (INH 2015) es el mejor candidato para Concepción.
+- Safari en iPhone: sin probar. Google Earth: no se abrió con los KML nuevos.
+- Sin mapa y sin nada que enlazar: Padre Las Casas, San Carlos, Victoria, Coihueco, Freire, San Ignacio, Florida, Tucapel y Alto Biobío.
+- `D:\tmp_permisos` y `D:\tmp_permisos_dom`: ahora están en `D:\claude\riesgomapas\`; no se usan.
+
+Notas de las laterales (`planos_nuble.md`, `dga_sit449_hallazgos.md`, `zonas_dga_control`):
+`C:\Users\nmend\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\side-session-notes\local_2e514d3d-81a4-48f8-ac24-d30351de75be\`.
+
+### e. Cerrado, no rehacer
+
+- Del bloque anterior: Cobquecura ZRI es de río (memoria del plan, página 43). Galvarino dice 1:2.000. La entrega posterior de
+  Pitrufquén es el mismo dibujo. Collipulli no suma doble a las personas. La comprobación de planos repetidos ya mira zonas.
+- El modelo regional no es de 35 m: el lado mediano mide 364 m, y ninguno de 34.488 mide 70 m o menos.
+- Dirección C del estilo (regla de río): parece medir la altura del agua.
+- Worktrees de otros proyectos sin uso hace 30 días: ninguno de los 39 registrados cumple. Tabla en `worktrees_viejos.md`, en las notas de la sesión 5.
+  La app cuenta 128, casi todos de Goes: esa diferencia no se explicó.
+
+### f. Prompt para la próxima sesión
+
+```
+Título: 7 Riesgomapas: coordinadora
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
+1. Verifica: git status -sb; git fetch; gh pr list; que https://mendozavolcanic.github.io/riesgomapas/sw.js responda en v47.
+2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md, en la rama claude/s6-puntos-ciegos-visor. Sigue en ella.
+3. Pon ya en la fila de CPU, en segundo plano: auditoria_e2e.py --solo escritorio, --solo movil, auditoria_regiones.py y
+   vS_capturas_estilo.py. No toques web/ mientras corren. Entretanto lanza los dos auditores de ENCARGOS.md.
+4. Comprueba y arregla lo que encuentren. Mira las capturas como quien va a comprar un terreno.
+5. Con todo en verde: pull request, unir, cerrar los PR 24, 25 y 26 si quedaron contenidos, y comprobar el sitio en v48.
+6. Después: Andalién para Concepción, Pinto, y lo del punto d. Quita los worktrees propios ya unidos.
+Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
+git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU. No enviar solicitudes ni mensajes a terceros.
+Si no alcanza, corta entre dos etapas y /cierre.
+```
+
+---
+
+## Histórico. Estado al 27-dic-2026, cierre de la sesión 5: tres regiones publicadas en v47
 
 Main `c7424a7`, sitio en v47, comprobado. La sesión 5 no trabaja más; sigue la 6, que es la coordinadora. Este bloque va en la rama
 `claude/cierre-sesion-5`, sobre main. Nicolás autorizó el 27-dic-2026 a trabajar sin consultas hasta las 10:00 de ese día y a unir y
@@ -81,108 +176,6 @@ Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se mo
 git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU, en segundo plano, sin tocar web/ mientras corre;
 mirar las capturas antes de publicar. No enviar solicitudes ni mensajes a terceros. Si no alcanza, corta entre dos etapas y /cierre.
 ```
-
----
-
-## Histórico. Estado al 25-dic-2026, cierre de la sesión 4: archivos por región y datos de Ñuble, unidos; falta el selector
-
-PR #16 unido (aprobado por Nicolás el 25-dic-2026): main `2760390`, sitio en v42, comprobado con ocho direcciones que abren.
-El plan para varias regiones ([`PLAN_VARIAS_REGIONES.md`](PLAN_VARIAS_REGIONES.md)) también está aprobado, con dos decisiones
-incluidas: un solo visor con selector, y preguntar la región la primera vez. Este bloque va en la rama
-`claude/cierre-sesion-4`, un commit sobre main. Nada quedó corriendo. Sigue la sesión 5; la 4 no trabaja más.
-
-### a. Todo en una pantalla
-
-| Ítem | Estado | Evidencia |
-|---|---|---|
-| Etapa 1: configuración y carpetas por región | hecha | los archivos de datos de La Araucanía se movieron con la misma huella; `config/regiones/`, `scripts/comun.py` |
-| Etapa 2: Ñuble, límites y censo | hecha | 21 comunas, 508.206 personas |
-| Etapa 2: Ñuble, planes reguladores | hecha | 116 zonas en 7 comunas (74 de anegamiento, 42 de desborde), `scripts/geoide_nuble.py` |
-| Etapa 2: Ñuble, puntos críticos | hecha | 379 de desborde |
-| Etapa 2: Ñuble, mapa de calles | hecha | 1,6 MB de base y 7,0 MB de detalle |
-| Etapa 2: Ñuble, satélite | hecha: 920 ha el 26-jun-2023 y 103 ha el 25-ago-2023, por separado | `web/data/nuble/sar/` |
-| Etapa 3: selector y descarga sin señal por región | **diseñada, sin escribir** | `PLAN_VARIAS_REGIONES.md` §8 |
-| Cuatro fuentes sin abrir | abiertas | INVENTARIO §1.2f |
-| Áreas de riesgo por fenómeno en la portada | hecho | 118 de río, 32 de napa, 19 de anegamiento y 2 de mar; v42 |
-| Pruebas | navegador 216 en computador y 110 en celular, sin hallazgos (antes de cambiar el color del borde de la huella y una palabra); pytest 197; `auditoria_datos.py` 158 OK y 1 aviso medio de antes | corridas del 25-dic |
-
-**El visor todavía no ofrece Ñuble.** Los datos están publicables, pero nadie los lee hasta la etapa 3.
-
-### b. Decisiones que espera Nicolás
-
-| # | Pregunta | Recomendación |
-|---|---|---|
-| 1 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
-| 2 | ¿Borrar `ang.html` de la raíz? | Sí: el visor no lo usa. Mirar antes qué es |
-| 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos |
-
-### c. Primer paso: ordenar la carpeta principal, una sola vez
-
-La copia principal sigue en la rama `claude/publicar-planos-y-descarga`, ya unida. Los archivos que no van en git están con la
-ruta antigua. Al pasarla a main hay que **moverlos, no borrarlos**, y comprobar que el destino no exista:
-
-| De `data/processed/` | A `data/processed/araucania/` |
-|---|---|
-| `censo/censo-2024-araucania.geojson` | `censo/censo-2024.geojson` |
-| `sar/`, `gore/`, `verificacion/`, `auditoria/`, `paquete_*` | mismo nombre |
-| `jrc/araucania_rp<N>.tif` | `jrc/rp<N>.tif` |
-| `georreferenciado/*.tif` | `georreferenciado/` |
-
-Sin eso, el script 14 baja todo de nuevo. Lo de Ñuble (`censo/` y `sar/`) está sólo en el worktree
-`.claude/worktrees/varias-regiones/data/processed/nuble/`: copiarlo a la principal antes de quitar ese worktree. Se puede
-regenerar, pero el satélite demora unos 20 minutos.
-
-### d. Lo aprendido
-
-- SENAPRED escribe «Trehuaco» en los puntos y «Treguaco» en su tabla de códigos: la comuna quedaba partida en dos, sin error. Lo
-  cazó una prueba que compara las comunas entre fuentes (`tests/test_regiones.py`).
-- «193 polígonos de riesgo» no son 193 de inundación: 78 eran de incendio forestal. Mirar la clase antes de anotar un conteo.
-- En un worktree falta `data/raw`: se apunta con `RIESGOMAPAS_RAW`. Las pruebas de navegador necesitan `PYTHONIOENCODING=utf-8`
-  si la salida va a un archivo; sin eso se caen a mitad de camino.
-- Una huella casi vacía puede ser falta de pasadas y no falta de agua: agosto daba 3 ha porque al catálogo le faltan dos fechas de
-  la órbita 91. Con `pre_excluir` se usa referencia más antigua sin la pasada de la crecida anterior.
-- El arnés `fA_harness_evaluar.js` no cargaba desde que existe `fondo.js`. Arreglado.
-
-### e. Problemas abiertos
-
-- CONFIRMADO: los polígonos de Ñuble no traen año. Hay de dónde sacarlo: PLAN §9.
-- CONFIRMADO: `scripts/10_exportar_superposiciones.py` usa dos nombres que no define (`destino_dir`, `reportes`) y se caería al
-  correr. Viene de antes; no se tocó.
-- CONFIRMADO: al volver a correr el 06 en La Araucanía, los 35 polígonos de Lumaco ganan su dato de trámite ambiental.
-- CONFIRMADO: la foto de agosto es del 25 y las evacuaciones fueron el 20 y 21. Esas 103 ha son un mínimo, no la crecida.
-- SOSPECHA: que en Cobquecura la zona ZRI sea de río y no de mar. Está en desembocaduras y el plan no lo dice; se siguió la clase
-  del MINVU.
-- El token de GitHub sigue en `settings.json` y en seis copias. Sólo Nicolás puede revocarlo.
-- Safari en iPhone: sin probar.
-- CONFIRMADO: la ficha de riesgomapas en `MAPA_WORKSPACE.md` dice que no tiene repositorio ni sitio. Está vieja.
-
-### f. Cerrado, no rehacer
-
-- Las cuatro fuentes de INVENTARIO §1.2f. El análisis del MOP no trae coordenadas: no volver a abrirlo.
-- Las «zonas de protección de drenajes» de nueve planes de Ñuble no son área de riesgo. Decidido zona por zona.
-- Los polígonos de La Araucanía no cambiaron al moverlos: misma huella en todos.
-- Agosto de 2023 con una sola órbita daba 3 ha y era falta de pasadas; con las dos da 103.
-
-### g. Prompt para la próxima sesión
-
-```
-Título: 5 Riesgomapas: selector de región
-Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
-1. Verifica: git status -sb; git fetch; git ls-remote origin -h refs/heads/main refs/heads/claude/cierre-sesion-4;
-   gh pr list; que el sitio responda en v42.
-2. Lee CLAUDE.md, REGLAS.md, el primer bloque de docs/PROXIMA_SESION.md (está en claude/cierre-sesion-4) y
-   docs/PLAN_VARIAS_REGIONES.md, sobre todo §4 y §8.
-3. Ordena la carpeta principal como dice el punto c. Trabaja en una rama nueva desde claude/cierre-sesion-4.
-4. Etapa 3, ya aprobada: selector y descarga sin señal por región, según §8. Correr 29 y 30. La prueba que no puede faltar:
-   instalar la versión publicada, guardar una zona, actualizar, cortar la señal y consultar.
-5. Después, en este orden: año de los planes de Ñuble (§9), Biobío en otro pull request, digitalizar PRICH-R.
-6. Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se toca; sin guiones largos; español de Chile
-   con tú; git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU, en segundo plano y con
-   PYTHONIOENCODING=utf-8. No unir a main sin el sí de Nicolás. No enviar solicitudes.
-7. Si no alcanza: corta entre dos etapas y haz /cierre.
-```
-
----
 
 ---
 
