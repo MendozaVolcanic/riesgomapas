@@ -30,6 +30,7 @@
 | 11 | `11_verificar_superposicion.py` | control visual de los planos | 10 |
 | 19 | `19_estado_comunas.py` | inventario del vacío + publica los derivados | 01,06,09,10,16,18 |
 | 20 | `20_paquete_practicante.py` | paquete por provincia para QGIS | 19; opcionales 01,02,06,13,14,15,17,18 |
+| 33 | `33_zonas_dga.py` | zonas de inundación del Biobío, Laja y Carampangue según el SIT 449 de la DGA (encuesta, no modelo). Sólo Biobío | 24, 31; SHP del anexo 8 en data/raw/ y tools/auditoria/dga_corrimiento.json. Después, 19, 22, 29 y 30 |
 | 21 | `21_poblacion_expuesta.py` | gente dentro de cada capa A, por comuna, con su rango | 06,16,18,19 |
 | 26 | `26_fuentes_y_originales.py` | planes en trámite, dónde se busca y originales guardados | 09, 19; config/planes.yaml y config/fuentes.yaml |
 | 25 | `25_areas_plan_lumaco.py` | áreas de riesgo del plan de Lumaco, desde su SIG | shapefiles del Drive del GORE; 06 las conserva |
