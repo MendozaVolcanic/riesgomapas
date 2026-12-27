@@ -1156,10 +1156,12 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # Descargas: cada enlace tiene que bajar un archivo de verdad, no una página de error.
     enlaces = page.eval_on_selector_all("#descargas-lista a", "xs => xs.map(a => a.href)")
     malos = [u for u in enlaces if page.request.get(u).status != 200]
-    if len(enlaces) == 11 and not malos:
-        aud.ok(f"los 11 archivos para descargar responden [{etq}]")
+    # Dos por capa (KML y GeoJSON) y el GeoPackage con todas.
+    esperados = 2 * len(json.loads((WEB / "descargas" / "indice.json").read_text(encoding="utf-8"))["capas"]) + 1
+    if len(enlaces) == esperados and not malos:
+        aud.ok(f"los {esperados} archivos para descargar responden [{etq}]")
     else:
-        aud.falla(f"descargas [{etq}]", f"{len(enlaces)} enlaces (se esperan 11), sin responder: {malos}")
+        aud.falla(f"descargas [{etq}]", f"{len(enlaces)} enlaces (se esperan {esperados}), sin responder: {malos}")
 
     # Texto roto por valores ausentes: "undefined", "null", o frases que quedan
     # cortadas cuando se concatena un dato que no existe ("... ambiental el ·").
