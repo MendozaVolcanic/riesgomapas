@@ -24,6 +24,8 @@ PUNTOS = {
     "calles_temuco": ("araucania", -72.62614, -38.748505),
     "nosabemos_concepcion": ("biobio", -73.0498, -36.8270),
     "dga_quilaco": ("biobio", None, None),
+    "andalien_palomares": ("biobio", -72.99647, -36.8184),
+    "no_edificable_canete": ("biobio", -73.40318, -37.79813),
     "quillon": ("nuble", None, None),
     "sin_amenaza_san_pedro": ("biobio", -73.07836917629145, -36.9107395),
 }

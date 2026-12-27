@@ -444,6 +444,7 @@ button[disabled] { opacity: .55; cursor: progress; }
 .m-areas  { background: rgba(180, 69, 63, .45); border: 2px solid #c8322f; }
 .m-propuestas { background: rgba(217, 84, 30, .2); border: 2px dashed #d9541e; }
 .m-sin-amenaza { background: rgba(133, 112, 95, .45); border: 2px solid #6b5a4c; }
+.m-est { background: rgba(11, 122, 117, .35); border: 2px solid #0b7a75; }
 .m-dga { background: rgba(31, 95, 139, .3); border: 2px dashed #1f5f8b; }
 .m-circulo { border-radius: 50%; width: 12px; height: 12px; }
 .m-puntos { background: #c4500a; border-radius: 50%; }

@@ -68,7 +68,7 @@ def sin_cartografia(comunas: list[dict]) -> list[str]:
     return [c["comuna"] for c in comunas
             if not (c.get("poligonos_area_riesgo") or c.get("poligonos_vectorizados_por_nosotros")
                     or c.get("planos_georreferenciados") or c.get("laminas_localizadas")
-                    or c.get("zonas_agua_propuestas") or c.get("zonas_dga"))]
+                    or c.get("zonas_agua_propuestas") or c.get("zonas_dga") or c.get("estudio_rio"))]
 
 
 def con_plan_en_geoide(comunas: list[dict], sin_mapa: list[str]) -> list[str]:
@@ -108,6 +108,7 @@ def main() -> None:
     catalogo = _j("catalogo-documentos.json")["comunas"]
     puntos = _j("puntos-criticos-inundacion.geojson")["features"]
     camp = _j("campamentos-inundacion.geojson")["features"]
+    rio = [f for f in _j("estudio-andalien.geojson", {"features": []})["features"] if f["properties"]["clase"] == "mancha"]
     dga = _j("zonas-dga.geojson", {"features": []})["features"]
     gore = _j("gore/amenaza-inundacion.geojson", {"features": []})["features"]
     sar = _j("sar/indice.json", {})
@@ -212,6 +213,8 @@ def main() -> None:
             "proteccion": sum(f["properties"]["clase"] == "proteccion" for f in propuestas),
             "comunas": len({f["properties"]["comuna"] for f in propuestas}),
         },
+        "estudio_rio": {"rio": rio[0]["properties"]["rio"], "anio": rio[0]["properties"]["anio"],
+                        "comunas": sorted(f["properties"]["comuna"] for f in rio)} if rio else None,
         "zonas_dga": {"poligonos": len(dga), "comunas": len({f["properties"]["comuna"] for f in dga}),
                       "rios": sorted({f["properties"]["rio"] for f in dga})},
         "documentos": documentos,

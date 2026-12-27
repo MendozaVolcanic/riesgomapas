@@ -251,9 +251,14 @@ def auditar_lo_que_dice_el_veredicto(page, aud: Auditoria, etq: str) -> None:
 
     # F-100: con titular de borde, la pestaña de detalle (la que se imprime)
     # explicaba nada y decía «no cae dentro» debajo.
-    page.evaluate("() => consultar(-72.620737, -38.761129, 'Auditoría borde')")
-    page.wait_for_function(
-        "() => estado.ultimo && estado.ultimo.etiqueta === 'Auditoría borde'", timeout=5000)
+    # consultar() deja la respuesta puesta antes de devolver. Esperarla con wait_for_function
+    # dependía de que el navegador alcanzara a dibujar un cuadro, y con el equipo cargado la
+    # corrida entera se cayó por eso (27-dic-2026) sin que hubiera defecto.
+    puesta = page.evaluate("""async () => { await consultar(-72.620737, -38.761129, 'Auditoría borde');
+        return estado.ultimo && estado.ultimo.etiqueta; }""")
+    if puesta != "Auditoría borde":
+        aud.falla(f"consultar deja la respuesta puesta [{etq}]", f"quedó «{puesta}»")
+        return
     if page.evaluate("() => !!estado.ultimo.res.borde"):
         det = leer_detalle(page)
         if "adentro y afuera" in det and "Este punto no cae dentro" not in det:

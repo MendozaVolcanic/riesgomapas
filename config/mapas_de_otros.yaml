@@ -37,12 +37,3 @@ mapas:
       Ordena la ciudad de menos a más propensa a inundarse sumando factores del terreno. No calcula
       hasta dónde llega el agua (página 59 del PDF).
     por_que_no_esta: Su licencia no permite publicar versiones modificadas, así que acá sólo la enlazamos.
-  - titulo: 'Diagnóstico del río Andalién: hasta dónde llegaría una crecida'
-    autor: Instituto Nacional de Hidráulica, para la Dirección de Obras Hidráulicas
-    anio: 2015
-    comunas: [Concepción]
-    url: https://repositoriodirplan.mop.gob.cl/biblioteca/items/0116821d-a9f5-4f59-9b2a-0bc6454ff81c
-    que: >-
-      Calcula el desborde del río Andalién para crecidas de 2 a 100 años (páginas 51 y 52 del PDF).
-      Es sólo ese río: no cubre el Biobío ni el resto de la ciudad.
-    por_que_no_esta: Está publicado como imagen sin coordenadas y todavía no lo ubicamos con un error conocido.

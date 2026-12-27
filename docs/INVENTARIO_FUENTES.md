@@ -248,7 +248,7 @@ Todos bajados y mirados como imagen. **Ninguno está en el visor ni se comparó 
 |---|---|---|
 | Álbum SIT 449, láminas 7 a 12 (DGA, 2019) | Santa Juana, Quilaco, San Rosendo, Quilleco, y completa Los Ángeles, Mulchén, Hualqui, Nacimiento, Negrete | Grilla UTM 19S, WGS 84. No declara período de retorno ni método. La mancha incluye el cauce normal. En Concepción, menos de 5 ha |
 | Informe del SIT 449, capítulo 17 | Concepción, Chiguayante, San Pedro de la Paz y otras | Crecida de julio de 2006 sobre foto, sin grilla. Nombra a funcionarios y vecinos: revisar antes de dejar copia |
-| Diagnóstico río Andalién (INH para la DOH, 2015) | Concepción | Iber 2D, 2 a 100 años. Grilla sin rótulos |
+| Diagnóstico río Andalién (INH para la DOH, 2015) | Concepción | Iber 2D, 2 a 100 años. Grilla sin rótulos; se ubicó con las calles, ±15 m (`scripts/36_estudio_andalien.py`). Desde v48 está dibujado en el visor. Los planos 1:2.000 existen (anexo III) y no están publicados |
 | Cartas CITSU del SHOA | Lota, Trehuaco, y completa Talcahuano, Penco, Tomé, Arauco, Coronel y otras | Tsunami, polígonos KMZ con profundidad. **La carta prohíbe su reproducción parcial o total: enlazar, no copiar** |
 | Defensas fluviales del Imperial (DGA, 1995) | Lautaro; Galvarino y Nueva Imperial ganan período de retorno | Líneas de 5 a 100 años, 1:2.000. Coordenadas locales. Situación sin obras |
 | Planes en trámite: Quillón (2025), Quirihue (2022), Pinto (2023), Yungay (2023) | Quillón, Quirihue, Pinto | **Sin efecto legal.** Quillón y Quirihue traen el riesgo en capas vectoriales del PDF |
