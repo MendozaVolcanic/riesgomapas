@@ -43,6 +43,7 @@ URL = "https://www.shoa.cl/php/citsu.php"
 EPSG = 32718
 SIMPLIFICAR_M = 4            # más el redondeo a 5 decimales (0,7 m), el borde se mueve menos de 5 m
 ISLOTE_M2 = 50               # roca o mancha suelta más chica que el error: no se publica
+CORTE_M = 100                # tramo recto mínimo para decir que la carta se corta ahí
 LEJOS_M = 2000               # alcanza el lecho del Biobío y las rocas frente a Tumbes, a 1,5 km
 PROBABLE = "Terremoto extremo probable, según Riquelme y Mocanu (2013)"
 DE_1835 = "Terremoto del 20 de febrero de 1835"
@@ -191,9 +192,56 @@ def main() -> None:
     meta["error_m_por_carta"] = errores
     meta["fuera_del_limite_comunal_asignado_a_la_mas_cercana_ha"] = {c: round(v, 1) for c, v in prestadas.items()}
     meta["fuera_de_la_region_no_publicado_ha"] = {c: round(v, 1) for c, v in fuera.items()}
+    # Las cartas se tocan borde con borde: donde sigue la vecina no termina el dato.
+    manchas = {c[1]: leer(CRUDO / c[0], c[3], c[4]).union_all() for c in CARTAS[REGION]}
+    zona = comunas.union_all().buffer(LEJOS_M if REGION == "biobio" else 400)
+    meta["donde_termina_la_carta"] = [
+        {"carta": c[1], **corte} for c in CARTAS[REGION]
+        for corte in donde_se_corta(CRUDO / c[0], [m for k, m in manchas.items() if k != c[1]], zona)]
+    for x in meta["donde_termina_la_carta"]:
+        log(f"  se corta: {x['carta']}, {x['lado']} en {x['valor']}")
     escribir_geojson(feats, WEB_DATA / "tsunami-shoa.geojson", meta)
     if "--imagenes" in sys.argv:
         imagenes(comunas, Path(sys.argv[sys.argv.index("--imagenes") + 1]))
+
+
+def donde_se_corta(kmz: Path, vecinas: list, zona) -> list[dict]:
+    """Los lados donde la mancha termina en línea recta, porque ahí termina la carta.
+
+    Un lado cuenta si la mancha original corre pegada al borde de su propio recuadro por al menos
+    CORTE_M. No se inventa el resto del marco: donde la mancha no lo toca no se sabe dónde va.
+    Donde sigue otra carta no hay corte que avisar. `vecinas`: las otras manchas, en metros."""
+    import geopandas as gpd
+    import numpy as np
+    import shapely
+    with zipfile.ZipFile(kmz) as z:
+        t = z.read("doc.kml").decode("utf-8")
+    aros = [np.array([list(map(float, c.split(",")[:2])) for c in x.split()])
+            for x in re.findall(r"<coordinates>(.*?)</coordinates>", t, re.S)]
+    aros = [a for a in aros if len(a) > 3]
+    o, s = np.min([a.min(0) for a in aros], axis=0)
+    e, n = np.max([a.max(0) for a in aros], axis=0)
+    tramos = np.vstack([np.hstack([a[:-1], a[1:]]) for a in aros])
+    cortes = []
+    for lado, eje, valor in (("oeste", 0, o), ("sur", 1, s), ("este", 0, e), ("norte", 1, n)):
+        pegado = (abs(tramos[:, eje] - valor) < 3e-5) & (abs(tramos[:, eje + 2] - valor) < 3e-5)
+        if not pegado.any():
+            continue
+        g = gpd.GeoSeries(list(shapely.linestrings(tramos[pegado].reshape(-1, 2, 2))), crs=4326).to_crs(EPSG)
+        linea = shapely.union_all(g.values)
+        if linea.length < CORTE_M:
+            continue
+        for v in vecinas:
+            cerca = shapely.clip_by_rect(v, *(np.array(linea.bounds) + [-60, -60, 60, 60])) if not linea.is_empty else v
+            linea = linea.difference(cerca.buffer(30))      # sólo el pedazo vecino: entera demora minutos
+        linea = linea.intersection(zona)
+        if linea.length < CORTE_M:
+            continue
+        h = gpd.GeoSeries([linea], crs=EPSG).to_crs(4326).iloc[0]
+        partes = shapely.get_parts(shapely.line_merge(h) if h.geom_type != "LineString" else h)
+        cortes.append({"lado": lado, "valor": round(float(valor), 5),
+                       "lineas": [[[round(x, 5), round(y, 5)] for x, y in q.coords] for q in partes if q.geom_type == "LineString"]})
+    return cortes
 
 
 def imagenes(comunas, sal: Path) -> None:

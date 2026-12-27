@@ -47,6 +47,9 @@ const ARMAZON = [
   'vendor/pmtiles.js',
   'vendor/fuentes/Noto Sans Regular/0-255.pbf',
   'vendor/fuentes/Noto Sans Medium/0-255.pbf',
+  // Sin dibujos adentro: una comilla tipográfica pedía un archivo que no existe y se perdían los rótulos.
+  'vendor/fuentes/Noto Sans Regular/8192-8447.pbf',
+  'vendor/fuentes/Noto Sans Medium/8192-8447.pbf',
 ];
 
 const absoluta = (ruta) => new URL(ruta, self.registration.scope).href;

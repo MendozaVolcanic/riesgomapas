@@ -63,7 +63,12 @@ def servir(directorio: Path) -> tuple[str, socketserver.TCPServer]:
             self.send_header("Cache-Control", "no-store, must-revalidate")
             super().end_headers()
 
-    httpd = socketserver.TCPServer(("127.0.0.1", puerto), Handler)
+    # De a varios: uno que atiende de a uno rechaza conexiones con el equipo cargado, y el visor
+    # respondía sin sus mapas.
+    class Servidor(http.server.ThreadingHTTPServer):
+        daemon_threads = True
+        request_queue_size = 64
+    httpd = Servidor(("127.0.0.1", puerto), Handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return f"http://127.0.0.1:{puerto}", httpd
 
@@ -195,6 +200,107 @@ def auditar_facil_de_usar(page, aud: Auditoria, base: str, etq: str) -> None:
             aud.falla(f"enlace compartido [{etq}]", f"abrió {x}, {y}: {ahora}")
     except Exception as exc:
         aud.falla(f"enlace compartido [{etq}]", " ".join(str(exc).split())[:200])
+
+
+# Lo que se vio en las capturas de la v49 y ninguna prueba denunciaba (27-dic-2026).
+TITULO_COMUNA = "() => document.querySelector('#respuesta h2').innerText"
+# La leyenda puede ser la de antes de mover el mapa: se vuelve a escribir con el mapa quieto.
+QUIETO = """() => { const m = estado.mapa; if (m.isMoving() || !m.areTilesLoaded()) return false;
+    pintarLeyenda(); return /^Lo que ves/.test(document.querySelector('#leyenda').innerText); }"""
+
+
+def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str) -> None:
+    def ver(que, bien, detalle=""):
+        (aud.ok if bien else aud.falla)(f"{que} [{etq}]", str(detalle)[:260])
+
+    def ir(reg):
+        page.goto(f"{base}/index.html?region={reg}", wait_until="domcontentloaded")
+        page.wait_for_function("() => typeof estado !== 'undefined' && !!estado.puntos && !!estado.mapa"
+                               " && !!estado.mapa.getLayer('tsu-fin')", timeout=60000)
+
+    def preguntar(lon, lat):
+        page.evaluate("([a, b]) => { irAPestana('respuesta', false); consultar(a, b, 'Captura'); }", [lon, lat])
+        page.wait_for_function("() => /Captura/.test(document.querySelector('#respuesta .direccion')?.innerText)", timeout=15000)
+
+    ir("biobio")
+    # El nombre de cada sugerencia salía en blanco sobre blanco.
+    page.fill("#q", "Tal")
+    page.wait_for_selector("#sugerencias li strong", timeout=10000)
+    texto, fondo = page.evaluate("""() => { const g = (e, p) => getComputedStyle(e)[p];
+        return [g(document.querySelector('#sugerencias strong'), 'color'), g(document.querySelector('#sugerencias'), 'backgroundColor')]; }""")
+    razon = contraste(fondo, texto)
+    ver("se leen los nombres que sugiere el buscador", razon >= 4.5, f"contraste {razon:.1f}")
+    page.keyboard.press("Escape")
+
+    # 1. En una comuna con carta, el titular nombra el tsunami y el mapa lo muestra.
+    page.fill("#q", "Talcahuano")
+    page.locator("#btn-buscar").click(timeout=PLAZO_CLIC)
+    page.wait_for_function("() => /Talcahuano/i.test(document.querySelector('#respuesta h2')?.innerText)", timeout=15000)
+    t = page.evaluate(TITULO_COMUNA)
+    ver("el titular de Talcahuano nombra el tsunami", "tsunami" in t and page.locator("#cap-tsunami").is_checked(), t)
+    page.fill("#q", "")
+
+    # Al lado de la zona de tsunami, «no lo sabemos» a secas callaba lo más importante.
+    preguntar(-73.1166, -36.7156)
+    ver("a cien metros de la zona de tsunami, el titular lo dice", "tsunami" in page.evaluate(TITULO_COMUNA), page.evaluate(TITULO_COMUNA))
+
+    # 2. Cada fila de la leyenda tiene algo a la vista, y al revés.
+    for nombre, lon, lat, z in (("sólo zona restringida", -73.07836917629145, -36.9107395, 16.5), ("Los Ángeles", -72.3536, -37.4697, 14)):
+        preguntar(lon, lat)
+        page.evaluate("([a, b, z]) => { estado.mapa.jumpTo({ center: [a, b], zoom: z }); }", [lon, lat, z])
+        page.wait_for_function(QUIETO, timeout=30000)
+        riesgo, otra, filas = page.evaluate("""() => { const v = estado.mapa.queryRenderedFeatures({ layers: ['ar-fill'] });
+            pintarLeyenda();
+            return [v.some(declaraAgua), v.some((f) => !declaraAgua(f)),
+              [...document.querySelectorAll('#leyenda li')].map((x) => x.innerText.trim())]; }""")
+        dice = [any(f.startswith(x) for f in filas) for x in ("Área de riesgo del plan", "Zona restringida")]
+        ver(f"la leyenda nombra sólo lo que está a la vista, {nombre}", dice == [riesgo, otra], f"mapa {[riesgo, otra]}, leyenda {dice}")
+
+    # 3. El mar no es un terreno. Y una casa de la costa no es mar.
+    for lon, lat in ((-73.1530, -37.0290), (-73.45, -36.90)):
+        preguntar(lon, lat)
+        t = page.evaluate(TITULO_COMUNA)
+        ver(f"tocar el mar dice que es el mar, {lon}", "en el mar" in t and page.evaluate("() => estado.ultimo === null"), t)
+    preguntar(-73.1590, -37.0930)
+    ver("Lota Bajo sigue siendo un terreno", "tsunami" in page.evaluate(TITULO_COMUNA), page.evaluate(TITULO_COMUNA))
+
+    # 5. El detalle no repite la tabla de la respuesta, y lo que no marca el punto espera plegado.
+    preguntar(-72.3536, -37.4697)
+    page.evaluate("() => irAPestana('detalle', false)")
+    tablas, general, plegadas, palabras = page.evaluate("""() => [document.querySelectorAll('#detalle-ficha .fuentes-punto').length,
+        document.querySelector('#sobre-el-visor').open, document.querySelectorAll('.no-marcan .evidencia').length,
+        document.querySelector('#panel-detalle').innerText.split(/\\s+/).length]""")
+    ver("el detalle parte corto y sin repetir la tabla", tablas == 0 and not general and plegadas >= 2 and palabras < 700,
+        f"{palabras} palabras a la vista, {plegadas} fuentes plegadas")
+    page.evaluate("() => irAPestana('respuesta', false)")
+
+    # 6. Entre dos cartas no hay dato: la fila no puede decir «no lo marca».
+    preguntar(-73.1350, -36.7960)
+    page.wait_for_function(QUIETO, timeout=30000)
+    fila = page.evaluate("() => filasFuentes(estado.ultimo.res, estado.ultimo.comuna).find((f) => /Tsunami/.test(f.fuente))")
+    ver("donde se corta la carta se dice que no hay dato", fila["marca"] == "nd" and "termina" in fila["dice"], fila)
+    ver("el corte de la carta se ve en el mapa y en la leyenda", page.evaluate(
+        "() => estado.mapa.queryRenderedFeatures({ layers: ['tsu-fin'] }).length > 0 && /se corta la carta/.test(document.querySelector('#leyenda').innerText)"))
+
+    # Si un mapa no llega, la respuesta no puede callarlo.
+    ctx = page.context.browser.new_context(service_workers="block")
+    try:
+        p2 = ctx.new_page()
+        p2.route("**/areas-riesgo-inundacion.geojson", lambda r: r.abort())
+        p2.goto(f"{base}/index.html?region=biobio#punto=-73.15,-37.02", wait_until="domcontentloaded")
+        p2.wait_for_function("() => typeof estado !== 'undefined' && !!estado.puntos", timeout=60000)
+        p2.wait_for_selector("#respuesta h2", timeout=15000)
+        t = p2.locator("#respuesta").inner_text()
+        ver("si no llega un mapa, la respuesta lo dice", "incompleta" in t and "plan regulador" in t, t[:160].replace("\n", " "))
+    finally:
+        ctx.close()
+    ver("con todo cargado no aparece el aviso", page.locator(".incompleta").count() == 0)
+
+    # 4. Lo que promete el botón del ejemplo es lo que responde.
+    ir("nuble")
+    r = page.evaluate("() => EJEMPLOS.nuble.map(([t, x, y]) => [t, evaluar(x, y).decide, aguaEn(x, y)])")
+    malos = [x for x in r if ("propuesto" in x[0] and x[1] != "propuesta") or x[2]]
+    ver("el ejemplo de Quillón responde por el plan propuesto", not malos and any("propuesto" in x[0] for x in r), r)
 
 
 def auditar_puntos_ciegos(page, aud: Auditoria, base: str, etq: str) -> None:
@@ -478,6 +584,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     inv = json.loads((WEB / "data" / "araucania" / "inventario.json").read_text(encoding="utf-8"))
     page.evaluate("() => irAPestana('detalle', false)")
     page.wait_for_timeout(250)
+    page.evaluate("() => { document.querySelector('#sobre-el-visor').open = true; }")
     sec = page.locator("#inventario")
     if not sec.count() or not sec.is_visible():
         aud.falla(f"inventario [{etq}]", "la sección no se ve")
@@ -1083,6 +1190,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # comprobación se acusaría a sí misma.
     page.evaluate("() => irAPestana('detalle', false)")
     page.wait_for_timeout(200)
+    page.evaluate("() => { document.querySelector('#sobre-el-visor').open = true; }")
     t_leer = page.locator("#como-leer").inner_text().lower()
     for nombre, aguja in afirmaciones.items():
         if aguja in t_leer:
@@ -1287,6 +1395,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
 
     auditar_puntos_ciegos(page, aud, base, etq)
     auditar_facil_de_usar(page, aud, base, etq)
+    auditar_lo_que_se_vio_en_capturas(page, aud, base, etq)
 
     if errores_js:
         aud.falla(f"errores de JavaScript [{etq}]", "; ".join(errores_js[:3]))
@@ -1309,7 +1418,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", help="auditar un servidor ya levantado")
     ap.add_argument("--ver", action="store_true", help="mostrar la ventana del navegador")
-    ap.add_argument("--solo", choices=["escritorio", "movil"])
+    ap.add_argument("--solo", choices=["escritorio", "movil", "capturas"],
+                    help="«capturas» corre sólo lo que se vio en las capturas, en un minuto")
     a = ap.parse_args()
 
     httpd = None
@@ -1341,7 +1451,10 @@ def main() -> None:
                 ctx = navegador.new_context(**kwargs)
                 page = ctx.new_page()
                 try:
-                    auditar(page, aud, base, movil, oscuro)
+                    if a.solo == "capturas":
+                        auditar_lo_que_se_vio_en_capturas(page, aud, base, "móvil" if movil else "oscuro" if oscuro else "claro")
+                    else:
+                        auditar(page, aud, base, movil, oscuro)
                 finally:
                     ctx.close()
             navegador.close()

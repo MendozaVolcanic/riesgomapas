@@ -100,12 +100,15 @@ def test_ida_y_vuelta_del_polinomio_inverso():
 
 def test_plantilla_se_escribe_y_es_json_valido(tmp_path: Path):
     import json
+    import os
     destino = tmp_path / "plantilla.json"
+    # Otra prueba carga un instrumento que deja Biobío en el entorno, y este script es sólo de La Araucanía.
+    entorno = {k: v for k, v in os.environ.items() if k != "RIESGOMAPAS_REGION"}
     r = subprocess.run(
         [sys.executable,
          str(Path(__file__).resolve().parent.parent / "scripts" / "04_georreferenciar.py"),
          "--plantilla", str(destino)],
-        capture_output=True, text=True, encoding="utf-8")
+        capture_output=True, text=True, encoding="utf-8", env=entorno)
     assert r.returncode == 0, r.stderr
     d = json.loads(destino.read_text(encoding="utf-8"))
     assert "puntos" in d and "crs_puntos" in d

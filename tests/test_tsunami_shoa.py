@@ -139,3 +139,28 @@ def test_simplificar_no_deja_rendijas_y_conserva_los_huecos():
 
 def test_la_capa_entra_a_lo_que_el_visor_guarda():
     assert "tsunami-shoa.geojson" in cargar("m30", "scripts/30_regiones.py").GUARDAR
+
+
+def test_avisa_donde_se_corta_cada_carta():
+    """El fin del dibujo se leía como el fin del peligro. Hualpén: 4 km de corte recto al norte."""
+    cortes = {r: {(x["carta"], x["lado"]): x for x in FC[r]["procedencia"]["donde_termina_la_carta"]} for r in REGIONES}
+    assert ("San Pedro de la Paz", "norte") in cortes["biobio"]
+    assert ("Puerto Saavedra", "norte") in cortes["araucania"]
+    # Coronel y San Pedro se tocan: ahí sigue el dato y no se avisa un corte.
+    assert ("San Pedro de la Paz", "sur") not in cortes["biobio"] and ("Coronel", "norte") not in cortes["biobio"]
+    for r in REGIONES:
+        for (carta, _), x in cortes[r].items():
+            borde = Z[r].query("carta == @carta").union_all().boundary
+            lineas = gpd.GeoSeries([shapely.LineString(q) for q in x["lineas"]], crs=4326).to_crs(M.EPSG)
+            assert lineas.length.sum() >= 95
+            assert shapely.hausdorff_distance(lineas.union_all(), lineas.union_all().intersection(borde.buffer(10))) < 10
+
+
+@pytest.mark.parametrize("region", REGIONES)
+def test_el_agua_no_se_come_la_orilla(region):
+    """Ningún registro de SENAPRED ni localidad con gente puede caer en «el mar»."""
+    agua = gpd.read_file(RAIZ / f"web/data/{region}/territorio/agua.geojson")
+    mar = agua[agua.tipo == "mar"].union_all()
+    puntos = gpd.read_file(RAIZ / f"web/data/{region}/puntos-criticos-inundacion.geojson")
+    assert puntos.within(mar).sum() == 0
+    assert (RAIZ / f"web/data/{region}/territorio/agua.geojson").stat().st_size < 600_000

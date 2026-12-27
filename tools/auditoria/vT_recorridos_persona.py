@@ -19,6 +19,10 @@ from vM_visor_celular import RAIZ, servir
 
 LISTO = """() => typeof estado !== 'undefined' && estado.puntos && estado.mapa && estado.mapa.getLayer('pc-circ')"""
 
+# La leyenda puede ser la de antes de mover el mapa: se vuelve a escribir con el mapa quieto.
+QUIETO = """() => { const m = estado.mapa; if (m.isMoving() || !m.areTilesLoaded()) return false;
+    pintarLeyenda(); return /^Lo que ves/.test(document.querySelector('#leyenda').innerText); }"""
+
 
 def main() -> None:
     ap = argparse.ArgumentParser()
@@ -37,6 +41,12 @@ def main() -> None:
 
         def foto(nombre: str, sel: str = "main", entera: bool = False) -> None:
             pg.wait_for_timeout(1800)
+            # Con el mapa en movimiento la leyenda lista todo lo encendido: esa captura acusaba al visor de más.
+            if pg.evaluate("() => typeof estado !== 'undefined' && !!estado.mapa"):
+                try:
+                    pg.wait_for_function(QUIETO, timeout=15000)
+                except Exception:
+                    print('la leyenda no se asentó en', nombre)
             n = f"{len(pasos) + 1:02d}_{nombre}"
             pg.screenshot(path=a.salida / f"{n}-{a.ancho}.png", full_page=entera)
             t = pg.locator(sel).inner_text()
@@ -56,9 +66,10 @@ def main() -> None:
         foto("elige_comuna", "#respuesta")
         pg.fill("#q", "")
         for nombre, lon, lat in (("talcahuano_centro", -73.1166, -36.7156), ("lota_bajo", -73.1590, -37.0930),
-                                 ("coronel_costa", -73.1530, -37.0290), ("los_angeles", -72.3536, -37.4697)):
+                                 ("mar_coronel", -73.1530, -37.0290), ("hualpen_sin_carta", -73.1350, -36.7960),
+                                 ("los_angeles", -72.3536, -37.4697)):
             pg.evaluate("(q) => consultar(q[0], q[1], 'Mi terreno')", [lon, lat])
-            pg.wait_for_function("() => estado.ultimo?.etiqueta === 'Mi terreno'", timeout=15000)
+            pg.wait_for_function("() => /Mi terreno/.test(document.querySelector('#respuesta .direccion')?.innerText)", timeout=15000)
             foto(nombre, "#respuesta", entera=True)
         pg.evaluate("() => { document.querySelector('.capas-plegable').open = true;"
                     " document.querySelector('.capas-plegable').scrollIntoView(); }")

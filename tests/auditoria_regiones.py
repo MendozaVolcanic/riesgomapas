@@ -192,9 +192,10 @@ def primera_visita(nav, web, L):
     L.ver("ofrece sólo las capas que hay", {c for c, v in vis.items() if v}
           == {"cap-areas", "cap-derivadas", "cap-propuestas", "cap-sar", "cap-jrc", "cap-puntos", "cap-calles"}, str(sorted(c for c, v in vis.items() if v)))
     # Donde el plano en papel rige, parte encendido: apagado, el mapa muestra menos riesgo del que hay.
+    # Las calles que se anegan se encienden solas porque la respuesta de la comuna las nombra.
     L.ver("Ñuble parte con lo que rige y los registros", pg.evaluate(
         "() => CASILLAS_CAPAS.filter((c) => document.getElementById(c).checked).join()")
-          == "cap-areas,cap-derivadas,cap-puntos")
+          == "cap-areas,cap-derivadas,cap-puntos,cap-calles")
     nota = texto(pg, "#nota-sar")
     L.ver("la leyenda separa las dos crecidas", "junio de 2023" in nota and "agosto de 2023" in nota
           and pg.locator("#nota-sar .tono").count() == 2)
@@ -257,14 +258,14 @@ def primera_visita(nav, web, L):
     L.ver("mirar la otra región no la deja guardada a medias",
           "riesgomapas-region-araucania" not in pg.evaluate(CACHES))
     pg.click("#btn-otra-region")
-    pg.wait_for_function("() => typeof estado !== 'undefined' && Region.id === 'araucania' && estado.ultimo", timeout=30000)
+    pg.wait_for_function("() => typeof Region !== 'undefined' && typeof estado !== 'undefined' && Region.id === 'araucania' && estado.ultimo", timeout=30000)
     L.ver("al cambiar responde lo que se había preguntado", "Mi terreno" in texto(pg, "#respuesta"))
     L.ver("el punto no viaja en la dirección", "38.7" not in pg.url and not [p for p in s.pedidos if "38.7" in p], pg.url)
 
     # El selector, y el enlace compartido que no cambia lo elegido.
     region_guardada(pg, "araucania")
     pg.select_option("#region", "nuble")
-    pg.wait_for_function("() => typeof estado !== 'undefined' && Region.id === 'nuble' && !!estado.puntos", timeout=30000)
+    pg.wait_for_function("() => typeof Region !== 'undefined' && typeof estado !== 'undefined' && Region.id === 'nuble' && !!estado.puntos", timeout=30000)
     L.ver("el selector cambia de región", True)
     pg2 = ctx.new_page()
     pg2.goto(s.base + "?region=araucania")
@@ -329,7 +330,7 @@ def tercera_region(nav, v43, web, L):
 
     s.pedidos.clear()
     pg.select_option("#region", "biobio")
-    pg.wait_for_function("() => typeof estado !== 'undefined' && Region.id === 'biobio' && !!estado.puntos", timeout=30000)
+    pg.wait_for_function("() => typeof Region !== 'undefined' && typeof estado !== 'undefined' && Region.id === 'biobio' && !!estado.puntos", timeout=30000)
     pg.wait_for_function("() => estado.mapa && estado.mapa.getLayer('pc-circ')", timeout=40000)
     region_guardada(pg, "biobio")
     faltan = [p for p in s.pedidos if p.startswith("/data/biobio/")
@@ -369,7 +370,7 @@ def tercera_region(nav, v43, web, L):
     pg.goto(s.base)
     pg.wait_for_function(LISTO, timeout=20000)
     pg.select_option("#region", "araucania")
-    pg.wait_for_function("() => typeof estado !== 'undefined' && Region.id === 'araucania' && !!estado.puntos", timeout=30000)
+    pg.wait_for_function("() => typeof Region !== 'undefined' && typeof estado !== 'undefined' && Region.id === 'araucania' && !!estado.puntos", timeout=30000)
     region_guardada(pg, "araucania")
     s.apagar()
     for r, p in (("biobio", PUNTO_LARAQUETE), ("nuble", PUNTO_NUBLE), ("araucania", PUNTO_TEMUCO)):
