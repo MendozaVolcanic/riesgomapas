@@ -1,6 +1,83 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 27-dic-2026, 07:55, cierre de la sesión 6: v48 lista en rama, **sin publicar**
+## Estado al 27-dic-2026, cierre de la sesión 7: @@TITULO@@
+
+@@RESUMEN@@
+
+### a. Todo en una pantalla
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| Auditoría de lo publicado, con dos agentes nuevos | 17 hallazgos confirmados y corregidos | [`HALLAZGOS.md`](auditorias/2026-12-27-datos-publicados/HALLAZGOS.md), `tests/test_auditoria_27dic.py` |
+| 36 zonas donde el plan no deja construir | lo dicen el globo, la respuesta y los pasos | antes decían «no prohíbe construir» |
+| Respuestas que se contradecían | corregidas | 176 de 4.588 puntos de prueba |
+| Registros al otro lado del límite regional | se miran, hasta 1,5 km | `scripts/37_registros_vecinos.py` |
+| Río Andalién: Concepción, Penco y Talcahuano | crecida de 100 años, ±15 m contra calles | `scripts/36_estudio_andalien.py`, `tools/auditoria/andalien_corrimiento.py` |
+| Pinto | 8 zonas propuestas, 39 ha, ±7 m, no rigen | `scripts/38_pinto_estudio.py` |
+| Caída de la línea 255 de la auditoría | era el equipo cargado | la prueba ya no depende de que el navegador dibuje un cuadro |
+| Pruebas | @@PRUEBAS@@ | |
+
+### b. Decisiones que espera Nicolás
+
+| # | Pregunta | Recomendación | Desde |
+|---|---|---|---|
+| 1 | ¿Quién firma las solicitudes de información? | Alguien que no trabaje en un organismo público, partiendo por Freire. Sumar a la DOH: los planos 1:2.000 del Andalién | 25-dic |
+| 2 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos | 25-dic |
+| 3 | ¿Quiénes son las 3 a 5 personas que prueban el visor? | Gente que esté por comprar o construir. Guion: `docs/auditorias/2026-12-26-puntos-ciegos/GUION_PRUEBA_CON_PERSONAS.md` | 26-dic |
+| 4 | Archivar cinco sesiones terminadas que la app no dejó archivar sola | Sí, a mano: la 3, la 4, «Volcanología riesgomapas documentación», «arreglos de la auditoría del 15-nov» y «Fondo de mapa propio (PMTiles)» | 27-dic |
+| 5 | ¿Se muestra la capa de campamentos? | Dejarla apagada, como está, y decidirlo con las pruebas con personas | 27-dic |
+| 6 | Pedir permiso al SHOA para publicar sus zonas de tsunami | Sí. Mientras tanto, enlazadas | 27-dic |
+| 7 | Si todo lo cercano está «solucionado» según SENAPRED, el nivel baja de alto a medio | De acuerdo: se inundó, pero no es lo mismo que uno pendiente | 27-dic |
+| 8 | El estudio del Andalién pone el punto en «Hay señales, pero no es seguro» (nivel medio). ¿De acuerdo? | Sí: es más que un modelo a grandes rasgos y menos que agua medida. Igual que un estudio de riesgo de clase media | 27-dic |
+
+### c. Lo aprendido
+
+- **Una cuadrícula sin números se puede ubicar.** Se deja libre la posición, se busca el calce con las calles y se mira si las líneas caen
+  solas en coordenadas redondas. Si caen, datum y lugar quedan demostrados a la vez.
+- **Una frase fija miente donde el dato dice otra cosa.** «No prohíbe construir» era cierto en general y falso en 36 zonas cuyo texto lo prohibía.
+- **«No» y «no miramos» se confunden fila por fila**, no sólo en el titular.
+- Regenerar un script sin sus insumos opcionales borra atributos sin avisar: comparar atributo por atributo contra lo publicado antes de guardar.
+- El orden de las reglas en `evaluar()` es una decisión de comunicación: un registro lejano tapaba a un modelo que marcaba el mismo punto.
+- **Qué trabó:** la fila de CPU otra vez, y el servidor del MINVU, que cortó conexiones.
+
+### d. Problemas abiertos
+
+- CONFIRMADO: del Andalién no sabemos qué defensas se construyeron después de 2015. La ficha lo dice. Los paneles 1 y 2, rurales, sólo se
+  comprobaron a la vista contra la línea del tren.
+- CONFIRMADO: el barrio nuevo de Palomares está dentro de la mancha, y es posterior al estudio: el relleno del terreno pudo cambiarla.
+- CONFIRMADO: el 32 reescribe las zonas propuestas de Ñuble. Después hay que correr el 38, o Pinto desaparece. Lo caza `tests/test_auditoria_27dic.py`.
+- CONFIRMADO: 128 de las 614 zonas de Biobío y 2 de las 171 de La Araucanía no traen año. PRICH-R: unas 1.800 ha fuera de sus comunas, con aviso.
+- CONFIRMADO: `pC_capas_se_entienden.py` se cuelga a veces. No usarlo como aprobación.
+- SOSPECHA: Nacimiento, 114 ha sin nombre que no calzan con la ZPR-1. El límite dibujado de Quirihue no calza con los vértices de su ordenanza.
+- SOSPECHA: el satélite no ve en ciudad densa ni en ladera, y la tabla de fuentes no lo advierte.
+- Sin hacer: Yungay (AR1 mezcla inundación y barro); desembocadura del Itata para Trehuaco (candidato 10 de `MAPAS_ENCONTRADOS.md`).
+- Recinto y Las Trancas: las zonas del estudio son más angostas que el error. No publicar.
+- Safari en iPhone y Google Earth con los KML nuevos: sin probar.
+- Sin mapa y sin nada que enlazar: Padre Las Casas, San Carlos, Victoria, Coihueco, Freire, San Ignacio, Florida, Tucapel y Alto Biobío.
+
+### e. Cerrado, no rehacer
+
+- Los planos firmados de Pinto traen sólo zonificación: el área de riesgo no está dibujada en ellos.
+- Los planos del Andalién (anexo III) no están en el repositorio de la DIRPLAN: el registro trae un solo archivo.
+- El mapa recortado en las capturas de página completa es de la captura, no del visor.
+- Lo cerrado en los bloques anteriores sigue cerrado.
+
+### f. Prompt para la próxima sesión
+
+```
+Título: 8 Riesgomapas: coordinadora
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
+1. Verifica: git status -sb; git fetch; gh pr list; que https://mendozavolcanic.github.io/riesgomapas/sw.js responda en @@VERSION@@.
+2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
+3. Pregunta por las decisiones del punto b antes de abrir trabajo nuevo.
+4. Por valor: desembocadura del Itata para Trehuaco, la advertencia del satélite en ciudad y ladera, y Yungay si se separan sus láminas.
+Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
+git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU. No enviar solicitudes ni mensajes a terceros.
+```
+
+---
+
+## Histórico. Estado al 27-dic-2026, 07:55, cierre de la sesión 6: v48 lista en rama, sin publicar
 
 Main sigue en `c7424a7` y el sitio en v47. Todo lo nuevo está en `claude/s6-puntos-ciegos-visor`, que ya junta los PR #24, #25 y
 #26 y el cierre de la 5. No se abrió su pull request. La sesión 6 no trabaja más: sigue la 7. Nicolás autorizó el 27-dic-2026

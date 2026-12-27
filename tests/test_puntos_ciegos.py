@@ -39,7 +39,9 @@ def test_elegir_deja_fuera_las_demas_causas():
 def test_zona_sin_amenaza_declarada_lleva_la_marca(r):
     for f in _lee(r, "areas-riesgo-inundacion.geojson")["features"]:
         p = f["properties"]
-        assert (p.get("amenaza_declarada") is False) == str(p.get("nota_fuente") or "").startswith(DUDA), p["zona"]
+        # O el plan no dice de qué es el riesgo, o lo dice y no es agua (Tomé y Santa Bárbara).
+        motivo = str(p.get("nota_fuente") or "").startswith(DUDA) or bool(p.get("el_plan_la_llama"))
+        assert (p.get("amenaza_declarada") is False) == motivo, p["zona"]
 
 
 def test_esas_zonas_no_suman_gente_a_la_inundacion_de_rio():
