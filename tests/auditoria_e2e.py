@@ -153,7 +153,47 @@ CIEGOS = [
     ("nuble", -72.3460, -36.7104, "medio", "registros", "cap-puntos"),
     ("biobio", -73.0498, -36.8270, None, None, None),
     ("biobio", -73.07836917629145, -36.9107395, "medio", "sin_amenaza", "cap-areas"),
+    # La respuesta nombra un plan propuesto que no puso el titular: igual tiene que verse.
+    ("nuble", -71.88367, -36.69656, None, None, "cap-propuestas"),
 ]
+
+
+def auditar_facil_de_usar(page, aud: Auditoria, base: str, etq: str) -> None:
+    """Lo que ayuda a quien no es técnico: ejemplos, frase simple, preguntas y enlace al lugar."""
+    listo = ("() => typeof estado !== 'undefined' && !!estado.puntos && !!estado.mapa"
+             " && !!estado.mapa.getLayer('pc-circ')")
+    for reg in ("araucania", "nuble", "biobio"):
+        page.goto(f"{base}/index.html?region={reg}", wait_until="domcontentloaded")
+        page.wait_for_function(listo, timeout=60000)
+        r = page.evaluate("""() => EJEMPLOS[Region.id].map(([t, x, y]) => { const e = evaluar(x, y);
+            return [t, e.decide, enSimple(e)]; })""")
+        mudos = [x for x in r if x[1] in ("nada", "lejanos")]
+        if mudos:
+            aud.falla(f"ejemplo sin nada que mostrar, {reg} [{etq}]", str(mudos))
+        else:
+            aud.ok(f"los ejemplos muestran una respuesta, {reg} [{etq}]", " · ".join(f"{t}: {d}" for t, d, _ in r))
+    page.locator("#ejemplos button").first.click(timeout=PLAZO_CLIC)
+    page.wait_for_function("() => /^Ejemplo/.test(estado.ultimo?.etiqueta || '')", timeout=15000)
+    vende, muni, ficha = page.evaluate("() => [textoPreguntas('vende'), textoPreguntas('muni'), textoFicha()]")
+    lon, lat = page.evaluate("() => [estado.ultimo.lon, estado.ultimo.lat]")
+    enlace = f"#punto={lon:.5f},{lat:.5f}"
+    if all(enlace in t for t in (vende, muni, ficha)) and vende.count("?") >= 5:
+        aud.ok(f"las preguntas y la ficha llevan el enlace al lugar [{etq}]")
+    else:
+        aud.falla(f"enlace al lugar [{etq}]", f"falta {enlace}")
+    # Quien recibe el enlace ve el mismo lugar, con la misma respuesta.
+    antes = page.evaluate("() => estado.ultimo.res.titulo")
+    page.goto("about:blank")
+    page.goto(f"{base}/index.html?region=biobio{enlace}", wait_until="domcontentloaded")
+    try:
+        page.wait_for_function("() => typeof estado !== 'undefined' && !!estado.ultimo", timeout=60000)
+        ahora, x, y = page.evaluate("() => [estado.ultimo.res.titulo, estado.ultimo.lon, estado.ultimo.lat]")
+        if ahora == antes and abs(x - lon) < 1e-4 and abs(y - lat) < 1e-4:
+            aud.ok(f"el enlace compartido abre el mismo lugar [{etq}]", ahora[:60])
+        else:
+            aud.falla(f"enlace compartido [{etq}]", f"abrió {x}, {y}: {ahora}")
+    except Exception as exc:
+        aud.falla(f"enlace compartido [{etq}]", " ".join(str(exc).split())[:200])
 
 
 def auditar_puntos_ciegos(page, aud: Auditoria, base: str, etq: str) -> None:
@@ -225,7 +265,7 @@ def auditar_lo_que_dice_el_veredicto(page, aud: Auditoria, etq: str) -> None:
             "() => /puc[oó]n/i.test(document.querySelector('#respuesta').innerText)",
             timeout=5000)
         t = page.locator("#respuesta").inner_text()
-        if n_pucon and "sin registros" not in t.lower() and str(n_pucon) in t:
+        if n_pucon and "no sabemos" not in t.lower() and str(n_pucon) in t:
             aud.ok(f"elegir una comuna responde sobre la comuna [{etq}]",
                    f"Pucón, {n_pucon} registros")
         else:
@@ -733,7 +773,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
             page.evaluate("([lon,lat]) => consultar(lon, lat, 'Auditoría lámina')", dentro)
             page.wait_for_timeout(700)
             titular = page.locator("#respuesta .veredicto h2").inner_text().lower()
-            if "sin registros" in titular:
+            if "no sabemos" in titular:
                 aud.falla(f"la capa derivada entra al veredicto [{etq}]",
                           "dentro de una zona vectorizada del documento comunal el "
                           f"visor responde «{titular}»")
@@ -742,7 +782,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
             page.evaluate("() => irAPestana('detalle', false)")
             page.wait_for_timeout(300)
             ficha = leer_detalle(page)
-            if "A · DERIVADO" in ficha and "derivado" in ficha.lower():
+            if "DIBUJADO POR NOSOTROS" in ficha.upper() and "derivado" in ficha.lower():
                 aud.ok(f"la ficha muestra la capa derivada y su sello [{etq}]")
             else:
                 aud.falla(f"bloque de la capa derivada [{etq}]",
@@ -1245,6 +1285,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
                       f"({p['px']:.0f}px) — texto difícil de leer")
 
     auditar_puntos_ciegos(page, aud, base, etq)
+    auditar_facil_de_usar(page, aud, base, etq)
 
     if errores_js:
         aud.falla(f"errores de JavaScript [{etq}]", "; ".join(errores_js[:3]))

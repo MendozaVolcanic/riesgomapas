@@ -227,7 +227,7 @@ def primera_visita(nav, web, L):
         r, d = texto(pg, "#respuesta"), texto(pg, "#detalle-ficha")
         t = pg.evaluate("() => textoFicha(estado.ultimo)")
         L.ver(f"plano intercomunal, {fenomeno}: el titular lo nombra",
-              f"área de riesgo por {fenomeno} del plan regulador intercomunal" in r, r[:90].replace("\n", " "))
+              f"plan regulador intercomunal marca este lugar como área de riesgo por {fenomeno}" in r, r[:90].replace("\n", " "))
         L.ver(f"plano intercomunal, {fenomeno}: la ficha da norma, error y método",
               not (faltan := [x for x in ("cartografía del plan intercomunal", "resolución 174 de 2023", "±24 m",
                                           "trazado derivado") if x not in d.lower()])
