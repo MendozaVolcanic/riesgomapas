@@ -117,7 +117,7 @@ DEFECTOS = {
     "nombre": ("cap-puntos", """() => { const c = document.querySelector('#cap-puntos').closest('.chip');
         [...c.childNodes].filter((n) => n.nodeType === 3).forEach((n) => n.remove()); c.append('d_puntos_criticos.kml'); }"""),
     "qué es": ("cap-sar", "() => document.querySelector('#nota-sar').remove()"),
-    "toque": ("cap-sar", "() => { window.consultar = () => {}; }"),
+    "toque": ("cap-sar", "() => { window.consultar = () => {}; window.globoDelPunto = () => true; }"),
     "apagar": ("cap-gore", """() => document.querySelector('#cap-gore').addEventListener('change', () =>
         estado.mapa.setLayoutProperty('gore-fill', 'visibility', 'visible'))"""),
     "control": ("intrusa", """() => { estado.mapa.addSource('intrusa', {type: 'geojson', data: {type: 'FeatureCollection', features: [
@@ -229,6 +229,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", choices=REGIONES)
     ap.add_argument("--control", action="store_true")
+    ap.add_argument("--defecto", choices=DEFECTOS, help="con --control, prueba sólo este")
     ap.add_argument("--plazo", type=int, default=600, help="segundos antes de cortar una corrida colgada")
     a = ap.parse_args()
     reloj = threading.Timer(a.plazo, lambda: (print(f"SIN DATO: colgado, cortado a los {a.plazo} s", flush=True), os._exit(3)))
@@ -246,6 +247,8 @@ def main():
             pg.context.close()
             print("sin defecto: " + "; ".join(f"{c} {e} {s}" for (c, e), s in limpio.items() if s != "OK"), flush=True)
             for exige, (capa, js) in DEFECTOS.items():
+                if a.defecto and exige != a.defecto:
+                    continue
                 if limpio.get((capa, exige), "OK") != "OK":
                     print(f"[X] {exige}: {capa} ya fallaba sin tocarla, el control no prueba nada")
                     malos += 1

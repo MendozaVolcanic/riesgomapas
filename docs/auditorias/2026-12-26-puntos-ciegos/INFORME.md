@@ -149,14 +149,16 @@ La lista, con enlace, método, efecto legal y licencia, está en [`MAPAS_ENCONTR
 `tools/auditoria/pC_capas_se_entienden.py` toma las capas **del mapa**, no de una lista: una capa nueva entra sola. A cada una le exige casilla, que se pueda apagar, nombre en palabras,
 explicación, una muestra por cada color y respuesta al tocarla.
 
-**Sin corrida final sobre la v47.** Lo que hay es de la v46 y de versiones anteriores del instrumento:
+**Probado a medias, y se cuelga.** Resultado sobre la v47, 27-dic-2026:
 
 | Corrida | Resultado |
 |---|---|
-| Sin `--control`, tres regiones | Denunció los cuatro colores de los puntos sin muestra (las tres), el tono medio del modelo regional sin muestra (La Araucanía), y la falta de explicación junto a la casilla: modelo global y puntos (las tres), modelo regional (La Araucanía), campamentos (La Araucanía y Biobío) y áreas del plan (Biobío) |
-| Con `--control` | Denunció tres defectos fabricados: leyenda, nombre y casilla. **Los de «qué es» y «toque» no**, porque aquella versión no lograba encender la capa del satélite. Se corrigió; de las dos corridas siguientes, una se cortó y la otra se colgó. El sexto, «apagar», es nuevo y nunca ha dado resultado |
+| Con `--control`, La Araucanía | Denunció **5 de 6** defectos fabricados: leyenda, nombre, explicación, apagar y casilla. **«Toque» no está probado**: el defecto fabricado no servía en la v47; se corrigió y la corrida nueva no terminó |
+| Biobío | Terminó: 5 fallas. Puntos sin explicación y con cuatro colores sin muestra; sin explicación, áreas del plan, modelo global y campamentos |
+| La Araucanía y Ñuble | **Sin resultado:** cortadas a los 600 s. En el control de La Araucanía aparecieron, además, el verde de «Zonas de agua en planes propuestos» sin muestra, y el modelo regional sin explicación y con un tono sin muestra |
 
-Mientras no pase `--control` completo, el instrumento no está probado.
+No se sabe por qué se cuelga: pasó en tres de las cuatro últimas corridas, con el computador muy cargado. Hasta resolverlo, un «SIN DATO» no es un «OK», y lo que diga de «toque» no
+sirve para dar por bueno un arreglo.
 
 **Lo que no puede juzgar**, y por eso hay un [guion para probarlo con 3 a 5 personas](GUION_PRUEBA_CON_PERSONAS.md):
 
