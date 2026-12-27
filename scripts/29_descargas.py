@@ -16,8 +16,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 import geopandas as gpd
 import pandas as pd
@@ -30,19 +32,70 @@ from comun import RAIZ, REGION, WEB_DATA, cargar_config, log, slug  # noqa: E402
 CARPETA = "descargas" if REGION == "araucania" else f"descargas/{REGION}"
 SALIDA = RAIZ / "web" / CARPETA
 GPKG = f"riesgomapas-{slug(cargar_config()['region']['titulo'])}.gpkg"
-# capa: (archivo, título, tipo de evidencia, campos que sirven de nombre en el KML)
+# capa: (archivo, título, tipo de evidencia)
 CAPAS = {
     "a_plan_regulador": ("areas-riesgo-inundacion.geojson", "Áreas de riesgo de los planes reguladores",
-                         "A, normativo", ["comuna", "clasificacion"]),
+                         "A, normativo"),
     "a_trazado_nuestro": ("laminas/vectorizadas.geojson", "Zonas que dibujamos nosotros desde láminas impresas",
-                          "A, derivado", ["comuna", "clase"]),
+                          "A, derivado"),
     "a_plan_propuesto_no_rige": ("propuestas/zonas-agua.geojson", "Zonas de agua en planes propuestos (no rigen)",
-                                 "A, propuesta sin efecto legal", ["comuna", "nombre"]),
+                                 "A, propuesta sin efecto legal"),
     "b_huella_satelite": ("sar/huella-observada.geojson", "Agua vista por satélite",
-                          "B, observado", ["fecha_observacion", "track"]),
+                          "B, observado"),
     "d_puntos_criticos": ("puntos-criticos-inundacion.geojson", "Puntos críticos de desborde de SENAPRED",
-                          "D, operacional", ["comuna", "sector"]),
+                          "D, operacional"),
+    "d_calles_que_se_anegan": ("calles-anegadas.geojson", "Calles que se anegan con la lluvia, según SENAPRED",
+                               "D, operacional; no es desborde de un río"),
 }
+# Los mismos colores del visor. Sin estilo, Google Earth pinta de blanco opaco y tapa la foto.
+ROJO, PARDO, OCRE, NARANJO, VERDE_AGUA, MAGENTA, CAFE, MORADO = (
+    "#c8322f", "#85705f", "#c98a1e", "#d9541e", "#0d8f7f", "#c9268f", "#c4500a", "#6b46a8")
+FENOMENO = {"fluvial": "inundación", "anegamiento": "anegamiento", "napa_freatica": "napa alta",
+            "litoral": "inundación desde el mar"}
+
+
+def rotulo(capa: str, p: dict) -> tuple[str, str]:
+    """Nombre en palabras y color de un elemento, como los muestra Google Earth."""
+    lugar = str(p.get("comuna") or "").title() if str(p.get("comuna") or "").isupper() else p.get("comuna")
+    if capa == "a_plan_regulador":
+        if p.get("amenaza_declarada") is False:
+            return f"Zona restringida, el plan no dice de qué es el riesgo ({lugar})", PARDO
+        return f"Área de riesgo por {FENOMENO.get(p.get('tipo_hidrico'), 'inundación')} ({lugar})", ROJO
+    if capa == "a_trazado_nuestro":
+        que = "Área de riesgo del plan" if p.get("efecto_legal") else "Zona de un estudio de riesgo"
+        return f"{que}, dibujada desde papel ({lugar})", OCRE
+    if capa == "a_plan_propuesto_no_rige":
+        riesgo = p.get("clase") == "riesgo"
+        return (f"{'Área de riesgo propuesta' if riesgo else 'Protección propuesta'}, no rige ({lugar})",
+                NARANJO if riesgo else VERDE_AGUA)
+    if capa == "b_huella_satelite":
+        return f"Agua que vio el satélite el {'-'.join(reversed(str(p.get('fecha_observacion')).split('-')))}", MAGENTA
+    nivel = str(p.get("nivel") or "riesgo no declarado")
+    nivel = "solucionado" if nivel.lower().startswith("solucionado") else f"riesgo {nivel.lower()}"
+    if capa == "d_calles_que_se_anegan":
+        return f"Calle que se anega: {p.get('sector') or lugar} ({nivel})", MORADO
+    return f"Desborde: {p.get('sector') or lugar} ({nivel})", CAFE
+
+
+def pintar_kml(ruta: Path, titulo: str, colores: list[str]) -> None:
+    """Le pone color a cada elemento y nombre en palabras a la carpeta. GDAL no lo hace."""
+    kml = ruta.read_text(encoding="utf-8")
+    estilos = ""
+    for c in sorted(set(colores)):
+        bgr = c[5:7] + c[3:5] + c[1:3]      # KML escribe alfa, azul, verde, rojo
+        estilos += (f'<Style id="c{c[1:]}"><IconStyle><color>ff{bgr}</color><scale>0.8</scale><Icon><href>'
+                    'http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle>'
+                    f'<LabelStyle><scale>0</scale></LabelStyle><LineStyle><color>ff{bgr}</color><width>2</width>'
+                    f'</LineStyle><PolyStyle><color>59{bgr}</color></PolyStyle></Style>')
+    kml, n = re.subn(r"(<Document id=\"root_doc\">)", rf"\1<name>{escape(titulo)}</name>{estilos}", kml, count=1)
+    kml = re.sub(rf"(<name>){re.escape(ruta.stem)}(</name>)", rf"\g<1>{escape(titulo)}\g<2>", kml, count=1)
+    # Lo que ya traiga GDAL se saca: manda el color de la capa.
+    kml = re.sub(r"\s*<Style>.*?</Style>", "", kml, flags=re.S)
+    it = iter(colores)
+    kml, m = re.subn(r"</description>", lambda _: f'</description><styleUrl>#c{next(it)[1:]}</styleUrl>', kml)
+    if n != 1 or m != len(colores):
+        raise SystemExit(f"{ruta.name}: se pintaron {m} de {len(colores)} elementos")
+    ruta.write_text(kml, encoding="utf-8")
 
 
 def leer(archivo: str) -> tuple[gpd.GeoDataFrame, dict]:
@@ -74,7 +127,7 @@ def main() -> None:
     SALIDA.mkdir(parents=True, exist_ok=True)
     (SALIDA / GPKG).unlink(missing_ok=True)
     procedencias, indice = [], []
-    for capa, (archivo, titulo, evidencia, nombre) in CAPAS.items():
+    for capa, (archivo, titulo, evidencia) in CAPAS.items():
         if not (WEB_DATA / archivo).exists():
             log(f"  {capa}: la región no tiene esta capa")
             continue
@@ -86,16 +139,19 @@ def main() -> None:
         if not fila["fuente"] or not fila["incertidumbre"]:
             raise SystemExit(f"{archivo} no declara fuente o incertidumbre: no se entrega")
         g.to_file(SALIDA / GPKG, layer=capa, driver="GPKG", mode="a" if procedencias else "w")
+        registros = [{c: None if v != v else v for c, v in r.items()}
+                     for r in g.drop(columns="geometry").to_dict("records")]
+        rotulos = [rotulo(capa, r) for r in registros]
         # Sólo nombre y descripción: con más columnas el escritor de KML corre los valores
         # de lugar sin fallar. La ficha completa va como texto, que es lo que Earth muestra.
         k = gpd.GeoDataFrame({
-            "Name": g[nombre].fillna("").astype(str).agg(", ".join, axis=1),
-            "Description": [ficha(titulo, evidencia, fila["incertidumbre"], r)
-                            for r in g.drop(columns="geometry").to_dict("records")]},
+            "Name": [n for n, _ in rotulos],
+            "Description": [ficha(titulo, evidencia, fila["incertidumbre"], r) for r in registros]},
             geometry=g.geometry, crs=4326)
         # Sobre un archivo que ya existe, GDAL lo actualiza con otro controlador y pierde el estilo.
         (SALIDA / f"{capa}.kml").unlink(missing_ok=True)
         k.to_file(SALIDA / f"{capa}.kml", driver="KML")
+        pintar_kml(SALIDA / f"{capa}.kml", titulo, [c for _, c in rotulos])
         procedencias.append(fila)
         indice.append({"capa": capa, "titulo": titulo, "evidencia": evidencia, "elementos": len(g),
                        "geojson": f"data/{REGION}/{archivo}", "kml": f"{CARPETA}/{capa}.kml",

@@ -91,7 +91,7 @@ planos:
     instrumento: límite urbano
     efecto_legal: Límite urbano de Galvarino, Resolución 24 del Gobierno Regional, publicada en el Diario Oficial el 13 de febrero de 1995, artículo 3, letra b.
     metodo_original: cota 96 de un levantamiento topográfico propio; el plano no dice a qué nivel de referencia está medida
-    escala_original: 1:2.000
+    escala_original: "1:2.000"   # sin comillas, YAML lo lee como un número en base 60
   # Centro de cada cruce, leído entre las líneas de las manzanas: [x, y, lon, lat].
   cruces: [[1055, 787, -72.783346, -38.411607], [1631, 774, -72.779245, -38.411828], [1818, 771, -72.777939, -38.411899],
     [2041, 767, -72.776388, -38.411966], [1055, 962, -72.783438, -38.412621], [1631, 957, -72.779342, -38.412852],

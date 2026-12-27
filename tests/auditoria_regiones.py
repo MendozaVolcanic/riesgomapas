@@ -27,6 +27,7 @@ import argparse
 import functools
 import http.server
 import io
+import json
 import re
 import shutil
 import subprocess
@@ -49,6 +50,12 @@ PUNTO_TEMUCO = [-72.5904, -38.7359]
 PUNTO_LARAQUETE = [-73.26375697553101, -37.2374625]        # zona de cauce y de tsunami a la vez
 PUNTO_SAN_PEDRO = [-73.07836917629145, -36.9107395]        # zona ZH-12: agua, incendio y ladera
 V43 = "eb7c844"
+
+
+def descargas(region: str) -> int:
+    """Dos por capa (KML y GeoJSON) y el GeoPackage con todas, según el índice que lee la página."""
+    f = RAIZ / "web/descargas" / region / "indice.json"
+    return 2 * len(json.loads(f.read_text(encoding="utf-8"))["capas"]) + 1
 
 
 class Sitio:
@@ -116,6 +123,8 @@ CACHES = "async () => { const o = {}; for (const n of await caches.keys()) o[n] 
 
 
 def texto(pg, sel):
+    """Lo que se lee, con la letra chica del detalle abierta: está plegada, pero tiene que estar."""
+    pg.evaluate("() => document.querySelectorAll('#detalle-ficha .letra-chica').forEach((d) => { d.open = true; })")
     return pg.locator(sel).inner_text()
 
 
@@ -179,12 +188,13 @@ def primera_visita(nav, web, L):
     pg.evaluate("() => { document.querySelector('.capas-plegable').open = true; }")
     vis = {c: pg.locator(f"#{c}").is_visible() for c in
            ("cap-areas", "cap-derivadas", "cap-propuestas", "cap-sar", "cap-gore", "cap-jrc", "cap-puntos",
-            "cap-camp", "cap-doc")}
+            "cap-calles", "cap-camp", "cap-doc", "cap-dga", "cap-estudio")}
     L.ver("ofrece sólo las capas que hay", {c for c, v in vis.items() if v}
-          == {"cap-areas", "cap-derivadas", "cap-sar", "cap-jrc", "cap-puntos"}, str(sorted(c for c, v in vis.items() if v)))
-    pg.click("#btn-capas-todas")
-    L.ver("«Encender todo» no marca las escondidas",
-          pg.evaluate("() => document.querySelectorAll('.capas input[type=checkbox]:checked').length") == 5)
+          == {"cap-areas", "cap-derivadas", "cap-propuestas", "cap-sar", "cap-jrc", "cap-puntos", "cap-calles"}, str(sorted(c for c, v in vis.items() if v)))
+    # Donde el plano en papel rige, parte encendido: apagado, el mapa muestra menos riesgo del que hay.
+    L.ver("Ñuble parte con lo que rige y los registros", pg.evaluate(
+        "() => CASILLAS_CAPAS.filter((c) => document.getElementById(c).checked).join()")
+          == "cap-areas,cap-derivadas,cap-puntos")
     nota = texto(pg, "#nota-sar")
     L.ver("la leyenda separa las dos crecidas", "junio de 2023" in nota and "agosto de 2023" in nota
           and pg.locator("#nota-sar .tono").count() == 2)
@@ -235,7 +245,7 @@ def primera_visita(nav, web, L):
           pg.locator("details.comuna").count() == 21 and "falta abrirlos" in t and "0 láminas" not in t)
     pg.wait_for_selector("#descargas-lista a")
     enlaces = pg.eval_on_selector_all("#descargas-lista a", "xs => xs.map((a) => a.href)")
-    L.ver("las descargas de Ñuble responden", len(enlaces) == 9
+    L.ver("las descargas de Ñuble responden", len(enlaces) == descargas("nuble")
           and all(ctx.request.get(u).ok for u in enlaces), f"{len(enlaces)} enlaces")
 
     # Un punto de la otra región: ofrece cambiar y no se pierde la consulta.
@@ -353,7 +363,7 @@ def tercera_region(nav, v43, web, L):
     L.ver("documentos lista las 33 comunas", pg.locator("details.comuna").count() == 33)
     pg.wait_for_selector("#descargas-lista a")
     enlaces = pg.eval_on_selector_all("#descargas-lista a", "xs => xs.map((a) => a.href)")
-    L.ver("las descargas de Biobío responden", len(enlaces) == 7
+    L.ver("las descargas de Biobío responden", len(enlaces) == descargas("biobio")
           and all(ctx.request.get(u).ok for u in enlaces), f"{len(enlaces)} enlaces")
 
     pg.goto(s.base)
@@ -388,7 +398,6 @@ def actualizar(nav, antes, web, L):
     pg.wait_for_function("() => /quedó guardada/.test(document.querySelector('#zona-peso').textContent)", timeout=60000)
     v = [n for n in pg.evaluate(CACHES) if n.endswith("-app")]
     L.ver("parte en la versión publicada, con una zona guardada", v == ["riesgomapas-v42-app"], str(v))
-    titular = pg.evaluate("(p) => evaluar(p[0], p[1]).titulo", PUNTO_TEMUCO)
 
     # Se publica la nueva y la persona vuelve a entrar.
     s.publicar(web)
@@ -401,11 +410,13 @@ def actualizar(nav, antes, web, L):
     region_guardada(pg, "araucania")
     L.ver("no baja la región que no usa", not [p for p in s.pedidos if "/nuble/" in p])
 
+    # Contra la versión nueva con señal, no contra la v42: una versión puede cambiar la respuesta.
+    con = pg.evaluate("(p) => { consultar(p[0], p[1], 'Prueba'); return estado.ultimo.res.titulo; }", PUNTO_TEMUCO)
     s.apagar()
     pg.goto(s.base)
     pg.wait_for_function(LISTO, timeout=30000)
     r = pg.evaluate("(p) => { consultar(p[0], p[1], 'Prueba'); return estado.ultimo.res.titulo; }", PUNTO_TEMUCO)
-    L.ver("sin señal responde lo mismo que antes", r == titular, r)
+    L.ver("sin señal responde lo mismo que con señal", r == con, f"{r} / {con}")
     pg.wait_for_function("() => FONDO.zonas.length === 1 && estado.mapa.getLayer('pc-circ')", timeout=40000)
     L.ver("la zona guardada sigue y se puede dibujar", pg.evaluate("""async () => {
         const z = FONDO.zonas[0]; const id = Number(Object.keys(z.indice)[0]);

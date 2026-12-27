@@ -76,8 +76,7 @@ function tarjetaDocumento(d) {
   if (conMapa) {
     html += `<p class="doc-hallazgo"><strong>${d.laminas.length}</strong>
              ${d.laminas.length === 1 ? 'lámina con contenido de inundación' :
-                                        'láminas con contenido de inundación'}
-             — toca el número de página para abrir el PDF ahí mismo:</p>
+                                        'láminas con contenido de inundación'}. Toca el número de página para abrir el PDF ahí mismo:</p>
              <ul class="laminas">${d.laminas.map((l) => tarjetaLamina(l, d.url)).join('')}</ul>`;
   } else {
     // No es lo mismo haber buscado y no encontrar que no haber abierto el documento.

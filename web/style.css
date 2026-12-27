@@ -13,13 +13,19 @@
 
 :root {
   /* Grises con sesgo hacia el acento: un gris neutro puro se lee como no elegido. */
-  --papel:       #e9eef0;
+  --papel:       #edf1f2;
   --panel:       #ffffff;
   --panel-alto:  #dfe8ec;
   --linea:       #c4d4da;
   --tinta:       #10242b;
   --tinta-suave: #4a6470;
   --rio:         #0b6478;
+  --acento:      var(--rio);
+  /* La banda de arriba es siempre oscura, en los dos temas. */
+  --banda:       #0d2f3a;
+  --banda-texto: #ffffff;
+  --banda-suave: #b9d0d8;
+  --banda-boton: #8ed3e4;
   --rio-claro:   #d3e9ef;
 
   /* Semántica de amenaza — leyenda, no acento. Se mantiene aparte del color de
@@ -54,6 +60,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --banda:       #0a222b;
     --papel:       #0e171b;
     --panel:       #152229;
     --panel-alto:  #1e2f38;
@@ -85,9 +92,9 @@ body {
 }
 
 main {
-  max-width: 62rem;
+  max-width: 74rem;
   margin: 0 auto;
-  padding: 0 1rem 3rem;
+  padding: .9rem 1rem 3rem;
   display: flex;
   flex-direction: column;
   gap: 1.1rem;          /* el layout pone el ritmo, no márgenes sueltos */
@@ -107,41 +114,74 @@ label:focus-within { outline: 3px solid var(--rio); outline-offset: 2px; }
 
 /* ---------------------------------------------------------- cabecera ---- */
 
-.cabecera {
-  background: var(--panel);
-  border-bottom: 1px solid var(--linea);
-  /* El padding lateral va en el interior, no acá: si va en la cabecera, su
-     contenido queda 16 px corrido respecto del de <main> y la columna se ve
-     quebrada. */
-  padding: 1.5rem 0 1.2rem;
-  margin-bottom: .4rem;
-}
-.cabecera-interior {
-  max-width: 62rem; margin: 0 auto; padding: 0 1rem;
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem;
-}
+/* La pregunta y el buscador comparten una banda oscura: es lo primero que se ve y lo primero
+   que se usa. Debajo, todo es claro y de una sola jerarquía. */
+.cabecera { background: var(--banda); color: var(--banda-texto); padding: .9rem 0 1.15rem; }
+.cabecera-interior { max-width: 74rem; margin: 0 auto; padding: 0 1rem; }
+.cabecera-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .2rem 1rem; }
+.cabecera .eyebrow { margin: 0; color: var(--banda-suave); }
 .cabecera h1 {
-  margin: .2rem 0 0;
-  font-size: var(--paso-7);
-  font-weight: 800;
-  letter-spacing: -.022em;
-  line-height: 1.1;
-  text-wrap: balance;
-  flex: 1 1 100%;
+  margin: .5rem 0 0; font-size: var(--paso-7); font-weight: 800;
+  letter-spacing: -.024em; line-height: 1.08; text-wrap: balance;
 }
-.cabecera .sub { margin: .35rem 0 0; color: var(--tinta-suave); font-size: var(--paso-3); flex: 1 1 100%; }
+.cabecera .sub { margin: .3rem 0 0; color: var(--banda-suave); font-size: var(--paso-3); max-width: 46rem; }
+.cabecera a { color: var(--banda-boton); }
+.cabecera a:focus-visible, .cabecera button:focus-visible, .cabecera input:focus-visible,
+.cabecera select:focus-visible { outline: 3px solid var(--banda-boton); outline-offset: 2px; }
 
-/* Línea de agua: el único adorno de la cabecera, y dice algo — es la escala de
-   amenaza que después usa todo el visor. */
+/* Achurado: así marcan los planes reguladores un área de riesgo. Es el único adorno del sitio
+   y en la respuesta significa algo; acá sólo cierra la banda. */
 .linea-agua {
-  /* Sin `flex: 1 1 100%` este elemento no se ve: es un hijo flex sin contenido,
-     así que su ancho base es cero y colapsa. */
-  flex: 1 1 100%;
-  height: 4px; margin-top: 1rem; border-radius: 2px;
-  background: linear-gradient(90deg,
-      var(--bajo) 0 25%, var(--medio) 25% 50%, var(--alto) 50% 75%, var(--muy-alto) 75% 100%);
-  opacity: .85;
+  height: 8px; margin-top: 1rem;
+  background: repeating-linear-gradient(-45deg, var(--banda-boton) 0 2px, transparent 2px 8px);
+  opacity: .55;
 }
+
+.buscador.buscador-cabecera { background: none; border: 0; box-shadow: none; padding: 0; margin-top: .9rem; }
+.buscador-cabecera label { margin-bottom: .35rem; font-size: var(--paso-3); }
+.buscador-cabecera input[type=search] { background: #fff; color: #10242b; border-color: #fff; min-height: 48px; }
+.buscador-cabecera input[type=search]::placeholder { color: #55707b; }
+.buscador-cabecera .fila > button { background: var(--banda-boton); color: #06232c; min-height: 48px; }
+.buscador-cabecera button.secundario { color: #fff; border-color: #5f8593; }
+.buscador-cabecera button.secundario:hover { background: rgba(255, 255, 255, .1); }
+.buscador-cabecera .estado { color: var(--banda-texto); }
+.buscador-cabecera .estado:empty { display: none; }
+@media (min-width: 700px) {
+  .buscador-cabecera { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 .5rem; max-width: 60rem; }
+  .buscador-cabecera > label, .buscador-cabecera > .estado { grid-column: 1 / -1; }
+  .buscador-cabecera > button.secundario { margin: 0; width: auto; min-height: 48px; }
+}
+
+/* --------------------------------------------- respuesta y mapa, juntos - */
+
+.columnas { display: flex; flex-direction: column; gap: 1rem; }
+.col-respuesta, .col-mapa, .col-pie { min-width: 0; }
+.con-respuesta .para-que, .con-respuesta .claves { display: none; }
+.claves { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; gap: .75rem; }
+.claves li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: .8rem; align-items: start; line-height: 1.4; }
+.clave { display: block; height: 20px; margin-top: .15rem; border-radius: 3px; overflow: hidden; }
+.clave::before { content: ''; display: block; height: 100%; }
+@media (min-width: 900px) {
+  .columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+              grid-template-rows: auto auto 1fr; gap: 1.1rem 1.25rem; align-items: start; }
+  .col-respuesta { grid-area: 1 / 1; }
+  .col-sigue { grid-area: 2 / 1; }
+  .col-pie { grid-area: 3 / 1; }
+  .col-mapa { grid-area: 1 / 2 / 4 / 3; }
+}
+
+.leyenda {
+  background: var(--panel); border: 1px solid var(--linea); border-top: 0;
+  border-radius: 0 0 var(--radio-lg) var(--radio-lg); padding: .65rem .9rem .75rem;
+  font-size: var(--paso-3);
+}
+.leyenda:empty { display: none; }
+.leyenda ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.leyenda li { display: flex; align-items: center; gap: .3rem; line-height: 1.3; }
+.leyenda li > span:last-child { margin-left: .3rem; }
+.leyenda p { margin: 0; }
+.leyenda-titulo { font-weight: 700; margin-bottom: .35rem !important; }
+.leyenda-ausente { margin-top: .5rem !important; color: var(--tinta-suave); font-size: var(--paso-2); }
 
 /* ------------------------------------------------------------ cifras ---- */
 
@@ -264,36 +304,51 @@ button[disabled] { opacity: .55; cursor: progress; }
 }
 .oculto { display: none; }
 
-.veredicto {
-  display: flex; align-items: center; gap: .75rem;
-  font-size: var(--paso-5); font-weight: 700; line-height: 1.25;
-  padding: .85rem 1rem; border-radius: var(--radio);
-  border: 1px solid var(--linea);
-  margin-bottom: 1rem;
-  text-wrap: balance;
+/* La respuesta. La cinta de arriba dice cuánto se sabe con un dibujo, no sólo con un color:
+   achurado tupido donde hay evidencia, suelto donde hay señales, puntos donde no se sabe. Se
+   distingue igual en blanco y negro y con daltonismo. No va de rojo entero a propósito: un
+   bloque rojo se lee como una alerta oficial, y esto no lo es (REGLAS §7.2). */
+.veredicto { --nivel: var(--tinta-suave); margin: -1.1rem -1.1rem 1rem; padding: 0 1.1rem;
+             border-radius: var(--radio-lg) var(--radio-lg) 0 0; overflow: hidden; }
+.veredicto::before { content: ''; display: block; height: 20px; margin: 0 -1.1rem 1rem; }
+.veredicto h2, .veredicto h1, .veredicto > span {
+  display: block; margin: 0; font-size: var(--paso-6); font-weight: 800; line-height: 1.16;
+  letter-spacing: -.016em; text-wrap: balance;
 }
-.veredicto .icono { font-size: 1.5rem; line-height: 1; flex: 0 0 auto; }
+.veredicto .nivel { margin: 0 0 .3rem; color: var(--nivel); font-size: var(--paso-3); font-weight: 700; }
+.v-alto  { --nivel: var(--muy-alto); }
+.v-medio { --nivel: var(--alto); }
+.v-alto::before { background:
+  repeating-linear-gradient(-45deg, var(--muy-alto) 0 5px, color-mix(in srgb, var(--muy-alto) 14%, var(--panel)) 5px 10px); }
+.v-medio::before { background:
+  repeating-linear-gradient(-45deg, var(--alto) 0 3px, color-mix(in srgb, var(--alto) 10%, var(--panel)) 3px 15px); }
+.v-bajo::before, .v-sindato::before {
+  background: radial-gradient(circle, var(--tinta-suave) 0 2px, transparent 2.5px) 0 0 / 14px 10px var(--panel-alto); }
+/* Fuera de alcance, o elegir una comuna, NO son un nivel: van sin dibujo. */
+.v-fuera::before, .v-comuna::before { height: 6px; background: var(--rio); }
 
-/* Achurado diagonal: es el recurso con que los planes reguladores rayan las
-   áreas de riesgo. Sólo en el veredicto grave, para que signifique algo. */
-.v-alto {
-  border-color: var(--muy-alto);
-  background:
-    repeating-linear-gradient(-45deg,
-      color-mix(in srgb, var(--muy-alto) 13%, transparent) 0 6px,
-      transparent 6px 12px),
-    color-mix(in srgb, var(--muy-alto) 8%, var(--panel));
+/* Qué dice cada fuente. La forma de la marca también cambia, no sólo su color. */
+.titulo-fuentes { margin: 1.3rem 0 .35rem; font-size: var(--paso-3); }
+.fuentes-punto { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); font-size: var(--paso-3); }
+.fuentes-punto li { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0 .6rem;
+                    padding: .5rem 0; border-bottom: 1px solid var(--linea); line-height: 1.35; }
+.fuentes-punto li > span:last-child { grid-column: 2; color: var(--tinta-suave); }
+.fuentes-punto .marca { width: 14px; height: 14px; margin-top: .2rem; border-radius: 50%; border: 2px solid var(--tinta-suave); }
+.f-si .marca { background: var(--muy-alto); border-color: var(--muy-alto); }
+.f-duda .marca { background: linear-gradient(90deg, var(--alto) 50%, transparent 50%); border-color: var(--alto); }
+.f-nd .marca { border-style: dotted; }
+.fuentes-punto li.f-si > span:last-child { color: var(--tinta); font-weight: 600; }
+.f-anio { color: var(--tinta-suave); font-weight: 400; white-space: nowrap; }
+.f-anio::before { content: '· '; }
+@media (min-width: 520px) {
+  .fuentes-punto li { grid-template-columns: 1.1rem 11rem minmax(0, 1fr); }
+  .fuentes-punto li > span:last-child { grid-column: 3; }
 }
-.v-medio  { border-color: var(--alto);  background: color-mix(in srgb, var(--alto) 12%, var(--panel)); }
-.v-bajo   { border-color: var(--bajo);  background: color-mix(in srgb, var(--bajo) 12%, var(--panel)); }
-.v-sindato{ background: var(--panel-alto); }
-/* Fuera de alcance NO es un nivel de riesgo, así que no toma ningún color de la
-   escala: si usara el gris de «sin dato» se leería como un veredicto flojo, y
-   es otra cosa — es el sitio diciendo que no sabe. */
-.v-fuera { background: var(--panel-alto); border-style: dashed; font-weight: 600; }
-/* Elegir una comuna tampoco es un veredicto: es un conteo de registros. Lleva
-   el mismo trazo que «fuera de alcance» para no leerse como un nivel. */
-.v-comuna { background: var(--panel-alto); border-style: dashed; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.si-sube { margin: .9rem 0 0; font-size: var(--paso-3); }
+.letra-chica { margin: .3rem 0 .5rem; }
+.letra-chica > summary { cursor: pointer; font-size: var(--paso-2); font-weight: 600; color: var(--rio); }
+.de-otros li { margin-bottom: .5rem; }
 
 .direccion { color: var(--tinta-suave); font-size: var(--paso-3); margin: 0 0 .9rem; word-break: break-word; }
 
@@ -351,8 +406,9 @@ button[disabled] { opacity: .55; cursor: progress; }
 .p-muyalto { background: var(--muy-alto); }
 .p-alto    { background: var(--alto); }
 .p-medio   { background: var(--medio); }
-.p-bajo    { background: var(--bajo); }
-@media (prefers-color-scheme: dark) { .pill { color: #06171d; } }
+.p-bajo    { background: #6d5a3a; }
+.p-sol     { background: var(--tinta-suave); }
+@media (prefers-color-scheme: dark) { .pill { color: #06171d; } .p-bajo { background: #d9b98a; } }
 
 .acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 .acciones button { flex: 1 1 12rem; font-size: var(--paso-3); }
@@ -385,14 +441,21 @@ button[disabled] { opacity: .55; cursor: progress; }
 
 .muestra { width: 14px; height: 14px; border-radius: 3px; flex: 0 0 auto;
            border: 1px solid rgba(0, 0, 0, .3); }
-.m-areas  { background: var(--muy-alto); }
+.m-areas  { background: rgba(180, 69, 63, .45); border: 2px solid #c8322f; }
 .m-propuestas { background: rgba(217, 84, 30, .2); border: 2px dashed #d9541e; }
-.m-puntos { background: var(--alto); border-radius: 50%; }
+.m-sin-amenaza { background: rgba(133, 112, 95, .45); border: 2px solid #6b5a4c; }
+.m-est { background: rgba(11, 122, 117, .35); border: 2px solid #0b7a75; }
+.m-dga { background: rgba(31, 95, 139, .3); border: 2px dashed #1f5f8b; }
+.m-circulo { border-radius: 50%; width: 12px; height: 12px; }
+.m-puntos { background: #c4500a; border-radius: 50%; }
+.m-calles { background: #6b46a8; border-radius: 50%; }
+.m-proteccion { background: rgba(13, 143, 127, .2); border: 2px dashed #0d8f7f; }
 .m-camp   { background: #6a3fa0; }
-.m-jrc    { background: var(--agua); }
+.m-jrc    { background: #5b4bb5; }
 .m-gore { background: #1d4f8c; }
 .m-sar    { background: var(--sar); }
-.m-doc    { background: rgba(31, 138, 112, .25); border: 2px solid #1f8a70; border-radius: 50%; }
+.m-doc    { background: rgba(55, 71, 79, .12); border: 2px dashed #37474f; border-radius: 50%; }
+@media (prefers-color-scheme: dark) { .m-doc { border-color: #a9bcc4; } }
 
 .capas-nota { margin: .55rem 0 0; font-size: var(--paso-2); color: var(--tinta-suave); }
 .nota-sar:empty { display: none; }
@@ -422,12 +485,12 @@ button[disabled] { opacity: .55; cursor: progress; }
 
 .mapa-envoltorio { position: relative; }
 #mapa {
-  height: 60vh; min-height: 22rem;
-  border-radius: var(--radio-lg);
+  height: 56vh; min-height: 20rem;
+  border-radius: var(--radio-lg) var(--radio-lg) 0 0;
   border: 1px solid var(--linea);
   overflow: hidden;
-  box-shadow: var(--sombra);
 }
+@media (min-width: 900px) { #mapa { height: calc(100vh - 17rem); min-height: 26rem; } }
 
 /* La escala y la atribución del mapa no pueden quedar encima del botón del globo. */
 .maplibregl-popup { z-index: 3; }
@@ -470,7 +533,6 @@ button[disabled] { opacity: .55; cursor: progress; }
 .advertencia {
   background: var(--panel);
   border: 1px solid var(--linea);
-  border-top: 3px solid var(--alto);
   border-radius: var(--radio-lg);
   padding: 1rem 1.1rem;
   font-size: var(--paso-3);
@@ -491,7 +553,7 @@ footer {
   border-top: 1px solid var(--linea);
   padding: 1.2rem 1rem 2.5rem;
   color: var(--tinta-suave); font-size: var(--paso-1);
-  max-width: 62rem; margin: 1rem auto 0;
+  max-width: 74rem; margin: 1rem auto 0;
 }
 footer p { margin: .3rem 0; }
 
@@ -547,12 +609,14 @@ li.lamina .geo {
 
 @media (max-width: 560px) {
   :root { --paso-7: 1.55rem; --paso-6: 1.3rem; }
-  main { gap: .85rem; padding: 0 .75rem 2.5rem; }
-  .cabecera { padding: 1.1rem .75rem .9rem; }
+  main { gap: .85rem; padding: .3rem .75rem 2.5rem; }
+  .cabecera { padding: .55rem 0 .9rem; }
+  .cabecera-interior { padding: 0 .75rem; }
+  .cabecera .sub { font-size: var(--paso-2); }
   .capas { padding: .6rem .65rem; }
   .capas-fila { gap: .35rem; }
   .chip { min-height: 40px; padding: .35rem .6rem; font-size: var(--paso-2); }
-  #mapa { height: 52vh; }
+  #mapa { height: 46vh; }
   .cifras { grid-template-columns: repeat(2, 1fr); gap: .45rem; }
   .cifra { padding: .6rem .7rem; }
   .buscador { padding: .8rem; }
@@ -614,11 +678,11 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 
 /* --------------------------------------------------------------- pestañas */
 .pestanas {
-  display: flex; gap: .25rem; margin: 0 0 1rem;
+  display: flex; gap: .25rem; margin: 0;
   border-bottom: 2px solid var(--linea);
 }
 .pestanas .pestana {
-  flex: 1 1 auto; padding: .7rem 1rem; border: 0; background: none;
+  flex: 0 1 auto; padding: .7rem 1rem; border: 0; background: none;
   font: inherit; font-weight: 600; font-size: var(--paso-3);
   color: var(--tinta-suave); cursor: pointer;
   border-bottom: 3px solid transparent; margin-bottom: -2px;
@@ -634,9 +698,7 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 /* El descargo permanente: se lee ANTES de la primera consulta, no después. */
 .descargo-fijo {
   font-size: var(--paso-2); color: var(--tinta);
-  background: var(--panel-alto); border-left: 3px solid var(--alto);
-  padding: .6rem .8rem; border-radius: 0 var(--radio) var(--radio) 0;
-  margin: 0 0 1rem;
+  padding: 0; margin: 0 0 .9rem;
 }
 
 /* La razón del veredicto: es lo que de verdad se lee, así que va grande. */
@@ -650,18 +712,17 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
   border-radius: var(--radio); padding: .7rem .85rem;
 }
 
-.veredicto h2 { font: inherit; margin: 0; }
-
-.pasos { margin: 1rem 0 0; font-size: var(--paso-3); line-height: 1.45; }
+#respuesta > .respuesta-cuerpo > :last-child { margin-bottom: 0; }
+.pasos { margin: 0; font-size: var(--paso-3); line-height: 1.45; }
 .pasos h3 { font-size: var(--paso-3); margin: 0 0 .3rem; }
-.pasos ul { margin: 0; padding-left: 1.1rem; }
+.pasos ul, .pasos ol { margin: 0; padding-left: 1.25rem; }
 .pasos li { margin: 0 0 .35rem; }
 .pasos p { margin: .5rem 0 0; }
 .opciones { display: grid; gap: .5rem; margin-top: .9rem; }
 .opciones button { text-align: left; }
 .opciones small { display: block; font-weight: 400; }
 
-.plegable { margin: 0 0 1rem; }
+.plegable { margin: .4rem 0 0; }
 .plegable > summary {
   cursor: pointer; font-size: var(--paso-2); font-weight: 600;
   color: var(--tinta-suave); padding: .5rem 0;
@@ -685,8 +746,8 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
   margin-left: .35rem; white-space: nowrap;
 }
 .sello-vigente {
-  background: color-mix(in srgb, var(--bajo) 22%, var(--panel));
-  border: 1px solid color-mix(in srgb, var(--bajo) 55%, transparent);
+  background: color-mix(in srgb, var(--rio) 14%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--rio) 55%, transparent);
 }
 .sello-anteproyecto {
   background: color-mix(in srgb, var(--alto) 18%, var(--panel));
@@ -717,31 +778,54 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
  * Al imprimir se muestra la EVIDENCIA COMPLETA aunque estés en la pestaña
  * corta, porque el papel viaja solo y sin nadie que lo explique.
  */
+.hoja { display: none; }
 @media print {
-  .pestanas, .buscador, .plegable, .mapa-envoltorio, .enlace-catalogo,
-  .acciones, .comunas, #sugerencias, .capas-acciones { display: none !important; }
-
-  /* Las dos pestañas se imprimen: en pantalla una está oculta, en papel no
-     puede faltar la evidencia. */
-  [role="tabpanel"][hidden] { display: block !important; }
-
-  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
-  .evidencia, .veredicto, .respuesta, .advertencia {
-    background: #fff !important; border-color: #666 !important;
-    break-inside: avoid; page-break-inside: avoid;
-  }
-  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; }
+  @page { margin: 14mm 15mm; }
+  .pestanas, .buscador, .plegable, .mapa-envoltorio, .col-mapa, .col-pie, .enlace-catalogo,
+  .acciones, .comunas, #sugerencias, .capas-acciones, .selector-region { display: none !important; }
+  [role="tabpanel"][hidden] { display: block !important; }   /* las dos pestañas: el papel viaja solo */
+  body { background: #fff !important; color: #000 !important; font-size: 10.5pt; line-height: 1.35; }
+  main { padding: 0; }
+  .respuesta, .advertencia { background: #fff !important; border-color: #666 !important; box-shadow: none; }
+  .evidencia, .veredicto { break-inside: avoid; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; }
   .incert { color: #333 !important; }
-  .descargo-fijo { border-left: 3px solid #000 !important; }
+  .veredicto::before, .marca, .muestra { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+  /* Con una consulta hecha: una hoja que se puede dejar en un mesón, y detrás el respaldo. */
+  .con-hoja .cabecera, .con-hoja footer, .con-hoja #panel-respuesta, .con-hoja .advertencia,
+  .con-hoja .cifras, .con-hoja .inventario, .con-hoja .bloque-comuna,
+  .con-hoja #panel-detalle > .incert { display: none !important; }
+  .con-hoja { display: flex; flex-direction: column; }
+  .con-hoja .hoja { display: block; order: -1; break-after: page; }
+  .con-hoja #detalle-ficha { border: 0; padding: 0; }
+  .con-hoja #detalle-ficha::before { content: 'Respaldo: qué dice cada fuente'; font-size: 15pt; font-weight: 800; display: block; margin-bottom: 6mm; }
+  .con-hoja #detalle-ficha > .veredicto, .con-hoja #detalle-ficha > .por-que,
+  .con-hoja #detalle-ficha > .fuentes-punto { display: none; }
+  .letra-chica > summary { display: none; }
+  .hoja p { margin: 0 0 2mm; }
+  .hoja h1 { font-size: 17pt; }
+  .hoja h2 { font-size: 11.5pt; margin: 3mm 0 1mm; }
+  .hoja ol { margin: 0; padding-left: 5mm; }
+  .hoja .veredicto { margin: 0 0 3mm; padding: 0; border-radius: 0; }
+  .hoja .veredicto::before { margin: 0 0 2mm; height: 5mm; }
+  .hoja-sitio { font-size: 9pt; }
+  .hoja-doble { display: grid; grid-template-columns: 1.7fr 1fr; gap: 4mm; align-items: start; }
+  .hoja-marco { position: relative; height: 68mm; overflow: hidden; border: 1px solid #333; }
+  .hoja-mapa { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hoja-cruz { position: absolute; left: 50%; top: 50%; width: 9mm; height: 9mm; margin: -4.5mm 0 0 -4.5mm;
+               border: 1mm solid #000; border-radius: 50%; box-shadow: 0 0 0 .5mm #fff, inset 0 0 0 .5mm #fff; }
+  .hoja .leyenda { border: 0; padding: 0; font-size: 9pt; }
+  .hoja .fuentes-punto { font-size: 9.5pt; }
+  .hoja .fuentes-punto li { padding: 1mm 0; grid-template-columns: 5mm 45mm 1fr; }
+  .hoja .fuentes-punto li > span:last-child { grid-column: 3; color: #222; }
+  .hoja-pie { font-size: 8.5pt; margin-top: 3mm !important; }
 }
 
 /* Para qué sirve, antes de que alguien lo use. El caso principal no es la
    emergencia sino la decisión previa, y decirlo cambia quién lo consulta. */
 .para-que {
-  font-size: var(--paso-3); line-height: 1.45; margin: 0 0 .7rem;
-  padding: .6rem .8rem; border-radius: var(--radio);
-  background: color-mix(in srgb, var(--acento) 10%, var(--panel));
-  border: 1px solid color-mix(in srgb, var(--acento) 30%, transparent);
+  font-size: var(--paso-5); line-height: 1.4; margin: 0; padding: .2rem 0; text-wrap: pretty;
 }
 
 .m-derivadas { background: repeating-linear-gradient(45deg,
@@ -756,6 +840,8 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 /* Guía ciudadana (que-hacer.html). La fuente va chica pero visible: cada punto
    tiene que poder comprobarse sin salir de la página. */
 .fuente { font-size: var(--paso-3); color: var(--tinta-suave); }
+/* Dentro de un párrafo la caja se montaba sobre la línea de arriba. */
+span.fuente { display: inline; margin: 0; padding: 0; background: none; border: 0; }
 .guia-numeros { font-size: var(--paso-5); }
 .guia-reclamos dt { font-weight: 700; margin-top: .9rem; }
 .guia-reclamos dd { margin: .2rem 0 0 0; }
@@ -764,7 +850,7 @@ body.base-satelite .maplibregl-ctrl-attrib a { color: #eaf4ff; }
 #descargas-lista a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 
 /* ------------------------------------------------------------- región ---- */
-.selector-region { font-size: var(--paso-3); font-weight: 600; }
+.selector-region { font-size: var(--paso-3); font-weight: 600; color: var(--banda-texto); }
 .selector-region select {
   min-height: 44px; margin-left: .3rem; padding: .3rem .6rem; font: inherit;
   color: var(--tinta); background: var(--panel);

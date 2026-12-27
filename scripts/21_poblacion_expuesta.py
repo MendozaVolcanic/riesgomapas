@@ -83,6 +83,9 @@ NOMBRE_FENOMENO = {
     "anegamiento": "Área de riesgo por anegamiento del plan regulador",
     "litoral": "Área de riesgo por inundación litoral del plan regulador",
     "napa_freatica": "Área de riesgo por napa freática alta del plan regulador",
+    # El plan la restringe y no dice por qué; que sea agua lo pone sólo la capa nacional.
+    # Sumada al desborde, San Pedro de la Paz pasaba de 2.400 a 17.100 personas.
+    "sin_amenaza_declarada": "Zona que el plan regulador restringe por riesgo sin decir de qué",
 }
 
 
@@ -190,6 +193,9 @@ def main() -> None:
     a = _leer(CAPA_A)
     proc_a = json.loads(CAPA_A.read_text(encoding="utf-8"))["procedencia"]
     a = a[a["es_inundacion"].astype(bool)].to_crs(CRS_M)
+    if "amenaza_declarada" in a:
+        # Sólo las que no la declaran traen el campo, en falso.
+        a.loc[a["amenaza_declarada"].notna(), "tipo_hidrico"] = "sin_amenaza_declarada"
     desconocidos = set(a["tipo_hidrico"]) - set(NOMBRE_FENOMENO)
     if desconocidos:
         raise SystemExit(f"tipo_hidrico sin nombre para el visor: {sorted(desconocidos)}")

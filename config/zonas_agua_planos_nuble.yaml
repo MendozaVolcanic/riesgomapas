@@ -1,0 +1,121 @@
+# Las zonas ligadas al agua de los planes propuestos de Ñuble. Mismas claves que
+# zonas_agua_planos.yaml, más las que hacen falta para ubicar la hoja en el mismo script 32.
+#
+# modo:   rayado      contorno con rayas separadas `separacion` puntos del PDF
+#         faja        líneas paralelas a un cauce; `descontar` son las zonas de riesgo cuyo borde
+#                     repite la misma capa
+#         trama       trama pareja; `cierre` es el hueco entre trazos, en medios puntos del PDF
+# leyenda_dibujada: el nombre está dibujado y no es texto del PDF: se leyó a ojo.
+# leyenda_en: rectángulo de la hoja donde está la leyenda. Su muestra no es territorio.
+# grilla: capa que la dibuja; por eje, en qué dirección de la hoja avanza, valor de la primera
+#         línea y paso. `rotulos`: cuántos rótulos impresos dicen lo mismo y cuántos no.
+# calles: capas con las calles que ya existen, para comparar con OpenStreetMap.
+
+procedencia:
+  fuente: Planos de plan regulador en trámite de Quillón (agosto de 2026) y Quirihue (abril de 2022), del registro de Evaluación Ambiental Estratégica
+  url: https://eae.mma.gob.cl/reporte-general
+  metodo: Contornos tomados de los trazos del PDF original, capa por capa. Hoja ubicada con las líneas de su grilla y comprobada con calles de OpenStreetMap, en bloques de 600 m.
+  fecha_dato: agosto de 2026 (Quillón) y abril de 2022 (Quirihue)
+  incertidumbre: >-
+    Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla,
+    diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.
+
+leyendas:
+  quillon:
+    - codigo: null
+      nombre: 'Área de riesgo de inundación por desborde de cauces'
+      clase: riesgo
+      fenomeno: inundación
+      modo: rayado
+      capa: '^_AP-Riesgo desborde$'
+      separacion: 18
+    - codigo: null
+      nombre: 'Área de riesgo de inundación por anegamiento'
+      clase: riesgo
+      fenomeno: anegamiento
+      modo: contorno
+      capa: '^_AP-Riesgo de anegamiento$'
+      nota: 'La mancha más grande incluye la laguna Avendaño, que es agua permanente: así la dibuja el plano.'
+    - codigo: null
+      nombre: 'Humedal urbano Laguna Avendaño (Resolución exenta N° 1.377 del Ministerio de Medio Ambiente de 2021)'
+      clase: proteccion
+      fenomeno: humedal
+      modo: rayado
+      capa: '^_AP-Humedal protegido-MMA$'
+      separacion: 18
+  quirihue:
+    - &quirihue_inundacion
+      codigo: AR3
+      nombre: 'Área de riesgo de inundación y protección de cauces: parte dibujada como riesgo de inundación'
+      leyenda_dibujada: true
+      clase: riesgo
+      fenomeno: inundación
+      modo: trama
+      capa: '^Areas_de_Riesgo_Inundación_Fluvial$'
+      cierre: 9
+      nota: 'La leyenda junta riesgo de inundación y protección de cauces en el código AR3. El plano los dibuja en capas distintas, y acá van separados.'
+    - &quirihue_anegamiento
+      codigo: AR2
+      nombre: 'Área de riesgo de anegamiento'
+      leyenda_dibujada: true
+      clase: riesgo
+      fenomeno: anegamiento
+      modo: trama
+      capa: '^Areas_de_Riesgo_Anegamiento$'
+      cierre: 25
+      sin_hoyos: true      # los que quedan son rótulos y calles tapando la trama, no islas (mirado en el PDF)
+    - codigo: AR3
+      nombre: 'Área de riesgo de inundación y protección de cauces: faja de protección de cauces'
+      leyenda_dibujada: true
+      clase: proteccion
+      fenomeno: protección de cauce
+      modo: faja
+      capa: '^ZPC$'
+      separacion: 6
+      descontar: [*quirihue_inundacion, *quirihue_anegamiento]
+      nota: 'Es la faja que el plan deja a cada lado de las quebradas donde su estudio no identificó riesgo de inundación. La leyenda usa el mismo código AR3 para las dos cosas.'
+
+# Trámite revisado el 27-dic-2026: oficio 541 del municipio de Quillón (10-ago-2026) y decreto 3599; decreto 2200 de
+# Quirihue (16-jun-2025) e hito «Informe Técnico SEREMI MINVU» 17/2025, del 24-jun-2025, en portalipt-api.minvu.cl.
+planos:
+- archivo: quillon-areas-restringidas-2026
+  leyenda: quillon
+  comuna: Quillón
+  localidad: Quillón
+  situacion: propuesta, todavía no rige
+  tramite:
+    texto: 'Actualización: el concejo municipal aprobó el anteproyecto y la evaluación ambiental terminó en junio de 2026. El portal del ministerio la tiene en desarrollo.'
+    url: https://eae.mma.gob.cl/file/479
+  fecha: 'agosto de 2026'
+  informe: versión final del anteproyecto
+  carpeta: levantamiento_2026-12_planos-tramite/quillon/planos/Planimetría
+  pdf: 'PRC_Quillon-Plano Áreas Restringidas.pdf'
+  pdf_url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Planos_PRC Quillón.rar
+  pagina: 1
+  epsg: 'EPSG:32718'
+  leyenda_en: [0, 3240, 2494, 3742]
+  # Los rótulos dicen 723000, 724000, 724000, 725000... hasta 729000: el 724000 se repite y los
+  # seis que siguen quedan un kilómetro bajos. La serie buena es la de los dos primeros.
+  grilla: {capa: '^UTM$', este: [y, 723000, 1000], lineas_este: 8, norte: [x, 5927000, 1000], lineas_norte: 6,
+    rotulos: {iguales: 16, distintos: 12}}
+  calles: 'VIALIDAD (LOCAL|COLECTORA|SERVICIO|TRONCAL) EXISTENTE$|^Caminos|^Pasajes$'
+- archivo: quirihue-zonificacion-2022
+  leyenda: quirihue
+  comuna: Quirihue
+  localidad: Quirihue
+  situacion: propuesta, todavía no rige
+  tramite:
+    texto: 'Actualización: el concejo municipal la aprobó en febrero de 2025, pero el informe técnico de la autoridad regional de Vivienda, de junio de 2025, fue desfavorable. El portal del ministerio la tiene en desarrollo.'
+    url: https://portalipt.minvu.cl/instrumentos/2460
+  fecha: 'abril de 2022'
+  informe: versión final del anteproyecto
+  carpeta: levantamiento_2026-12_puntos-ciegos/nuble-araucania/eae/quirihue
+  pdf: '04_Versión_final_Anteproyecto_Plano_PRC_Quirihue.pdf'
+  pdf_url: https://eae.mma.gob.cl/storage/documents/04_Versión final Anteproyecto_Plano_PRC Quirihue.pdf
+  pagina: 1
+  epsg: 'EPSG:32718'
+  leyenda_en: [2050, 1340, 2384, 3370]
+  # Acá los rótulos son dibujos: el valor de la primera línea se leyó a ojo (718 500 E y 5 985 000 N).
+  grilla: {capa: '^Cuadricula Coordenadas$', este: [x, 718500, 500], lineas_este: 10, norte: [y, 5985000, -500],
+    lineas_norte: 13, rotulos: {iguales: 0, distintos: 0}}
+  calles: '^CAMINO PRINCIPAL$|^PREDIOS$'

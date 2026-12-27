@@ -1,0 +1,62 @@
+{
+ "paneles": {
+  "Z1": {
+   "este_m": -11.7,
+   "norte_m": 0.2,
+   "desvio_m": 11.7,
+   "calce": 0.096,
+   "segundo": 0.079,
+   "sirve": false
+  },
+  "Z2": {
+   "este_m": -0.8,
+   "norte_m": -38.0,
+   "desvio_m": 38.0,
+   "calce": 0.035,
+   "segundo": 0.034,
+   "sirve": false
+  },
+  "Z3": {
+   "este_m": -14.6,
+   "norte_m": 0.3,
+   "desvio_m": 14.6,
+   "calce": 0.042,
+   "segundo": 0.021,
+   "sirve": true
+  },
+  "Z4": {
+   "este_m": -7.0,
+   "norte_m": 4.9,
+   "desvio_m": 8.5,
+   "calce": 0.064,
+   "segundo": 0.035,
+   "sirve": true
+  },
+  "Z5": {
+   "este_m": -9.4,
+   "norte_m": 2.4,
+   "desvio_m": 9.7,
+   "calce": 0.087,
+   "segundo": 0.035,
+   "sirve": true
+  },
+  "Z6": {
+   "este_m": -10.1,
+   "norte_m": 6.1,
+   "desvio_m": 11.8,
+   "calce": 0.075,
+   "segundo": 0.053,
+   "sirve": true
+  },
+  "Z7": {
+   "este_m": -7.1,
+   "norte_m": 2.4,
+   "desvio_m": 7.5,
+   "calce": 0.07,
+   "segundo": 0.021,
+   "sirve": true
+  }
+ },
+ "error_declarado_m": 15,
+ "como": "el mayor desvío entre los paneles medidos, redondeado hacia arriba a 5 m"
+}

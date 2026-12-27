@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/nuble/riesgomapas-nuble.gpkg",
- "gpkg_kb": 1384,
- "sha256": "891547aae4f50f578440b18db462755234d2a34801d4290bdb419a4dc0d8e9ef",
+ "gpkg_kb": 1820,
+ "sha256": "4bb6ce811d83b050a3cf423d120e1565d5dee0dd08f0fb3a9c55aeae445e66d6",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 116,
    "geojson": "data/nuble/areas-riesgo-inundacion.geojson",
    "kml": "descargas/nuble/a_plan_regulador.kml",
-   "kml_kb": 482
+   "kml_kb": 478
   },
   {
    "capa": "a_trazado_nuestro",
@@ -22,13 +22,22 @@
    "kml_kb": 770
   },
   {
+   "capa": "a_plan_propuesto_no_rige",
+   "titulo": "Zonas de agua en planes propuestos (no rigen)",
+   "evidencia": "A, propuesta sin efecto legal",
+   "elementos": 140,
+   "geojson": "data/nuble/propuestas/zonas-agua.geojson",
+   "kml": "descargas/nuble/a_plan_propuesto_no_rige.kml",
+   "kml_kb": 458
+  },
+  {
    "capa": "b_huella_satelite",
    "titulo": "Agua vista por satélite: 26-06-2023, 25-08-2023",
    "evidencia": "B, observado",
    "elementos": 249,
    "geojson": "data/nuble/sar/huella-observada.geojson",
    "kml": "descargas/nuble/b_huella_satelite.kml",
-   "kml_kb": 567
+   "kml_kb": 561
   },
   {
    "capa": "d_puntos_criticos",
@@ -37,7 +46,16 @@
    "elementos": 379,
    "geojson": "data/nuble/puntos-criticos-inundacion.geojson",
    "kml": "descargas/nuble/d_puntos_criticos.kml",
-   "kml_kb": 356
+   "kml_kb": 380
+  },
+  {
+   "capa": "d_calles_que_se_anegan",
+   "titulo": "Calles que se anegan con la lluvia, según SENAPRED",
+   "evidencia": "D, operacional; no es desborde de un río",
+   "elementos": 227,
+   "geojson": "data/nuble/calles-anegadas.geojson",
+   "kml": "descargas/nuble/d_calles_que_se_anegan.kml",
+   "kml_kb": 173
   }
  ]
 }

@@ -247,6 +247,19 @@ INSTRUMENTO_DE_CAPA = getattr(_T, "INSTRUMENTO_DE_CAPA", {})
 # (capa, ZONA) -> texto. Sólo donde hizo falta: qué más nombra la zona, y qué quedó en duda.
 OTRAS_AMENAZAS = getattr(_T, "OTRAS_AMENAZAS", {})
 NOTAS_DUDA = getattr(_T, "NOTAS_DUDA", {})
+SIN_AMENAZA_DECLARADA = getattr(_T, "SIN_AMENAZA_DECLARADA", set())
+NOMBRA_OTRA_AMENAZA = getattr(_T, "NOMBRA_OTRA_AMENAZA", {})
+_NO_EDIFICA = re.compile(r"no\s+edificab|no\s+se\s+permit\w*\s+ning[uú]n|ning[uú]n\s+uso\s+de\s+suelo\s+permitido", re.I)
+
+
+def no_edificable(props: dict) -> str | None:
+    """La frase del plan que no deja construir, tal como viene. «Área de riesgo» condiciona y no
+    prohíbe, y el visor lo dice así: donde el propio texto prohíbe, tiene que decir lo contrario."""
+    for campo in ("usos_permitidos", "nombre"):
+        for frase in re.split(r"(?<=\.)\s+", props.get(campo) or ""):
+            if _NO_EDIFICA.search(frase):
+                return frase.strip().rstrip(".")
+    return None
 # La Araucanía publica cinco áreas repetidas; corregirlo cambia sus cifras y va aparte.
 REPETIDOS_UNA_VEZ = getattr(_T, "REPETIDOS_UNA_VEZ", False)
 
@@ -377,6 +390,12 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
                 # La nota explica de dónde sale el fenómeno: el título queda con el nombre.
                 props["nota_fuente"] = NOTAS_DUDA[corta]
                 props["clasificacion"] = props["nombre"]
+            if corta in SIN_AMENAZA_DECLARADA:
+                props["amenaza_declarada"] = False
+            if corta in NOMBRA_OTRA_AMENAZA:
+                props["el_plan_la_llama"] = NOMBRA_OTRA_AMENAZA[corta]
+            if texto := no_edificable(props):
+                props["no_deja_construir"] = texto
             # El mismo polígono en dos capas (un plan y su seccional) se publica una vez.
             anillo = g["coordinates"][0] if g["type"] == "Polygon" else g["coordinates"][0][0]
             huella = (tipo, centroide(g), len(anillo))

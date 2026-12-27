@@ -14,46 +14,17 @@
 
 <header class="cabecera">
   <div class="cabecera-interior">
-    <p class="eyebrow">Prototipo abierto</p>
-    <!-- Se llena desde regiones.js. Cambiar de región recarga la página. -->
-    <label class="selector-region">Región:
-      <select id="region" autocomplete="off"></select></label>
+    <div class="cabecera-fila">
+      <p class="eyebrow">Proyecto abierto</p>
+      <!-- Se llena desde regiones.js. Cambiar de región recarga la página. -->
+      <label class="selector-region">Región:
+        <select id="region" autocomplete="off"></select></label>
+    </div>
     <h1>¿Se inunda donde vivo?</h1>
-    <p class="sub">Reúne la información de inundaciones que ya es pública pero está
-       repartida en informes que nadie abre. Cada dato dice de dónde salió y de
-       cuándo es.</p>
-    <div class="linea-agua" aria-hidden="true"></div>
-  </div>
-</header>
-
-<main>
-  <!-- Dos pestañas, y la razón es de comunicación, no de espacio.
-       Quien llega quiere una respuesta, no un expediente: la primera pestaña
-       contesta y nada más. Pero la respuesta corta sola sería una autoridad sin
-       respaldo, y este proyecto se sostiene justamente en mostrar de dónde sale
-       cada cosa — por eso la evidencia completa no se elimina, se mueve a la
-       segunda pestaña, entera y a un toque de distancia. -->
-  <div class="pestanas" role="tablist" aria-label="Secciones del visor">
-    <button class="pestana" role="tab" id="tab-respuesta"
-            aria-controls="panel-respuesta" aria-selected="true">¿Se inunda?</button>
-    <button class="pestana" role="tab" id="tab-detalle"
-            aria-controls="panel-detalle" aria-selected="false" tabindex="-1">
-      Detalle y fuentes</button>
-  </div>
-
-<section id="panel-respuesta" role="tabpanel" aria-labelledby="tab-respuesta"
-         tabindex="0">
-
-  <!-- Sólo la primera vez, y si no se puede deducir (ver region.js). -->
-  <section class="buscador" id="elige-region" aria-labelledby="elige-region-titulo" hidden>
-    <h2 id="elige-region-titulo">¿En qué región queda el lugar?</h2>
-    <div class="acciones" id="elige-region-botones"></div>
-    <p class="nota">También puedes escribir tu comuna acá abajo o usar tu ubicación.
-       Así baja a tu aparato sólo lo de esa región.</p>
-  </section>
-
-  <section class="buscador" id="buscador">
-    <label for="q">Escribe tu dirección, sector o localidad</label>
+    <p class="sub">Busca un lugar y mira qué dicen los mapas y registros públicos, de cuándo
+       son y cuánto se equivocan.</p>
+  <section class="buscador buscador-cabecera" id="buscador">
+    <label for="q">Dirección, sector o localidad</label>
     <div class="fila">
       <div class="campo-sugerencias">
         <input id="q" type="search" autocomplete="off" enterkeyhint="search"
@@ -70,42 +41,73 @@
     </button>
     <p class="estado" id="estado" role="status" aria-live="polite"></p>
   </section>
+  </div>
+</header>
 
-  <!-- El descargo va acá, visible siempre y antes de la primera consulta. Al
-       final de la página llegaba tarde: quien busca su dirección lee el
-       veredicto y se va. -->
-  <!-- El uso principal de esto no es la emergencia sino la decisión previa:
-       antes de comprar un sitio, antes de construir, antes de firmar. Durante
-       una inundación la gente ya no puede actuar sobre esa información. -->
-  <p class="para-que">Útil <strong>antes de comprar un sitio o de
-     construir</strong>: te dice qué dicen los estudios que existen sobre ese
-     lugar, con su fecha y su método — y también qué estudios <em>no</em>
-     existen, que es información igual de valiosa para reclamarla.</p>
+<main>
+  <!-- Dos pestañas, y la razón es de comunicación, no de espacio.
+       Quien llega quiere una respuesta, no un expediente: la primera pestaña
+       contesta y nada más. Pero la respuesta corta sola sería una autoridad sin
+       respaldo, y este proyecto se sostiene justamente en mostrar de dónde sale
+       cada cosa. Por eso la evidencia completa no se elimina, se mueve a la
+       segunda pestaña, entera y a un toque de distancia. -->
+  <div class="pestanas" role="tablist" aria-label="Secciones del visor">
+    <button class="pestana" role="tab" id="tab-respuesta"
+            aria-controls="panel-respuesta" aria-selected="true">¿Se inunda?</button>
+    <button class="pestana" role="tab" id="tab-detalle"
+            aria-controls="panel-detalle" aria-selected="false" tabindex="-1">
+      Detalle y fuentes</button>
+  </div>
 
+<section id="panel-respuesta" role="tabpanel" aria-labelledby="tab-respuesta"
+         tabindex="0">
+
+  <!-- Sólo la primera vez, y si no se puede deducir (ver region.js). -->
+  <section class="buscador" id="elige-region" aria-labelledby="elige-region-titulo" hidden>
+    <h2 id="elige-region-titulo">¿En qué región queda el lugar?</h2>
+    <div class="acciones" id="elige-region-botones"></div>
+    <p class="nota">También puedes escribir tu comuna acá arriba o usar tu ubicación.
+       Así baja a tu aparato sólo lo de esa región.</p>
+  </section>
+
+
+  <!-- El descargo va arriba, visible siempre y antes de la primera consulta. Al final de la
+       página llegaba tarde: quien busca su dirección lee la respuesta y se va. -->
   <p class="descargo-fijo">Esto <strong>no es información oficial del Estado</strong>
      y <strong>no es un pronóstico</strong>. Es un proyecto abierto y personal.
      En emergencia, haz caso a SENAPRED y a tu municipalidad.</p>
 
+  <!-- La respuesta y el mapa van juntos: lado a lado en un computador, y en un celular el
+       mapa justo debajo. Antes había cuatro bloques entremedio y quien leía «estás en un área
+       de riesgo» no veía dónde. -->
+  <div class="columnas">
+    <div class="col-respuesta">
+  <p class="para-que">Sirve <strong>antes de comprar un sitio, arrendar o construir</strong>. También te
+     dice qué estudios <em>no</em> existen, para que puedas pedirlos.</p>
+  <!-- Cómo se lee la respuesta, antes de tenerla. Los mismos tres dibujos que usa la cinta. -->
+  <ul class="claves" aria-label="Las tres respuestas posibles">
+    <li><span class="clave v-alto"></span><span><strong>Hay evidencia en este lugar.</strong> Lo marca un
+      plan regulador, un estudio, un satélite o varios registros.</span></li>
+    <li><span class="clave v-medio"></span><span><strong>Hay señales, pero no es seguro.</strong> Algo pasó
+      cerca, o el mapa no es claro justo ahí.</span></li>
+    <li><span class="clave v-sindato"></span><span><strong>No lo sabemos.</strong> Ninguna fuente lo dice.
+      No es una buena noticia: es un dato que falta.</span></li>
+  </ul>
   <section class="respuesta oculto" id="respuesta" tabindex="-1"></section>
+    </div>
 
-  <!-- El visor contesta «¿se inunda?», pero sin decir qué hacer con la
-       respuesta deja a la persona sola. La guía va siempre visible, no sólo
-       tras una consulta: se necesita también durante la emergencia. -->
-  <a class="enlace-catalogo" href="que-hacer.html">
-    <strong>¿Y ahora qué hago? →</strong>
-    <span>Qué hacer antes, durante y después de una inundación, y a quién
-    reclamar, con la ley que lo respalda.</span>
-  </a>
-
-  <!-- Los controles de capas van ARRIBA del mapa, no flotando encima.
-       Flotando chocaban con los controles propios de MapLibre (la barra de
-       escala, que va abajo a la izquierda con z-index 2) y tapaban las últimas
-       casillas: eran invisibles y no se dejaban tocar. Además, en un celular una
-       leyenda flotante se come media pantalla de mapa. -->
-  <details class="plegable capas-plegable con-region">
-  <summary>Capas del mapa y fondo</summary>
+    <div class="col-mapa con-region">
+  <section class="mapa-envoltorio">
+    <div id="mapa" role="region" aria-label="Mapa de exposición a inundaciones"></div>
+  </section>
+  <!-- Qué es cada color de lo que está a la vista. La escribe app.js. -->
+  <section class="leyenda" id="leyenda" aria-label="Leyenda del mapa"></section>
+  <!-- Los controles van fuera del mapa: flotando encima chocaban con los de MapLibre y en un
+       celular se comían media pantalla. -->
+  <details class="plegable capas-plegable">
+  <summary>Cambiar lo que se ve en el mapa</summary>
   <section class="capas" aria-label="Capas del mapa">
-    <p class="capas-titulo" id="base-titulo">Mapa base</p>
+    <p class="capas-titulo" id="base-titulo">Fondo</p>
     <!-- El satelital no es decoración: sobre la imagen se ve si la mancha cae
          encima de casas o de un potrero, que es lo que la gente quiere saber. -->
     <div class="capas-fila" role="radiogroup" aria-labelledby="base-titulo">
@@ -115,33 +117,31 @@
         Satélite, color real</label>
     </div>
 
-    <p class="capas-titulo">Capas del mapa</p>
     <!-- Las capas van AGRUPADAS por lo que son, no en una lista plana.
          Una lista de siete casillas obliga a saber de antemano qué es cada cosa;
          agrupadas, el grupo mismo explica el peso de lo que enciendes. Y cada
          capa lleva su peso legal escrito, porque es la diferencia que más
          consecuencias tiene y la que nadie adivina. -->
     <div class="grupo-capas">
-      <p class="grupo-titulo">⚖️ Lo que dice la norma
+      <p class="grupo-titulo">Lo que dice la norma
         <span class="grupo-nota">tiene consecuencias legales sobre tu terreno</span></p>
       <div class="capas-fila">
         <label class="chip"><input type="checkbox" id="cap-areas" checked>
           <span class="muestra m-areas"></span> Área de riesgo del Plan Regulador
           <span class="sello sello-vigente">vigente</span></label>
         <label class="chip"><input type="checkbox" id="cap-derivadas">
-          <span class="muestra m-derivadas"></span> Láminas que vectorizamos
-          <span class="sello sello-derivado">derivado</span></label>
+          <span class="muestra m-derivadas"></span> Zonas que dibujamos desde planos en papel
+          <span class="sello sello-derivado">trazado nuestro</span></label>
       </div>
-      <p class="capas-nota" id="nota-pesos-legales">Sólo el instrumento
-         <strong>vigente</strong> rige hoy sobre el territorio.
-         <strong>Derivado</strong> significa que el organismo publicó esa
-         cartografía sólo como figura impresa y la geometría la construimos
-         nosotros: el contenido es suyo, la ubicación es nuestra, y por eso va
-         achurada y no rellena.</p>
+      <p class="capas-nota" id="nota-pesos-legales">La primera la publica el
+         <strong>MINVU</strong>. La segunda existe sólo como plano en papel o imagen: lo que
+         dice es de ese documento, y el dibujo sobre el mapa es <strong>nuestro</strong>, con su
+         error en metros. Algunos de esos planos rigen y otros son estudios: toca la zona para
+         saber cuál es.</p>
     </div>
 
     <div class="grupo-capas">
-      <p class="grupo-titulo">📝 Lo que propone un plan
+      <p class="grupo-titulo">Lo que propone un plan
         <span class="grupo-nota">todavía no rige: puede cambiar</span></p>
       <div class="capas-fila">
         <label class="chip"><input type="checkbox" id="cap-propuestas">
@@ -155,7 +155,7 @@
     </div>
 
     <div class="grupo-capas">
-      <p class="grupo-titulo">🛰️ Lo que se midió
+      <p class="grupo-titulo">Lo que se midió
         <span class="grupo-nota">agua real, con fecha</span></p>
       <div class="capas-fila">
         <label class="chip"><input type="checkbox" id="cap-sar">
@@ -164,11 +164,13 @@
     </div>
 
     <div class="grupo-capas">
-      <p class="grupo-titulo">📰 Lo que registró la prensa o la autoridad
-        <span class="grupo-nota">dónde llegó el agua antes del radar</span></p>
+      <p class="grupo-titulo">Lo que registró la autoridad o la prensa
+        <span class="grupo-nota">a grandes rasgos</span></p>
       <div class="capas-fila">
         <label class="chip"><input type="checkbox" id="cap-doc">
           <span class="muestra m-doc"></span> Inundaciones documentadas</label>
+        <label class="chip"><input type="checkbox" id="cap-dga">
+          <span class="muestra m-dga"></span> Zonas de un estudio de la DGA</label>
       </div>
       <p class="capas-nota nota-doc">Agua en viviendas o calles según una nota de
          prensa o un documento de la autoridad, con fecha y enlace. <strong>No es un
@@ -178,29 +180,34 @@
     </div>
 
     <div class="grupo-capas">
-      <p class="grupo-titulo">📐 Lo que modeló un estudio
+      <p class="grupo-titulo">Lo que modeló un estudio
         <span class="grupo-nota">escenarios, no pronósticos</span></p>
       <div class="capas-fila">
         <label class="chip"><input type="checkbox" id="cap-gore">
-          <span class="muestra m-gore"></span> Modelo regional (~35 m)</label>
+          <span class="muestra m-gore"></span> Modelo regional, a grandes rasgos</label>
         <label class="chip"><input type="checkbox" id="cap-jrc">
-          <span class="muestra m-jrc"></span> Modelo global 100 años (~1 km)</label>
+          <span class="muestra m-jrc"></span> Modelo mundial, muy a grandes rasgos</label>
+        <label class="chip"><input type="checkbox" id="cap-estudio">
+          <span class="muestra m-est"></span> Crecida grande del río Andalién</label>
       </div>
     </div>
 
     <div class="grupo-capas">
-      <p class="grupo-titulo">📍 Lo que reportó el municipio
+      <p class="grupo-titulo">Lo que reportó el municipio
         <span class="grupo-nota">dónde ya hubo problemas</span></p>
       <div class="capas-fila">
         <label class="chip"><input type="checkbox" id="cap-puntos" checked>
-          <span class="muestra m-puntos"></span> Puntos críticos SENAPRED</label>
+          <span class="muestra m-puntos"></span> Donde se desbordó un río o estero</label>
+        <label class="chip"><input type="checkbox" id="cap-calles">
+          <span class="muestra m-calles"></span> Calles que se anegan con la lluvia</label>
         <label class="chip"><input type="checkbox" id="cap-camp">
           <span class="muestra m-camp"></span> Campamentos en área de riesgo</label>
       </div>
+      <p class="capas-nota">Son los «puntos críticos» que cada municipio informa a SENAPRED. Más
+         oscuro es más riesgo; blanco, que lo dan por solucionado.</p>
     </div>
 
     <div class="capas-acciones">
-      <button type="button" class="secundario" id="btn-capas-todas">Encender todo</button>
       <button type="button" class="secundario" id="btn-capas-ninguna">Apagar todo</button>
     </div>
 
@@ -211,10 +218,7 @@
   </section>
 
   </details>
-
-  <!-- La persona elige qué zona guardar y ve el peso ANTES de gastar sus datos.
-       Parte oculto: fondo.js lo muestra si el aparato puede guardar. -->
-  <details class="plegable con-region" id="sin-senal" hidden>
+  <details class="plegable" id="sin-senal" hidden>
   <summary>Guardar el mapa para verlo sin señal</summary>
   <section class="capas" aria-label="Guardar el mapa para verlo sin señal">
     <p class="capas-nota">En una inundación se cortan la luz y la señal. La región
@@ -237,10 +241,20 @@
        lo guardado cuando pasan varios días sin abrirlo.</p>
   </section>
   </details>
+    </div>
 
-  <section class="mapa-envoltorio con-region">
-    <div id="mapa" role="region" aria-label="Mapa de exposición a inundaciones"></div>
-  </section>
+    <!-- Qué hacer y qué dice cada fuente. En celular va después del mapa. -->
+    <section class="respuesta oculto col-sigue" id="respuesta-sigue" aria-label="Qué hacer y qué dice cada fuente"></section>
+
+    <!-- Siempre visible, no sólo tras una consulta: se necesita también en la emergencia. -->
+    <div class="col-pie">
+  <a class="enlace-catalogo" href="que-hacer.html">
+    <strong>¿Y ahora qué hago? →</strong>
+    <span>Qué hacer antes, durante y después de una inundación, y a quién
+    reclamar, con la ley que lo respalda.</span>
+  </a>
+    </div>
+  </div>
 
 </section><!-- /panel-respuesta -->
 
@@ -253,16 +267,16 @@
     <p class="nota">Busca tu dirección en la pestaña <strong>«¿Se inunda?»</strong>
        y acá va a aparecer todo lo que dice cada fuente sobre ese punto: qué
        declaró el plan regulador, qué midió el satélite, qué modeló cada estudio
-       y qué registró el municipio — cada uno con su año y su método.</p>
+       y qué registró el municipio, cada uno con su año y su método.</p>
   </section>
 
   <div class="acciones" id="acciones-detalle">
     <button type="button" class="secundario" id="btn-imprimir">
       Imprimir o guardar como PDF</button>
   </div>
-  <p class="incert">El PDF sirve para llevarlo a la Dirección de Obras de tu
-     municipalidad, adjuntarlo a un reclamo o mostrárselo a quien te vende el
-     terreno: lleva las fuentes, las fechas y los márgenes de error.</p>
+  <p class="incert">La primera página trae la respuesta, el mapa y qué pedir. Sirve para
+     llevarla a la Dirección de Obras de tu municipalidad, adjuntarla a un reclamo o
+     mostrársela a quien te vende el terreno. Detrás va el respaldo de cada fuente.</p>
 
   <!-- Las cifras se calculan de los datos cargados, no van escritas a mano:
        si el pipeline cambia, la portada no puede quedar mintiendo. -->
@@ -301,7 +315,7 @@
        la Ordenanza General exige, firmado por un profesional especialista, para
        poder declarar un área de riesgo en un plan regulador. Otros son
        aproximaciones de un modelo global que nunca miró tu comuna. Por eso cada
-       capa lleva pegado de dónde viene, de qué año es y cuánto se equivoca — para
+       capa lleva pegado de dónde viene, de qué año es y cuánto se equivoca: para
        que sepas cuál estás mirando antes de decidir nada.</p>
 
     <p><strong>Mira la mancha, no su borde.</strong> El borde es donde un estudio
@@ -348,7 +362,7 @@
     <p>Que deje de hacer falta. Chile no tiene un mapa nacional de inundaciones,
        y armar esto con datos públicos nos tomó a dos personas sin presupuesto:
        la prueba de que se puede hacer, y de que debería hacerlo bien quien
-       corresponde — la <strong>DGA</strong> para la amenaza, el
+       corresponde: la <strong>DGA</strong> para la amenaza, el
        <strong>MINVU</strong> para el instrumento, <strong>SENAPRED</strong> para
        la alerta.</p>
     <p><strong>El día que exista un visor oficial de inundaciones y este sitio se
@@ -356,6 +370,10 @@
   </section>
 </section><!-- /panel-detalle -->
 </main>
+
+<!-- Sólo se ve al imprimir. La arma app.js con la última consulta: una página que se
+     pueda dejar en la Dirección de Obras, y detrás el respaldo de cada fuente. -->
+<section id="hoja" class="hoja" aria-hidden="true"></section>
 
 <footer>
   <p><strong>Nicolás Mendoza y Roberto Laregla</strong>, geólogos · proyecto

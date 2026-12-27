@@ -67,7 +67,8 @@ def grupo_de_estado(estado: str | None) -> str:
 def sin_cartografia(comunas: list[dict]) -> list[str]:
     return [c["comuna"] for c in comunas
             if not (c.get("poligonos_area_riesgo") or c.get("poligonos_vectorizados_por_nosotros")
-                    or c.get("planos_georreferenciados") or c.get("laminas_localizadas"))]
+                    or c.get("planos_georreferenciados") or c.get("laminas_localizadas")
+                    or c.get("zonas_agua_propuestas") or c.get("zonas_dga") or c.get("estudio_rio"))]
 
 
 def con_plan_en_geoide(comunas: list[dict], sin_mapa: list[str]) -> list[str]:
@@ -107,6 +108,8 @@ def main() -> None:
     catalogo = _j("catalogo-documentos.json")["comunas"]
     puntos = _j("puntos-criticos-inundacion.geojson")["features"]
     camp = _j("campamentos-inundacion.geojson")["features"]
+    rio = [f for f in _j("estudio-andalien.geojson", {"features": []})["features"] if f["properties"]["clase"] == "mancha"]
+    dga = _j("zonas-dga.geojson", {"features": []})["features"]
     gore = _j("gore/amenaza-inundacion.geojson", {"features": []})["features"]
     sar = _j("sar/indice.json", {})
     cfg = cargar_config()
@@ -123,7 +126,8 @@ def main() -> None:
         "poligonos": len(areas),
         # Río, napa, drenaje y mar son fenómenos distintos (REGLAS §1.4).
         "por_fenomeno": dict(Counter(
-            f["properties"]["tipo_hidrico"] for f in areas).most_common()),
+            f["properties"]["tipo_hidrico"] if f["properties"].get("amenaza_declarada") is not False
+            else "sin_amenaza_declarada" for f in areas).most_common()),
         "comunas": len(por_comuna),
         "con_resolucion": sorted((d for d in por_comuna.values() if d["instrumento"]),
                                  key=lambda d: d["comuna"]),
@@ -209,6 +213,10 @@ def main() -> None:
             "proteccion": sum(f["properties"]["clase"] == "proteccion" for f in propuestas),
             "comunas": len({f["properties"]["comuna"] for f in propuestas}),
         },
+        "estudio_rio": {"rio": rio[0]["properties"]["rio"], "anio": rio[0]["properties"]["anio"],
+                        "comunas": sorted(f["properties"]["comuna"] for f in rio)} if rio else None,
+        "zonas_dga": {"poligonos": len(dga), "comunas": len({f["properties"]["comuna"] for f in dga}),
+                      "rios": sorted({f["properties"]["rio"] for f in dga})},
         "documentos": documentos,
         "sin_cartografia": [con_tildes(c, nombres) for c in sin_cartografia(comunas)],
         "sin_cartografia_con_plan_en_geoide": [

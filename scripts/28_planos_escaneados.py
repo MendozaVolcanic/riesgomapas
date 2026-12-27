@@ -253,6 +253,10 @@ def corrimiento(p: dict, X, o, epsg: int | None = None) -> tuple[np.ndarray, flo
 def para_visor(f: dict, p: dict) -> dict:
     """El mismo polígono, con los campos que lee la capa de láminas derivadas."""
     q = f["properties"]
+    # «1:2.000» sin comillas en el YAML es un número en base 60: 62.0. Se publicó así un tiempo.
+    numeros = [k for k, v in p["publicar"].items() if not isinstance(v, str)]
+    if numeros:
+        raise SystemExit(f"{p['id']}: en `publicar` faltan comillas en {numeros}")
     return {"type": "Feature", "geometry": f["geometry"], "properties": {
         "clase": q["zona"], "descripcion": q["significado"], "comuna": q["comuna"].upper(),
         "amenaza": "inundación", "fuente": f"{p['titulo']} ({p['estado']})", "url": q["url"],

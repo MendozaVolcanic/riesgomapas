@@ -56,3 +56,12 @@ def test_cada_capa_lleva_su_procedencia():
     t = gpd.read_file(M.SALIDA / M.GPKG, layer="leeme_procedencia")
     assert set(t["capa"]) == set(M.CAPAS) and t["incertidumbre"].str.len().min() > 40
     assert {c["capa"] for c in json.loads((M.SALIDA / "indice.json").read_text(encoding="utf-8"))["capas"]} == set(M.CAPAS)
+
+
+@pytest.mark.parametrize("capa", M.CAPAS)
+def test_el_kml_trae_color_y_nombres_en_palabras(capa):
+    """Sin estilo, Google Earth pinta de blanco opaco; y «CHILLÁN, ARA» no le dice nada a nadie."""
+    kml = (M.SALIDA / f"{capa}.kml").read_text(encoding="utf-8")
+    n = kml.count("<Placemark")
+    assert n and kml.count("<styleUrl>#c") == n and "<PolyStyle><color>59" in kml
+    assert f"<name>{capa}</name>" not in kml

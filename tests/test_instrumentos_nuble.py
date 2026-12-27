@@ -85,10 +85,10 @@ def test_lo_que_no_es_de_agua_no_hereda_el_anio():
 
 def test_las_descargas_llevan_el_instrumento_y_conservan_su_estilo():
     """Regenerar sobre un KML existente lo escribía con otro controlador, que anida los
-    documentos y pierde el estilo: Google Earth lo pinta relleno en vez de sólo el borde."""
+    documentos y pierde el estilo: Google Earth lo pinta de blanco opaco. Va semitransparente, para ver la foto."""
     dl = RAIZ / "web" / "descargas" / "nuble"
     for capa in ("a_plan_regulador", "b_huella_satelite"):
         kml = (dl / f"{capa}.kml").read_text(encoding="utf-8")
-        assert kml.count("<Document") == 1 and "<fill>0</fill>" in kml, capa
+        assert kml.count("<Document") == 1 and "<PolyStyle><color>59" in kml, capa
     kml = (dl / "a_plan_regulador.kml").read_text(encoding="utf-8")
     assert kml.count("instrumento: Plan Regulador Comunal de") == 116

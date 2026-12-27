@@ -1,0 +1,39 @@
+# Mapas de inundación que existen y que no podemos dibujar en el visor, casi siempre
+# porque su licencia prohíbe reproducirlos. Se enlazan en la ficha de la comuna: decir
+# «no hay mapa» donde lo hay es peor que no decir nada.
+#
+# Todos se abrieron y se miraron el 26-dic-2026 (docs/auditorias/2026-12-26-puntos-ciegos).
+# comunas: las que la carta cubre, medido por cruce con el límite del INE. No se dice
+# cuánto, porque esa medida no se controló contra calles.
+
+shoa: &shoa
+  autor: Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)
+  url: https://www.shoa.cl/php/citsu.php
+  que: >-
+    Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo.
+    No habla de ríos.
+  por_que_no_esta: La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.
+
+mapas:
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Lota', anio: 2023, comunas: [Lota]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Chivilingo, Laraquete y Arauco', anio: 2023, comunas: [Arauco, Lota]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Tubul, Llico y Lavapié', anio: 2017, comunas: [Arauco]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Coronel', anio: 2021, comunas: [Coronel]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de San Pedro de la Paz', anio: 2021, comunas: [San Pedro de la Paz, Hualpén]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de las bahías de Concepción y San Vicente', anio: 2013, comunas: [Talcahuano, Hualpén, Penco, Tomé, Concepción]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Dichato', anio: 2016, comunas: [Tomé]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Lebu', anio: 2018, comunas: [Lebu]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Tirúa', anio: 2015, comunas: [Tirúa]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Cobquecura', anio: 2016, comunas: [Cobquecura]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Boca Itata y Perales', anio: 2016, comunas: [Coelemu, Trehuaco, Cobquecura]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Puerto Saavedra', anio: 2014, comunas: [Saavedra, Carahue]}
+  - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Queule y Mehuín', anio: 2020, comunas: [Toltén]}
+  - titulo: 'Tesis sobre susceptibilidad de inundación en Curanilahue'
+    autor: Universidad de Concepción
+    anio: 2025
+    comunas: [Curanilahue]
+    url: https://repositorio.udec.cl/handle/11594/13513
+    que: >-
+      Ordena la ciudad de menos a más propensa a inundarse sumando factores del terreno. No calcula
+      hasta dónde llega el agua (página 59 del PDF).
+    por_que_no_esta: Su licencia no permite publicar versiones modificadas, así que acá sólo la enlazamos.

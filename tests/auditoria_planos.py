@@ -26,7 +26,7 @@ VER = [("Vilcún", "Cajón", "vilcun"), ("Pucón", "Pucón", "pucon"), ("Galvari
 # capa → casilla que la enciende
 CAPAS = {"ar-fill": "cap-areas", "lam-fill": "cap-derivadas", "sar-fill": "cap-sar",
          "gore-fill": "cap-gore", "jrc-fill": "cap-jrc", "camp-fill": "cap-camp",
-         "prop-fill": "cap-propuestas"}
+         "prop-fill": "cap-propuestas", "dga-fill": "cap-dga", "est-fill": "cap-estudio"}  # los puntos (pc-circ, calles-circ) los toca el e2e
 
 
 def abrir(page, base, region):
@@ -114,7 +114,7 @@ def propuestas(page, aud, etq, capturas):
 
 def dibujos(page, aud, etq, region):
     """Cada capa del mapa dice qué es al tocarla."""
-    for cid in list(CAPAS.values()) + ["cap-puntos", "cap-doc"]:
+    for cid in list(CAPAS.values()) + ["cap-puntos", "cap-calles", "cap-doc"]:
         casilla(page, cid, False)
     for capa, cid in CAPAS.items():
         if not page.evaluate("(c) => !!estado.mapa.getLayer(c)", capa):
@@ -123,7 +123,8 @@ def dibujos(page, aud, etq, region):
         casilla(page, cid, True)
         c = page.evaluate("""(id) => {
             const fc = { ar: estado.areasRiesgo, lam: estado.laminas, sar: estado.sar, gore: estado.gore,
-                         jrc: estado.jrc, camp: estado.campamentos, prop: estado.propuestas }[id];
+                         jrc: estado.jrc, camp: estado.campamentos, prop: estado.propuestas,
+                         dga: estado.zonasDga, est: estado.estudioRio }[id];
             for (const f of [...fc.features].sort((a, b) => (b.properties.hectareas || 0) - (a.properties.hectareas || 0))) {
               const poli = f.geometry.type === 'Polygon' ? f.geometry.coordinates : f.geometry.coordinates[0];
               const a = poli[0]; let w = 180, e = -180, s = 90, n = -90;

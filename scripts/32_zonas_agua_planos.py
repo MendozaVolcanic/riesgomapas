@@ -22,9 +22,16 @@ su propia grilla: el ajuste de la grilla daba 0,2 m y las calles lo desmienten, 
 toda la hoja. Un corrimiento así se descuenta y queda escrito en el dato
 (`corregido_m`). Uno chico no se corrige: entra en el error.
 
+En Ñuble (`--region nuble`) no hay GeoTIFF previo: la hoja se ubica acá mismo, con las
+líneas de su grilla. El valor de cada línea va en la configuración y no se toma del rótulo
+a ciegas: en la hoja de Quillón seis de los ocho rótulos de este están corridos un
+kilómetro, y son mayoría. Lo muestran las calles y los vértices del límite urbano que
+trae la ordenanza, que son las dos comprobaciones que esta parte exige.
+
 Requiere: 10_exportar_superposiciones.py; 27_fondo_mapa.py (calles); los PDF de
 data/raw/eae/ y los GeoTIFF del 08 (en un worktree, RIESGOMAPAS_TIF apunta a los de la
-carpeta principal); áreas vigentes del 06 y láminas del 19, para comparar
+carpeta principal); áreas vigentes del 06 y láminas del 19, para comparar. En Ñuble, sólo
+el 27, el 06, el 19 y los PDF que nombra config/zonas_agua_planos_nuble.yaml
 Salida: web/data/<region>/propuestas/zonas-agua.geojson
 """
 from __future__ import annotations
@@ -52,9 +59,10 @@ from shapely.ops import polygonize, transform, unary_union
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, DATA_RAW, RAIZ, WEB_DATA, log, procedencia, solo_para  # noqa: E402
+from comun import DATA_PROC, DATA_RAW, RAIZ, REGION, WEB_DATA, log, procedencia, solo_para  # noqa: E402
 
-CONFIG = RAIZ / "config" / "zonas_agua_planos.yaml"
+CONFIG = RAIZ / "config" / ("zonas_agua_planos.yaml" if REGION == "araucania"
+                            else f"zonas_agua_planos_{REGION}.yaml")
 SALIDA = WEB_DATA / "propuestas" / "zonas-agua.geojson"
 TIFS = Path(os.environ.get("RIESGOMAPAS_TIF") or DATA_PROC / "georreferenciado")
 PX = 2.0                 # píxeles por punto del PDF al dibujar para comprobar
@@ -83,8 +91,11 @@ def tif_de(archivo: str) -> Path:
 # ------------------------------------------------------------------ el PDF
 
 def abrir(hoja: dict):
-    doc = fitz.open(DATA_RAW / "eae" / hoja["pdf"])
-    return doc, doc[hoja["pagina"] - 1]
+    doc = fitz.open(DATA_RAW / hoja.get("carpeta", "eae") / hoja["pdf"])
+    pag = doc[hoja["pagina"] - 1]
+    if "grilla" in hoja:         # una hoja girada mezcla dos sistemas de ejes: se endereza
+        pag.set_rotation(0)
+    return doc, pag
 
 
 def dibujar(pag, escala: float, recorte=None) -> np.ndarray:
@@ -277,9 +288,65 @@ def por_puntos(doc, pag, fila) -> tuple[list, float]:
     return de_mascara(m), None
 
 
-MODOS = {"contorno": por_contorno, "achurado": por_achurado, "color": por_color, "puntos": por_puntos}
+def por_rayado(doc, pag, fila) -> tuple[list, float]:
+    """Contorno con rayas muy separadas: la cara vale si lleva rayas adentro. Rellenar los
+    huecos entre rayas, como en `por_contorno`, taparía también lo que queda entre dos brazos
+    de un estero. El calce es qué parte del largo de las rayas queda dentro de lo elegido."""
+    ds, _ = trazos(doc, pag, fila["capa"])
+    borde = [LineString(q) for d in ds if len(d["items"]) > 4 for it in d["items"]
+             if len(q := puntos_de(it)) > 1 and q[0] != q[-1]]
+    rayas = [LineString(puntos_de(d["items"][0])) for d in ds
+             if len(d["items"]) == 1 and d["items"][0][0] == "l"]
+    rayas = [x for x in rayas if x.length > .5]
+    todas = shapely.STRtree(rayas)
+    caras = []
+    for c in polygonize(shapely.set_precision(unary_union(borde), .01)):
+        dentro = sum(rayas[i].intersection(c).length for i in todas.query(c, predicate="intersects"))
+        # Una raya cada `separacion` puntos da 1/separacion de largo por área.
+        if dentro / c.area > .35 / fila["separacion"]:
+            caras.append(c)
+    g = unary_union(caras).buffer(.05)
+    suyas = [rayas[i] for i in todas.query(box(*fila.get("marco", (0, 0, 1e5, 1e5))), predicate="intersects")]
+    calza = sum(x.intersection(g).length for x in suyas) / sum(x.length for x in suyas)
+    if calza < .97:
+        raise SystemExit(f"«{fila['nombre'][:50]}»: sólo el {calza:.1%} de las rayas queda dentro")
+    return caras, round(calza, 3)
+
+
+def por_faja(doc, pag, fila) -> tuple[list, float]:
+    """Una faja dibujada con líneas paralelas al cauce, sin relleno: se junta lo que hay entre
+    ellas. La misma capa repite el borde de las zonas de riesgo; ésas se descuentan."""
+    ds, _ = trazos(doc, pag, fila["capa"])
+    r = fila["separacion"] / 2 + .2
+    g = unary_union([LineString(q) for d in ds for it in d["items"]
+                     if len(q := puntos_de(it)) > 1]).buffer(r).buffer(-r + .05)
+    for otra in fila["descontar"]:
+        riesgo = unary_union(MODOS[otra["modo"]](doc, pag, otra)[0])
+        g = g.difference(riesgo.buffer(4).buffer(-4).buffer(1))
+    g = g.buffer(-1).buffer(1.01)       # las líneas sueltas no son faja
+    return [c for c in getattr(g, "geoms", [g]) if c.area > fila.get("min_pt2", 30)], None
+
+
+def por_trama(doc, pag, fila) -> tuple[list, float]:
+    """Una trama pareja, con o sin contorno: el borde es el de la tinta."""
+    _, tinta = trazos(doc, pag, fila["capa"])
+    # Un hueco menor que el dibujo de la trama no es una isla: es donde no cayó ningún trazo.
+    menor = np.inf if fila.get("sin_hoyos") else 1.2 * (fila["cierre"] / PX) ** 2
+    caras = [Polygon(c.exterior, [h for h in c.interiors if Polygon(h).area > menor])
+             for g in de_mascara(rellenar(tinta, fila["cierre"])) for c in getattr(g, "geoms", [g])]
+    return caras, calce(caras, rellenar(tinta, fila["cierre"]))
+
+
+MODOS = {"contorno": por_contorno, "achurado": por_achurado, "color": por_color, "puntos": por_puntos,
+         "rayado": por_rayado, "faja": por_faja, "trama": por_trama}
 # Lo que se corre el borde por la forma de leerlo, en puntos del PDF.
-BORDE_PT = {"contorno": 0, "achurado": 2.0, "color": 1.0, "puntos": 4.0}
+BORDE_PT = {"contorno": 0, "achurado": 2.0, "color": 1.0, "puntos": 4.0,
+            "rayado": 0, "faja": 0}
+
+
+def borde_pt(fila: dict) -> float:
+    """En una trama rala el borde puede estar en cualquier parte entre dos trazos."""
+    return fila["cierre"] / PX / 4 if fila["modo"] == "trama" else BORDE_PT[fila["modo"]]
 
 
 def calce(caras: list, lleno: np.ndarray) -> float:
@@ -362,12 +429,147 @@ def corrimiento_calles(doc, pag, a_utm: Affine, crs) -> dict:
     return salida
 
 
+# --------------------------------------------- hojas que se ubican acá (Ñuble)
+
+def por_grilla(doc, pag, g: dict) -> tuple[Affine, float, dict]:
+    """Ubica la hoja con las líneas dibujadas de su grilla. `este` y `norte` traen el valor de
+    la primera línea y el paso; se cuentan los rótulos impresos que dicen lo mismo y los que no.
+    El residuo sólo mide qué tan pareja es la grilla: no prueba que esté en su lugar."""
+    ls = lineas(pag)
+    suyas, padres = grupos(doc, g["capa"])
+    encender(doc, padres | suyas)
+    pos = {"x": set(), "y": set()}
+    for d in pag.get_drawings():
+        c = d["rect"]
+        if c.width < .5 and c.height > 250:
+            pos["x"].add(round(c.x0, 2))
+        if c.height < .5 and c.width > 250:
+            pos["y"].add(round(c.y0, 2))
+    coef, rmse, rotulos = {}, 0.0, {"iguales": 0, "distintos": 0}
+    for eje in ("este", "norte"):
+        hoja_eje, primero, paso = g[eje]
+        ps = np.array(sorted(pos[hoja_eje]))
+        ps = ps[np.r_[True, np.diff(ps) > 1]]      # una línea en tramos es una línea
+        if len(ps) != g[f"lineas_{eje}"]:
+            raise SystemExit(f"la grilla tiene {len(ps)} líneas de {eje}, no {g[f'lineas_{eje}']}")
+        vs = primero + paso * np.arange(len(ps))
+        coef[eje] = np.polyfit(ps, vs, 1)
+        fuera = [np.polyval(np.polyfit(np.delete(ps, i), np.delete(vs, i), 1), ps[i]) - vs[i] for i in range(len(ps))]
+        rmse += float(np.mean(np.square(fuera)))
+        for c, t in ls:
+            if re.fullmatch(r"\d{6}" if eje == "este" else r"\d{7}", t):
+                centro = (c.x0 + c.x1) / 2 if hoja_eje == "x" else (c.y0 + c.y1) / 2
+                i = int(np.abs(ps - centro).argmin())
+                if abs(ps[i] - centro) < 20:
+                    rotulos["iguales" if int(t) == vs[i] else "distintos"] += 1
+    e, n = coef["este"], coef["norte"]
+    a = Affine(e[0], 0, e[1], 0, n[0], n[1]) if g["este"][0] == "x" else Affine(0, e[0], e[1], n[0], 0, n[1])
+    if rotulos != g["rotulos"]:
+        raise SystemExit(f"rótulos de la grilla: {rotulos}, se esperaba {g['rotulos']}")
+    return a, rmse ** .5, rotulos
+
+
+def calzar(plano_: np.ndarray, osm: np.ndarray, r: int) -> tuple[int, int, float, float]:
+    """Cuánto mover el plano (este, norte) para que calce, qué tan bien, y cuántas
+    desviaciones se separa del resto de los desplazamientos probados."""
+    c = cv2.matchTemplate(cv2.GaussianBlur(plano_.astype(np.float32), (5, 5), 0),
+                          osm[r:-r, r:-r].astype(np.float32), cv2.TM_CCOEFF_NORMED)
+    iy, ix = np.unravel_index(c.argmax(), c.shape)
+    return int(r - ix), int(iy - r), float(c.max()), float((c.max() - c.mean()) / max(c.std(), 1e-9))
+
+
+def calles_por_bloques(doc, pag, a_utm: Affine, crs, patron: str) -> dict:
+    """El plano contra las calles de OpenStreetMap, que no participaron en ubicarlo.
+
+    Primero la hoja entera, a 4 m, con hasta 1 km de búsqueda: un huso, un datum o un rótulo
+    equivocado se ven ahí. Después bloques de 600 m, a 1 m, cada uno por su cuenta."""
+    margen, lado, r = 1100, 600, 40
+    encender(doc, {c["number"] for c in doc.layer_ui_configs() if re.search(patron, c["text"].strip("\x00"))})
+    esq = [a_utm * q for q in ((0, 0), (pag.rect.width, 0), (0, pag.rect.height), (pag.rect.width, pag.rect.height))]
+    w, s = min(q[0] for q in esq) - margen, min(q[1] for q in esq) - margen
+    e, n = max(q[0] for q in esq) + margen, max(q[1] for q in esq) + margen
+    lienzo = np.zeros((int(n - s), int(e - w)), np.uint8)
+    for d in pag.get_drawings():
+        for it in d["items"]:
+            q = np.array([a_utm * x for x in puntos_de(it)])
+            cv2.polylines(lienzo, [np.round(np.c_[q[:, 0] - w, n - q[:, 1]]).astype(np.int32)], False, 1, 1)
+    # Las dos orillas de una calle, juntas: queda la calle, y su centro no se corre.
+    calle = cv2.morphologyEx(lienzo, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))
+    a_merc, de_merc = (Transformer.from_crs(*k, always_xy=True) for k in ((crs, 3857), (3857, crs)))
+    vias = pyogrio.read_dataframe(next((WEB_DATA / "fondo").glob("detalle-*.pmtiles")), layer="roads",
+                                  bbox=transform(a_merc.transform, box(w, s, e, n)).bounds)
+    vias = vias[vias["kind"].isin(["minor_road", "major_road", "highway", "medium_road"])]
+    osm = np.zeros_like(calle)
+    for g in vias.geometry.explode(index_parts=False):
+        if g.geom_type == "LineString":
+            c = np.array(transform(de_merc.transform, g).coords)
+            cv2.polylines(osm, [np.round(np.c_[c[:, 0] - w, n - c[:, 1]]).astype(np.int32)], False, 1, 6)
+    chico = [cv2.resize(m.astype(np.float32), None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA) for m in (calle, osm)]
+    lejos = calzar(*chico, 262)
+    bloques = []
+    for y in range(margen, osm.shape[0] - margen - lado // 2, lado):
+        for x in range(margen, osm.shape[1] - margen - lado // 2, lado):
+            p, o = (m[y - r:y + lado + r, x - r:x + lado + r] for m in (calle, osm))
+            if min(p.sum(), o.sum()) < 5000:
+                continue
+            q = calzar(p, o, r)
+            if q[2] > .2 and q[3] > 4 and max(abs(q[0]), abs(q[1])) < r - 2:     # sin señal no dice nada
+                bloques.append(q[:2])
+    return {"lejos": (lejos[0] * 4, lejos[1] * 4, lejos[3]), "bloques": np.array(bloques, float).reshape(-1, 2)}
+
+
+def ubicar_por_grilla(doc, pag, hoja: dict) -> dict:
+    a, rmse, rotulos = por_grilla(doc, pag, hoja["grilla"])
+    c = calles_por_bloques(doc, pag, a, hoja["epsg"], hoja["calles"])
+    b, corregido = c["bloques"], 0.0
+    if len(b) < 6 or c["lejos"][2] < 8 or np.hypot(*c["lejos"][:2]) > 60:
+        raise SystemExit(f"{hoja['pdf']}: las calles no confirman la ubicación: {c}")
+    centro = np.median(b, axis=0)
+    if np.hypot(*centro) > 10:
+        if (np.hypot(*(b - centro).T) <= 8).mean() < .8:
+            raise SystemExit(f"{hoja['pdf']}: corrido {centro}, pero no parejo: {b.tolist()}")
+        a, b, corregido = Affine.translation(*centro) * a, b - centro, float(np.hypot(*centro))
+    d = np.hypot(*b.T)
+    log(f"  {hoja['localidad']}: grilla {rmse:.2f} m, rótulos {rotulos}, {len(b)} bloques de calles, corregido "
+        f"{centro.tolist() if corregido else 0}, queda mediana {np.median(d):.1f} m y 9 de cada 10 bajo {np.percentile(d, 90):.1f} m")
+    # Se declara el peor de cada diez bloques, no la mediana.
+    return {"a": a, "rmse": rmse, "corregido": corregido, "bloques": len(b),
+            "calles": {"hoja": (float(np.percentile(d, 90)), 0.0, 1.0), "cuartos": []}}
+
+
+def nombre_en_hoja(nombre: str, ls: list[tuple]) -> bool:
+    """El nombre está en la hoja, quizás partido en varias líneas."""
+    falta, trozos = plano(nombre), {plano(t) for _, t in ls if len(plano(t)) > 5}
+    while falta:
+        t = next((t for t in sorted(trozos, key=len, reverse=True) if falta.startswith(t)), None)
+        if not t:
+            return False
+        falta = falta[len(t):]
+    return True
+
+
 def procesar(hoja: dict) -> dict:
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     filas = cfg["leyendas"][hoja["leyenda"]]
     fitz.TOOLS.set_aa_level(0)
     doc, pag = abrir(hoja)
     ls = lineas(pag)
+    if "grilla" in hoja:
+        # Donde la leyenda es un dibujo y no texto, el nombre se leyó a ojo y se dice.
+        malos = [f["nombre"] for f in filas if not f.get("leyenda_dibujada") and not nombre_en_hoja(f["nombre"], ls)]
+        if malos:
+            raise SystemExit(f"{hoja['pdf']}: la leyenda no dice {malos}")
+        u = ubicar_por_grilla(doc, pag, hoja)
+        zonas = []
+        for f in filas:
+            encender(doc, {c["number"] for c in doc.layer_ui_configs()})
+            caras, calza = MODOS[f["modo"]](doc, pag, f)
+            a, fuera = u["a"], box(*hoja["leyenda_en"])
+            zonas.append({"calza": calza, "wkb": [
+                transform(lambda x, y: (a.a * x + a.b * y + a.c, a.d * x + a.e * y + a.f), c).wkb
+                for c in caras if not fuera.contains(c.representative_point())]})
+        return {"hoja": hoja, "filas": filas, "zonas": zonas, "crs": hoja["epsg"], "m_pt": float(np.hypot(u["a"].a, u["a"].d)),
+                "rmse": u["rmse"], "calles": u["calles"], "corregido": u["corregido"], "bloques": u["bloques"]}
     cajas = [buscar(f, ls, hoja) for f in filas]
     t = tif_de(hoja["archivo"])
     with rasterio.open(t) as src:
@@ -412,14 +614,17 @@ def vigentes() -> list[tuple]:
 
 
 def main() -> None:
-    solo_para("araucania")
+    solo_para("araucania", "nuble")
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     solo = sys.argv[sys.argv.index("--solo") + 1] if "--solo" in sys.argv else ""
     hojas = [h for h in cfg["planos"] if solo.lower() in h["archivo"].lower()]
+    os.environ["RIESGOMAPAS_REGION"] = REGION      # los procesos hijos no ven `--region`
     with ProcessPoolExecutor(3) as ex:
         res = list(ex.map(procesar, hojas))
-    indice = {p["archivo"]: p for p in json.loads(
-        (WEB_DATA / "planos" / "indice.json").read_text(encoding="utf-8"))["planos"]}
+    # En Ñuble no hay índice de planos: lo que el índice dice de cada hoja va en su configuración.
+    indice = {h["archivo"]: h for h in cfg["planos"]} if REGION != "araucania" else {
+        p["archivo"]: p for p in json.loads(
+            (WEB_DATA / "planos" / "indice.json").read_text(encoding="utf-8"))["planos"]}
     rige = vigentes()
     # Las láminas de un mismo lugar se montan: la misma zona se junta y sale una vez.
     juntos: dict[tuple, dict] = {}
@@ -436,7 +641,7 @@ def main() -> None:
         log(f"  {r['hoja']['archivo'][16:58]:42s} grilla {r['rmse']} m, corregido {r['corregido']:.0f} m, calles "
             f"{'sin señal' if e_calles is None else f'{e_calles:.1f} m'}")
         for f, z in zip(r["filas"], r["zonas"]):
-            borde = MM_BORDE / 1000 * r["m_pt"] / (0.0254 / 72) + BORDE_PT[f["modo"]] * r["m_pt"]
+            borde = MM_BORDE / 1000 * r["m_pt"] / (0.0254 / 72) + borde_pt(f) * r["m_pt"]
             e = float(np.sqrt(r["rmse"] ** 2 + (e_calles or 0) ** 2 + borde ** 2))
             k = (r["hoja"]["leyenda"], f["nombre"])
             j = juntos.setdefault(k, {"fila": f, "hoja": r["hoja"], "geo": [], "error": 0, "paginas": [],
@@ -458,7 +663,7 @@ def main() -> None:
             if q.area < MIN_M2:
                 continue
             ya = q.intersection(suyo).area / q.area if not suyo.is_empty else 0
-            geo = shapely.set_precision(transform(a_geo.transform, q.simplify(2 if f['modo'] == 'puntos' else .5)), 1e-6)
+            geo = shapely.set_precision(transform(a_geo.transform, q.simplify({'puntos': 2, 'trama': 1.5, 'faja': 1}.get(f['modo'], .5))), 1e-6)
             if geo.is_empty:
                 continue
             feats.append({"type": "Feature", "geometry": mapping(geo), "properties": {
@@ -483,7 +688,7 @@ def main() -> None:
         return
     sin_agua = [{"comuna": h["comuna"], "localidad": h["localidad"], "url": indice[h["archivo"]]["pdf_url"],
                  "pagina": h["pagina"]} for h in cfg["planos"] if not cfg["leyendas"][h["leyenda"]]]
-    meta = procedencia(
+    meta = procedencia(**cfg["procedencia"], capa_evidencia="A_normativo") if "procedencia" in cfg else procedencia(
         fuente="Planos de anteproyecto de planes reguladores comunales, del registro de Evaluación "
                "Ambiental Estratégica",
         url="https://eae.mma.gob.cl/reporte-general",

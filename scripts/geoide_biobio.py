@@ -179,7 +179,9 @@ NOTAS_DUDA: dict[tuple[str, str], str] = {
     **_con_clase(_NAC_SOLA, _TAL, ("ZAV-3", "ZEXEQ-2", "ZEXH-6T", "ZEXI-1", "ZII-2",
                                    "ZEXPC-1", "ZEXPC-2", "ZIN")),
     **_con_clase(_NAC_SOLA, "PRC_Cabrero", ("ZR-2",)),
-    **_con_clase(_NAC_SOLA, "PRC_Canete", ("ZR-2",)),
+    ("PRC_Canete", "ZR-2"): (
+        "El plan no le pone nombre. La capa nacional del MINVU la describe así: «terrenos bajos e inundables, "
+        "próximos a la ribera del Lago Lanalhue»."),
     **_con_clase(_NAC_SOLA, "PRC_Mulchen", ("ZR",)),
     ("Seccional_Lago_Lanalhue_Canete", "ZR-2"): (
         "Es del plan seccional del lago Lanalhue, de 1996. El plan de Contulmo de 2022 trae sus "
@@ -195,6 +197,20 @@ NOTAS_DUDA: dict[tuple[str, str], str] = {
         "La fuente se contradice: el plan la llama inundación fluvial y la capa nacional del "
         "MINVU, remoción en masa. Se dejó lo que dice el plan."),
 }
+
+# Zonas que el plan restringe sin decir por qué: el agua la pone sólo la capa nacional. No
+# se les puede decir «área de riesgo por inundación» a secas, porque en San Pedro de la Paz
+# son barrios enteros sobre el cerro. Llevan `amenaza_declarada: false`.
+SIN_AMENAZA_DECLARADA: set[tuple[str, str]] = {
+    k for k, nota in NOTAS_DUDA.items()
+    if nota.startswith((_RIESGO_SP.split("{")[0], _NAC_SOLA.split("{")[0]))}
+
+# El plan sí dice de qué es el riesgo, y no es agua: el agua la pone sólo la capa nacional.
+NOMBRA_OTRA_AMENAZA: dict[tuple[str, str], str] = {
+    ("PRC_Tome", "ZRES 2"): "deslizamiento en masa",
+    ("PRC_Santa_Barbara", "R2"): "protección de laderas y quebradas",
+}
+SIN_AMENAZA_DECLARADA |= set(NOMBRA_OTRA_AMENAZA)
 
 # Leídas y dejadas afuera. Las «protección de drenajes» y las fajas de cauce cuidan el
 # estero, no declaran riesgo: mismo criterio que en La Araucanía y Ñuble.

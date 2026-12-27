@@ -56,6 +56,24 @@ def test_cruce_sintetico_da_los_valores_exactos():
     assert r["reparto_rural"] == pytest.approx(700)
 
 
+@pytest.mark.parametrize("region,comuna", [
+    ("araucania", "Collipulli"), ("araucania", "Nueva Imperial"),
+    ("biobio", "Contulmo"), ("biobio", "Laja"), ("biobio", "San Pedro de la Paz")])
+def test_dos_zonas_sobre_el_mismo_suelo_cuentan_una_vez(region, comuna):
+    """El MINVU publica en estas comunas dos zonas del mismo fenómeno sobre el mismo suelo
+    (en Collipulli, ZR-2 y ZR-5). Las dos se muestran, pero su gente se cuenta una vez."""
+    a = gpd.read_file(RAIZ / f"web/data/{region}/areas-riesgo-inundacion.geojson").to_crs(m21.CRS_M)
+    a = a[(a.comuna == comuna) & (a.tipo_hidrico == "fluvial")]
+    a["geometry"] = a.geometry.make_valid()
+    caja = box(*a.total_bounds)
+    u = gpd.GeoDataFrame({"NOM_COMUNA": [comuna], "n_per": [1_000_000], "AREA_C": ["URBANO"]},
+                         geometry=[caja], crs=m21.CRS_M)
+    suelo = 1e6 * a.geometry.union_all().area / caja.area
+    sumado = 1e6 * a.geometry.area.sum() / caja.area
+    assert sumado > 1.02 * suelo          # si no se montaran, la prueba no diría nada
+    assert m21.cruzar(m21.preparar_unidades(u), a.geometry.values)[comuna]["reparto"] == pytest.approx(suelo, rel=1e-6)
+
+
 def test_publica_por_capa_y_fenomeno_sin_fusionar():
     d = _salida()
     capas = {(b["capa_evidencia"], b["subcapa"]) for b in d["capas"]}

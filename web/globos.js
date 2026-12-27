@@ -5,16 +5,36 @@
 const GLOBO_CAPA = {
   'prop-fill': (p) => `<strong>${p.codigo ? `${esc(p.codigo)} · ` : ''}${esc(p.nombre)}</strong><br>
     <span class="globo-chico"><strong>${p.clase === 'riesgo' ? `Área de riesgo por ${esc(p.fenomeno)}`
-    : 'Zona de protección, no un área de riesgo'}</strong> del ${esc(p.plan.charAt(0).toLowerCase() + p.plan.slice(1))}
+    : `Zona de ${esc(p.fenomeno === 'protección de cauce' ? 'protección de cauce' : 'protección')}`}</strong> del ${esc(p.plan.charAt(0).toLowerCase() + p.plan.slice(1))}
     (${esc(p.localidad)}): <strong>${esc(p.situacion)}</strong>.${p.nota ? ` ${esc(p.nota)}` : ''}<br>
     El borde tiene ±${esc(num(p.error_m))} m de error.${p.vigente_pct >= 50
     ? ' El plan vigente ya marca como inundable la mayor parte de esta zona.' : ''}<br>
     <a href="${esc(encodeURI(p.url))}" target="_blank" rel="noopener noreferrer">PDF oficial, página ${esc(p.pagina)}</a></span>`,
-  'ar-fill': (p) => `<strong>${esc(p.clasificacion || 'Área de riesgo')}</strong><br>
-    <span class="globo-chico">Área de riesgo del Plan Regulador de ${esc(p.comuna || '')}${
-    p.zona ? ` · zona ${esc(p.zona)}` : ''}${
-    p.usos_prohibidos ? `<br>Prohibido: ${esc(p.usos_prohibidos)}` : ''}<br>
+  'ar-fill': (p) => `<strong>${declaraAgua({ properties: p })
+    ? `Área de riesgo por ${esc(fenomenosDe([{ properties: p }]))}`
+    : p.el_plan_la_llama ? `Zona restringida por ${esc(p.el_plan_la_llama)}. El agua la nombra otra capa`
+      : 'Zona restringida: el plan no dice de qué es el riesgo'}</strong><br>
+    Plan regulador de ${esc(p.comuna || '')}${p.estado_plan ? `, ${esc(p.estado_plan)}` : ''}. ${p.no_deja_construir
+    ? `<strong>El plan no deja construir aquí</strong>: «${esc(p.no_deja_construir)}».`
+    : 'Un área de riesgo no prohíbe construir, pero exige un estudio.'} Pide el Certificado de Informaciones Previas en la
+    Dirección de Obras.<br>
+    <span class="globo-chico">En el plan se llama: ${esc(p.clasificacion || p.zona || 'sin nombre')}<br>
     ${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
+  'est-fill': (p) => `<strong>Hasta acá llegaría una crecida grande del río ${esc(p.rio)}</strong><br>
+    La que ocurre en promedio una vez cada 100 años, según un cálculo de ${esc(p.anio)}. No es agua medida.<br>
+    <span class="globo-chico">Con las defensas de 2015 o con todas las proyectadas: el agua llega en al menos uno de los dos casos.
+    El borde tiene ±${esc(num(p.error_m))} m de error. No tiene efecto legal.<br>${esc(p.fuente)}<br>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></span>`,
+  'dga-fill': (p) => `<strong>Zona de riesgo de inundación según la DGA</strong><br>
+    Ríos: ${esc(p.rio)}. Comuna de ${esc(p.comuna)}. El borde tiene cerca de ±${esc(num(p.error_m))} m de error: habla del sector, no de
+    una casa.<br><span class="globo-chico">No declara cómo se trazó ni cada cuántos años se inunda. Incluye el cauce.
+    No tiene efecto legal.<br>${esc(p.fuente)}. Documento de ${esc(p.anio_documento)}.<br>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></span>`,
+  'calles-circ': (p) => `<strong>Esta calle o paso se anega con la lluvia</strong><br>
+    ${esc(p.sector || '')}<br>${/^solucionado/i.test(p.nivel || '') ? 'SENAPRED lo da por solucionado.'
+    : `Riesgo, según SENAPRED: <strong>${esc(String(p.nivel || 'no declarado').toLowerCase())}</strong>`}<br>
+    <span class="globo-chico">${esc(p.causa)}. No es un río que se sale.<br>
+    SENAPRED, puntos críticos, temporada ${esc(p.anio || 'no declarada')}</span>`,
   'camp-fill': (p) => `<strong>${esc(p.nombre)}</strong><br>
     <span class="globo-chico">Campamento, ${esc(p.hogares)} hogares · ${esc(p.comuna)}<br>
     Área de riesgo: ${esc(p.tipo_riesgo || 'no declarada')}<br>
@@ -29,9 +49,10 @@ const GLOBO_CAPA = {
     ? `, imagen del ${fechaLarga(p.fecha_observacion)}` : ''}. Es una medición, no un pronóstico.<br>
     ${esc(p.fuente || 'fuente no declarada')}</span>`,
   'gore-fill': (p) => `<strong>Modelo regional: amenaza ${esc(claseGore(p.clase))}</strong><br>
-    <span class="globo-chico">Es el cálculo de un estudio, no agua observada ni una norma.<br>
+    <span class="globo-chico">Es el cálculo de un estudio, no agua observada ni una norma. El borde es grueso,
+    de cientos de metros: no sirve para mirar una cuadra.<br>
     ${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
-  'jrc-fill': (p) => `<strong>Modelo global: crecida de ${esc(p.periodo_retorno_anios || 100)} años</strong><br>
+  'jrc-fill': (p) => `<strong>Modelo mundial: crecida de ${esc(p.periodo_retorno_anios || 100)} años</strong><br>
     <span class="globo-chico">Es un cálculo a grandes rasgos (celdas de 1 km), no agua observada ni
     una norma.<br>${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
 };
