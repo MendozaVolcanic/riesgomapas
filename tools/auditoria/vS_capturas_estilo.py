@@ -23,6 +23,8 @@ PUNTOS = {
     "alto_chillan_viejo": ("nuble", -72.15831, -36.62895),
     "calles_temuco": ("araucania", -72.62614, -38.748505),
     "nosabemos_concepcion": ("biobio", -73.0498, -36.8270),
+    "dga_quilaco": ("biobio", None, None),
+    "quillon": ("nuble", None, None),
     "sin_amenaza_san_pedro": ("biobio", -73.07836917629145, -36.9107395),
 }
 LISTO = """() => typeof estado !== 'undefined' && estado.puntos && estado.mapa
@@ -58,8 +60,19 @@ def main() -> None:
                         pg.goto(f"{base}?region={reg}")
                         pg.wait_for_function(LISTO, timeout=90000)
                         if region is None:
+                            pg.wait_for_timeout(2500)
                             pg.screenshot(path=a.salida / f"portada-{ancho}-{tema}.png")
                         region = reg
+                    if lon is None:     # un punto de adentro de la zona que se quiere mirar
+                        lon, lat = pg.evaluate("""(n) => { const fs = (n === 'quillon' ? estado.propuestas : estado.zonasDga).features
+                            .filter((f) => f.properties.comuna.toLowerCase().startsWith(n === 'quillon' ? 'quill' : 'quilaco'));
+                          for (const f of fs) { const a = (f.geometry.type === 'Polygon' ? f.geometry.coordinates : f.geometry.coordinates[0])[0];
+                            const xs = a.map((c) => c[0]), ys = a.map((c) => c[1]);
+                            for (let i = 1; i < 30; i++) for (let j = 1; j < 30; j++) {
+                              const x = Math.min(...xs) + (Math.max(...xs) - Math.min(...xs)) * i / 30,
+                                    y = Math.min(...ys) + (Math.max(...ys) - Math.min(...ys)) * j / 30;
+                              const r = poligonosQueContienen(x, y, { features: [f] }).length && evaluar(x, y);
+                              if (r && ['dga', 'propuesta'].includes(r.decide)) return [x, y]; } } }""", nombre.split("_")[0] if nombre == "quillon" else "dga")
                     pg.evaluate("(q) => consultar(q[0], q[1], 'El sitio que me interesa')", [lon, lat])
                     pg.wait_for_function("() => document.querySelector('#respuesta h2')", timeout=20000)
                     pg.wait_for_timeout(1500)
