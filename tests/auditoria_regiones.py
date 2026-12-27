@@ -116,6 +116,8 @@ CACHES = "async () => { const o = {}; for (const n of await caches.keys()) o[n] 
 
 
 def texto(pg, sel):
+    """Lo que se lee, con la letra chica del detalle abierta: está plegada, pero tiene que estar."""
+    pg.evaluate("() => document.querySelectorAll('#detalle-ficha .letra-chica').forEach((d) => { d.open = true; })")
     return pg.locator(sel).inner_text()
 
 
@@ -179,12 +181,13 @@ def primera_visita(nav, web, L):
     pg.evaluate("() => { document.querySelector('.capas-plegable').open = true; }")
     vis = {c: pg.locator(f"#{c}").is_visible() for c in
            ("cap-areas", "cap-derivadas", "cap-propuestas", "cap-sar", "cap-gore", "cap-jrc", "cap-puntos",
-            "cap-camp", "cap-doc")}
+            "cap-calles", "cap-camp", "cap-doc")}
     L.ver("ofrece sólo las capas que hay", {c for c, v in vis.items() if v}
-          == {"cap-areas", "cap-derivadas", "cap-sar", "cap-jrc", "cap-puntos"}, str(sorted(c for c, v in vis.items() if v)))
-    pg.click("#btn-capas-todas")
-    L.ver("«Encender todo» no marca las escondidas",
-          pg.evaluate("() => document.querySelectorAll('.capas input[type=checkbox]:checked').length") == 5)
+          == {"cap-areas", "cap-derivadas", "cap-sar", "cap-jrc", "cap-puntos", "cap-calles"}, str(sorted(c for c, v in vis.items() if v)))
+    # Donde el plano en papel rige, parte encendido: apagado, el mapa muestra menos riesgo del que hay.
+    L.ver("Ñuble parte con lo que rige y los registros", pg.evaluate(
+        "() => CASILLAS_CAPAS.filter((c) => document.getElementById(c).checked).join()")
+          == "cap-areas,cap-derivadas,cap-puntos")
     nota = texto(pg, "#nota-sar")
     L.ver("la leyenda separa las dos crecidas", "junio de 2023" in nota and "agosto de 2023" in nota
           and pg.locator("#nota-sar .tono").count() == 2)

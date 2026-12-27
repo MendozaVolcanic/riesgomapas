@@ -38,7 +38,7 @@
 | 24 | `24_territorio.py` | límite de cada comuna y nombres de localidad para el buscador | 16 |
 | 27 | `27_fondo_mapa.py` | fondo de calles propio: base y detalle en PMTiles, desde Protomaps | 24; conexión. Al cambiar la fecha, correr el 30 |
 | 28 | `28_planos_escaneados.py` | zonas inundables de planos escaneados (Loncoche, Trovolhue, Galvarino, Curarrehue y, con `--region nuble`, Chillán); las que llevan `publicar` van al visor por el 19 | config/planos_escaneados.yaml; JPG y PDF de data/raw/; 24 para Chillán |
-| 29 | `29_descargas.py` | GeoPackage y KML para usar en otros programas | 01, 06, 14, 19 |
+| 29 | `29_descargas.py` | GeoPackage y KML para usar en otros programas | 01, 06, 14, 19, 34 |
 | 22 | `22_inventario_visor.py` | qué tiene el visor: capas, comunas y peso legal | 19 |
 | 30 | `30_regiones.py` | regiones y archivos que baja cada celular → web/regiones.js. Correrlo cada vez que aparezca, desaparezca o cambie de nombre un archivo: lo que no está en esa lista no existe sin señal | 01, 06, 19, 24, 27 de cada región |
 | 04 | `04_georreferenciar.py` | planos a mano, con .points de QGIS | cuando 08 rechaza uno |

@@ -139,6 +139,69 @@ _FICHA_JS = """([lon, lat]) => {
 _RANGO = {"sindato": 0, "bajo": 1, "medio": 2, "alto": 3}
 
 
+def leer_detalle(page) -> str:
+    """El detalle con la letra chica abierta: está plegada, pero tiene que estar."""
+    return page.evaluate("""() => { const d = document.querySelector('#detalle-ficha');
+        const c = [...d.querySelectorAll('details:not([open])')]; c.forEach((x) => { x.open = true; });
+        const t = d.innerText; c.forEach((x) => { x.open = false; }); return t; }""")
+
+
+# (región, lon, lat, nivel, decide, casilla que tiene que quedar encendida)
+CIEGOS = [
+    ("araucania", -72.62614, -38.748505, "sindato", "calles", "cap-calles"),
+    ("nuble", -72.15831, -36.62895, "alto", "derivada", "cap-derivadas"),
+    ("nuble", -72.3460, -36.7104, "medio", "registros", "cap-puntos"),
+    ("biobio", -73.0498, -36.8270, None, None, None),
+    ("biobio", -73.07836917629145, -36.9107395, "medio", "sin_amenaza", "cap-areas"),
+]
+
+
+def auditar_puntos_ciegos(page, aud: Auditoria, base: str, etq: str) -> None:
+    """Lo que el visor da a entender sin leer (auditoría del 26-dic-2026)."""
+    region = None
+    for reg, lon, lat, nivel, decide, casilla in CIEGOS:
+        if reg != region:
+            page.goto(f"{base}/index.html?region={reg}", wait_until="domcontentloaded")
+            page.wait_for_function("() => typeof estado !== 'undefined' && !!estado.puntos && !!estado.mapa"
+                                   " && !!estado.mapa.getLayer('pc-circ')", timeout=60000)
+            region = reg
+        page.evaluate("([a, b]) => consultar(a, b, 'Punto ciego')", [lon, lat])
+        page.wait_for_function("() => estado.ultimo?.etiqueta === 'Punto ciego'", timeout=10000)
+        r = page.evaluate("""(id) => { const q = (s) => document.querySelector(s);
+            return { nivel: estado.ultimo.res.nivel, decide: estado.ultimo.res.decide,
+              titulo: q('#respuesta h2').innerText, texto: q('#respuesta').innerText,
+              encendida: id ? q('#' + id).checked : null }; }""", casilla)
+        lugar = f"{reg} {decide or 'centro de Concepción'} [{etq}]"
+        if decide and (r["nivel"], r["decide"]) != (nivel, decide):
+            aud.falla(f"punto ciego, {lugar}", f"respondió {r['nivel']}/{r['decide']}: {r['titulo']}")
+            continue
+        if r["nivel"] in ("sindato", "bajo") and "no significa que acá no se inunde" not in r["texto"]:
+            aud.falla(f"punto ciego, {lugar}", "no advierte que el silencio no es seguridad")
+        elif decide == "calles" and "SENAPRED" not in r["titulo"]:
+            aud.falla(f"punto ciego, {lugar}", f"calla las calles anegadas: {r['titulo']}")
+        elif decide == "sin_amenaza" and "no dice de qué" not in r["titulo"]:
+            aud.falla(f"punto ciego, {lugar}", f"afirma una amenaza que el plan no dice: {r['titulo']}")
+        elif casilla and not r["encendida"]:
+            aud.falla(f"punto ciego, {lugar}", f"respondió por una capa que el mapa no muestra ({casilla})")
+        else:
+            aud.ok(f"punto ciego, {lugar}", r["titulo"][:70])
+    # Ningún nivel ni punto se pinta de verde: ninguna fuente puede decir que un lugar es seguro.
+    verdes = page.evaluate("""() => { const v = [];
+        const verde = (c) => { const [r, g, b] = c; return g > r + 25 && g > b + 25; };
+        const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        for (const [k, h] of Object.entries({ ...TONO_NIVEL, ...TONO_CALLES })) if (verde(hex(h))) v.push(k);
+        for (const n of ['alto', 'medio', 'bajo', 'sindato']) {
+          const d = document.createElement('div'); d.className = 'veredicto v-' + n; d.innerHTML = '<p class="nivel">x</p>';
+          document.body.appendChild(d);
+          const c = getComputedStyle(d.firstChild).color.match(/[0-9.]+/g).slice(0, 3).map(Number);
+          if (verde(c)) v.push('nivel ' + n); d.remove(); }
+        return v; }""")
+    if verdes:
+        aud.falla(f"verde en la respuesta o en los puntos [{etq}]", ", ".join(verdes))
+    else:
+        aud.ok(f"nada se pinta de verde [{etq}]")
+
+
 def auditar_lo_que_dice_el_veredicto(page, aud: Auditoria, etq: str) -> None:
     """Familia 3 de la auditoría del 15-nov-2026: lo que el veredicto le dice a
     la persona. Cada comprobación usa un punto real del informe y exige que el
@@ -192,7 +255,7 @@ def auditar_lo_que_dice_el_veredicto(page, aud: Auditoria, etq: str) -> None:
     page.wait_for_function(
         "() => estado.ultimo && estado.ultimo.etiqueta === 'Auditoría borde'", timeout=5000)
     if page.evaluate("() => !!estado.ultimo.res.borde"):
-        det = page.evaluate("() => document.querySelector('#detalle-ficha').innerText")
+        det = leer_detalle(page)
         if "adentro y afuera" in det and "Este punto no cae dentro" not in det:
             aud.ok(f"el detalle explica la banda de borde [{etq}]")
         else:
@@ -548,7 +611,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.evaluate("() => consultar(-72.5904, -38.7359, 'Auditoría pestañas')")
     page.wait_for_timeout(700)
     corto = page.locator("#respuesta").inner_text().lower()
-    if len(corto) and "📍" in page.locator("#respuesta").inner_text():
+    if "auditoría pestañas" in corto:
         aud.ok(f"la respuesta corta muestra el punto consultado [{etq}]")
     else:
         aud.falla(f"respuesta corta [{etq}]", "no muestra la dirección consultada")
@@ -559,7 +622,12 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
                   "da un veredicto sin decir en qué se basa")
     # La respuesta corta tiene que ser CORTA: si crece, deja de ser una respuesta
     # y vuelve a ser el expediente que se quiso mover a la otra pestaña.
-    if len(corto) < 900:
+    # La lista de fuentes se cuenta aparte: son filas que se ven, no un texto que leer.
+    filas = page.locator("#respuesta .fuentes-punto").inner_text()
+    corto = corto.replace(filas.lower(), "")
+    if len(filas.split("\n")) < 5:
+        aud.falla(f"fuentes en la respuesta [{etq}]", "no dice qué contestó cada una")
+    if len(corto) < 1000:
         aud.ok(f"la respuesta corta se mantiene breve [{etq}]", f"{len(corto)} caracteres")
     else:
         aud.falla(f"respuesta corta [{etq}]",
@@ -572,7 +640,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         aud.ok(f"el botón lleva al detalle [{etq}]")
     else:
         aud.falla(f"botón ver detalle [{etq}]", "no cambia de pestaña")
-    largo = page.locator("#detalle-ficha").inner_text()
+    largo = leer_detalle(page)
     if len(largo) > len(corto) * 2:
         aud.ok(f"la evidencia completa sigue entera [{etq}]",
                f"{len(largo)} caracteres contra {len(corto)} del resumen")
@@ -666,7 +734,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
                 aud.ok(f"la capa derivada entra al veredicto [{etq}]", titular[:60])
             page.evaluate("() => irAPestana('detalle', false)")
             page.wait_for_timeout(300)
-            ficha = page.locator("#detalle-ficha").inner_text()
+            ficha = leer_detalle(page)
             if "A · DERIVADO" in ficha and "derivado" in ficha.lower():
                 aud.ok(f"la ficha muestra la capa derivada y su sello [{etq}]")
             else:
@@ -712,7 +780,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     auditar_lo_que_dice_el_veredicto(page, aud, etq)
 
     for cid in ["cap-areas", "cap-derivadas", "cap-propuestas", "cap-puntos",
-                "cap-camp", "cap-jrc", "cap-sar", "cap-gore", "cap-doc"]:
+                "cap-calles", "cap-camp", "cap-jrc", "cap-sar", "cap-gore", "cap-doc"]:
         el = page.locator(f"#{cid}")
         if el.count() == 0:
             aud.falla(f"control #{cid} [{etq}]", "no existe en el DOM")
@@ -781,7 +849,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         aud.ok(f"ficha de respuesta [{etq}]")
         # Se compara en minúsculas: los encabezados llevan text-transform:
         # uppercase, así que el texto renderizado no coincide con el del código.
-        texto = ficha.inner_text().lower()
+        texto = leer_detalle(page).lower()
         for imprescindible in ["fuente:", "año:", "plan regulador",
                                "senapred", "modelo global", "observado"]:
             if imprescindible in texto:
@@ -818,7 +886,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         page.evaluate("([lon,lat]) => consultar(lon, lat, 'Auditoría área de riesgo')",
                       centro_ar)
         page.wait_for_timeout(900)
-        t = page.locator("#detalle-ficha").inner_text().lower()
+        t = leer_detalle(page).lower()
         if "no prohíbe construir" in t:
             aud.ok(f"la ficha explica que el área de riesgo condiciona, no prohíbe [{etq}]")
         else:
@@ -826,31 +894,19 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
                       "la ficha de un punto dentro de área de riesgo no dice que la "
                       "OGUC 2.1.17 permite construir con estudio fundado y mitigación")
 
-    # Encender y apagar todo de una vez: comparar «lo que dice la norma» contra
-    # «lo que se midió» es el gesto más útil del visor y a mano son siete toques.
+    # Apagar todo. Se encienden primero, para que apagar tenga algo que hacer.
     page.evaluate("() => irAPestana('respuesta', false)")
     page.evaluate("() => document.querySelector('details.capas-plegable').open = true")
+    page.evaluate("""() => { for (const id of CASILLAS_CAPAS) { const el = document.getElementById(id);
+        if (!el.checked) { el.checked = true; el.dispatchEvent(new Event('change')); } } }""")
     page.wait_for_timeout(200)
-    page.locator("#btn-capas-todas").click(timeout=PLAZO_CLIC)
-    page.wait_for_timeout(400)
-    prendidas = page.evaluate(
-        "() => ['cap-areas','cap-derivadas','cap-propuestas','cap-sar','cap-gore',"
-        "'cap-jrc','cap-puntos','cap-camp','cap-doc']"
-        ".filter(i => document.getElementById(i).checked).length")
-    if prendidas == 9:
-        aud.ok(f"«encender todo» prende las 9 capas [{etq}]")
-    else:
-        aud.falla(f"encender todo [{etq}]", f"quedaron {prendidas} de 9")
     page.locator("#btn-capas-ninguna").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(400)
-    apagadas = page.evaluate(
-        "() => ['cap-areas','cap-derivadas','cap-propuestas','cap-sar','cap-gore',"
-        "'cap-jrc','cap-puntos','cap-camp','cap-doc']"
-        ".filter(i => !document.getElementById(i).checked).length")
-    if apagadas == 9:
-        aud.ok(f"«apagar todo» apaga las 9 capas [{etq}]")
+    quedan = page.evaluate("() => CASILLAS_CAPAS.filter((i) => document.getElementById(i).checked)")
+    if quedan:
+        aud.falla(f"apagar todo [{etq}]", f"quedaron encendidas: {quedan}")
     else:
-        aud.falla(f"apagar todo [{etq}]", f"quedaron {9 - apagadas} encendidas")
+        aud.ok(f"«apagar todo» apaga todas las capas [{etq}]")
     # Restaurar el estado inicial por ESTADO, no por clic.
     #
     # Restaurar clicando dependía de que las casillas siguieran visibles y
@@ -990,7 +1046,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
 
     # Y el cierre de la ficha, que es donde la gente sí lee: no sirve de nada que
     # el descargo esté al fondo de la página si la respuesta no lo menciona.
-    t_ficha = page.locator("#detalle-ficha").inner_text().lower()
+    t_ficha = leer_detalle(page).lower()
     if "mira la mancha, no su borde" in t_ficha:
         aud.ok(f"la ficha cierra recordando que el borde es lo incierto [{etq}]")
     else:
@@ -1053,7 +1109,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         page.evaluate("([lon,lat]) => consultar(lon, lat, 'Auditoría sin cobertura')", sin_cob)
         page.wait_for_timeout(900)
         page.evaluate("() => irAPestana('detalle', false)")
-        t = page.locator("#detalle-ficha").inner_text().lower()
+        t = leer_detalle(page).lower()
         if "no pasó" in t or "no observado" in t or "no miró" in t:
             aud.ok(f"capa B distingue «no observado» de «no inundado» [{etq}]")
         else:
@@ -1155,7 +1211,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.wait_for_timeout(1200)
     pares = page.evaluate("""() => {
         const sel = ['body', '.cifra-txt', '.incert', '.eyebrow', '.chip',
-                     '.capas-titulo', '.fila-comuna .cr', '.sub'];
+                     '.capas-titulo', '.fila-comuna .cr', '.sub', '.leyenda', '.descargo-fijo',
+                     '#btn-ubicacion', '#btn-buscar', '.selector-region'];
         return sel.map(s => { const el = document.querySelector(s); if (!el) return null;
           const cs = getComputedStyle(el);
           let fondo = cs.backgroundColor, n = el;
@@ -1177,6 +1234,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
             aud.falla(f"contraste {p['sel']} [{etq}]",
                       f"{c:.1f}:1, bajo el mínimo AA de {minimo}:1 "
                       f"({p['px']:.0f}px) — texto difícil de leer")
+
+    auditar_puntos_ciegos(page, aud, base, etq)
 
     if errores_js:
         aud.falla(f"errores de JavaScript [{etq}]", "; ".join(errores_js[:3]))

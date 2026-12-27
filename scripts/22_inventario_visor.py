@@ -123,7 +123,8 @@ def main() -> None:
         "poligonos": len(areas),
         # Río, napa, drenaje y mar son fenómenos distintos (REGLAS §1.4).
         "por_fenomeno": dict(Counter(
-            f["properties"]["tipo_hidrico"] for f in areas).most_common()),
+            f["properties"]["tipo_hidrico"] if f["properties"].get("amenaza_declarada") is not False
+            else "sin_amenaza_declarada" for f in areas).most_common()),
         "comunas": len(por_comuna),
         "con_resolucion": sorted((d for d in por_comuna.values() if d["instrumento"]),
                                  key=lambda d: d["comuna"]),
