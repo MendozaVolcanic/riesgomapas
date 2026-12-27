@@ -1,9 +1,9 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 26-dic-2026, sesión 5: tres regiones publicadas en v46, y los planos en revisión
+## Estado al 26-dic-2026, sesión 5: tres regiones y los planos vectorizados, publicados en v47
 
 Unidos y aprobados por Nicolás el 26-dic-2026: PR #17 (selector) y PR #21, que junta #18 (Biobío), #19 (años de los planes de
-Ñuble) y #20 (plano PRICH-R). Main `4d09768`, sitio en v46, con todos los archivos de las tres regiones comprobados. Nicolás
+Ñuble) y #20 (plano PRICH-R). Con el #22, main quedó en v47. La v46 se comprobó con todos los archivos de las tres regiones comprobados. Nicolás
 autorizó a la sesión principal a unir lo que pase las pruebas y la revisión.
 
 ### a. Todo en una pantalla
@@ -29,9 +29,9 @@ autorizó a la sesión principal a unir lo que pase las pruebas y la revisión.
 
 ### c. Lo que sigue: dos sesiones laterales en curso
 
-1. **Planos que no se entienden (v47)**, rama `claude/leyenda-planos*`. Las 20 hojas de anteproyecto son usos de suelo a color, sin
-   leyenda, y parecen zonas de riesgo. Se vectorizan sólo las zonas ligadas al agua, en capa propia y marcadas «propuesta,
-   todavía no rige»; las hojas salen del mapa y queda el enlace al PDF.
+1. **Hecho: planos vectorizados (v47, PR #22, unido).** 54 zonas ligadas al agua de 6 comunas, en capa propia y «todavía no rige»; las
+   hojas a color ya no se muestran. Dos hojas estaban corridas 24 y 31 m aunque la grilla decía 0,2 m: está descontado. Falta
+   decidir si se borran del repositorio los 20 PNG que ya nadie lee (17 MB).
 2. **Puntos ciegos**, rama `claude/puntos-ciegos*`. Auditoría de lo que las pruebas no ven (si se entiende, si sirve) y búsqueda
    de mapas que faltan, comuna por comuna. Entrega `docs/auditorias/2026-12-26-puntos-ciegos/INFORME.md`.
 3. Después: arreglar lo que salga de ese informe, digitalizar los mapas que valgan la pena, probar en un iPhone y con 3 a 5 personas.
