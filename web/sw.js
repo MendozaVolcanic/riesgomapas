@@ -18,7 +18,7 @@ importScripts('regiones.js');
 
 // Subir este número en cada publicación: al activarse, el service worker borra
 // el armazón de las versiones anteriores.
-const VERSION = 'riesgomapas-v46';
+const VERSION = 'riesgomapas-v47';
 const CACHE_APP = `${VERSION}-app`;
 // La caché de teselas NO lleva la versión en el nombre, a propósito: son imágenes
 // que no cambian cuando cambia el sitio, y lo más caro de volver a bajar.
@@ -37,6 +37,7 @@ const ARMAZON = [
   'style.css',
   'regiones.js',
   'region.js',
+  'planos.js',
   'app.js',
   'fondo.js',
   'catalogo.js',

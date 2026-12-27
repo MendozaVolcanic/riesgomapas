@@ -333,7 +333,8 @@ function mostrarPlano(p) {
 }
 
 function agregarPlano(m, p) {
-  const id = `plano-${p.archivo.replace(/[^\w]/g, '')}`;
+  const id = idPlano(p);
+  cargarZonas(p);
   if (m.getLayer(id)) {
     m.setLayoutProperty(id, 'visibility', 'visible');
     return true;
@@ -353,6 +354,7 @@ function agregarPlano(m, p) {
   const primera = ['ar-fill', 'pc-circ'].find((c) => m.getLayer(c));
   m.addLayer({ id, type: 'raster', source: id,
                paint: { 'raster-opacity': 0.9, 'raster-fade-duration': 200 } }, primera);
+  actualizarLeyendaPlano();
   return true;
 }
 
@@ -375,13 +377,14 @@ function ocultarPlanos() {
   // quieto el mapa.
   let listo = true;
   for (const p of estado.planos || []) {
-    const id = `plano-${p.archivo.replace(/[^\w]/g, '')}`;
+    const id = idPlano(p);
     try {
       if (m.getLayer(id)) m.removeLayer(id);
       if (m.getSource(id)) m.removeSource(id);
     } catch { listo = false; }
   }
   if (!listo) m.once('idle', ocultarPlanos);
+  actualizarLeyendaPlano();
 }
 
 function planosEnVista() {
@@ -1627,11 +1630,14 @@ function render(res, etiqueta, lon, lat) {
       <p>Tenemos el plano del plan regulador que cubre este punto, ubicado sobre el
          mapa a partir de su propia grilla de coordenadas impresa.</p>
       <ul><li><strong>${esc(p.titulo)}</strong><br>
+        ${esc(p.situacion || '')}. ${p.fecha ? `Hoja de ${esc(p.fecha)}.` : ''}<br>
         <span class="incert">${p.puntos_control} puntos de control ·
         ajuste con ${p.rmse_loo_m} m de residuo · ${p.resolucion_m_px} m por píxel</span>
       </li></ul>
       <p class="${anteproyecto ? 'aviso-fuerte' : 'incert'}">
         ${esc(p.estado_tramite_nota || '')}</p>
+      <p>Sus colores son <strong>usos de suelo</strong>, no riesgo de inundación. Al verlo
+         sobre el mapa aparece debajo la leyenda, y si lo tocas dice en qué zona cae el punto.</p>
       <button type="button" class="secundario" id="btn-plano">Ver el plano sobre el mapa</button>
       <p class="incert">Es el documento tal cual, sin retocar. Lo único que hicimos
          fue darle coordenadas.</p></div>`;
@@ -1766,6 +1772,7 @@ function render(res, etiqueta, lon, lat) {
   if (btnPlano) {
     btnPlano.addEventListener('click', () => {
       const p = res.planos[0];
+      planoElegido = p.archivo;
       btnPlano.disabled = true;
       btnPlano.textContent = 'Cargando el plano…';
       const casilla = $('#cap-planos');
@@ -2579,9 +2586,6 @@ function iniciarMapa() {
         // De lejos el borde tapa el relleno: con varias crecidas lleva el mismo tono.
         paint: { 'line-color': crecidas().length < 2 ? '#ff5fc0' : tonoCrecida(), 'line-width': 1.6 },
       });
-      // Sin popup a propósito: tocar la huella tiene que consultar el punto, que
-      // es lo que responde "el agua llegó hasta acá el tal día" con toda la ficha
-      // detrás. Un globo con menos información sería un peor destino del clic.
     }
     if (estado.laminas) {
       m.addSource('lam', { type: 'geojson', data: estado.laminas });
@@ -2612,19 +2616,6 @@ function iniciarMapa() {
         id: 'ar-line', type: 'line', source: 'ar',
         paint: { 'line-color': '#e5484d', 'line-width': 1.2 },
       });
-      m.on('click', 'ar-fill', (e) => {
-        const p = e.features[0].properties;
-        new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(e.lngLat).setHTML(
-          `<strong>${esc(p.clasificacion || 'Área de riesgo')}</strong><br>` +
-          `<span style="font-size:.85em">Plan Regulador de ${esc(p.comuna || '')}` +
-          (p.zona ? ` · zona ${esc(p.zona)}` : '') + `</span>` +
-          (p.usos_prohibidos
-            ? `<br><span style="font-size:.8em">Prohibido: ${esc(p.usos_prohibidos)}</span>`
-            : '') +
-          `<hr style="margin:.4em 0"><span style="font-size:.75em">` +
-          `${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}` +
-          `</span>`).addTo(m);
-      });
     }
     if (estado.campamentos) {
       m.addSource('camp', { type: 'geojson', data: estado.campamentos });
@@ -2637,15 +2628,6 @@ function iniciarMapa() {
         id: 'camp-line', type: 'line', source: 'camp',
         layout: { visibility: 'none' },
         paint: { 'line-color': '#6a3fa0', 'line-width': 1.5 },
-      });
-      m.on('click', 'camp-fill', (e) => {
-        const p = e.features[0].properties;
-        new maplibregl.Popup({ maxWidth: '290px' }).setLngLat(e.lngLat).setHTML(
-          `<strong>${esc(p.nombre)}</strong><br>` +
-          `<span style="font-size:.85em">${p.hogares} hogares · ${esc(p.comuna)}<br>` +
-          `Área de riesgo: ${esc(p.tipo_riesgo || '')}</span>` +
-          `<hr style="margin:.4em 0"><span style="font-size:.75em">` +
-          `${esc(p.fuente)}<br>Catastro: ${esc(p.anio)}</span>`).addTo(m);
       });
       m.on('mouseenter', 'camp-fill', () => { m.getCanvas().style.cursor = 'pointer'; });
       m.on('mouseleave', 'camp-fill', () => { m.getCanvas().style.cursor = ''; });
@@ -2689,10 +2671,8 @@ function iniciarMapa() {
           // solo globo aunque el toque caiga en el círculo y en su punto.
           if (capa === 'doc-fill' && m.queryRenderedFeatures(e.point,
             { layers: ['doc-punto'] }).length) return;
-          // El área de riesgo o el campamento de abajo abren su globo en el
-          // mismo toque (sus manejadores se registraron antes) y quedaban dos
-          // globos encimados e ilegibles. Con la capa E encendida y un círculo
-          // bajo el dedo, el globo que queda es el de la fuente documentada.
+          // Con un círculo bajo el dedo, el globo que queda es el de la fuente
+          // documentada: dos encimados no se leen.
           for (const el of m.getContainer().querySelectorAll('.maplibregl-popup')) el.remove();
           const vistos = new Map();
           for (const f of e.features) vistos.set(f.properties.id, f.properties);
@@ -2754,6 +2734,9 @@ function iniciarMapa() {
         const i = e.features[0].properties.i;
         const p = estado.planos[i];
         if (!p) return;
+        // Con el plano ya a la vista, el toque pregunta por la zona (más abajo).
+        if (planosDibujados().length && m.getZoom() >= ZOOM_MIN_PLANO) return;
+        planoElegido = p.archivo;
         const [w, s, ee, n] = p.bounds_wgs84;
         m.fitBounds([[w, s], [ee, n]], { padding: 25 });
         m.once('moveend', () => { mostrarPlano(p); elEstado().textContent = ''; });
@@ -2763,21 +2746,25 @@ function iniciarMapa() {
     }
 
     // Al mover o hacer zoom se recalcula qué planos corresponde cargar.
-    m.on('moveend', () => actualizarPlanos(false));
+    m.on('moveend', () => { actualizarPlanos(false); actualizarLeyendaPlano(); });
 
     // Tocar el mapa consulta ese punto: alternativa al buscador cuando la
     // dirección no existe en OSM, que en zonas rurales es lo habitual.
     m.on('click', (e) => {
-      // Las capas que abren su propio popup no disparan además la consulta
-      // completa: un toque daba dos respuestas a la vez, el popup y la ficha,
-      // y la segunda tapaba a la primera. Faltaban las áreas de riesgo y los
-      // campamentos, que sí tienen popup desde antes.
-      const capas = ['pc-circ', 'huellas-fill', 'ar-fill', 'camp-fill',
-                     'doc-fill', 'doc-punto']
-        .filter((c) => m.getLayer(c));
-      if (m.queryRenderedFeatures(e.point, { layers: capas }).length) return;
-      consultar(e.lngLat.lng, e.lngLat.lat,
+      // Los puntos críticos y las fuentes documentadas abren su propio globo.
+      const hay = (capas) => m.queryRenderedFeatures(e.point,
+        { layers: capas.filter((c) => m.getLayer(c)) }).length > 0;
+      if (hay(['pc-circ', 'doc-fill', 'doc-punto'])) return;
+      const consultarPunto = () => consultar(e.lngLat.lng, e.lngLat.lat,
         `Punto seleccionado (${e.lngLat.lat.toFixed(4)}, ${e.lngLat.lng.toFixed(4)})`);
+      // Sobre un recuadro sin su plano todavía, el toque acerca el mapa a esa hoja.
+      if (hay(['huellas-fill'])
+        && !(planosDibujados().length && m.getZoom() >= ZOOM_MIN_PLANO)) return;
+      // Todo dibujo dice qué es al tocarlo, y desde ahí se consulta el punto. Antes la
+      // huella, los modelos y las láminas consultaban directo: la ficha respondía por
+      // el lugar, pero nadie decía qué era esa mancha. Dos respuestas a la vez tampoco
+      // sirven, porque la ficha tapa al globo.
+      if (!globoDelPunto(m, e.point, e.lngLat, consultarPunto)) consultarPunto();
     });
   };
 

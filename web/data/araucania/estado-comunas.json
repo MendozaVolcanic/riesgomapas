@@ -432,9 +432,9 @@
    "prc_en_geoide": true,
    "documentos": 12,
    "laminas_localizadas": 6,
-   "planos_georreferenciados": 4,
+   "planos_georreferenciados": 2,
    "planos_por_estado": {
-    "Anteproyecto": 4
+    "Anteproyecto": 2
    },
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": []
@@ -452,9 +452,9 @@
    "prc_en_geoide": true,
    "documentos": 26,
    "laminas_localizadas": 21,
-   "planos_georreferenciados": 4,
+   "planos_georreferenciados": 2,
    "planos_por_estado": {
-    "Anteproyecto": 4
+    "Anteproyecto": 2
    },
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
@@ -550,9 +550,9 @@
    "prc_en_geoide": false,
    "documentos": 14,
    "laminas_localizadas": 31,
-   "planos_georreferenciados": 4,
+   "planos_georreferenciados": 3,
    "planos_por_estado": {
-    "Anteproyecto": 4
+    "Anteproyecto": 3
    },
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [
@@ -590,9 +590,9 @@
    "prc_en_geoide": true,
    "documentos": 14,
    "laminas_localizadas": 14,
-   "planos_georreferenciados": 2,
+   "planos_georreferenciados": 1,
    "planos_por_estado": {
-    "Anteproyecto": 2
+    "Anteproyecto": 1
    },
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": []

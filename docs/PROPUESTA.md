@@ -63,7 +63,7 @@ fusionarlas en un número único. El usuario ve de qué está hecha la respuesta
 
 | Capa | Qué es | Cobertura Araucanía | Fuente |
 |---|---|---|---|
-| **A · Normativo** | Área de riesgo de PRC, MAI DGA | 171 polígonos en 14 comunas + 20 planos publicados (de 24 georreferenciados) | Servicio ArcGIS de MINVU + planos del registro EAE |
+| **A · Normativo** | Área de riesgo de PRC, MAI DGA | 171 polígonos en 14 comunas + 14 planos a la vista, uno por lugar (de 24 georreferenciados) | Servicio ArcGIS de MINVU + planos del registro EAE |
 | **B · Observado** | Huella real de inundación por SAR, con fecha | 3 órbitas sobre el evento de ago-2026 | Sentinel-1 GRD vía Planetary Computer, **sin cuenta** |
 | **C · Modelado** | Períodos de retorno 10 a 500 años | **Total** | JRC GloFAS v2.1 + HAND propio sobre DEM 12,5 m |
 | **D · Operacional** | Puntos críticos, nivel de río actual, pronóstico | **Total** | SENAPRED (1.374 pts), DGA HIDROlínea, Flood Hub |

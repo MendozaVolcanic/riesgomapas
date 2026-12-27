@@ -199,7 +199,8 @@
          quedar desincronizada del archivo que se está mostrando. -->
     <p class="capas-nota nota-sar" id="nota-sar"></p>
     <p class="capas-nota nota-planos" id="nota-planos">Al activar los planos aparecen recuadros punteados
-       sobre las comunas que tienen uno. Toca un recuadro para verlo sobre el mapa.</p>
+       sobre las comunas que tienen uno. Toca un recuadro para verlo sobre el mapa, con su leyenda.
+       Sus colores son usos de suelo, no riesgo de inundación.</p>
   </section>
 
   </details>
@@ -232,6 +233,8 @@
 
   <section class="mapa-envoltorio con-region">
     <div id="mapa" role="region" aria-label="Mapa de exposición a inundaciones"></div>
+    <!-- Qué dice el plano que está sobre el mapa. Lo escribe planos.js. -->
+    <aside id="leyenda-plano" aria-labelledby="lp-titulo" hidden></aside>
   </section>
 
 </section><!-- /panel-respuesta -->
@@ -380,6 +383,7 @@
 <script src="regiones.js"></script>
 <script src="region.js"></script>
 <script src="fondo.js"></script>
+<script src="planos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

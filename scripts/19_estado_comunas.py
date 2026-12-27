@@ -154,7 +154,8 @@ def main() -> None:
         # tres planos de Teodoro Schmidt dicen «Schimdt» y se perdían en silencio
         # (la comuna figuraba con 1 plano de 4). Se corrigen las erratas conocidas
         # y, si un plano igual no encuentra comuna, el script se cae.
-        k = norm(p.get("titulo")).replace("schimdt", "schmidt")
+        # Con la comuna declarada en el índice (script 10) no hay nada que adivinar.
+        k = norm(p.get("comuna") or p.get("titulo")).replace("schimdt", "schmidt")
         hallado = False
         for c in comunas:
             if norm(c) and norm(c) in k:

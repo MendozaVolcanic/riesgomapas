@@ -26,6 +26,7 @@
 | 17 | `17_arclim_desbordes.py` | sitios de desborde de ARClim | — |
 | 18 | `18_vectorizar_laminas.py` | láminas impresas → polígonos | 07 |
 | 09 | `09_exportar_catalogo.py` | catálogo público de documentos | 05, 07, 08 |
+| 32 | `32_leyendas_planos.py` | leyenda de cada plano y zona de cada punto, leídas del PDF original | 10; config/leyendas_planos.yaml; PDF de data/raw/eae/ y GeoTIFF del 08. Después, el 30 |
 | 11 | `11_verificar_superposicion.py` | control visual de los planos | 10 |
 | 19 | `19_estado_comunas.py` | inventario del vacío + publica los derivados | 01,06,09,10,16,18 |
 | 20 | `20_paquete_practicante.py` | paquete por provincia para QGIS | 19; opcionales 01,02,06,13,14,15,17,18 |
@@ -51,7 +52,7 @@
 Cada script trabaja sobre una región: `--region nuble`. Sin eso, La Araucanía. Lee
 `config/comun.yaml` más `config/regiones/<region>.yaml`, y escribe en
 `data/processed/<region>/` y `web/data/<region>/`. Los hechos a mano para La Araucanía
-(04, 07, 08, 10, 11, 12, 15, 18, 20, 23, 25 y 26) se detienen con otra región.
+(04, 07, 08, 10, 11, 12, 15, 18, 20, 23, 25, 26 y 32) se detienen con otra región.
 
 `data/raw/` es una sola. En un worktree, que no la trae, se apunta a la de la copia
 principal con la variable `RIESGOMAPAS_RAW`.

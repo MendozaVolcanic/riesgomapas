@@ -13,6 +13,10 @@ las superposiciones de imagen por sus cuatro esquinas en lon/lat, e interpola
 linealmente entre ellas: una imagen en UTM se vería progresivamente corrida hacia
 los bordes de la hoja.
 
+Qué es cada hoja (comuna, localidad, a qué informe pertenece y cuáles son repeticiones)
+sale de config/leyendas_planos.yaml. Con `--solo-indice` se reescribe sólo eso, sin
+necesitar los GeoTIFF.
+
 Requiere: 08_georreferenciar_grilla.py (los GeoTIFF de data/processed/<region>/georreferenciado/)
 Salida: web/data/<region>/planos/<nombre>.png + web/data/<region>/planos/indice.json
 """
@@ -27,13 +31,14 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+import yaml
 from PIL import Image
 from rasterio.enums import Resampling
 from rasterio.warp import calculate_default_transform, reproject, transform_bounds
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import solo_para, DATA_PROC, WEB_DATA, log, procedencia  # noqa: E402
+from comun import solo_para, DATA_PROC, RAIZ, WEB_DATA, log, procedencia  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
 
@@ -182,8 +187,66 @@ def estado_de_tramite(nombre: str) -> tuple[str, str]:
             "vigente. Trátalo como referencia, no como norma.")
 
 
+EAE = "https://eae.mma.gob.cl/storage/documents/"
+
+
+def describir(items: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Le pone a cada hoja su título en palabras y aparta las repetidas.
+
+    Una hoja publicada que no esté en la configuración es motivo para parar: saldría
+    en el visor con el nombre del archivo y sin leyenda.
+    """
+    cfg = yaml.safe_load((RAIZ / "config" / "leyendas_planos.yaml").read_text(encoding="utf-8"))
+    planes = {p["comuna"]: p for p in yaml.safe_load(
+        (RAIZ / "config" / "planes.yaml").read_text(encoding="utf-8"))["planes"]}
+    por_archivo = {i["archivo"]: i for i in items}
+    planos, repetidos = [], []
+    for h in cfg["planos"]:
+        i = por_archivo.pop(h["archivo"], None)
+        if i is None:
+            raise SystemExit(f"{h['archivo']} está en leyendas_planos.yaml y no está publicado")
+        lugar = (h["localidad"] if h["localidad"] == h["comuna"]
+                 else f"{h['localidad']}, comuna de {h['comuna']}")
+        lamina = f" ({h['lamina']})" if h["lamina"] else ""
+        t = planes[h["comuna"]].get("tramite")
+        distintas = [r for r in h.get("repetidas", []) if not r["igual"]]
+        planos.append({
+            **i,
+            "titulo": f"Plano regulador propuesto para {lugar}{lamina}",
+            "corto": h["localidad"] + lamina,
+            "comuna": h["comuna"], "localidad": h["localidad"],
+            "situacion": h.get("situacion", "propuesta, todavía no rige"),
+            "fecha": h["fecha"], "informe": h["informe"], "nota": h.get("nota"),
+            "pdf_url": EAE + h["pdf"].split("/")[-1], "pagina": h["pagina"],
+            "zonas": "zonas/" + h["archivo"].replace(".pdf", "").replace(".png", "") + ".json",
+            "tramite": {"texto": t["texto"], "url": t["url"]} if t else None,
+            "repetidas_nota": ("Un informe anterior trae otra versión de esta hoja, con "
+                               "diferencias: mostramos la más reciente.") if distintas else None,
+        })
+        for r in h.get("repetidas", []):
+            j = por_archivo.pop(r["archivo"], None)
+            if j is None:
+                raise SystemExit(f"{r['archivo']} figura como repetida y no está publicada")
+            repetidos.append({**j, "reemplazada_por": h["archivo"], "mismo_dibujo": r["igual"]})
+    if por_archivo:
+        raise SystemExit(f"hojas publicadas sin describir en leyendas_planos.yaml: {list(por_archivo)}")
+    return planos, repetidos
+
+
+def escribir(ruta: Path, meta: dict, items: list[dict]) -> None:
+    planos, repetidos = describir(items)
+    ruta.write_text(json.dumps({"procedencia": meta, "planos": planos, "repetidos": repetidos},
+                               ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    log(f"{len(planos)} planos a la vista y {len(repetidos)} hojas repetidas que no se muestran")
+
+
 def main() -> None:
     solo_para("araucania")
+    if "--solo-indice" in sys.argv:
+        ruta = WEB_DATA / "planos" / "indice.json"
+        previo = json.loads(ruta.read_text(encoding="utf-8"))
+        escribir(ruta, previo["procedencia"], previo["planos"] + previo.get("repetidos", []))
+        return
     origen = DATA_PROC / "georreferenciado"
     tifs = sorted(origen.glob("*.tif"))
     if not tifs:
@@ -258,9 +321,7 @@ def main() -> None:
                       "puede cambiar y no obliga a nadie; sólo el instrumento "
                       "vigente rige sobre el territorio.",
     )
-    (destino_dir / "indice.json").write_text(
-        json.dumps({"procedencia": meta, "planos": items}, ensure_ascii=False, indent=1),
-        encoding="utf-8")
+    escribir(destino_dir / "indice.json", meta, items)
 
     total_kb = sum(i["kb"] for i in items)
     log("")

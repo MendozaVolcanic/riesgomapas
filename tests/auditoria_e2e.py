@@ -1125,7 +1125,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
 
     # ------------------------------------- TODAS las imágenes de plano cargan
     #
-    # Se comprueban las 23, no una. Probar sólo `planos[0]` dejó pasar durante
+    # Se comprueban todas, no una. Probar sólo `planos[0]` dejó pasar durante
     # toda una ronda que los 14 planos de comunas con tilde devolvían 404: el
     # primero de la lista era Galvarino, sin tilde. Una capa de imagen que no
     # carga no da error — se ve vacía.

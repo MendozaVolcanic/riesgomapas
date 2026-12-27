@@ -1,0 +1,359 @@
+# Qué dice cada plano de plan regulador que el visor pone sobre el mapa.
+#
+# Los nombres y códigos están LEÍDOS de la leyenda impresa en cada hoja. El script 32
+# comprueba uno por uno que ese texto exista en el PDF y se detiene si no está. No se
+# deduce una zona por su color ni por lo que se acostumbra en otros planes. Sólo se
+# cambian las mayúsculas por minúsculas, para que se lea. Lo que no se lee va con
+# `nombre: null` y el visor muestra «no se pudo leer en el plano».
+#
+# grupo:  agua        inundación, anegamiento, humedales y borde de lago
+#         riesgo      otros riesgos (remoción en masa, volcán, contaminación)
+#         uso         zonas de uso de suelo
+#         proteccion  patrimonio, fajas y zonas donde no se edifica
+#         base        dibujo de fondo que también lleva color
+# muestra: dónde está el cuadrito de color, en puntos del PDF respecto del nombre
+#          (izquierda, derecha). Es para recortarlo, no para interpretarlo.
+# capa:   nombre de la capa del PDF que dibuja un área achurada. Un área sin relleno
+#         no se puede reconocer por su color; por el nombre de su capa, sí.
+# rotulo: false  la letra también es un símbolo del dibujo: no sirve para aprender ni probar
+# leer: false  el color no sirve para saber en qué zona cae un punto.
+
+apagar: >-
+  riesgo|amenaza|PRCT_R\d|inundacion|remocion|antr|anno|texto|toponimia|cota|vial|vias|via_|calles|limite|lim_|predio|deslinde|division|cerco|edifica|construc|curva|grid|grilla|ich|patrim|inmueble|pto|puntos|lat$|\bLU|LO_|linea|ferrea|arb|canch|huella|puente|captacion|buffer|camino|canal|faja|tendido|electric|puntp|zonas$|TextoZ| - default|etiquetas|cursos?_de|red_hidrica_l|red hidro|ejes?|topo_|zona no edificable|fronteras
+encender: '^(Zonificacion|Zonas_Proyecto\w*|Cuerpos_de_Agua|ANT_ZONA NO EDIFICABLE.*)$'
+
+leyendas:
+  traiguen:
+    muestra: [-61, -43]
+    filas:
+    - {codigo: R1, grupo: agua, nombre: 'Área inundable o potencialmente inundable debido a la proximidad de ríos, esteros y quebradas', muestra: [-41, -23], capa: '^PRCT_R1$'}
+    - {codigo: H, grupo: agua, nombre: Humedal (Las Obras), muestra: [-44, -26], rotulo: false}
+    - {codigo: R2, grupo: riesgo, nombre: 'Área propensas a avalanchas, rodados, aluviones o erosiones acentuadas', muestra: [-42, -24], capa: '^PRCT_R2$'}
+    - {codigo: M1, grupo: uso, nombre: Mixto residencial 1}
+    - {codigo: M2, grupo: uso, nombre: Mixto residencial 2}
+    - {codigo: C, grupo: uso, nombre: Cementerio}
+    - {codigo: P, grupo: uso, nombre: Productiva}
+    - {codigo: EE1, grupo: uso, nombre: Equipamiento exclusivo 1}
+    - {codigo: EE2, grupo: uso, nombre: Equipamiento exclusivo 2}
+    - {codigo: EP, grupo: uso, nombre: Equipamiento y bodegaje}
+    - {codigo: AVR, grupo: uso, nombre: Área verde y recreacional}
+    - {codigo: DAV, grupo: uso, nombre: Área verde}
+    - {codigo: ZCH, grupo: proteccion, nombre: Zona de conservación historica}
+    - {codigo: ICH, grupo: proteccion, nombre: Inmueble de conservación histórica, leer: false}
+    - {codigo: LAT, grupo: proteccion, nombre: Faja de línea alta tensión eléctrica, muestra: [-59, -41], leer: false}
+    - {codigo: null, grupo: base, nombre: Río, muestra: [-28, -12]}
+    - {codigo: null, grupo: base, nombre: Área verde existente, muestra: [-28, -12]}
+  galvarino:
+    muestra: [-40, -15]
+    filas:
+    - {codigo: AR-2, grupo: agua, nombre: 'Área de riesgo de inundación, por proximidad a ríos y esteros', muestra: [-31, -6], capa: '^Riesgo de Inundación$'}
+    - {codigo: AR-3, grupo: agua, nombre: Área de riesgo anegamiento por napa freática, muestra: [-31, -6], capa: '^Riesgo de Anegamiento$'}
+    - {codigo: AR-1, grupo: riesgo, nombre: Área de riesgo remoción en masa, muestra: [-31, -6], capa: '^Riesgo Remoción en Masa$'}
+    - {codigo: Z1, grupo: uso, nombre: Zona residencial centro}
+    - {codigo: Z2, grupo: uso, nombre: Zona residencial densidad media}
+    - {codigo: Z3, grupo: uso, nombre: Zona residencial densidad baja}
+    - {codigo: Z4, grupo: uso, nombre: Zona residencial densidad alta}
+    - {codigo: Z5, grupo: uso, nombre: Zona mixta infraestructura transporte}
+    - {codigo: Z-AV, grupo: uso, nombre: Áreas verdes}
+    - {codigo: Z-ESC, grupo: uso, nombre: Zona equipamiento salud cementerio}
+    - {codigo: null, grupo: proteccion, nombre: Faja protección planta de tratamiento, muestra: [-67, -42], leer: false}
+    - {codigo: null, grupo: proteccion, nombre: Inmueble de conservación histórica, leer: false}
+  pitrufquen_comuy:
+    muestra: [-55, -42]
+    filas:
+    - {codigo: ZM1, grupo: uso, nombre: Zona mixta 1}
+    - {codigo: ZEE, grupo: uso, nombre: Zona equipamiento}
+    - {codigo: ZEC, grupo: uso, nombre: Zona equipamiento cementerio}
+    - {codigo: DAV, grupo: uso, nombre: Área verde}
+    - {codigo: ICH, grupo: proteccion, nombre: Inmueble de conservación histórica, leer: false}
+    - {codigo: null, grupo: base, nombre: Áreas verdes existentes, muestra: [-32, -17], leer: false}
+  pitrufquen:
+    muestra: [-61, -43]
+    filas:
+    - {codigo: R1, grupo: agua, nombre: 'Área inundable o potencialmente inundable debido a la proximidad de ríos, esteros y quebradas', muestra: [-42, -23], capa: '^no viene como capa aparte$'}
+    - {codigo: R2, grupo: riesgo, nombre: 'Área propensas a avalanchas, rodados, aluviones o erosiones acentuadas', muestra: [-43, -24], capa: '^no viene como capa aparte$'}
+    - {codigo: ZM1, grupo: uso, nombre: Zona mixta 1}
+    - {codigo: ZM2, grupo: uso, nombre: Zona mixta 2}
+    - {codigo: ZM3, grupo: uso, nombre: Zona mixta 3}
+    - {codigo: ZTU, grupo: uso, nombre: Zona turística}
+    - {codigo: ZEE, grupo: uso, nombre: Zona equipamiento}
+    - {codigo: ZCC, grupo: uso, nombre: Zona centro comercial}
+    - {codigo: ZAV, grupo: uso, nombre: Zona área verde}
+    - {codigo: ZPI, grupo: uso, nombre: Zona productiva inofensiva}
+    - {codigo: ZPM, grupo: uso, nombre: Zona productiva molesta}
+    - {codigo: DAV, grupo: uso, nombre: Área verde}
+    - {codigo: ZCH, grupo: proteccion, nombre: Zona de conservación historica}
+    - {codigo: ICH, grupo: proteccion, nombre: Inmueble de conservación histórica, leer: false}
+    - {codigo: null, grupo: proteccion, nombre: Faja de línea de alta tensión, muestra: [-42, -23], leer: false}
+    - {codigo: null, grupo: proteccion, nombre: Faja de ferrocarril, muestra: [-43, -24], leer: false}
+    - {codigo: null, grupo: base, nombre: 'Rìos, esteros', muestra: [-34, -16]}
+    - {codigo: null, grupo: base, nombre: Terrenos de empresa de los ferrocarriles del estado (EFE), muestra: [-34, -16], leer: false}
+    - {codigo: null, grupo: base, nombre: Áreas verdes existentes, muestra: [-34, -16], leer: false}
+  pucon:
+    muestra: [-83, -13]
+    filas:
+    - {codigo: null, grupo: agua, nombre: 'Zonas inundables o potencialmente inundables, debido entre otras causas a la proximidad de lagos, ríos, quebradas, cursos de agua no canalizados, napas freáticas o pantanos', capa: '^ANT_INUNDACION$'}
+    - {codigo: ZPBCL, grupo: agua, nombre: Zona de protección borde costero lacustre}
+    - {codigo: null, grupo: agua, nombre: Faja no edificable artículo 2.3.5 OGUC (borde costero), leer: false}
+    - {codigo: null, grupo: agua, nombre: Humedal río Claro, muestra: [-82, -12], leer: false}
+    - {codigo: null, grupo: riesgo, nombre: 'Zonas propensas a avalanchas, rodados, aluviones o erosiones acentuadas', capa: '^ANT_REMOCION EN MASA$'}
+    - {codigo: null, grupo: riesgo, nombre: 'Zonas con riesgos de ser afectadas por actividad volcánica, ríos de lava o fallas geológicas', capa: '^ANT_RIESGO VOLCANICO'}
+    - {codigo: null, grupo: riesgo, nombre: Área de riesgo antrópico por contaminación del lago Villarrica, capa: '^ANT_AREA RIESGO ANTR'}
+    - {codigo: ZH1, grupo: uso, nombre: Zona habitacional - mixto 1}
+    - {codigo: ZH2, grupo: uso, nombre: Zona habitacional - mixto 2}
+    - {codigo: ZH3, grupo: uso, nombre: Zona habitacional - mixto 3}
+    - {codigo: ZC1, grupo: uso, nombre: Zona centro 1}
+    - {codigo: ZC2, grupo: uso, nombre: Zona centro 2}
+    - {codigo: SBL, grupo: uso, nombre: Sub-zona boulevard eje Urrutia-eje Fresia}
+    - {codigo: ZM1, grupo: uso, nombre: Zona equipamiento comunal mixto 1}
+    - {codigo: ZM2, grupo: uso, nombre: Zona equipamiento comunal mixto 2}
+    - {codigo: ZQ1, grupo: uso, nombre: Zona equipamiento - institucional}
+    - {codigo: ZQ2, grupo: uso, nombre: Zona equipamiento - mixto}
+    - {codigo: ZT1, grupo: uso, nombre: Zona turístico - habitacional 1}
+    - {codigo: ZT2, grupo: uso, nombre: Zona turístico - habitacional 2}
+    - {codigo: ZT3, grupo: uso, nombre: Zona turístico - habitacional 3}
+    - {codigo: ZIN, grupo: uso, nombre: Zona de infraestructura comunal}
+    - {codigo: ZAV1, grupo: uso, nombre: Zona área verde 1}
+    - {codigo: ZAV2, grupo: uso, nombre: Zona área verde 2}
+    - {codigo: ZAV3, grupo: uso, nombre: Zona área verde 3}
+    - {codigo: ZCH, grupo: proteccion, nombre: Zonas de conservación histórica (ZCH 1 y ZCH 2)}
+    - {codigo: null, grupo: proteccion, nombre: Línea de alta tensión 66 Kv., leer: false}
+  schmidt:
+    muestra: [-29, -13]
+    filas:
+    - {codigo: R-1, grupo: agua, nombre: Área de riesgo de inundación, capa: '^T_amenaza$'}
+    - {codigo: ZM1, grupo: uso, nombre: Zona mixta 1}
+    - {codigo: ZM2, grupo: uso, nombre: Zona mixta 2}
+    - {codigo: ZCC, grupo: uso, nombre: Zona centro comercial}
+    - {codigo: ZE, grupo: uso, nombre: Zona equipamiento}
+    - {codigo: ZAP, grupo: uso, nombre: Zona área productiva}
+    - {codigo: ZAV, grupo: uso, nombre: Zona área verde}
+    - {codigo: DAV, grupo: uso, nombre: Área verde}
+    - {codigo: ICH, grupo: proteccion, nombre: Inmuebles de conservación histórica, leer: false}
+  hualpin:
+    muestra: [-29, -13]
+    filas:
+    - {codigo: R-1, grupo: agua, nombre: Área de riesgo de inundación, capa: '^H_amenaza$'}
+    - {codigo: ZM1, grupo: uso, nombre: Zona mixta 1}
+    - {codigo: ZM2, grupo: uso, nombre: Zona mixta 2}
+    - {codigo: ZCC, grupo: uso, nombre: Zona centro comercial}
+    - {codigo: ZE, grupo: uso, nombre: Zona equipamiento}
+    - {codigo: ZAP, grupo: uso, nombre: Zona área productiva}
+    - {codigo: ZAV, grupo: uso, nombre: Zona área verde}
+    - {codigo: DAV, grupo: uso, nombre: Área verde}
+    - {codigo: ICH, grupo: proteccion, nombre: Inmuebles de conservación histórica, leer: false}
+  barros_arana:
+    muestra: [-29, -13]
+    filas:
+    - {codigo: R-1, grupo: agua, nombre: Área de riesgo de inundación, capa: '^BA_amenaza$'}
+    - {codigo: ZM1, grupo: uso, nombre: Zona mixta 1}
+    - {codigo: ZM2, grupo: uso, nombre: Zona mixta 2}
+    - {codigo: ZE, grupo: uso, nombre: Zona equipamiento}
+    - {codigo: ZIS, grupo: uso, nombre: Zona infraestructura sanitaria}
+    - {codigo: ZAP, grupo: uso, nombre: Zona área productiva}
+    - {codigo: ZAPI, grupo: uso, nombre: Zona área productiva inofensiva}
+    - {codigo: ZAV, grupo: uso, nombre: Zona área verde}
+    - {codigo: DAV, grupo: uso, nombre: Área verde}
+    - {codigo: ICH, grupo: proteccion, nombre: Inmuebles de conservación histórica, leer: false}
+  cajon:
+    muestra: [-34, -14]
+    filas:
+    - {codigo: null, grupo: agua, nombre: 'Área de riesgo en zonas inundables o potencialmente inundables debido a la proximidad de ríos, esteros y cursos de agua no canalizados', capa: '^Riesgo_Inundacion'}
+    - {codigo: null, grupo: riesgo, nombre: 'Área de riesgo en zonas propensas a avalanchas, rodados, aluviones o erosiones acentuadas', capa: '^Riesgo_Remocion'}
+    - {codigo: ZAV1, grupo: uso, nombre: Zona area verde con equipamiento}
+    - {codigo: PU, grupo: uso, nombre: Zona parque urbano}
+    - {codigo: ZEC, grupo: uso, nombre: Zona exclusiva cementerio}
+    - {codigo: ZEE, grupo: uso, nombre: Zona exclusiva equipamiento}
+    - {codigo: ZMAP, grupo: uso, nombre: Zona mixta equipamiento actividad productiva}
+    - {codigo: ZMR1, grupo: uso, nombre: Zona mixta residencial densidad alta}
+    - {codigo: ZMR2, grupo: uso, nombre: Zona mixta residencial densidad media}
+    - {codigo: ZR1, grupo: uso, nombre: Zona residencial densidad alta}
+    - {codigo: ZR2, grupo: uso, nombre: Zona residencial densidad media}
+    - {codigo: ZR3, grupo: uso, nombre: Zona residencial densidad baja}
+    - {codigo: null, grupo: proteccion, nombre: Area no edificable}
+    - {codigo: ICH 1, grupo: proteccion, nombre: Bodegas de ferrocarriles, leer: false}
+    - {codigo: BNUP, grupo: base, nombre: 'Bien nacional de uso público'}
+    - {codigo: null, grupo: base, nombre: Cuerpos de agua}
+    - {codigo: null, grupo: base, nombre: Comunidades indigenas, leer: false}
+  vilcun:
+    muestra: [-34, -14]
+    filas:
+    - {codigo: null, grupo: agua, nombre: 'Área de riesgo en zonas inundables o potencialmente inundables debido a la proximidad de ríos, esteros y cursos de agua no canalizados', capa: '^Riesgo_Inundacion'}
+    - {codigo: null, grupo: agua, nombre: 'Áreas de riesgo en zonas con anegamiento debido entre otras causas a napas freáticas o pantanos', capa: '^Riesgo_Anegamiento'}
+    - {codigo: null, grupo: riesgo, nombre: 'Área de riesgo en zonas propensas a avalanchas, rodados, aluviones o erosiones acentuadas', capa: '^Riesgo_Remocion'}
+    - {codigo: ZAV1, grupo: uso, nombre: Zona area verde con equipamiento}
+    - {codigo: PU, grupo: uso, nombre: Zona parque urbano}
+    - {codigo: ZES, grupo: uso, nombre: Zona equipamiento salud}
+    - {codigo: ZMR1, grupo: uso, nombre: Zona mixta residencial densidad alta}
+    - {codigo: ZMR2, grupo: uso, nombre: Zona mixta residencial densidad media}
+    - {codigo: ZR1, grupo: uso, nombre: Zona residencial densidad alta}
+    - {codigo: ZR2, grupo: uso, nombre: Zona residencial densidad media}
+    - {codigo: ZR3, grupo: uso, nombre: Zona residencial densidad baja}
+    - {codigo: null, grupo: proteccion, nombre: Area no edificable}
+    - {codigo: ICH 2, grupo: proteccion, nombre: Bodegas de ferrocarriles, leer: false}
+    - {codigo: BNUP, grupo: base, nombre: 'Bien nacional de uso público'}
+    - {codigo: null, grupo: base, nombre: Cuerpos de agua}
+    - {codigo: null, grupo: base, nombre: Comunidades indigenas, leer: false}
+  san_patricio:
+    muestra: [-34, -14]
+    filas:
+    - {codigo: null, grupo: agua, nombre: 'Área de riesgo en zonas inundables o potencialmente inundables debido a la proximidad de ríos, esteros y cursos de agua no canalizados', capa: '^Riesgo Inundacion'}
+    - {codigo: ZAV1, grupo: uso, nombre: Zona area verde con equipamiento}
+    - {codigo: ZAV2, grupo: uso, nombre: Zona area verde con equipamiento deportivo y seguridad}
+    - {codigo: PU, grupo: uso, nombre: Zona parque urbano}
+    - {codigo: ZMAP, grupo: uso, nombre: Zona mixta equipamiento actividad productiva}
+    - {codigo: ZMR1, grupo: uso, nombre: Zona mixta residencial densidad alta}
+    - {codigo: ZMR2, grupo: uso, nombre: Zona mixta residencial densidad media}
+    - {codigo: null, grupo: proteccion, nombre: Area no edificable}
+    - {codigo: BNUP, grupo: base, nombre: 'Bien nacional de uso público', muestra: [-48, -27]}
+    - {codigo: null, grupo: base, nombre: Cuerpos de agua, muestra: [-44, -23]}
+    - {codigo: null, grupo: base, nombre: Comunidades indigenas, muestra: [-48, -27], leer: false}
+
+# Una hoja por lugar. `fecha` es la que trae impresa la hoja (null: no trae). `pdf` es el
+# documento del último informe ingresado que tenemos ubicado, y `repetidas` son las hojas
+# del mismo lugar en informes anteriores: `igual: true` si el dibujo es el mismo (lo mide
+# el script 32 --comparar). Sus imágenes siguen publicadas, pero el visor no las muestra.
+planos:
+- archivo: 04_Anteproyecto_Planos_PRC_Traiguen.pdf_p001.png
+  leyenda: traiguen
+  comuna: Traiguén
+  localidad: Traiguén
+  lamina: null
+  fecha: 'marzo de 2022'
+  pdf: 'traiguen/04_Anteproyecto_Planos_PRC_Traiguén.pdf.pdf'
+  pagina: 1
+  informe: informe ambiental complementario
+  repetidas:
+  - {archivo: 04_Anteproyecto-Plano_Actualizacion_PRC_Traiguen.pdf_p001.png, igual: true}
+- archivo: 04_Anteproyecto-Planos_PRC_Galvarino_2.pdf_p001.png
+  leyenda: galvarino
+  comuna: Galvarino
+  localidad: Galvarino
+  lamina: null
+  fecha: 'diciembre de 2014'
+  pdf: 'galvarino/04_Anteproyecto-Planos_PRC_Galvarino_4.pdf.pdf'
+  pagina: 1
+  informe: cuarto informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_2_p001.png
+  leyenda: pitrufquen_comuy
+  comuna: Pitrufquén
+  localidad: Comuy
+  lamina: null
+  fecha: 'diciembre de 2019'
+  pdf: 'pitrufquen/04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf'
+  pagina: 1
+  informe: informe ambiental completo
+  nota: El expediente tiene una entrega de planos posterior que todavía no ubicamos en el mapa.
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_p001.png, igual: true}
+- archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_2_p002.png
+  leyenda: pitrufquen
+  comuna: Pitrufquén
+  localidad: Pitrufquén
+  lamina: null
+  fecha: 'diciembre de 2019'
+  pdf: 'pitrufquen/04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf'
+  pagina: 2
+  informe: informe ambiental completo
+  nota: El expediente tiene una entrega de planos posterior que todavía no ubicamos en el mapa.
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_p002.png, igual: true}
+- archivo: 04_Anteproyecto-Planos_PRC_Pucon_v4.pdf_p001.png
+  leyenda: pucon
+  comuna: Pucón
+  localidad: Pucón
+  lamina: 'ciudad y península'
+  fecha: null
+  pdf: 'pucon/04_Anteproyecto-Planos_PRC_Pucón_v4.pdf.pdf'
+  pagina: 1
+  informe: cuarto informe ambiental
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Pucon_v3.pdf_p001.png, igual: false}
+- archivo: 04_Anteproyecto-Planos_PRC_Pucon_v4.pdf_p002.png
+  leyenda: pucon
+  comuna: Pucón
+  localidad: Pucón
+  lamina: 'borde del lago al poniente'
+  fecha: null
+  pdf: 'pucon/04_Anteproyecto-Planos_PRC_Pucón_v4.pdf.pdf'
+  pagina: 2
+  informe: cuarto informe ambiental
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Pucon_v3.pdf_p002.png, igual: false}
+- archivo: 04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf_p003.png
+  leyenda: barros_arana
+  comuna: Teodoro Schmidt
+  situacion: propuesta abandonada en 2024, no rige
+  localidad: Barros Arana
+  lamina: null
+  fecha: 'julio de 2019'
+  pdf: 'teodoro-schmidt/04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf'
+  pagina: 3
+  informe: informe ambiental complementario
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1_p001.png, igual: false}
+- archivo: 04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1_p002.png
+  leyenda: hualpin
+  comuna: Teodoro Schmidt
+  situacion: propuesta abandonada en 2024, no rige
+  localidad: Hualpín
+  lamina: null
+  fecha: 'julio de 2019'
+  pdf: 'teodoro-schmidt/04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf'
+  pagina: 2
+  informe: informe ambiental complementario
+- archivo: 04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1_p003.png
+  leyenda: schmidt
+  comuna: Teodoro Schmidt
+  situacion: propuesta abandonada en 2024, no rige
+  localidad: Teodoro Schmidt
+  lamina: null
+  fecha: 'julio de 2019'
+  pdf: 'teodoro-schmidt/04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf'
+  pagina: 1
+  informe: informe ambiental complementario
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p001.png
+  leyenda: cajon
+  comuna: Vilcún
+  localidad: Cajón
+  lamina: 'lámina 1 de 2'
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 1
+  informe: informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p002.png
+  leyenda: cajon
+  comuna: Vilcún
+  localidad: Cajón
+  lamina: 'lámina 2 de 2'
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 2
+  informe: informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p006.png
+  leyenda: san_patricio
+  comuna: Vilcún
+  localidad: San Patricio
+  lamina: null
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 6
+  informe: informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p007.png
+  leyenda: vilcun
+  comuna: Vilcún
+  localidad: Vilcún
+  lamina: 'lámina 1 de 2'
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 7
+  informe: informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p008.png
+  leyenda: vilcun
+  comuna: Vilcún
+  localidad: Vilcún
+  lamina: 'lámina 2 de 2'
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 8
+  informe: informe ambiental
