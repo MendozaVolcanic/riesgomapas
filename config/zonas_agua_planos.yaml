@@ -1,0 +1,273 @@
+# Las zonas de los planos propuestos que tienen que ver con el agua. Son las únicas que
+# pasan al visor: los usos de suelo comunes (vivienda, industria, comercio) no.
+#
+# Nombres y códigos LEÍDOS de la leyenda impresa. El script 32 comprueba que cada texto
+# exista en la hoja y se detiene si no está. Sólo se cambian las mayúsculas, para leerlo.
+#
+# clase:  riesgo      el plan la declara área de riesgo
+#         proteccion  humedal, borde de lago o faja donde se restringe construir. No es un
+#                     área de riesgo y se dice con su nombre.
+# modo:   contorno    el PDF trae el borde como línea: se arma el polígono con ella
+#         achurado    trae sólo las rayas: el borde se reconstruye con ellas
+#         color       trae un relleno plano dentro de una imagen del PDF
+#         puntos      trae una trama de puntos dentro de una imagen del PDF
+# capa:   nombre de la capa del PDF que la dibuja.
+# nota:   lo que hay que decir de esa zona en pantalla.
+
+leyendas:
+  traiguen:
+    - codigo: R1
+      nombre: 'Área inundable o potencialmente inundable debido a la proximidad de ríos, esteros y quebradas'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^PRCT_R1$'
+    - codigo: H
+      nombre: 'Humedal (Las Obras)'
+      clase: proteccion
+      fenomeno: humedal
+      modo: color
+      color: [127, 211, 193]
+  galvarino:
+    - codigo: AR-2
+      nombre: 'Área de riesgo de inundación, por proximidad a ríos y esteros'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^Riesgo de Inundación$'
+    - codigo: AR-3
+      nombre: 'Área de riesgo anegamiento por napa freática'
+      clase: riesgo
+      fenomeno: anegamiento por napa
+      modo: contorno
+      capa: '^Riesgo de Anegamiento$'
+  pitrufquen_comuy: []  # la leyenda no trae ninguna zona ligada al agua
+  pitrufquen:
+    - codigo: R1
+      nombre: 'Área inundable o potencialmente inundable debido a la proximidad de ríos, esteros y quebradas'
+      clase: riesgo
+      fenomeno: inundación
+      modo: puntos
+  pucon:
+    - codigo: null
+      nombre: 'Zonas inundables o potencialmente inundables, debido entre otras causas a la proximidad de lagos, ríos, quebradas, cursos de agua no canalizados, napas freáticas o pantanos'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^ANT_INUNDACION$'
+    - codigo: ZPBCL
+      nombre: 'Zona de protección borde costero lacustre'
+      clase: proteccion
+      fenomeno: borde de lago
+      modo: contorno
+      capa: '^ANT_ZPBCL$'
+    - codigo: null
+      nombre: 'Faja no edificable artículo 2.3.5 OGUC (borde costero)'
+      clase: proteccion
+      fenomeno: borde de lago
+      modo: achurado
+      capa: '^ANT_ZONA NO EDIFICABLE ART 2.3.5$'
+    - codigo: null
+      nombre: 'Humedal río Claro'
+      clase: proteccion
+      fenomeno: humedal
+      modo: contorno
+      capa: '^BASE_HUMEDAL ESTERO EL CLARO$'
+      nota: 'El plano lo dibuja en su cartografía de fondo, no como una zona con reglas propias.'
+  schmidt:
+    - codigo: R-1
+      nombre: 'Área de riesgo de inundación'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^T_amenaza$'
+  hualpin:
+    - codigo: R-1
+      nombre: 'Área de riesgo de inundación'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^H_amenaza$'
+  barros_arana:
+    - codigo: R-1
+      nombre: 'Área de riesgo de inundación'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^BA_amenaza$'
+  cajon:
+    - codigo: null
+      nombre: 'Área de riesgo en zonas inundables o potencialmente inundables debido a la proximidad de ríos, esteros y cursos de agua no canalizados'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^Riesgo_Inundacion'
+  san_patricio:
+    - codigo: null
+      nombre: 'Área de riesgo en zonas inundables o potencialmente inundables debido a la proximidad de ríos, esteros y cursos de agua no canalizados'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^Riesgo Inundacion'
+  vilcun:
+    - codigo: null
+      nombre: 'Área de riesgo en zonas inundables o potencialmente inundables debido a la proximidad de ríos, esteros y cursos de agua no canalizados'
+      clase: riesgo
+      fenomeno: inundación
+      modo: contorno
+      capa: '^Riesgo_Inundacion'
+    - codigo: null
+      nombre: 'Áreas de riesgo en zonas con anegamiento debido entre otras causas a napas freáticas o pantanos'
+      clase: riesgo
+      fenomeno: anegamiento por napa
+      modo: contorno
+      capa: '^Riesgo_Anegamiento'
+
+# Una hoja por lugar. `fecha` es la que trae impresa la hoja (null: no trae). `pdf` es el
+# documento del último informe ingresado que tenemos ubicado, y `repetidas` son las hojas
+# del mismo lugar en informes anteriores: `igual: true` si el dibujo es el mismo (se
+# compararon dibujadas a 3.000 px, el 26-dic-2026). Sus imágenes siguen publicadas, pero el visor no las muestra.
+planos:
+- archivo: 04_Anteproyecto_Planos_PRC_Traiguen.pdf_p001.png
+  leyenda: traiguen
+  comuna: Traiguén
+  localidad: Traiguén
+  lamina: null
+  fecha: 'marzo de 2022'
+  pdf: 'traiguen/04_Anteproyecto_Planos_PRC_Traiguén.pdf.pdf'
+  pagina: 1
+  informe: informe ambiental complementario
+  repetidas:
+  - {archivo: 04_Anteproyecto-Plano_Actualizacion_PRC_Traiguen.pdf_p001.png, igual: true}
+- archivo: 04_Anteproyecto-Planos_PRC_Galvarino_2.pdf_p001.png
+  leyenda: galvarino
+  comuna: Galvarino
+  localidad: Galvarino
+  lamina: null
+  fecha: 'diciembre de 2014'
+  pdf: 'galvarino/04_Anteproyecto-Planos_PRC_Galvarino_4.pdf.pdf'
+  pagina: 1
+  informe: cuarto informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_2_p001.png
+  leyenda: pitrufquen_comuy
+  comuna: Pitrufquén
+  localidad: Comuy
+  lamina: null
+  fecha: 'diciembre de 2019'
+  pdf: 'pitrufquen/04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf'
+  pagina: 1
+  informe: informe ambiental completo
+  nota: El expediente tiene una entrega de planos posterior que todavía no ubicamos en el mapa.
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_p001.png, igual: true}
+- archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_2_p002.png
+  leyenda: pitrufquen
+  comuna: Pitrufquén
+  localidad: Pitrufquén
+  lamina: null
+  fecha: 'diciembre de 2019'
+  pdf: 'pitrufquen/04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf'
+  pagina: 2
+  informe: informe ambiental completo
+  nota: El expediente tiene una entrega de planos posterior que todavía no ubicamos en el mapa.
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_p002.png, igual: true}
+- archivo: 04_Anteproyecto-Planos_PRC_Pucon_v4.pdf_p001.png
+  leyenda: pucon
+  comuna: Pucón
+  localidad: Pucón
+  lamina: 'ciudad y península'
+  fecha: null
+  pdf: 'pucon/04_Anteproyecto-Planos_PRC_Pucón_v4.pdf.pdf'
+  pagina: 1
+  informe: cuarto informe ambiental
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Pucon_v3.pdf_p001.png, igual: false}
+- archivo: 04_Anteproyecto-Planos_PRC_Pucon_v4.pdf_p002.png
+  leyenda: pucon
+  comuna: Pucón
+  localidad: Pucón
+  lamina: 'borde del lago al poniente'
+  fecha: null
+  pdf: 'pucon/04_Anteproyecto-Planos_PRC_Pucón_v4.pdf.pdf'
+  pagina: 2
+  informe: cuarto informe ambiental
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Pucon_v3.pdf_p002.png, igual: false}
+- archivo: 04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf_p003.png
+  leyenda: barros_arana
+  comuna: Teodoro Schmidt
+  situacion: propuesta abandonada en 2024, no rige
+  localidad: Barros Arana
+  lamina: null
+  fecha: 'julio de 2019'
+  pdf: 'teodoro-schmidt/04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf'
+  pagina: 3
+  informe: informe ambiental complementario
+  repetidas:
+  - {archivo: 04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1_p001.png, igual: false}
+- archivo: 04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1_p002.png
+  leyenda: hualpin
+  comuna: Teodoro Schmidt
+  situacion: propuesta abandonada en 2024, no rige
+  localidad: Hualpín
+  lamina: null
+  fecha: 'julio de 2019'
+  pdf: 'teodoro-schmidt/04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf'
+  pagina: 2
+  informe: informe ambiental complementario
+- archivo: 04_Anteproyecto-Planos_PRC_Teodoro_Schimdt_1_p003.png
+  leyenda: schmidt
+  comuna: Teodoro Schmidt
+  situacion: propuesta abandonada en 2024, no rige
+  localidad: Teodoro Schmidt
+  lamina: null
+  fecha: 'julio de 2019'
+  pdf: 'teodoro-schmidt/04_Anteproyecto_Planos_PRC_Teodoro_Schmidt_v2.pdf.pdf'
+  pagina: 1
+  informe: informe ambiental complementario
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p001.png
+  leyenda: cajon
+  comuna: Vilcún
+  localidad: Cajón
+  lamina: 'lámina 1 de 2'
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 1
+  informe: informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p002.png
+  leyenda: cajon
+  comuna: Vilcún
+  localidad: Cajón
+  lamina: 'lámina 2 de 2'
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 2
+  informe: informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p006.png
+  leyenda: san_patricio
+  comuna: Vilcún
+  localidad: San Patricio
+  lamina: null
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 6
+  informe: informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p007.png
+  leyenda: vilcun
+  comuna: Vilcún
+  localidad: Vilcún
+  lamina: 'lámina 1 de 2'
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 7
+  informe: informe ambiental
+- archivo: 04_Anteproyecto-Planos_PRC_Vilcun_p008.png
+  leyenda: vilcun
+  comuna: Vilcún
+  localidad: Vilcún
+  lamina: 'lámina 2 de 2'
+  fecha: 'agosto de 2019'
+  pdf: 'vilcun/04_Anteproyecto-Planos_PRC_Vilcún.pdf'
+  pagina: 8
+  informe: informe ambiental

@@ -22,7 +22,8 @@ import yaml
 SALIDA = RAIZ / "web" / "regiones.js"
 # La primera es la que ya usan quienes tienen el visor guardado.
 ORDEN = ("araucania", "nuble", "biobio")
-# Lo que un celular guarda solo. Queda afuera lo que se pide cuando hace falta (planos),
+# Lo que un celular guarda solo. Queda afuera lo que se pide cuando hace falta (la imagen
+# de cada plano),
 # lo que cada persona guarda por zona (detalle del fondo) y lo que el visor no lee.
 GUARDAR = (
     "catalogo-documentos.json", "fuentes.json", "originales.json",
@@ -32,6 +33,7 @@ GUARDAR = (
     "poblacion-expuesta.json", "inventario.json", "laminas/vectorizadas.geojson",
     "pesos-capas.json", "documentadas/inundaciones-documentadas.geojson",
     "jrc/rp100.geojson", "gore/amenaza-inundacion.geojson", "planos/indice.json",
+    "propuestas/zonas-agua.geojson",
     "sar/huella-observada.geojson", "sar/cobertura-sar.geojson", "sar/indice.json",
     "fondo/indice.json",
 )

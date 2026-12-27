@@ -103,6 +103,7 @@ def main() -> None:
     areas = _j("areas-riesgo-inundacion.geojson")["features"]
     laminas = _j("laminas/vectorizadas.geojson", {"features": []})["features"]
     planos = _j("planos/indice.json", {"planos": []})["planos"]
+    propuestas = _j("propuestas/zonas-agua.geojson", {"features": []})["features"]
     catalogo = _j("catalogo-documentos.json")["comunas"]
     puntos = _j("puntos-criticos-inundacion.geojson")["features"]
     camp = _j("campamentos-inundacion.geojson")["features"]
@@ -202,6 +203,12 @@ def main() -> None:
         "normativo": normativo,
         "derivado": derivado,
         "planos": planos_inv,
+        "propuestas": {
+            "poligonos": len(propuestas),
+            "riesgo": sum(f["properties"]["clase"] == "riesgo" for f in propuestas),
+            "proteccion": sum(f["properties"]["clase"] == "proteccion" for f in propuestas),
+            "comunas": len({f["properties"]["comuna"] for f in propuestas}),
+        },
         "documentos": documentos,
         "sin_cartografia": [con_tildes(c, nombres) for c in sin_cartografia(comunas)],
         "sin_cartografia_con_plan_en_geoide": [

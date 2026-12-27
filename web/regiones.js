@@ -77,6 +77,7 @@ const REGIONES = {
    "jrc/rp100.geojson",
    "gore/amenaza-inundacion.geojson",
    "planos/indice.json",
+   "propuestas/zonas-agua.geojson",
    "sar/huella-observada.geojson",
    "sar/cobertura-sar.geojson",
    "sar/indice.json",

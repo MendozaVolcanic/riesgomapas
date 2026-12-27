@@ -278,7 +278,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     aud.ok(f"mapa carga [{etq}]")
 
     capas = page.evaluate("() => estado.mapa.getStyle().layers.map(l => l.id)")
-    for esperada in ["fondo-lienzo", "pc-circ", "ar-fill", "huellas-fill", "camp-fill",
+    for esperada in ["fondo-lienzo", "pc-circ", "ar-fill", "prop-fill", "camp-fill",
                      "sar-fill", "sar-line", "gore-fill"]:
         if esperada in capas:
             aud.ok(f"capa {esperada} [{etq}]")
@@ -375,7 +375,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         n = inv["normativo"]
         esperado = [
             f"{n['poligonos']} polígonos en {n['comunas']} comunas",
-            f"{inv['planos']['planos']} planos de {inv['planos']['comunas']} comunas",
+            f"{inv['propuestas']['riesgo']} áreas de riesgo y {inv['propuestas']['proteccion']} zonas de protección",
             f"{len(inv['sin_cartografia'])} comunas sin ningún mapa",
             # Cuántas son de río y cuántas de napa, drenaje o mar.
             *[f"{k} de" for k in n["por_fenomeno"].values()],
@@ -388,7 +388,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         else:
             aud.ok(f"el inventario cuadra con inventario.json [{etq}]",
                    f"{n['comunas']} comunas con área, {len(inv['sin_cartografia'])} sin mapa")
-        if "anteproyectos: todavía no rigen" in txt and "no declara su resolución" in txt:
+        if "anteproyectos: no rigen sobre nadie" in txt and "no declara su resolución" in txt:
             aud.ok(f"el inventario no infla el peso legal [{etq}]")
         else:
             aud.falla(f"peso legal en el inventario [{etq}]",
@@ -477,50 +477,21 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # nada» o «acá no hay dato». Cada una con su comprobación, porque un arreglo
     # sin prueba se deshace solo en el siguiente cambio.
 
-    # (a) Los planos se LIBERAN al apagarlos, no se ocultan: cada uno es una
-    #     textura de ~870 KB en memoria de video y se acumulaban al panear.
+    # (a) La imagen de los planos salió del visor: ni casilla, ni botón, ni capas. Un
+    #     plano entero son usos de suelo, que en un visor de inundaciones se leen como
+    #     riesgo.
     page.evaluate("() => irAPestana('respuesta', false)")
     page.evaluate("() => document.querySelector('details.capas-plegable').open = true")
-    # El panel del mapa venía OCULTO del bloque anterior, así que MapLibre midió
-    # cero. Tras volver a mostrarlo hay que dejar que se reasiente: si no,
-    # `getBounds()` devuelve la vista vieja, `planosEnVista()` no encuentra
-    # ninguno y la comprobación siguiente se queda sin nada que mirar.
     # Con llaves: devolver el mapa hace que Playwright lo copie entero y no termina.
     page.evaluate("() => { estado.mapa.resize(); }")
     page.wait_for_timeout(800)
-    # Hay que ACERCARSE primero: los planos sólo se cargan desde zoom 11, así que
-    # comprobar la liberación a escala regional pasaría sin haber cargado ninguno
-    # —«0 capas → 0 capas»— y no probaría nada.
-    page.evaluate("() => { const p = estado.planos && estado.planos[0]; "
-                  "if (!p) return; const b = p.bounds_wgs84; "
-                  "estado.mapa.jumpTo({center: [(b[0]+b[2])/2, (b[1]+b[3])/2], "
-                  "zoom: 13}); }")
-    page.wait_for_timeout(900)
-    page.locator("#cap-planos").click(timeout=PLAZO_CLIC)
-    # Por contenido (REGLAS §4.4): con el equipo cargado la imagen tarda más de 3,5 s.
-    try:
-        page.wait_for_function("() => estado.mapa.getStyle().layers.some(l => "
-                               "l.id.startsWith('plano-'))", timeout=PLAZO_CLIC)
-    except Exception:
-        pass   # se informa abajo como falla
-    con = page.evaluate("() => estado.mapa.getStyle().layers.filter(l => "
-                        "l.id.startsWith('plano-')).length")
-    page.locator("#cap-planos").click(timeout=PLAZO_CLIC)
-    page.wait_for_timeout(900)
-    sin = page.evaluate("() => estado.mapa.getStyle().layers.filter(l => "
-                        "l.id.startsWith('plano-')).length")
-    fuentes = page.evaluate("() => Object.keys(estado.mapa.getStyle().sources)"
-                            ".filter(k => k.startsWith('plano-')).length")
-    if con == 0:
-        aud.falla(f"fuga de planos [{etq}]",
-                  "no se cargó ningún plano, así que la comprobación de liberación "
-                  "no miró nada: es un verde que no dice nada")
-    elif sin == 0 and fuentes == 0:
-        aud.ok(f"los planos liberan memoria al apagarlos [{etq}]",
-               f"{con} capa(s) cargadas → 0 capas y 0 fuentes")
+    quedan = page.evaluate("() => [document.querySelector('#cap-planos') && 'casilla', "
+                           "estado.mapa.getStyle().layers.some(l => /^(plano-|huellas)/.test(l.id)) && 'capas']"
+                           ".filter(Boolean)")
+    if quedan:
+        aud.falla(f"imagen de los planos [{etq}]", f"todavía queda: {quedan}")
     else:
-        aud.falla(f"fuga de planos [{etq}]",
-                  f"quedaron {sin} capa(s) y {fuentes} fuente(s) tras apagar")
+        aud.ok(f"la imagen de los planos salió del visor [{etq}]")
 
     # (b) La capa regional del GORE tiene que estar precacheada: sin ella, sin
     #     señal la ficha decía «no disponible» para una capa que sí existe.
@@ -622,8 +593,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         aud.ok(f"las capas del mapa están plegadas por omisión [{etq}]")
     else:
         aud.falla(f"plegable de capas [{etq}]", "no existe details.capas-plegable")
-    # Las capas van agrupadas y con su peso legal a la vista. Los 20 planos
-    # publicados son ANTEPROYECTOS —propuestas en tramitación, sin efecto legal—
+    # Las capas van agrupadas y con su peso legal a la vista. Los planos
+    # publicados son ANTEPROYECTOS (propuestas en tramitación, sin efecto legal)
     # y el visor los describía como «Plano original del Plan Regulador» bajo una
     # capa que el sitio llama «la única con efecto jurídico». Si ese sello se
     # cae, se le vuelve a atribuir a una propuesta un peso que no tiene.
@@ -632,12 +603,12 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         aud.ok(f"las capas están agrupadas por tipo de evidencia [{etq}]", f"{grupos} grupos")
     else:
         aud.falla(f"agrupación de capas [{etq}]", f"sólo {grupos} grupo(s)")
-    sello = page.locator("#cap-planos").locator("xpath=..").locator(".sello")
-    if sello.count() and "anteproyecto" in sello.inner_text().lower():
-        aud.ok(f"los planos se declaran anteproyecto en la leyenda [{etq}]")
+    sello = page.locator("#cap-propuestas").locator("xpath=..").locator(".sello")
+    if sello.count() and "no rige" in sello.inner_text().lower():
+        aud.ok(f"las zonas propuestas dicen que no rigen [{etq}]")
     else:
         aud.falla(f"sello de tramitación [{etq}]",
-                  "la capa de planos no dice que son anteproyectos")
+                  "la capa de zonas propuestas no dice que no rigen")
     # La capa DERIVADA existe y va achurada, no rellena. Es lo que impide que
     # una geometría que construimos nosotros desde una figura impresa se lea
     # como el vectorial oficial. Y el inventario la anuncia por comuna: si el
@@ -740,7 +711,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
 
     auditar_lo_que_dice_el_veredicto(page, aud, etq)
 
-    for cid in ["cap-areas", "cap-derivadas", "cap-planos", "cap-puntos",
+    for cid in ["cap-areas", "cap-derivadas", "cap-propuestas", "cap-puntos",
                 "cap-camp", "cap-jrc", "cap-sar", "cap-gore", "cap-doc"]:
         el = page.locator(f"#{cid}")
         if el.count() == 0:
@@ -790,7 +761,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # ------------------------------------------------------ búsqueda + ficha
     #
     # El punto se elige DENTRO de la huella de un plano georreferenciado, para
-    # que la ficha ejercite también el botón "ver el plano sobre el mapa". Elegir
+    # que la ficha ejercite también el bloque de lo que propone el plan. Elegir
     # el centroide de un área de riesgo cualquiera dejaba ese camino sin probar
     # y producía un falso hallazgo.
     p = page.evaluate("""() => {
@@ -863,7 +834,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.locator("#btn-capas-todas").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(400)
     prendidas = page.evaluate(
-        "() => ['cap-areas','cap-derivadas','cap-planos','cap-sar','cap-gore',"
+        "() => ['cap-areas','cap-derivadas','cap-propuestas','cap-sar','cap-gore',"
         "'cap-jrc','cap-puntos','cap-camp','cap-doc']"
         ".filter(i => document.getElementById(i).checked).length")
     if prendidas == 9:
@@ -873,7 +844,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.locator("#btn-capas-ninguna").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(400)
     apagadas = page.evaluate(
-        "() => ['cap-areas','cap-derivadas','cap-planos','cap-sar','cap-gore',"
+        "() => ['cap-areas','cap-derivadas','cap-propuestas','cap-sar','cap-gore',"
         "'cap-jrc','cap-puntos','cap-camp','cap-doc']"
         ".filter(i => !document.getElementById(i).checked).length")
     if apagadas == 9:
@@ -1097,62 +1068,18 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.evaluate("([lon,lat]) => consultar(lon, lat, 'Auditoría')", p)
     page.wait_for_timeout(900)
 
-    # ------------------------------------------------ plano sobre el mapa
+    # ------------------------------------------------ lo que propone el plan
     page.evaluate("() => irAPestana('detalle', false)")
     page.wait_for_timeout(200)
-    btn = page.locator("#btn-plano")
-    if btn.count():
-        try:
-            # 20 s y no 4: el clic se ejecuta, pero Playwright espera a que el hilo
-            # principal quede libre, y dibujar el plano sin GPU lo ocupa más de 4 s.
-            t_clic = time.time()
-            btn.click(timeout=20000)
-            print(f"  (clic en «Ver el plano»: {time.time() - t_clic:.1f} s)")
-            # Por contenido, no por tiempo (REGLAS §4.4): en móvil el fitBounds
-            # y la carga de teselas a veces pasaban de los 3,5 s fijos.
-            try:
-                page.wait_for_function(
-                    "() => estado.mapa.getStyle().layers.some(l => l.id.startsWith('plano-'))",
-                    timeout=12000)
-            except Exception:
-                pass   # se informa abajo como falla, con su mensaje
-            capas2 = page.evaluate("() => estado.mapa.getStyle().layers.map(l => l.id)")
-            planos = [c for c in capas2 if c.startswith("plano-")]
-            if planos:
-                aud.ok(f"plano se agrega al mapa [{etq}]", f"{len(planos)} capa(s)")
-                page.screenshot(path=str(CAPTURAS / f"03_plano_{etq}.png"))
-            else:
-                aud.falla(f"plano sobre el mapa [{etq}]",
-                          "se pulsó el botón y no se agregó ninguna capa de imagen")
-        except Exception as exc:
-            # Entero: «Timeout exceeded» a secas no dice quién tapa el botón.
-            aud.falla(f"botón ver plano [{etq}]", " ".join(str(exc).split())[:700])
+    bloque = page.locator("#bloque-propuesta")
+    t = bloque.inner_text().lower() if bloque.count() else ""
+    enlace = bloque.locator("a[href^='https://eae.mma.gob.cl/']").count() if t else 0
+    if "no rige" in t and "no obliga a nadie" in t and enlace:
+        aud.ok(f"la ficha dice qué propone el plan, que no rige y dónde está el PDF [{etq}]")
     else:
-        aud.falla(f"botón ver plano [{etq}]",
-                  "no apareció aunque el punto cae dentro de un plano",
-                  gravedad="media")
-
-    # ------------------------------------- TODAS las imágenes de plano cargan
-    #
-    # Se comprueban las 23, no una. Probar sólo `planos[0]` dejó pasar durante
-    # toda una ronda que los 14 planos de comunas con tilde devolvían 404: el
-    # primero de la lista era Galvarino, sin tilde. Una capa de imagen que no
-    # carga no da error — se ve vacía.
-    faltantes = page.evaluate("""async () => {
-        const malos = [];
-        for (const p of (estado.planos || [])) {
-            const r = await fetch('data/araucania/planos/' + encodeURIComponent(p.archivo),
-                                  { method: 'HEAD' });
-            if (!r.ok) malos.push(p.archivo + ' → HTTP ' + r.status);
-        }
-        return { total: (estado.planos || []).length, malos };
-    }""")
-    if faltantes["malos"]:
-        aud.falla(f"imágenes de plano [{etq}]",
-                  f"{len(faltantes['malos'])} de {faltantes['total']} no cargan: "
-                  + "; ".join(faltantes["malos"][:3]))
-    else:
-        aud.ok(f"las {faltantes['total']} imágenes de plano cargan [{etq}]")
+        aud.falla(f"bloque de la propuesta [{etq}]", f"falta algo (enlaces {enlace}): {t[:200]}")
+    if page.locator("#btn-plano").count():
+        aud.falla(f"botón ver plano [{etq}]", "sigue ahí y ya no hay imagen que mostrar")
 
     # ------------------------------------------------------------ catálogo
     page.goto(f"{base}/documentos.html?region=araucania", wait_until="networkidle")
@@ -1173,10 +1100,10 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     # Descargas: cada enlace tiene que bajar un archivo de verdad, no una página de error.
     enlaces = page.eval_on_selector_all("#descargas-lista a", "xs => xs.map(a => a.href)")
     malos = [u for u in enlaces if page.request.get(u).status != 200]
-    if len(enlaces) == 9 and not malos:
-        aud.ok(f"los 9 archivos para descargar responden [{etq}]")
+    if len(enlaces) == 11 and not malos:
+        aud.ok(f"los 11 archivos para descargar responden [{etq}]")
     else:
-        aud.falla(f"descargas [{etq}]", f"{len(enlaces)} enlaces (se esperan 9), sin responder: {malos}")
+        aud.falla(f"descargas [{etq}]", f"{len(enlaces)} enlaces (se esperan 11), sin responder: {malos}")
 
     # Texto roto por valores ausentes: "undefined", "null", o frases que quedan
     # cortadas cuando se concatena un dato que no existe ("... ambiental el ·").

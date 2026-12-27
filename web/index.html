@@ -131,17 +131,27 @@
         <label class="chip"><input type="checkbox" id="cap-derivadas">
           <span class="muestra m-derivadas"></span> Láminas que vectorizamos
           <span class="sello sello-derivado">derivado</span></label>
-        <label class="chip"><input type="checkbox" id="cap-planos">
-          <span class="muestra m-planos"></span> Planos del Plan Regulador
-          <span class="sello sello-anteproyecto">anteproyecto</span></label>
       </div>
-      <p class="capas-nota" id="nota-pesos-legales">Un <strong>anteproyecto</strong> es la propuesta que está
-         en tramitación: puede cambiar y todavía no obliga a nadie. Sólo el
-         instrumento <strong>vigente</strong> rige hoy sobre el territorio.
+      <p class="capas-nota" id="nota-pesos-legales">Sólo el instrumento
+         <strong>vigente</strong> rige hoy sobre el territorio.
          <strong>Derivado</strong> significa que el organismo publicó esa
          cartografía sólo como figura impresa y la geometría la construimos
          nosotros: el contenido es suyo, la ubicación es nuestra, y por eso va
          achurada y no rellena.</p>
+    </div>
+
+    <div class="grupo-capas">
+      <p class="grupo-titulo">📝 Lo que propone un plan
+        <span class="grupo-nota">todavía no rige: puede cambiar</span></p>
+      <div class="capas-fila">
+        <label class="chip"><input type="checkbox" id="cap-propuestas">
+          <span class="muestra m-propuestas"></span> Zonas de agua en planes propuestos
+          <span class="sello sello-anteproyecto">no rige</span></label>
+      </div>
+      <p class="capas-nota" id="nota-propuestas">Lo que los planos de un plan regulador en
+         trámite dicen sobre el agua. En naranjo, las áreas de riesgo; en verde, las que
+         protegen un humedal o el borde de un lago, que no son lo mismo. El resto del plano
+         (vivienda, industria, áreas verdes) no se muestra.</p>
     </div>
 
     <div class="grupo-capas">
@@ -198,8 +208,6 @@
          leyéndola del índice del propio dato (`notaSar`), para que no pueda
          quedar desincronizada del archivo que se está mostrando. -->
     <p class="capas-nota nota-sar" id="nota-sar"></p>
-    <p class="capas-nota nota-planos" id="nota-planos">Al activar los planos aparecen recuadros punteados
-       sobre las comunas que tienen uno. Toca un recuadro para verlo sobre el mapa.</p>
   </section>
 
   </details>
@@ -380,6 +388,7 @@
 <script src="regiones.js"></script>
 <script src="region.js"></script>
 <script src="fondo.js"></script>
+<script src="globos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
