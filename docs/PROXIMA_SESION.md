@@ -43,6 +43,9 @@ unidos. La sesión 7 no trabaja más; sigue la 8. La autorización para trabajar
 
 ### d. Problemas abiertos
 
+- **CONFIRMADO, primero para la 8:** el mapa sólo enciende la capa que puso el titular. En Pinto (-71.88367,-36.69656) la respuesta dice que un plan
+  propuesto marca el punto y el mapa no muestra esa zona. Arreglo: que `casillasDeLaRespuesta()` en `web/app.js` sume también las propuestas, el
+  estudio del río, la DGA y el modelo cuando la respuesta los nombra. Subir a v49 y repetir las auditorías.
 - CONFIRMADO: del Andalién no sabemos qué defensas se construyeron después de 2015. La ficha lo dice. Los paneles 1 y 2, rurales, sólo se
   comprobaron a la vista contra la línea del tren.
 - CONFIRMADO: el barrio nuevo de Palomares está dentro de la mancha, y es posterior al estudio: el relleno del terreno pudo cambiarla.
@@ -71,7 +74,7 @@ Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesg
 1. Verifica: git status -sb; git fetch; gh pr list; que https://mendozavolcanic.github.io/riesgomapas/sw.js responda en v48.
 2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md, que está en main.
 3. Pregunta por las decisiones del punto b antes de abrir trabajo nuevo.
-4. Por valor: desembocadura del Itata para Trehuaco, la advertencia del satélite en ciudad y ladera, y Yungay si se separan sus láminas.
+4. Parte por el primer punto de d (el mapa no enciende todo lo que la respuesta nombra). Después, por valor: desembocadura del Itata para Trehuaco, la advertencia del satélite en ciudad y ladera, y Yungay si se separan sus láminas.
 Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
 git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU. No enviar solicitudes ni mensajes a terceros.
 ```
