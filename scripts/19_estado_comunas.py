@@ -150,7 +150,8 @@ def main() -> None:
     ruta = WEB_DATA / "propuestas" / "zonas-agua.geojson"
     propuestas = (json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists()
                   else {"features": [], "sin_agua": []})
-    ruta_rio = WEB_DATA / "estudio-andalien.geojson"      # script 36, sólo Biobío
+    # Script 36 en Biobío (Andalién) y 41 en Ñuble (Itata).
+    ruta_rio = next(iter(WEB_DATA.glob("estudio-*.geojson")), WEB_DATA / "estudio-ninguno.geojson")
     estudio_rio = {norm(f["properties"]["comuna"]): f["properties"]["rio"]
                    for f in (json.loads(ruta_rio.read_text(encoding="utf-8"))["features"] if ruta_rio.exists() else [])
                    if f["properties"]["clase"] == "mancha"}

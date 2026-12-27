@@ -133,3 +133,20 @@ def test_pinto_dice_que_es_propuesta_y_de_donde_salio():
                                      lambda p: p["comuna"] == "Pinto" and p["hectareas"] > 10))
     assert o["propuesta"] if "propuesta" in o else "plan regulador propuesto de Pinto" in o["porque"]
     assert "lámina de su estudio de riesgos" in o["detalle"]
+
+
+def test_crecida_del_itata():
+    """Junio de 2015, recalculada por el MOP: es un cálculo de algo que ocurrió, y no de «100 años»."""
+    d = json.loads((RAIZ / "web/data/nuble/estudio-itata.geojson").read_text(encoding="utf-8"))
+    p = d["procedencia"]
+    assert p["capa_evidencia"] == "C_modelado" and {f["properties"]["comuna"] for f in d["features"]} == {"Coelemu", "Trehuaco"}
+    peor = max(m for v in p["ajuste_por_figura"].values() for m in v["corrido_del_sector_que_no_participo_m"].values())
+    assert all(peor < f["properties"]["error_m"] <= 50 for f in d["features"])
+    assert all(abs(v["giro_grados"]) < .5 for v in p["ajuste_por_figura"].values())
+    dentro = punto_en("nuble", "estudio-itata.geojson", lambda q: q["comuna"] == "Trehuaco")
+    o, = consultar("nuble", dentro)
+    f = fila(o, "Estudio del río Itata")
+    assert f["marca"] == "si" and "junio de 2015" in f["dice"]
+    assert "barra de arena" in o["texto"] + o["porque"] and "100 años" not in o["porque"].split("barra de arena")[0]
+    assert "defensas se construyeron después" not in o["detalle"]
+    assert not list((RAIZ / "web/descargas/nuble").glob("*itata*"))

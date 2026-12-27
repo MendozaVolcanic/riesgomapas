@@ -38,6 +38,7 @@
 | 38 | `38_pinto_estudio.py` | área de riesgo que propone el plan de Pinto, desde la lámina de su estudio. Sólo Ñuble | 32, 27 y los PDF de Pinto en data/raw/. **Correrlo cada vez que se corra el 32 en Ñuble**, que reescribe el archivo. Después, 19, 22 y 29 |
 | 39 | `39_tsunami_shoa.py` | zonas que inundaría un tsunami según las cartas CITSU del SHOA (modelo), por comuna y profundidad. Las tres regiones | 24; KMZ del SHOA en data/raw/ y tools/auditoria/shoa_corrimiento.json. Después, 30 |
 | 40 | `40_agua.py` | mar, lagos y ríos anchos, para avisar que un punto cayó en el agua. No es evidencia ni se dibuja | 27. Después, 30 |
+| 41 | `41_crecida_itata.py` | crecida de junio de 2015 en la desembocadura del Itata, recalculada por el MOP, desde las figuras del PDF. Sólo Ñuble | 24, 27 y 40; PDF en data/raw/. Después, 19, 22 y 30 |
 | 21 | `21_poblacion_expuesta.py` | gente dentro de cada capa A, por comuna, con su rango | 06,16,18,19 |
 | 26 | `26_fuentes_y_originales.py` | planes en trámite, dónde se busca y originales guardados | 09, 19; config/planes.yaml y config/fuentes.yaml |
 | 25 | `25_areas_plan_lumaco.py` | áreas de riesgo del plan de Lumaco, desde su SIG | shapefiles del Drive del GORE; 06 las conserva |

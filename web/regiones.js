@@ -143,6 +143,7 @@ const REGIONES = {
    "catalogo-documentos.json",
    "puntos-criticos-inundacion.geojson",
    "calles-anegadas.geojson",
+   "estudio-itata.geojson",
    "registros-vecinos.geojson",
    "tsunami-shoa.geojson",
    "areas-riesgo-inundacion.geojson",
