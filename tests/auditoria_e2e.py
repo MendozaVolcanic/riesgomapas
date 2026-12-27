@@ -153,6 +153,7 @@ CIEGOS = [
     ("nuble", -72.3460, -36.7104, "medio", "registros", "cap-puntos"),
     ("biobio", -73.0498, -36.8270, None, None, None),
     ("biobio", -73.07836917629145, -36.9107395, "medio", "sin_amenaza", "cap-areas"),
+    ("biobio", -73.1590, -37.0930, "medio", "tsunami", "cap-tsunami"),
     # La respuesta nombra un plan propuesto que no puso el titular: igual tiene que verse.
     ("nuble", -71.88367, -36.69656, None, None, "cap-propuestas"),
 ]

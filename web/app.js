@@ -779,7 +779,7 @@ function bloqueExpuesta(c) {
 function enlacesDeOtros(c) {
   const xs = estado.mapasDeOtros.filter((m) => m.comunas.some((x) => normalizaTexto(x) === normalizaTexto(c.comuna)));
   if (!xs.length) return '';
-  return `<p><strong>Mapas que existen y no están en este visor:</strong></p><ul class="de-otros">${
+  return `<p><strong>Otros mapas de esta comuna, en su sitio original:</strong></p><ul class="de-otros">${
     xs.map((m) => `<li><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.titulo)}, ${esc(m.anio)}</a>
       <br><span class="incert">${esc(m.autor)}. ${esc(m.que)} ${esc(m.por_que_no_esta)}</span></li>`).join('')}</ul>`;
 }
@@ -1038,7 +1038,8 @@ function fraseTsunami(res) {
   const p = res.tsunami[0].properties;
   return `El Servicio Hidrográfico de la Armada (SHOA) calculó hasta dónde entraría el mar en un tsunami muy
           grande, y este lugar queda adentro, con <strong>${esc(profundidad(p))} de agua</strong> (carta de
-          ${esc(p.anio)}). Es un cálculo para un caso extremo: no dice cuándo va a pasar ni que vaya a pasar.`;
+          ${esc(p.anio)}). Es un cálculo para un caso extremo: no dice cuándo va a pasar ni que vaya a pasar. La orilla
+          de la carta calza con la costa a unos ${esc(num(p.error_m))} metros; su borde tierra adentro no lo pudimos comprobar.`;
 }
 
 /** El estudio de la DGA. Lo que no declara se dice: es lo que le quita peso. */
@@ -1296,7 +1297,7 @@ function filasFuentes(res, c) {
   if (estado.tsunami) {
     const conCarta = c && estado.tsunami.features.some((f) => normalizaTexto(f.properties.comuna) === normalizaTexto(c.comuna));
     if (res.tsunami.length) pon('si', 'Tsunami, según el SHOA', `El mar llegaría con ${profundidad(res.tsunami[0].properties)} de agua`, res.tsunami[0].properties.anio);
-    else if (conCarta) pon('no', 'Tsunami, según el SHOA', 'Sus cartas no marcan este lugar; puede que no lleguen hasta acá');
+    else if (conCarta) pon('no', 'Tsunami, según el SHOA', 'Su carta no marca este lugar; puede que no llegue hasta acá');
   }
   if (res.campamentos.length) {
     pon('si', 'Catastro de campamentos', 'Lo ubica en área de riesgo por inundación', res.campamentos[0].properties.anio);
@@ -3707,7 +3708,9 @@ function renderComuna(c, feats) {
   const deComuna = (f) => normalizaTexto(f.properties.comuna) === normalizaTexto(c.comuna);
   const nCalles = (estado.calles?.features || []).filter(deComuna).length;
   const sinMapa = inv && !inv.poligonos_area_riesgo && !inv.poligonos_vectorizados_por_nosotros;
-  const indicios = inv ? [inv.estudio_rio && `un estudio de una crecida del río ${esc(inv.estudio_rio)}`,
+  const conTsunami = (estado.tsunami?.features || []).some(deComuna);
+  const indicios = inv ? [conTsunami && 'el cálculo de tsunami del SHOA',
+    inv.estudio_rio && `un estudio de una crecida del río ${esc(inv.estudio_rio)}`,
     inv.zonas_dga && 'una zona de un estudio de la DGA',
     inv.zonas_agua_propuestas && 'las zonas de un plan propuesto, que todavía no rige'].filter(Boolean) : [];
   const otros = inv ? enlacesDeOtros(inv) : '';
@@ -3724,7 +3727,7 @@ function renderComuna(c, feats) {
       : ''}${estado.mapa && n ? 'Están marcados en el mapa. ' : ''}${nCalles
       ? `Además, el municipio reportó ${nCalles} ${nCalles === 1 ? 'punto' : 'puntos'} donde se anegan las calles con la lluvia.` : ''}</p>
     ${sinMapa ? `<p class="por-que"><strong>No encontramos el mapa de riesgo de inundación del plan regulador de
-       ${esc(nombre)}.</strong>${indicios.length ? ` Sí hay ${listaEnEspanol(indicios)}: enciéndela en «Cambiar lo que se ve en el mapa».` : ''}</p>` : ''}${otros}
+       ${esc(nombre)}.</strong>${indicios.length ? ` Sí hay ${listaEnEspanol(indicios)}. Puedes verlo en «Cambiar lo que se ve en el mapa».` : ''}</p>` : ''}${otros}
     <p class="aviso-fuerte">Elegiste una comuna, no un lugar: esto no dice si tu
        casa se inunda. Para eso escribe tu dirección, toca el mapa o usa tu
        ubicación. Donde no hay registro <strong>no significa que no se
@@ -3878,8 +3881,8 @@ async function inicio() {
 
 /** Lugares para probar antes de escribir nada: se entiende más con una respuesta a la vista. */
 const EJEMPLOS = {
-  araucania: [['Angol, cerca del río', -72.6886, -37.8066], ['Temuco, una calle que se anega', -72.62614, -38.748505]],
-  nuble: [['Chillán Viejo, junto al río Chillán', -72.15831, -36.62895], ['Quillón, cerca del Itata', -72.4415, -36.7405]],
+  araucania: [['Angol, en una zona de riesgo', -72.70637, -37.80037], ['Temuco, una calle que se anega', -72.62614, -38.748505]],
+  nuble: [['Chillán Viejo, junto al río Chillán', -72.15831, -36.62895], ['Quillón, donde un plan nuevo marca riesgo', -72.44817, -36.75511]],
   biobio: [['Lota Bajo, en la costa', -73.159, -37.093], ['Centro de Concepción', -73.0498, -36.827]],
 };
 function ponerEjemplos() {
