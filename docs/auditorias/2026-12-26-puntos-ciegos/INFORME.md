@@ -154,7 +154,7 @@ explicación, una muestra por cada color y respuesta al tocarla.
 | Corrida | Resultado |
 |---|---|
 | Sin `--control`, tres regiones | Denunció los cuatro colores de los puntos sin muestra (las tres), el tono medio del modelo regional sin muestra (La Araucanía), y la falta de explicación junto a la casilla: modelo global y puntos (las tres), modelo regional (La Araucanía), campamentos (La Araucanía y Biobío) y áreas del plan (Biobío) |
-| Con `--control` | Denunció tres defectos fabricados: leyenda, nombre y casilla. **Los de «qué es» y «toque» no**, porque aquella versión no lograba encender la capa del satélite. Se corrigió, pero la corrida siguiente se cortó. El sexto, «apagar», es nuevo y nunca ha corrido |
+| Con `--control` | Denunció tres defectos fabricados: leyenda, nombre y casilla. **Los de «qué es» y «toque» no**, porque aquella versión no lograba encender la capa del satélite. Se corrigió; de las dos corridas siguientes, una se cortó y la otra se colgó. El sexto, «apagar», es nuevo y nunca ha dado resultado |
 
 Mientras no pase `--control` completo, el instrumento no está probado.
 

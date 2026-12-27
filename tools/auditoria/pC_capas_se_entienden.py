@@ -29,8 +29,10 @@ decidir. Para eso está el guion de cinco tareas en docs/auditorias/2026-12-26-p
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
+import threading
 import unicodedata
 
 from playwright.sync_api import sync_playwright
@@ -43,7 +45,7 @@ CERCA_CAPAS = 12       # bajo esto, dos capas distintas se ven casi iguales
 VACIAS = {"para", "que", "del", "los", "las", "con", "por", "una", "area", "zona", "riesgo", "mapa", "anos"}
 LISTO = "() => typeof estado !== 'undefined' && estado.mapa && estado.mapa.getLayer('pc-circ') && estado.mapa.isStyleLoaded()"
 
-LEER = r"""async () => {
+LEER = r"""async (solo) => {
   const m = estado.mapa, base = /^(fondo|sat$)/;
   const fuentes = m.getStyle().sources;
   // Una fuente sin elementos no se ve: la región no tiene esa capa y su casilla va escondida.
@@ -60,6 +62,7 @@ LEER = r"""async () => {
   const usadas = new Set();
   const controles = [];
   for (const i of chips) {
+    if (solo && !solo.includes(i.id)) continue;
     const siempre = visible();
     await poner(i, true);
     const suyas = visible().filter((c) => !siempre.includes(c));
@@ -90,7 +93,7 @@ LEER = r"""async () => {
              capas: suyas, quedan, pinta, muestras, raster: suyas.some((c) => m.getLayer(c).type === 'raster') || suf === 'planos',
              leyenda: !!document.querySelector(`[data-leyenda="${i.id}"]`) });
   }
-  return { controles, huerfanas: capas.map((c) => c.id).filter((c) => !usadas.has(c)) };
+  return { controles, huerfanas: solo && solo.length ? [] : capas.map((c) => c.id).filter((c) => !usadas.has(c)) };
 }"""
 
 # Va a un elemento de la capa que la contenga en pantalla. Devuelve cuántos hay.
@@ -149,9 +152,9 @@ def llano(t):
     return unicodedata.normalize("NFD", t.lower()).encode("ascii", "ignore").decode()
 
 
-def revisar(pg, sin_toque=False):
+def revisar(pg, sin_toque=False, solo=None):
     """Devuelve [(capa, exigencia, estado, detalle)]."""
-    d, filas = pg.evaluate(LEER), []
+    d, filas = pg.evaluate(LEER, solo), []
     for c in d["huerfanas"]:
         filas.append((c, "control", "FALLA", "está en el mapa y ninguna casilla visible la enciende"))
     for k in d["controles"]:
@@ -226,13 +229,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", choices=REGIONES)
     ap.add_argument("--control", action="store_true")
+    ap.add_argument("--plazo", type=int, default=600, help="segundos antes de cortar una corrida colgada")
     a = ap.parse_args()
+    reloj = threading.Timer(a.plazo, lambda: (print(f"SIN DATO: colgado, cortado a los {a.plazo} s", flush=True), os._exit(3)))
+    reloj.daemon = True
+    reloj.start()
     base, malos = servir(RAIZ / "web"), 0
     with sync_playwright() as p:
         nav = p.chromium.launch()
         if a.control:
             r = a.region or "araucania"
-            limpio = {(c, e): s for c, e, s, _ in revisar(abrir(nav, base, r)) if s != "AVISO"}
+            # Sólo las capas del control: revisar las nueve en cada defecto tomaba casi una hora.
+            capas = sorted({c for c, _ in DEFECTOS.values() if c.startswith("cap-")})
+            pg = abrir(nav, base, r)
+            limpio = {(c, e): s for c, e, s, _ in revisar(pg, solo=capas) if s != "AVISO"}
+            pg.context.close()
+            print("sin defecto: " + "; ".join(f"{c} {e} {s}" for (c, e), s in limpio.items() if s != "OK"), flush=True)
             for exige, (capa, js) in DEFECTOS.items():
                 if limpio.get((capa, exige), "OK") != "OK":
                     print(f"[X] {exige}: {capa} ya fallaba sin tocarla, el control no prueba nada")
@@ -240,19 +252,19 @@ def main():
                     continue
                 pg = abrir(nav, base, r)
                 pg.evaluate(js)
-                filas = revisar(pg, sin_toque=exige != "toque")
+                filas = revisar(pg, sin_toque=exige != "toque", solo=[capa] if capa.startswith("cap-") else None)
                 visto = [t for c, e, s, t in filas if (c, e, s) == (capa, exige, "FALLA")]
                 otros = [(c, e) for c, e, s, _ in filas if s == "FALLA" and limpio.get((c, e), "OK") == "OK" and (c, e) != (capa, exige)]
                 malos += not visto
                 print(f"[{'OK' if visto else 'X'}] {exige}: defecto en {capa} {'denunciado: ' + visto[0] if visto else 'NO DENUNCIADO'}"
-                      + (f"; además marcó {otros}" if otros else ""))
+                      + (f"; además marcó {otros}" if otros else ""), flush=True)
                 pg.context.close()
         else:
             for r in [a.region] if a.region else REGIONES:
                 filas = revisar(abrir(nav, base, r))
                 print(f"\n== {r}: " + ", ".join(f"{s} {sum(f[2] == s for f in filas)}" for s in ("OK", "FALLA", "AVISO", "SIN DATO")))
                 for c, e, s, t in filas:
-                    print(f"  [{s}] {c} · {e}: {t}")
+                    print(f"  [{s}] {c} · {e}: {t}", flush=True)
                 malos += sum(f[2] in ("FALLA", "SIN DATO") for f in filas)
         nav.close()
     sys.exit(bool(malos))
