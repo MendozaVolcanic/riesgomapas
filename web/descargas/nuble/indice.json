@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/nuble/riesgomapas-nuble.gpkg",
- "gpkg_kb": 796,
- "sha256": "f06b3fcd23377ab2a569d6dfa6b4febe21103e235b4627929e59b5738634c8b8",
+ "gpkg_kb": 1384,
+ "sha256": "891547aae4f50f578440b18db462755234d2a34801d4290bdb419a4dc0d8e9ef",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,16 @@
    "elementos": 116,
    "geojson": "data/nuble/areas-riesgo-inundacion.geojson",
    "kml": "descargas/nuble/a_plan_regulador.kml",
-   "kml_kb": 625
+   "kml_kb": 482
+  },
+  {
+   "capa": "a_trazado_nuestro",
+   "titulo": "Zonas que dibujamos nosotros desde láminas impresas",
+   "evidencia": "A, derivado",
+   "elementos": 180,
+   "geojson": "data/nuble/laminas/vectorizadas.geojson",
+   "kml": "descargas/nuble/a_trazado_nuestro.kml",
+   "kml_kb": 770
   },
   {
    "capa": "b_huella_satelite",

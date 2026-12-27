@@ -20,7 +20,8 @@
 | 23 | `23_inundaciones_documentadas.py` | capa E: agua registrada por prensa o autoridad, círculo del error | nada (lee la copia del insumo en processed/documentadas/) |
 | 02 | `02_jrc_amenaza_modelada.py` | capa C global | — |
 | 15 | `15_gore_amenaza.py` | capa C regional a 35 m | — |
-| 14 | `14_sar_huella_observada.py` | capa B: huella por Sentinel-1, recortada a la región | 24 (límite); 01 (para verificar) |
+| 31 | `31_lagos_embalses.py` | contorno de lagos y embalses, para que la huella no los cuente. Usado en Biobío | conexión la primera vez |
+| 14 | `14_sar_huella_observada.py` | capa B: huella por Sentinel-1, recortada a la región | 24 (límite); 01 (para verificar); 31 opcional |
 | 16 | `16_censo_2024.py` | población por manzana y entidad | — |
 | 17 | `17_arclim_desbordes.py` | sitios de desborde de ARClim | — |
 | 18 | `18_vectorizar_laminas.py` | láminas impresas → polígonos | 07 |
@@ -33,7 +34,7 @@
 | 25 | `25_areas_plan_lumaco.py` | áreas de riesgo del plan de Lumaco, desde su SIG | shapefiles del Drive del GORE; 06 las conserva |
 | 24 | `24_territorio.py` | límite de cada comuna y nombres de localidad para el buscador | 16 |
 | 27 | `27_fondo_mapa.py` | fondo de calles propio: base y detalle en PMTiles, desde Protomaps | 24; conexión. Al cambiar la fecha, correr el 30 |
-| 28 | `28_planos_escaneados.py` | zonas inundables de planos escaneados (Loncoche, Trovolhue, Galvarino, Curarrehue); las que llevan `publicar` van al visor por el 19 | config/planos_escaneados.yaml; JPG y PDF de data/raw/ |
+| 28 | `28_planos_escaneados.py` | zonas inundables de planos escaneados (Loncoche, Trovolhue, Galvarino, Curarrehue y, con `--region nuble`, Chillán); las que llevan `publicar` van al visor por el 19 | config/planos_escaneados.yaml; JPG y PDF de data/raw/; 24 para Chillán |
 | 29 | `29_descargas.py` | GeoPackage y KML para usar en otros programas | 01, 06, 14, 19 |
 | 22 | `22_inventario_visor.py` | qué tiene el visor: capas, comunas y peso legal | 19 |
 | 30 | `30_regiones.py` | regiones y archivos que baja cada celular → web/regiones.js. Correrlo cada vez que aparezca, desaparezca o cambie de nombre un archivo: lo que no está en esa lista no existe sin señal | 01, 06, 19, 24, 27 de cada región |
@@ -50,7 +51,7 @@
 Cada script trabaja sobre una región: `--region nuble`. Sin eso, La Araucanía. Lee
 `config/comun.yaml` más `config/regiones/<region>.yaml`, y escribe en
 `data/processed/<region>/` y `web/data/<region>/`. Los hechos a mano para La Araucanía
-(04, 07, 08, 10, 11, 12, 15, 18, 20, 23, 25, 26 y 28) se detienen con otra región.
+(04, 07, 08, 10, 11, 12, 15, 18, 20, 23, 25 y 26) se detienen con otra región.
 
 `data/raw/` es una sola. En un worktree, que no la trae, se apunta a la de la copia
 principal con la variable `RIESGOMAPAS_RAW`.

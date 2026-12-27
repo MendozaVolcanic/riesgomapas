@@ -31,6 +31,10 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 WEB = RAIZ / "web"
+# Lo que se comprueba es que nada tape el control, y eso falla igual con más plazo. Con 3 s se
+# medía la carga del computador: al 100 % de CPU, la v43 publicada llegaba a 6,7 s por clic y
+# la siguiente a 6,5 (medido alternándolas, 26-dic-2026).
+PLAZO_CLIC = 20000
 CAPTURAS = RAIZ / "data" / "processed" / "araucania" / "auditoria"
 
 
@@ -153,7 +157,7 @@ def auditar_lo_que_dice_el_veredicto(page, aud: Auditoria, etq: str) -> None:
         page.wait_for_function(
             "() => [...document.querySelectorAll('#sugerencias li')]"
             ".some((li) => /puc[oó]n/i.test(li.textContent))", timeout=5000)
-        page.locator("#sugerencias li", has_text="Pucón").first.click(timeout=3000)
+        page.locator("#sugerencias li", has_text="Pucón").first.click(timeout=PLAZO_CLIC)
         page.wait_for_function(
             "() => /puc[oó]n/i.test(document.querySelector('#respuesta').innerText)",
             timeout=5000)
@@ -167,7 +171,7 @@ def auditar_lo_que_dice_el_veredicto(page, aud: Auditoria, etq: str) -> None:
                       f"«{t[:120]}»")
     except Exception as exc:
         aud.falla(f"elegir una comuna [{etq}]",
-                  f"no se pudo elegir Pucón: {str(exc).splitlines()[0][:100]}")
+                  f"no se pudo elegir Pucón: {' '.join(str(exc).split())[:700]}")
     page.fill("#q", "")
 
     # F-106: la precisión del GPS no puede sobrevivir a una consulta que no
@@ -492,11 +496,16 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
                   "estado.mapa.jumpTo({center: [(b[0]+b[2])/2, (b[1]+b[3])/2], "
                   "zoom: 13}); }")
     page.wait_for_timeout(900)
-    page.locator("#cap-planos").click(timeout=3000)
-    page.wait_for_timeout(3500)
+    page.locator("#cap-planos").click(timeout=PLAZO_CLIC)
+    # Por contenido (REGLAS §4.4): con el equipo cargado la imagen tarda más de 3,5 s.
+    try:
+        page.wait_for_function("() => estado.mapa.getStyle().layers.some(l => "
+                               "l.id.startsWith('plano-'))", timeout=PLAZO_CLIC)
+    except Exception:
+        pass   # se informa abajo como falla
     con = page.evaluate("() => estado.mapa.getStyle().layers.filter(l => "
                         "l.id.startsWith('plano-')).length")
-    page.locator("#cap-planos").click(timeout=3000)
+    page.locator("#cap-planos").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(900)
     sin = page.evaluate("() => estado.mapa.getStyle().layers.filter(l => "
                         "l.id.startsWith('plano-')).length")
@@ -527,7 +536,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.wait_for_timeout(600)
     sug = page.locator("#sugerencias li")
     if sug.count():
-        sug.first.click(timeout=3000)
+        sug.first.click(timeout=PLAZO_CLIC)
         page.wait_for_timeout(900)
         t = page.locator("#respuesta").inner_text().lower()
         if "angol" in t and len(t) > 60:
@@ -586,7 +595,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
                   f"creció a {len(corto)} caracteres; la evidencia va en la otra pestaña",
                   gravedad="media")
 
-    page.locator("#btn-ver-detalle").click(timeout=3000)
+    page.locator("#btn-ver-detalle").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(300)
     if page.locator("#panel-detalle").is_visible():
         aud.ok(f"el botón lleva al detalle [{etq}]")
@@ -740,8 +749,8 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         try:
             # click() de Playwright falla si el elemento está tapado: es
             # exactamente la comprobación que se quiere.
-            el.click(timeout=3000)
-            el.click(timeout=3000)   # devolverlo a su estado
+            el.click(timeout=PLAZO_CLIC)
+            el.click(timeout=PLAZO_CLIC)   # devolverlo a su estado
             aud.ok(f"control #{cid} clicable [{etq}]")
         except Exception as exc:
             aud.falla(f"control #{cid} [{etq}]",
@@ -851,7 +860,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     page.evaluate("() => irAPestana('respuesta', false)")
     page.evaluate("() => document.querySelector('details.capas-plegable').open = true")
     page.wait_for_timeout(200)
-    page.locator("#btn-capas-todas").click(timeout=3000)
+    page.locator("#btn-capas-todas").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(400)
     prendidas = page.evaluate(
         "() => ['cap-areas','cap-derivadas','cap-planos','cap-sar','cap-gore',"
@@ -861,7 +870,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
         aud.ok(f"«encender todo» prende las 9 capas [{etq}]")
     else:
         aud.falla(f"encender todo [{etq}]", f"quedaron {prendidas} de 9")
-    page.locator("#btn-capas-ninguna").click(timeout=3000)
+    page.locator("#btn-capas-ninguna").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(400)
     apagadas = page.evaluate(
         "() => ['cap-areas','cap-derivadas','cap-planos','cap-sar','cap-gore',"
@@ -905,7 +914,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     else:
         aud.falla(f"mapa base inicial [{etq}]", f"visibilidad inesperada: {vis}")
 
-    page.locator("#base-satelite").click(timeout=3000)
+    page.locator("#base-satelite").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(300)
     vis = page.evaluate(
         "() => ({osm: estado.mapa.getLayoutProperty('fondo-detalle-via','visibility'),"
@@ -931,7 +940,7 @@ def auditar(page, aud: Auditoria, base: str, movil: bool, oscuro: bool = False) 
     else:
         aud.falla(f"capas tras cambiar de base [{etq}]", f"desaparecieron: {faltan}")
 
-    page.locator("#base-calles").click(timeout=3000)
+    page.locator("#base-calles").click(timeout=PLAZO_CLIC)
     page.wait_for_timeout(200)
 
     # --------------------------------------- el prototipo está acotado

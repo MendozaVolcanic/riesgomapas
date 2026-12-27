@@ -131,7 +131,7 @@ Conteos leídos en el servicio, no en el catálogo. Ñuble ya está en `data/pro
 |---|---:|---:|---:|
 | Polígonos de riesgo de planes comunales (capa nacional del MINVU, todas las amenazas) | 122 | 1.199 | 193 |
 | De esos, los que nombran agua | | 531 | 111 |
-| Zonas de agua en GeoIDE, revisadas una por una | 136 | sin revisar | **116** en 7 comunas |
+| Zonas de agua en GeoIDE, revisadas una por una | 136 | **614** en 22 comunas | **116** en 7 comunas |
 | Puntos de SENAPRED 2026, desborde y quebradas | 440 | 532 | 379 |
 | Instrumentos en el portal oficial de planes | 146 | 165 | 79 |
 
@@ -150,19 +150,91 @@ Conteos leídos en el servicio, no en el catálogo. Ñuble ya está en `data/pro
 | MOP, afectaciones 2015-2025 | **no rinde** | Una lámina por región: conteos y mapa de calor que mezcla todos los eventos, sin coordenadas |
 
 Cuidados, para no tropezar:
-- **PRICH-R**: la viñeta dice a la vez «elipsoide 1924» y «WGS 84», que se contradicen. Comprobar contra calles antes de
-  publicar. No es una mancha de 100 años pura: los esteros van por geomorfología. No se revisó si el plan cambió después de la
-  Resolución 1151 de 2025.
+- **PRICH-R**: publicado el 26-dic-2026 como capa derivada (script 28, `config/planos_escaneados.yaml`).
+  - **Datum: WGS 84**, medido. La viñeta dice a la vez «elipsoide 1924» y «WGS 84». Contra las calles de OpenStreetMap, 33
+    bloques quedan a 5 m leyéndolo como WGS 84, y 31 bloques a 431 m, siempre hacia el mismo lado, como PSAD56.
+  - **El estudio de riesgos trae las zonas como líneas**, en las páginas 113 y 114: no hizo falta leer el achurado. Calzan con el
+    plano firmado (15 m de media cuadrática, 95 % bajo 24 m). Antes de digitalizar una imagen, mirar si el estudio la trae así.
+  - **El MINVU publica otro plan**: sus 100 zonas son de la versión de 2007 (Resolución 14), ya reemplazada.
+  - La Resolución 1151 de 2025 cumple un fallo sobre el relleno sanitario Las Cruces. Deja sin efecto las zonas ARN4 y AVI9 en
+    esos predios y no nombra ARD ni ARA. Hay manchas de anegamiento en ese sector: no se revisó si el plano corregido las cambia.
+  - Contra datos que no participaron: el 88 % del agua que vio el satélite en junio de 2023 (121 ha) cae en el desborde, y por
+    azar sería 13 %. Los 30 puntos de SENAPRED no muestran relación: 27 % a menos de 100 m, y por azar 22 %. Los planes
+    comunales calzan (85 % y 71 % de su desborde), pero el estudio los consultó, así que no son independientes.
+  - No es una mancha de 100 años pura: los esteros van por la forma del cauce. El plano llega a la otra orilla de los ríos y el
+    límite del INE corta por el medio: esos trozos (1.787 ha) van publicados con un aviso.
+  - Se rehace con `tools/auditoria/prich_plano_vs_estudio.py`.
 - **Carta 826**: las láminas dicen huso 19 y las coordenadas son de huso 18. El contorno incluye el cauce normal. Pide citar
   al autor y a la Carta, y permiso para uso comercial.
 - **MOP**: el informe de La Araucanía sí existe, [con otro nombre](https://planeamiento.mop.gob.cl/uploads/sites/12/2026/01/La-Araucania_-Analisis-Historico-de-afectaciones-2015-2025.pdf).
   Los puntos están en el SIEMOP y se podrían pedir por transparencia.
 - Ninguna de estas fuentes chilenas declara licencia.
 
+**De qué instrumento es cada plan de Ñuble**, medido el 26-dic-2026:
+- `PRC_NUBLE` (services3) trae `DOC`, `N_DOC` y `DO` en cada polígono, y `Limite_urbano` de GeoIDE los mismos datos por límite.
+  Dos trampas: la capa `PRC_Coelemu_20160121` lleva en el nombre la fecha de una modificación (Resolución 189, sólo la zona S2A)
+  y en el campo la del plan (3-feb-2010); Yungay trae `DO` vacío. En Ránquil los dos servicios dan números distintos (66 y 113).
+- Los PDF de `instrumentosdeplanificacion.minvu.cl` **sí se bajan**, con la publicación completa del Diario Oficial. El
+  servidor no manda su certificado intermedio: Python lo rechaza y el `curl.exe` de Windows completa la cadena y lo verifica.
+  No hace falta desactivar la verificación.
+- El portal describe mal la modificación de Coelemu («deja sin efecto declaratoria»): manda el Diario Oficial.
+
 **Otras vías para buscar**, sin probar: los originales de los estudios PRISMA 2001 y 2008 (100 años, ríos Ñuble, Cato y
 Chillán); las tesis de la UdeC; los estudios de cauce que Vialidad exige para cada puente; las declaraciones de impacto de
 centrales, loteos y extracción de áridos, que traen eje hidráulico; las sentencias por inundaciones, con peritajes; los planes
 de emergencia de las 33 y 21 comunas; y las fotos aéreas del SAF antes y después de una crecida.
+
+### 1.2g Biobío: qué se publicó y qué quedó dudoso, 26-dic-2026
+
+Las 614 zonas son 435 de desborde de cauce, 90 de anegamiento, 84 desde el mar (28 nombran tsunami; las otras 56 no dicen qué) y 5 de napa.
+Reemplazan a los 531 polígonos de la capa nacional. La diferencia es el plan de Contulmo de 2022 (78 zonas nuevas), el plan
+nuevo de Hualpén, y Tirúa, donde la nacional pone 5 zonas de río como remoción en masa. La tabla, con el motivo de cada
+decisión, está en `scripts/geoide_biobio.py`.
+
+**Dudosas que se publican, con la duda escrita en la ficha:**
+
+| Zona | Qué pasa |
+|---|---|
+| San Pedro de la Paz, 13 zonas (nueve son residenciales y suman 1.439 ha) | La [ordenanza](https://www.bcn.cl/leychile/navegar?idNorma=1023949) las nombra áreas de riesgo sin decir de qué amenaza (leída en [Modulor](https://modulor.cl/planes-reguladores/san-pedro-de-la-paz/titulo-4-disposiciones-generales-y-especificas/), un tercero). El fenómeno lo pone la capa nacional: 106 polígonos juntan inundación con incendio forestal, y 96 de ellos también remoción en masa |
+| Talcahuano, 8 zonas; Mulchén ZR; Cabrero y Cañete ZR-2 | El nombre no dice por qué se restringe: el fenómeno es el de la capa nacional |
+| Tomé ZRES 2 | GeoIDE dice deslizamiento y la capa nacional, inundación |
+| Penco ZEC-3, ZEC-4 y ZEC-6 | «Inundaciones» junto a la costa, sin decir si son del mar |
+| Santa Bárbara R2 | El plan la llama protección de laderas y quebradas |
+| Lago Lanalhue ZR-2 | Seccional de 1996, se monta con el plan de Contulmo de 2022 |
+
+**Leídas y dejadas afuera:** Cabrero ZR-1 (su norma habla de derrumbes, aunque la nacional ponga inundación a 3 de 12);
+Chiguayante ZR4 y ZR5 (la [ordenanza de 2018](https://chiguayante.cl/transparencia/2018/7_ACTOS%20Y%20RESOLUCIONES%20CON%20EFECTOS%20SOBRE%20TERCEROS/ORDENANZAS/ORDENANZA%20PLAN%20REGULADOR%202018.pdf)
+las define como el cauce más una faja de resguardo); Santa Juana ZRBE, Yumbel ZEH-2(c) y Alto Biobío R2 y R3 (no nombran
+inundación); los diez polígonos sin nombre de Nacimiento, y las «protecciones de drenaje».
+
+**Once comunas sin zona de inundación.** Siete tienen plan en GeoIDE, pero ninguna zona de agua que lo sea: Concepción,
+Chiguayante, Lota, Curanilahue, Florida, Santa Juana y Alto Biobío. Las cuatro primeras suman 385.444 personas. Quilaco,
+Quilleco, San Rosendo y Tucapel no tienen plan en GeoIDE.
+
+**Satélite (Sentinel-1), cuatro crecidas, cada una por separado:**
+
+| Crecida | Pasadas | Hectáreas | Respaldo de la fecha |
+|---|---|---:|---|
+| jul y ago de 2026 | 3 y 4-ago (órbitas 156, 164 y 83) | 1.185 | [alerta roja regional del 1-ago](https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2026/08/01/declaran-alerta-roja-en-la-region-del-bio-bio-por-peligro-de-desbordes.shtml) |
+| jun de 2024 | 13-jun (156) | 1.771 | [desborde del Vergara, 12-jun](https://www.cnnchile.com/pais/senapred-alerta-roja-nacimiento-desborde-rio-vergara_20240612/) |
+| ago de 2023 | 25-ago (91 y 83) | 365 | [alerta roja regional del 20-ago](https://www.eldinamo.cl/pais/2023/08/21/senapred-declara-alerta-roja-en-el-biobio-por-desbordes-de-rio-laja-y-rio-andalien/) |
+| jun de 2023 | 26-jun (91 y 83) | 450 | [alerta roja regional del 25-jun](https://www.biobiochile.cl/noticias/nacional/region-del-bio-bio/2023/06/25/amplian-alerta-roja-para-toda-la-region-del-bio-bio-por-desborde-de-rios.shtml) |
+
+- **Los embalses engañan.** Antes de sacarlos, junio de 2023 daba 914 ha y 495 eran el embalse Ralco subiendo. Ahora se
+  excluyen lagos y embalses con los contornos de OpenStreetMap (`scripts/31_lagos_embalses.py`).
+- Los puntos de SENAPRED tienen agua a menos de 300 m entre 2,4 y 2,6 veces más que puntos al azar; en agosto de 2023, sólo
+  1,5 veces: la pasada fue cinco días después de la alerta.
+- Lo que sigue en duda va en la incertidumbre de la capa: bancos de arena en el cauce, la costa entre Laraquete y Arauco, y la
+  cola del embalse Ralco. Curanilahue, muy dañada en 2024, no aparece en
+  ninguna de las cuatro: el radar subestima en ciudad y sólo ve el día de la pasada.
+
+**Sin abrir, de más a menos prometedor:**
+- [Álbum SIT 449 de la DGA](https://repositoriodirplan.mop.gob.cl/biblioteca/items/067efa9d-01d0-4060-abaf-78308fbd20c8): la
+  lámina que se descartó para Malleco dibuja sus zonas de riesgo entre Nacimiento y Negrete. Aquí sí puede servir.
+- El estudio de riesgos de la modificación 3 del plan de Lebu, único documento del registro ambiental de la región cuyo
+  nombre anuncia cartografía de riesgo.
+- El Plan Regulador Metropolitano de Concepción está en vectorial (`08_PRI_Biobio`, 594 polígonos) sólo como
+  zonificación: ninguna de sus 26 zonas nombra inundación (leídas el 26-dic-2026). No rinde.
 
 ### 1.2e Búsqueda del 25-dic-2026 (segunda parte)
 

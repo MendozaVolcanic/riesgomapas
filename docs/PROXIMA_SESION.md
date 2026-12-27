@@ -1,10 +1,10 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 26-dic-2026, cierre de la sesión 5: el visor ofrece La Araucanía y Ñuble, en un pull request sin unir
+## Estado al 26-dic-2026, cierre de la sesión 5: el visor ofrece La Araucanía y Ñuble, publicado en v43
 
-El selector de región y la descarga sin señal por región están escritos, en la rama `claude/selector-region` (PR #17). **No está
-unido**: hasta que Nicolás diga que sí, el sitio sigue en v42 y sólo con La Araucanía. Al unir queda en v43. La rama trae también
-el cierre de la sesión 4. Sigue la sesión 6.
+El selector de región y la descarga sin señal por región están unidos (PR #17, aprobado por Nicolás el 26-dic-2026): main
+`eb7c844`, sitio en v43, comprobado con once direcciones que abren. Este bloque va en la rama `claude/cierre-sesion-5`, un commit
+sobre main. Nada quedó corriendo. Sigue la sesión 6.
 
 ### a. Todo en una pantalla
 
@@ -12,7 +12,7 @@ el cierre de la sesión 4. Sigue la sesión 6.
 |---|---|---|
 | Carpeta principal ordenada | hecho | 300 archivos (1,7 GB) movidos a `data/processed/araucania/`, sin destino previo y con el mismo tamaño |
 | Lo de Ñuble que sólo estaba en el worktree | copiado, misma huella | `data/processed/nuble/`, `data/raw/senapred/nuble_*.json` |
-| Etapa 3: selector y descarga sin señal por región | hecha, sin unir | `web/region.js`, `web/sw.js`, `tests/auditoria_regiones.py` |
+| Etapa 3: selector y descarga sin señal por región | publicada | `web/region.js`, `web/sw.js`, `tests/auditoria_regiones.py` |
 | Actualizar desde v42 con una zona guardada, cortar la señal y consultar | pasa | caso `actualizar` de esa prueba |
 | Descargas de Ñuble | hechas | `web/descargas/nuble/`, 3 capas |
 | Ficha en `MAPA_WORKSPACE.md` | corregida | el archivo no va en git |
@@ -23,18 +23,28 @@ el cierre de la sesión 4. Sigue la sesión 6.
 
 | # | Pregunta | Recomendación |
 |---|---|---|
-| 1 | ¿Unir el pull request del selector? | Sí, después de abrirlo una vez en su celular |
-| 2 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
-| 3 | ¿Borrar `ang.html` de la raíz? | Sí: es la página de una carpeta pública de Google Drive, «Plan Regulador Comunal de Angol», guardada por error. El visor no la usa |
-| 4 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos |
+| 1 | ¿Quién firma las solicitudes? | Alguien que no trabaje en un organismo público, partiendo por Freire |
+| 2 | ¿Borrar `ang.html` de la raíz? | Sí: es la página de una carpeta pública de Google Drive, «Plan Regulador Comunal de Angol», guardada por error. El visor no la usa |
+| 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos |
 
-### c. Lo que sigue, en este orden y cada uno en su pull request
+### c. Lo que sigue: tres pull requests en paralelo, ninguno unido
 
-1. Año de los planes de Ñuble: `PLAN_VARIAS_REGIONES.md` §9.
-2. Biobío, con el mismo camino que Ñuble. Al terminar los datos, correr 29 y 30 con esa región: el selector la ofrece solo.
-   Agregarla al pie de página y a la descripción, que nombran las regiones a mano.
-3. Digitalizar el plano PRICH-R de Chillán y Chillán Viejo: `INVENTARIO_FUENTES.md` §1.2f, con su trampa de datum.
-4. Quitar el worktree `varias-regiones`: su contenido ya está copiado y comprobado. Leer antes DETALLE, sección Worktrees.
+Cada uno lo lleva una sesión lateral de la 5, en su worktree. Estado al 26-dic-2026:
+
+| Trabajo | Pull request | Estado |
+|---|---|---|
+| Año de los planes de Ñuble (v44) | #19 | terminado y revisado: geometría idéntica, sólo cambian `anio`, `instrumento` y `anio_fuente`, y las fechas calzan con `Limite_urbano` de `PRC_Nuble` |
+| Biobío (v45) | #18 | terminado y revisado: 33 comunas, 1.606.060 personas, 532 puntos, 614 zonas en 22 comunas y cuatro crecidas sin embalses. No toca datos de las otras regiones. En San Pedro de la Paz varias zonas residenciales son «de riesgo» sin que la ordenanza diga de qué: el tipo es el de la capa nacional del MINVU, y la ficha lo avisa |
+| Plano PRICH-R de Chillán (v46) | #20 | terminado y revisado: 180 polígonos, datum WGS 84, ±24 m. El desborde sigue los ríos; contiene el 78 % del agua vista en junio de 2023 dentro de las dos comunas (azar 11 %; son sólo 63 ha), y corrido 430 m baja a 62 o 65 %. Los puntos de SENAPRED no lo confirman |
+
+Al juntarlos:
+1. Orden: #19, después PRICH-R (los dos regeneran datos de Ñuble) y al final Biobío.
+2. Chocan `scripts/06_areas_riesgo_prc.py` (se quedan los dos bloques, primero el de Biobío), `scripts/22_inventario_visor.py` (el
+   import, y pasar los `.title()` nuevos a `nombre_comuna()`), `web/sw.js` y `web/regiones.js`. Los generados no se resuelven a mano: se corre de
+   nuevo 19, 21, 22, 29 y 30 con `--region nuble`, y 30 al final.
+3. De PRICH-R queda por decidir: cerca de 1.800 ha caen en la otra orilla, fuera de las dos comunas (van con aviso), y la Resolución
+   1151 de 2025 modificó el plan en los predios del relleno Las Cruces sin que se encontrara un plano corregido.
+4. Quitar los worktrees de las laterales y `varias-regiones` cuando estén unidos. Leer antes DETALLE, sección Worktrees.
 
 ### d. Lo aprendido
 
@@ -52,17 +62,19 @@ el cierre de la sesión 4. Sigue la sesión 6.
 - CONFIRMADO: el paso de una región a otra recarga la página y necesita señal si esa región no se había abierto antes.
 - Safari en iPhone: sin probar, tampoco el selector.
 - Siguen los del punto e del bloque anterior, salvo el script 10 y la ficha del mapa.
+- CONFIRMADO: en Collipulli hay 5 zonas dibujadas dos veces por el MINVU, una como ZR-2 (río) y otra como ZR-5 (quebradas), con el
+  mismo contorno. No es un error nuestro: son dos restricciones sobre el mismo suelo. Pero en los conteos suman doble.
 
 ### f. Prompt para la próxima sesión
 
 ```
-Título: 6 Riesgomapas: planes de Ñuble y Biobío
+Título: 6 Riesgomapas: juntar Ñuble, PRICH-R y Biobío
 Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
-1. Verifica: git status -sb; git fetch; git ls-remote origin -h refs/heads/main refs/heads/claude/selector-region; gh pr list;
-   en qué versión responde el sitio (v42 si no se ha unido, v43 si se unió).
+1. Verifica: git status -sb; git fetch; git ls-remote origin -h refs/heads/main refs/heads/claude/cierre-sesion-5; gh pr list;
+   que el sitio responda en v43.
 2. Lee CLAUDE.md, REGLAS.md, el primer bloque de docs/PROXIMA_SESION.md y docs/PLAN_VARIAS_REGIONES.md §8 y §9.
-3. Si el pull request del selector sigue abierto, pregunta si se une. Si no, parte desde claude/selector-region.
-4. Sigue con el punto c, en ese orden y cada uno en su pull request.
+3. Trabaja en una rama nueva desde claude/cierre-sesion-5.
+4. Revisa los tres pull requests del punto c y propón unirlos en ese orden.
 5. Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se toca; sin guiones largos; español de Chile con tú;
    git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU, en segundo plano y con PYTHONIOENCODING=utf-8,
    sin tocar web/ mientras corre. No unir a main sin el sí de Nicolás. No enviar solicitudes.

@@ -26,7 +26,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import WEB_DATA, cargar_config, escribir_geojson, log, procedencia, sello, slug  # noqa: E402
+from comun import (WEB_DATA, cargar_config, escribir_geojson, log, nombre_comuna,
+                   procedencia, sello, slug)  # noqa: E402
 
 DESTINO = WEB_DATA / "territorio"
 # Medido con 25, 60, 100, 150 y 250 m: ninguna deja a un punto del censo en otra
@@ -50,12 +51,6 @@ def nombre_propio(t: str) -> str:
     romanos = {"ii", "iii", "iv", "vi", "vii", "viii"}
     return " ".join(p if i and p in nexos else p.upper() if p in romanos
                     else p[:1].upper() + p[1:] for i, p in enumerate(pal))
-
-
-def nombre_comuna(t: str) -> str:
-    """«PADRE LAS CASAS» → «Padre Las Casas», como la escribe el resto del visor,
-    pero con las tildes del INE: la solicitud a la autoridad lleva este nombre."""
-    return " ".join(p[:1].upper() + p[1:] for p in str(t).lower().split())
 
 
 def agrupar_localidades(filas) -> list[dict]:

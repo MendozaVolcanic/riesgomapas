@@ -72,3 +72,37 @@ ZONAS_SUPERADAS: dict[tuple[str, str], str] = {
     ("CHILLAN", "ZONARIESGOANEGAMIENTO"): "misma área en GeoIDE, sin código de zona",
     ("CHILLAN", "ZONARIESGOINUNDACION"): "misma área en GeoIDE, sin código de zona",
 }
+
+# Instrumento de cada capa con zonas de agua, para las que no traen P_DO.
+#
+# (documento, publicación en el Diario Oficial, qué dice de estas zonas la publicación)
+#
+# Va por CAPA y no por comuna: el año vale para estos polígonos, no para todo lo que
+# haya en la comuna. Comprobado el 26-dic-2026 en tres sitios: la publicación del Diario
+# Oficial (PDF enlazado en portalipt.minvu.cl), los campos DO y N_DOC de PRC_NUBLE y
+# `Limite_urbano` de GeoIDE. Con este último lo vuelve a comparar el 06 en cada corrida.
+#
+# El año es el de la publicación del plan. No es el de su estudio de riesgo, que es
+# anterior y no se declara aquí.
+#
+# Trampas: en PRC_NUBLE la capa de Coelemu se llama «..._20160121», que es la fecha de una
+# modificación (Resolución 189) que sólo agrega la zona residencial S2A; las zonas S8 y S19
+# son de la Resolución 163. La de Yungay trae el campo DO vacío.
+INSTRUMENTO_DE_CAPA: dict[str, tuple[str, str, str]] = {
+    "PRC_Bulnes_Area_de_riesgo": ("Resolución 125", "06/10/2015",
+                                  "artículo 6, zona inundable por estero y vegas"),
+    "PRC_Chillan_Area_de_riesgo": ("Decreto Alcaldicio 7458", "21/07/2016",
+                                   "artículo 12, áreas de riesgo de anegamiento e inundación"),
+    "PRC_Chillan_Viejo_Area_de_riesgo": ("Decreto Alcaldicio 4505", "20/08/2012",
+                                         "artículo 7, área de riesgo de anegamiento"),
+    "PRC_Chillan_Viejo": ("Decreto Alcaldicio 4505", "20/08/2012",
+                          "normas de la zona ZRID, riesgo de inundación por drenajes"),
+    "PRC_Cobquecura": ("Resolución 132", "07/12/2001", "normas de las zonas ZRA y ZRI"),
+    "PRC_Coelemu": ("Resolución 163", "03/02/2010", "listado de zonas, S8 y S19"),
+    "PRC_Pemuco_Area_de_riesgo": ("Resolución 190", "01/03/2014",
+                                  "artículo 5, áreas afectadas por riesgo de inundación"),
+    # La ordenanza las llama zonas de restricción en la ribera de los ríos y esteros. Que
+    # el riesgo es de inundación lo dice la capa nacional, no ella (ver ZONAS_GEOIDE).
+    "PRC_Yungay": ("Resolución 2", "06/04/1993",
+                   "zonas ZR-1 y ZR-2, restricción en riberas"),
+}

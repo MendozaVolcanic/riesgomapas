@@ -38,6 +38,8 @@ Requiere: 24_territorio.py (web/data/<region>/territorio/comunas.geojson), el l�
   con que se recorta a la región — opcional: 01_senapred_puntos_criticos.py
   (web/data/<region>/puntos-criticos-inundacion.geojson), sólo si se usa --verificar,
   para contrastar contra los puntos críticos; si falta, la verificación se omite.
+  Opcional también: 31_lagos_embalses.py (data/processed/<region>/lagos_embalses.geojson),
+  para no contar como inundación un embalse que se llena.
 
 Salida:
   data/processed/<region>/sar/<evento>/<track>/<fecha>.tif   σ⁰ dB por fecha (caché)
@@ -521,6 +523,20 @@ def mascara_region(rejilla: Rejilla, ruta: Path | None = None) -> np.ndarray:
                          transform=rejilla.transform)
 
 
+def sin_lagos(region: np.ndarray, rejilla: Rejilla, ruta: Path | None = None) -> tuple[np.ndarray, bool]:
+    """La región sin sus lagos y embalses, si el script 31 los dejó en disco.
+
+    Un embalse que sube tapa su orilla y se ve igual que una inundación. Se saca el
+    píxel que toque el contorno: el borde del lago es de voluntarios y no trae error.
+    """
+    ruta = ruta or DATA_PROC / "lagos_embalses.geojson"
+    if not ruta.exists():
+        return region, False
+    formas = [f["geometry"] for f in json.loads(ruta.read_text(encoding="utf-8"))["features"]]
+    return region & geometry_mask(formas, out_shape=region.shape, transform=rejilla.transform,
+                                  all_touched=True), True
+
+
 def _previo(ruta: Path, evento: str) -> list[dict]:
     """Lo ya publicado de las OTRAS crecidas de la región."""
     if not ruta.exists():
@@ -785,7 +801,9 @@ def main() -> None:
     log("modelo de elevación Copernicus GLO-30 (anónimo, COG por Range)…")
     ruta_terreno = mosaico_dem(rejilla, cfg_sar, raiz / "terreno.tif", args.forzar)
 
-    region = mascara_region(rejilla)
+    region, saco_lagos = sin_lagos(mascara_region(rejilla), rejilla)
+    if saco_lagos:
+        log("  lagos y embalses de OpenStreetMap: no se buscan inundaciones adentro")
     huella_feats: list[dict] = []
     cobertura_feats: list[dict] = []
     diagnostico: list[dict] = []
@@ -899,6 +917,8 @@ def main() -> None:
             "la inundación de la NIEVE HÚMEDA, que en banda C se ve igual de oscura que el "
             "agua y ningún umbral radiométrico distingue. Se recorta al límite regional "
             "del INE (Censo 2024)."
+            + (" Se saca el interior de lagos y embalses (OpenStreetMap): un embalse que se "
+               "llena se ve igual que una inundación." if saco_lagos else "")
         ),
         capa_evidencia="B_observado",
         incertidumbre=(

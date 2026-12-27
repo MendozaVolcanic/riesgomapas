@@ -45,7 +45,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from comun import (  # noqa: E402
-    DATA_PROC, WEB_DATA, cargar_config, log, procedencia, sello,
+    DATA_PROC, WEB_DATA, cargar_config, log, nombre_comuna, procedencia, sello,
 )
 
 
@@ -277,7 +277,7 @@ def main() -> None:
         faltas += [f"no encontramos {x}" for x in cfg.get("no_disponible") or []]
 
         salida.append({
-            "comuna": c.title(),
+            "comuna": nombre_comuna(c),
             "slug": re.sub(r"[^a-z0-9]+", "-", norm(c)).strip("-"),
             "personas": (pob or {}).get("personas"),
             "mayores_60": (pob or {}).get("mayores_60"),
