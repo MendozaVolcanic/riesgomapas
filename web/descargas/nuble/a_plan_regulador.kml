@@ -2257,7 +2257,7 @@ comuna: Cobquecura
 sector: Cobquecura
 zona: ZRI
 nombre: ZRI Zona de Restricción por Inundación
-clasificacion: ZRI (memoria del plan, página 43; capa nacional MINVU: INUNDACION)
+clasificacion: ZRI Zona de Restricción por Inundación
 usos_prohibidos: Todos los usos de suelo no mencionados anteriormente.
 usos_permitidos: No se Permite Ningún Tipo de Construcción
 ordenanza_url_vigente: False
@@ -2283,7 +2283,7 @@ comuna: Cobquecura
 sector: Cobquecura
 zona: ZRI
 nombre: ZRI Zona de Restricción por Inundación
-clasificacion: ZRI (memoria del plan, página 43; capa nacional MINVU: INUNDACION)
+clasificacion: ZRI Zona de Restricción por Inundación
 usos_prohibidos: Todos los usos de suelo no mencionados anteriormente.
 usos_permitidos: No se Permite Ningún Tipo de Construcción
 ordenanza_url_vigente: False
@@ -2309,7 +2309,7 @@ comuna: Cobquecura
 sector: Cobquecura
 zona: ZRI
 nombre: ZRI Zona de Restricción por Inundación
-clasificacion: ZRI (memoria del plan, página 43; capa nacional MINVU: INUNDACION)
+clasificacion: ZRI Zona de Restricción por Inundación
 usos_prohibidos: Todos los usos de suelo no mencionados anteriormente.
 usos_permitidos: No se Permite Ningún Tipo de Construcción
 ordenanza_url_vigente: False
@@ -2359,7 +2359,7 @@ Límites del dato: Son áreas de riesgo del instrumento normativo (Art. 2.1.17 O
 comuna: Cobquecura
 zona: ZRI
 nombre: ZRI Zona de Restricción por Inundación
-clasificacion: ZRI (memoria del plan, página 43; capa nacional MINVU: INUNDACION)
+clasificacion: ZRI Zona de Restricción por Inundación
 usos_prohibidos: Todos los usos de suelo no mencionados anteriormente.
 usos_permitidos: No se Permite Ningún Tipo de Construcción
 ordenanza_url_vigente: False
