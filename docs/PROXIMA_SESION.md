@@ -30,8 +30,8 @@ autorizó a la sesión principal a unir lo que pase las pruebas y la revisión.
 ### c. Lo que sigue: dos sesiones laterales en curso
 
 1. **Hecho: planos vectorizados (v47, PR #22, unido).** 54 zonas ligadas al agua de 6 comunas, en capa propia y «todavía no rige»; las
-   hojas a color ya no se muestran. Dos hojas estaban corridas 24 y 31 m aunque la grilla decía 0,2 m: está descontado. Falta
-   decidir si se borran del repositorio los 20 PNG que ya nadie lee (17 MB).
+   hojas a color ya no se muestran. Dos hojas estaban corridas 24 y 31 m aunque la grilla decía 0,2 m: está descontado. Los
+   20 PNG se borraron (PR #23, aprobado por Nicolás el 27-dic-2026); quedan en el historial.
 2. **Puntos ciegos**, rama `claude/puntos-ciegos*`. Auditoría de lo que las pruebas no ven (si se entiende, si sirve) y búsqueda
    de mapas que faltan, comuna por comuna. Entrega `docs/auditorias/2026-12-26-puntos-ciegos/INFORME.md`.
 3. Después: arreglar lo que salga de ese informe, digitalizar los mapas que valgan la pena, probar en un iPhone y con 3 a 5 personas.
