@@ -26,7 +26,7 @@
 | 17 | `17_arclim_desbordes.py` | sitios de desborde de ARClim | — |
 | 18 | `18_vectorizar_laminas.py` | láminas impresas → polígonos | 07 |
 | 09 | `09_exportar_catalogo.py` | catálogo público de documentos | 05, 07, 08 |
-| 32 | `32_zonas_agua_planos.py` | zonas ligadas al agua de los planos propuestos → polígonos, desde los trazos del PDF | 10, 27, 06; config/zonas_agua_planos.yaml; PDF de data/raw/eae/ y GeoTIFF del 08. Después, 19, 22, 29 y 30 |
+| 32 | `32_zonas_agua_planos.py` | zonas ligadas al agua de los planos propuestos → polígonos, desde los trazos del PDF | 10, 27, 06; config/zonas_agua_planos.yaml; PDF de data/raw/eae/ y GeoTIFF del 08. Con `--region nuble` ubica la hoja él mismo: 27, 06, 19 y config/zonas_agua_planos_nuble.yaml. Después, 19, 22, 29 y 30 |
 | 11 | `11_verificar_superposicion.py` | control visual de los planos | 10 |
 | 19 | `19_estado_comunas.py` | inventario del vacío + publica los derivados | 01,06,09,10,16,18 |
 | 20 | `20_paquete_practicante.py` | paquete por provincia para QGIS | 19; opcionales 01,02,06,13,14,15,17,18 |
@@ -52,7 +52,8 @@
 Cada script trabaja sobre una región: `--region nuble`. Sin eso, La Araucanía. Lee
 `config/comun.yaml` más `config/regiones/<region>.yaml`, y escribe en
 `data/processed/<region>/` y `web/data/<region>/`. Los hechos a mano para La Araucanía
-(04, 07, 08, 10, 11, 12, 15, 18, 20, 23, 25, 26 y 32) se detienen con otra región.
+(04, 07, 08, 10, 11, 12, 15, 18, 20, 23, 25 y 26) se detienen con otra región. El 28 y el 32
+sirven también para Ñuble.
 
 `data/raw/` es una sola. En un worktree, que no la trae, se apunta a la de la copia
 principal con la variable `RIESGOMAPAS_RAW`.
