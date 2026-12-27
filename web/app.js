@@ -1530,7 +1530,7 @@ function render(res, etiqueta, lon, lat) {
           <span class="incert">${q.clase === 'riesgo' ? 'Área de riesgo propuesta.'
           : 'Es una protección, no un área de riesgo.'} ${q.nota ? esc(q.nota) : ''}
           El borde tiene ±${esc(num(q.error_m))} m de error.${q.vigente_pct >= 50
-          ? ' El plan vigente ya marca la mayor parte de esta zona.' : ''}</span></li>`;
+          ? ' El plan vigente ya marca como inundable la mayor parte de esta zona.' : ''}</span></li>`;
       }).join('')}</ul>`;
     } else if (estado.propuestas?.sin_agua?.some((x) => x.localidad === hoja.localidad)) {
       html += `<p>El plano propuesto para ${esc(hoja.localidad)} no trae ninguna zona ligada al agua.

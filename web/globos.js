@@ -8,7 +8,7 @@ const GLOBO_CAPA = {
     : 'Zona de protección, no un área de riesgo'}</strong> del ${esc(p.plan.charAt(0).toLowerCase() + p.plan.slice(1))}
     (${esc(p.localidad)}): <strong>${esc(p.situacion)}</strong>.${p.nota ? ` ${esc(p.nota)}` : ''}<br>
     El borde tiene ±${esc(num(p.error_m))} m de error.${p.vigente_pct >= 50
-    ? ' El plan vigente ya marca la mayor parte de esta zona.' : ''}<br>
+    ? ' El plan vigente ya marca como inundable la mayor parte de esta zona.' : ''}<br>
     <a href="${esc(encodeURI(p.url))}" target="_blank" rel="noopener noreferrer">PDF oficial, página ${esc(p.pagina)}</a></span>`,
   'ar-fill': (p) => `<strong>${esc(p.clasificacion || 'Área de riesgo')}</strong><br>
     <span class="globo-chico">Área de riesgo del Plan Regulador de ${esc(p.comuna || '')}${
