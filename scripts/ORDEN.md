@@ -15,6 +15,8 @@
 | 08 | `08_georreferenciar_grilla.py` | planos con retícula vectorial → GeoTIFF | 07 |
 | 10 | `10_exportar_superposiciones.py` | publica los planos al visor | 08 |
 | 01 | `01_senapred_puntos_criticos.py` | capa D + índice de comunas | — |
+| 34 | `34_calles_anegadas.py` | calles que se anegan con la lluvia según SENAPRED, aparte del desborde | 01. Después, 30 |
+| 35 | `35_mapas_de_otros.py` | mapas que existen y no podemos dibujar (cartas del SHOA y otros), para enlazarlos por comuna | 24; config/mapas_de_otros.yaml. Después, 30 |
 | 06 | `06_areas_riesgo_prc.py` | capa A: áreas de riesgo del MINVU (hídricas desde GeoIDE) | — (05 opcional: fecha EAE) |
 | 13 | `13_campamentos_riesgo.py` | campamentos dentro de área de riesgo | — (MINVU entrega el cruce hecho) |
 | 23 | `23_inundaciones_documentadas.py` | capa E: agua registrada por prensa o autoridad, círculo del error | nada (lee la copia del insumo en processed/documentadas/) |

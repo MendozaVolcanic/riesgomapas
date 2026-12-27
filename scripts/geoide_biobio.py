@@ -196,6 +196,13 @@ NOTAS_DUDA: dict[tuple[str, str], str] = {
         "MINVU, remoción en masa. Se dejó lo que dice el plan."),
 }
 
+# Zonas que el plan restringe sin decir por qué: el agua la pone sólo la capa nacional. No
+# se les puede decir «área de riesgo por inundación» a secas, porque en San Pedro de la Paz
+# son barrios enteros sobre el cerro. Llevan `amenaza_declarada: false`.
+SIN_AMENAZA_DECLARADA: set[tuple[str, str]] = {
+    k for k, nota in NOTAS_DUDA.items()
+    if nota.startswith((_RIESGO_SP.split("{")[0], _NAC_SOLA.split("{")[0]))}
+
 # Leídas y dejadas afuera. Las «protección de drenajes» y las fajas de cauce cuidan el
 # estero, no declaran riesgo: mismo criterio que en La Araucanía y Ñuble.
 EXCLUIDAS_GEOIDE: set[tuple[str, str, str]] = {

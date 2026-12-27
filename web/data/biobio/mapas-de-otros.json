@@ -1,0 +1,141 @@
+{
+ "procedencia": {
+  "fuente": "Mapas de otras instituciones, revisados por el proyecto el 26-dic-2026",
+  "url": "https://www.shoa.cl/php/citsu.php",
+  "metodo": "Lista hecha a mano: cada mapa se abrió y se miró. Las comunas salen de cruzar la carta con el límite del INE.",
+  "capa_evidencia": "inventario",
+  "incertidumbre": "Es una lista de lo que encontramos, no de todo lo que existe.",
+  "escala_original": null,
+  "fecha_dato": null,
+  "generado": "2026-12-27T05:43:58+00:00"
+ },
+ "mapas": [
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de Lota",
+   "anio": 2023,
+   "comunas": [
+    "Lota"
+   ]
+  },
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de Chivilingo, Laraquete y Arauco",
+   "anio": 2023,
+   "comunas": [
+    "Arauco",
+    "Lota"
+   ]
+  },
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de Tubul, Llico y Lavapié",
+   "anio": 2017,
+   "comunas": [
+    "Arauco"
+   ]
+  },
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de Coronel",
+   "anio": 2021,
+   "comunas": [
+    "Coronel"
+   ]
+  },
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de San Pedro de la Paz",
+   "anio": 2021,
+   "comunas": [
+    "San Pedro de la Paz",
+    "Hualpén"
+   ]
+  },
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de las bahías de Concepción y San Vicente",
+   "anio": 2013,
+   "comunas": [
+    "Talcahuano",
+    "Hualpén",
+    "Penco",
+    "Tomé",
+    "Concepción"
+   ]
+  },
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de Dichato",
+   "anio": 2016,
+   "comunas": [
+    "Tomé"
+   ]
+  },
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de Lebu",
+   "anio": 2018,
+   "comunas": [
+    "Lebu"
+   ]
+  },
+  {
+   "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
+   "url": "https://www.shoa.cl/php/citsu.php",
+   "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
+   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "titulo": "Carta de inundación por tsunami de Tirúa",
+   "anio": 2015,
+   "comunas": [
+    "Tirúa"
+   ]
+  },
+  {
+   "titulo": "Tesis sobre susceptibilidad de inundación en Curanilahue",
+   "autor": "Universidad de Concepción",
+   "anio": 2025,
+   "comunas": [
+    "Curanilahue"
+   ],
+   "url": "https://repositorio.udec.cl/handle/11594/13513",
+   "que": "Ordena la ciudad de menos a más propensa a inundarse sumando factores del terreno. No calcula hasta dónde llega el agua (página 59 del PDF).",
+   "por_que_no_esta": "Su licencia no permite publicar versiones modificadas, así que acá sólo la enlazamos."
+  },
+  {
+   "titulo": "Diagnóstico del río Andalién: hasta dónde llegaría una crecida",
+   "autor": "Instituto Nacional de Hidráulica, para la Dirección de Obras Hidráulicas",
+   "anio": 2015,
+   "comunas": [
+    "Concepción"
+   ],
+   "url": "https://repositoriodirplan.mop.gob.cl/biblioteca/items/0116821d-a9f5-4f59-9b2a-0bc6454ff81c",
+   "que": "Calcula el desborde del río Andalién para crecidas de 2 a 100 años (páginas 51 y 52 del PDF). Es sólo ese río: no cubre el Biobío ni el resto de la ciudad.",
+   "por_que_no_esta": "Está publicado como imagen sin coordenadas y todavía no lo ubicamos con un error conocido."
+  }
+ ]
+}
