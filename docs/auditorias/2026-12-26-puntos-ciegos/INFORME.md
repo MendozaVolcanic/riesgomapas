@@ -1,7 +1,7 @@
 # Puntos ciegos: lo que las pruebas no ven
 
-26 y 27-dic-2026. Se miró la rama `claude/juntar-tres` (v46, commit `654d9c5`) en Chromium, en 375 y 1.280 px, en las tres regiones. Es una auditoría:
-**no se cambió nada del visor.** Los planos de plan regulador quedaron fuera, porque los ve otra sesión.
+26 y 27-dic-2026. Se recorrió la v46 (`654d9c5`) en Chromium, en 375 y 1.280 px, en las tres regiones, y se volvió a comprobar sobre la **v47**. Es una
+auditoría: **no se cambió nada del visor.** Los planos de plan regulador quedaron fuera, porque los vio otra sesión.
 
 El visor carga bien, y su texto es honesto cuando se lee entero. El problema está en lo que se entiende **sin leer**: el color, el titular y el mapa dicen a veces algo distinto de la ficha.
 
@@ -46,7 +46,7 @@ parte apagada. Pasa cuando deciden el satélite, las zonas dibujadas por el proy
 ### 4. San Pedro de la Paz: cerros enteros «con riesgo de inundación»
 
 La ordenanza llama áreas de riesgo a zonas residenciales **sin decir de qué**. La capa nacional les pone inundación, incendio forestal y remoción en masa. El titular
-dice sólo «inundación»; la duda está en letra chica, en la segunda pestaña.
+dice sólo «inundación»; la duda está en letra chica, en la segunda pestaña. Al tocar la zona, el globo la titula «ZH-10 Zona residencial» y tampoco avisa.
 
 - **Alcance:** 153 de los 256 polígonos de la comuna. El visor publica «unas 17.100 personas» en riesgo por río o estero; sin esas zonas son **unas 2.400**.
 - **Captura:** `H04_san_pedro_cerros.png`.
@@ -70,13 +70,13 @@ Los lados de esos polígonos miden **364 m** de mediana, y **ninguno** mide 70 m
 - **Captura:** `H06_modelo_angol.png`. **Medida:** `tools/auditoria/pC_detalle_real_modelo_regional.py`.
 - **Propuesta:** quitar «~35 m» de la casilla y de la ficha, decir «bordes gruesos, de cientos de metros», y no dejarlo ver a escala de calle.
 
-### 7. Tocar una zona roja responde con un código
+### 7. Un plan que rige se presenta como dibujo nuestro, y parte apagado
 
-Al tocar una zona roja en San Pedro de la Paz aparece «ZH-10 Zona residencial. Prohibido: Todos los usos de suelo no mencionados como permitidos». No dice riesgo, ni agua, ni qué
-hacer. Tocar un poco más allá, fuera de lo rojo, sí da la respuesta completa. Se recibe **menos** información donde más importa. En celular, los botones de acercar tapan parte del texto.
+En Chillán y Chillán Viejo, las zonas del plan intercomunal **vigente** están en la casilla «Láminas que vectorizamos», con el sello «derivado». Quien la lee entiende que es un borrador
+del proyecto. Bajo la misma casilla van estudios sin efecto legal, como los de Angol y Curarrehue. La nota dice además que va «achurada y no rellena», y en el mapa va rellena.
 
-- **Captura:** `H07_toque_zona_residencial.png`.
-- **Propuesta:** que tocar el área dé la misma respuesta que tocar al lado, y dejar el código de la zona para el detalle.
+- **Captura:** `H07_chillan_plan_vigente_como_lamina.png`.
+- **Propuesta:** separar por lo que son. «Plan intercomunal, vigente», encendida al inicio, y «Estudios de riesgo, no obligan». Que el dibujo es del proyecto va en la ficha.
 
 ### 8. Los puntos tienen cinco colores y la leyenda muestra uno
 
@@ -107,8 +107,8 @@ regulador, satélite o trazado nuestro. Las zonas se llaman «CHILLÁN, ARA» o 
 
 | Capa | ¿Se sabe qué es? | ¿Con qué se confunde? | ¿Sirve para decidir sobre un terreno? |
 |---|---|---|---|
-| Área de riesgo del plan regulador | A medias: en Biobío no tiene explicación junto a la casilla | Con «prohibido construir», y con inundación donde es ladera (4) | **Sí, la más útil.** Mejorar el toque (7) |
-| Láminas que vectorizamos | **No.** «Vectorizamos» y «derivado» son palabras nuestras. La nota dice «achurada y no rellena» y en el mapa va rellena | Con una capa de menor valor legal: en Chillán es un plan **vigente** | Sí. Llamarla «Zonas que dibujamos desde planos en papel» y encenderla al inicio donde rige |
+| Área de riesgo del plan regulador | A medias: en Biobío no tiene explicación junto a la casilla | Con «prohibido construir», y con inundación donde es ladera (4) | **Sí, la más útil** |
+| Láminas que vectorizamos | **No.** «Vectorizamos» y «derivado» son palabras nuestras. La nota dice «achurada y no rellena» y en el mapa va rellena | Con una capa de menor valor legal: en Chillán es un plan **vigente** (7) | Sí. Llamarla «Zonas que dibujamos desde planos en papel» y encenderla al inicio donde rige |
 | Huella observada por satélite | Sí | Con el máximo de la crecida. Buena parte cae en islas y orillas del río: ver Nacimiento (`biobio-375/nacimiento_cap-sar.png`) | Sí, como prueba de que llegó agua. Decir «al menos hasta acá» |
 | Inundaciones documentadas | Sí, la mejor explicada | El círculo parece la extensión del agua, aunque la nota lo aclara. En Nueva Imperial un círculo **verde** tapa la ciudad entera (`araucania-375/imperial_todas.png`) | Sí |
 | Modelo regional | No tiene explicación | Con un mapa de detalle (6) | Poco a escala de sitio |
@@ -120,7 +120,6 @@ regulador, satélite o trazado nuestro. Las zonas se llaman «CHILLÁN, ARA» o 
 
 | Qué | Evidencia | Propuesta |
 |---|---|---|
-| Apagar «Planos» puede dejar sus recuadros celestes en el mapa, si se apaga mientras el mapa carga | `web/app.js`, manejador de `cap-planos`: al calmarse el mapa los pinta sin mirar si la casilla sigue marcada. Lo encontró el instrumento. El manejador de `cap-sar` tiene la misma forma | Mirar la casilla antes de pintar |
 | Encender una capa sin nada en la vista no avisa | Modelo global en Chillán, satélite en San Pedro: mapa igual | «Acá no hay nada de esta capa. La más cercana está a 12 km» |
 | El detalle es largo: 800 a 1.300 palabras por consulta, unas cinco pantallas de celular | `personas-*/medidas.json` | Una línea por fuente, y el resto plegado |
 | Con todo encendido, Angol no se lee: seis capas encimadas | `araucania-1280/angol_todas.png` | Quitar «Encender todo» |
@@ -129,6 +128,12 @@ regulador, satélite o trazado nuestro. Las zonas se llaman «CHILLÁN, ARA» o 
 | La leyenda de las crecidas queda lejos de su casilla, bajo los botones | `biobio-375/01_panel_capas.png` | Ponerla junto a la casilla |
 | Ñuble y Biobío comparan con «el de 35 m de La Araucanía», que nadie de ahí conoce y que no es de 35 m | Ficha | Quitar la comparación |
 | «Concepción: 15 puntos donde el municipio reportó inundación», cuando reportó además 131 de calles anegadas | Ver 2 | «15 de ríos y esteros» |
+
+## Ya resuelto en la v47
+
+- Tocar una zona roja respondía con un código y no ofrecía consultar el punto. Ahora dice «Área de riesgo del Plan Regulador» y trae el botón «¿Se inunda este punto?».
+- Tocar el satélite, los modelos o las láminas no decía qué era la mancha. Ahora cada una se presenta.
+- Los planos a color ya no están, y con ellos una falla que encontró el instrumento: apagarlos mientras el mapa cargaba dejaba sus recuadros a la vista.
 
 ## Mapas que faltaban
 
@@ -144,11 +149,11 @@ La lista, con enlace, método, efecto legal y licencia, está en [`MAPAS_ENCONTR
 `tools/auditoria/pC_capas_se_entienden.py` toma las capas **del mapa**, no de una lista: una capa nueva entra sola. A cada una le exige casilla, que se pueda apagar, nombre en palabras,
 explicación, una muestra por cada color y respuesta al tocarla.
 
-@@INSTRUMENTO@@
+**Corrida final sobre la v47: pendiente** (espera turno en la fila de CPU). En la v46 denunció, en las tres regiones, los colores sin muestra de los puntos y la falta de explicación del modelo global y de los puntos.
 
 **Lo que no puede juzgar**, y por eso hay un [guion para probarlo con 3 a 5 personas](GUION_PRUEBA_CON_PERSONAS.md):
 
-- De los diez de arriba, el instrumento sólo ve el 8 y parte del 7. El 1, el 2 y el 3 pasan todas sus exigencias.
+- De los diez de arriba, el instrumento sólo ve el 8. El 1, el 2 y el 3 pasan todas sus exigencias.
 - Aprueba «Láminas que vectorizamos», porque son palabras. No sabe que nadie las entiende.
 - No sabe si un color tranquiliza, si un texto se lee ni si una capa sobra.
 
