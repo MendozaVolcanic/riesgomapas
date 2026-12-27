@@ -157,7 +157,8 @@ planos:
   pdf: 'pitrufquen/04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf'
   pagina: 1
   informe: informe ambiental completo
-  nota: El expediente tiene una entrega de planos posterior que todavía no ubicamos en el mapa.
+  # La entrega posterior (04_Anteproyecto-Planos_PRC_Pitrufquén2.zip, dibujada también en diciembre de
+  # 2019) se comparó el 27-dic-2026: mismos textos y misma mancha de inundación. No cambia nada.
   repetidas:
   - {archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_p001.png, igual: true}
 - archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_2_p002.png
@@ -169,7 +170,8 @@ planos:
   pdf: 'pitrufquen/04_Anteproyecto-Planos_PRC_Pitrufquén_2.pdf'
   pagina: 2
   informe: informe ambiental completo
-  nota: El expediente tiene una entrega de planos posterior que todavía no ubicamos en el mapa.
+  # La entrega posterior (04_Anteproyecto-Planos_PRC_Pitrufquén2.zip, dibujada también en diciembre de
+  # 2019) se comparó el 27-dic-2026: mismos textos y misma mancha de inundación. No cambia nada.
   repetidas:
   - {archivo: 04_Anteproyecto-Planos_PRC_Pitrufquen_p002.png, igual: true}
 - archivo: 04_Anteproyecto-Planos_PRC_Pucon_v4.pdf_p001.png
