@@ -1,10 +1,10 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 26-dic-2026, cierre de la sesión 5: el visor ofrece La Araucanía y Ñuble, publicado en v43
+## Estado al 26-dic-2026, sesión 5: tres regiones publicadas en v46, y los planos en revisión
 
-El selector de región y la descarga sin señal por región están unidos (PR #17, aprobado por Nicolás el 26-dic-2026): main
-`eb7c844`, sitio en v43, comprobado con once direcciones que abren. Este bloque va en la rama `claude/cierre-sesion-5`, un commit
-sobre main. Nada quedó corriendo. Sigue la sesión 6.
+Unidos y aprobados por Nicolás el 26-dic-2026: PR #17 (selector) y PR #21, que junta #18 (Biobío), #19 (años de los planes de
+Ñuble) y #20 (plano PRICH-R). Main `4d09768`, sitio en v46, con todos los archivos de las tres regiones comprobados. Nicolás
+autorizó a la sesión principal a unir lo que pase las pruebas y la revisión.
 
 ### a. Todo en una pantalla
 
@@ -27,24 +27,16 @@ sobre main. Nada quedó corriendo. Sigue la sesión 6.
 | 2 | ¿Borrar `ang.html` de la raíz? | Sí: es la página de una carpeta pública de Google Drive, «Plan Regulador Comunal de Angol», guardada por error. El visor no la usa |
 | 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos |
 
-### c. Lo que sigue: tres pull requests en paralelo, ninguno unido
+### c. Lo que sigue: dos sesiones laterales en curso
 
-Cada uno lo lleva una sesión lateral de la 5, en su worktree. Estado al 26-dic-2026:
-
-| Trabajo | Pull request | Estado |
-|---|---|---|
-| Año de los planes de Ñuble (v44) | #19 | terminado y revisado: geometría idéntica, sólo cambian `anio`, `instrumento` y `anio_fuente`, y las fechas calzan con `Limite_urbano` de `PRC_Nuble` |
-| Biobío (v45) | #18 | terminado y revisado: 33 comunas, 1.606.060 personas, 532 puntos, 614 zonas en 22 comunas y cuatro crecidas sin embalses. No toca datos de las otras regiones. En San Pedro de la Paz varias zonas residenciales son «de riesgo» sin que la ordenanza diga de qué: el tipo es el de la capa nacional del MINVU, y la ficha lo avisa |
-| Plano PRICH-R de Chillán (v46) | #20 | terminado y revisado: 180 polígonos, datum WGS 84, ±24 m. El desborde sigue los ríos; contiene el 78 % del agua vista en junio de 2023 dentro de las dos comunas (azar 11 %; son sólo 63 ha), y corrido 430 m baja a 62 o 65 %. Los puntos de SENAPRED no lo confirman |
-
-Al juntarlos:
-1. Orden: #19, después PRICH-R (los dos regeneran datos de Ñuble) y al final Biobío.
-2. Chocan `scripts/06_areas_riesgo_prc.py` (se quedan los dos bloques, primero el de Biobío), `scripts/22_inventario_visor.py` (el
-   import, y pasar los `.title()` nuevos a `nombre_comuna()`), `web/sw.js` y `web/regiones.js`. Los generados no se resuelven a mano: se corre de
-   nuevo 19, 21, 22, 29 y 30 con `--region nuble`, y 30 al final.
-3. De PRICH-R queda por decidir: cerca de 1.800 ha caen en la otra orilla, fuera de las dos comunas (van con aviso), y la Resolución
-   1151 de 2025 modificó el plan en los predios del relleno Las Cruces sin que se encontrara un plano corregido.
-4. Quitar los worktrees de las laterales y `varias-regiones` cuando estén unidos. Leer antes DETALLE, sección Worktrees.
+1. **Planos que no se entienden (v47)**, rama `claude/leyenda-planos*`. Las 20 hojas de anteproyecto son usos de suelo a color, sin
+   leyenda, y parecen zonas de riesgo. Se vectorizan sólo las zonas ligadas al agua, en capa propia y marcadas «propuesta,
+   todavía no rige»; las hojas salen del mapa y queda el enlace al PDF.
+2. **Puntos ciegos**, rama `claude/puntos-ciegos*`. Auditoría de lo que las pruebas no ven (si se entiende, si sirve) y búsqueda
+   de mapas que faltan, comuna por comuna. Entrega `docs/auditorias/2026-12-26-puntos-ciegos/INFORME.md`.
+3. Después: arreglar lo que salga de ese informe, digitalizar los mapas que valgan la pena, probar en un iPhone y con 3 a 5 personas.
+4. Quitar los worktrees ya unidos (`varias-regiones`, planes de Ñuble, PRICH-R, Biobío). Leer antes DETALLE, sección Worktrees. El
+   satélite y el censo de Biobío ya están copiados en la carpeta principal, comprobados.
 
 ### d. Lo aprendido
 
@@ -57,6 +49,12 @@ Al juntarlos:
 - Había dos bajadas distintas de `nuble_*.json`. La de las 17:50 traía «TREGUACO» sin corregir; quedó aparte, intacta, en
   `data/raw/senapred/_nuble_bajada_1750/`. La vigente es la de las 17:54, que es la que produjo lo publicado.
 
+- **Más de 300 comprobaciones en verde no vieron que un mapa no se entendía.** Miraban que cargara y dijera «anteproyecto», y la
+  captura quedaba guardada sin que nadie la mirara. Antes de publicar una capa, mirarla como quien va a comprar un terreno.
+- Un clic lento en la prueba de navegador puede ser el equipo cargado: medir contra la versión publicada, alternando las dos.
+- Al juntar ramas, regenerar los datos agregados: el inventario de Biobío decía cero hectáreas con agua porque se hizo antes que el
+  satélite, y ninguna prueba lo vio.
+
 ### e. Problemas abiertos
 
 - CONFIRMADO: el paso de una región a otra recarga la página y necesita señal si esa región no se había abierto antes.
@@ -68,16 +66,15 @@ Al juntarlos:
 ### f. Prompt para la próxima sesión
 
 ```
-Título: 6 Riesgomapas: juntar Ñuble, PRICH-R y Biobío
+Título: 6 Riesgomapas: planos vectorizados y puntos ciegos
 Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas).
-1. Verifica: git status -sb; git fetch; git ls-remote origin -h refs/heads/main refs/heads/claude/cierre-sesion-5; gh pr list;
-   que el sitio responda en v43.
-2. Lee CLAUDE.md, REGLAS.md, el primer bloque de docs/PROXIMA_SESION.md y docs/PLAN_VARIAS_REGIONES.md §8 y §9.
-3. Trabaja en una rama nueva desde claude/cierre-sesion-5.
-4. Revisa los tres pull requests del punto c y propón unirlos en ese orden.
+1. Verifica: git status -sb; git fetch; gh pr list; en qué versión responde el sitio (v46, o v47 si ya se unieron los planos).
+2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
+3. Revisa los pull requests de las dos sesiones laterales del punto c, mirando las capturas, y une los que pasen.
+4. Sigue con el punto c, en orden.
 5. Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se toca; sin guiones largos; español de Chile con tú;
    git add por archivo; subir VERSION en web/sw.js; navegador por la fila de CPU, en segundo plano y con PYTHONIOENCODING=utf-8,
-   sin tocar web/ mientras corre. No unir a main sin el sí de Nicolás. No enviar solicitudes.
+   sin tocar web/ mientras corre. No enviar solicitudes.
 ```
 
 ---
