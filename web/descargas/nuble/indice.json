@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/nuble/riesgomapas-nuble.gpkg",
- "gpkg_kb": 1804,
- "sha256": "973045102cc25ab74d73f3698f6de5517e8021763744549423755d7a051a5024",
+ "gpkg_kb": 1820,
+ "sha256": "4bb6ce811d83b050a3cf423d120e1565d5dee0dd08f0fb3a9c55aeae445e66d6",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -25,10 +25,10 @@
    "capa": "a_plan_propuesto_no_rige",
    "titulo": "Zonas de agua en planes propuestos (no rigen)",
    "evidencia": "A, propuesta sin efecto legal",
-   "elementos": 132,
+   "elementos": 140,
    "geojson": "data/nuble/propuestas/zonas-agua.geojson",
    "kml": "descargas/nuble/a_plan_propuesto_no_rige.kml",
-   "kml_kb": 437
+   "kml_kb": 458
   },
   {
    "capa": "b_huella_satelite",

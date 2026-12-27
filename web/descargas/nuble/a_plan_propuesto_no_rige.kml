@@ -3797,5 +3797,221 @@ url: https://eae.mma.gob.cl/storage/documents/04_Versión final Anteproyecto_Pla
 Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#c0d8f7f</styleUrl>
       <Polygon><outerBoundaryIs><LinearRing><coordinates>-72.562973,-36.280768 -72.562783,-36.280764 -72.562279,-36.280771 -72.562086,-36.2808 -72.561801,-36.280775 -72.561625,-36.280796 -72.561289,-36.280884 -72.561116,-36.280911 -72.561106,-36.280932 -72.561127,-36.280975 -72.561117,-36.28103 -72.561135,-36.281108 -72.56112,-36.281162 -72.561151,-36.281179 -72.561333,-36.281157 -72.561802,-36.281048 -72.562089,-36.281073 -72.562488,-36.281033 -72.562969,-36.281039 -72.563034,-36.281019 -72.563081,-36.280964 -72.563085,-36.280851 -72.563038,-36.280791 -72.562973,-36.280768</coordinates></LinearRing></outerBoundaryIs></Polygon>
   </Placemark>
+  <Placemark id="a_plan_propuesto_no_rige.133">
+	<name>Área de riesgo propuesta, no rige (Pinto)</name>
+	<description>Zonas de agua en planes propuestos (no rigen) (evidencia A, propuesta sin efecto legal)
+comuna: Pinto
+localidad: Pinto
+codigo: AR1
+nombre: Área de riesgo 1: zonas inundables o potencialmente inundables
+clase: riesgo
+fenomeno: inundación
+plan: Plan regulador propuesto de Pinto
+situacion: propuesta, todavía no rige
+estado_tramite: Anteproyecto
+fecha: diciembre de 2023
+informe: estudio de riesgos del anteproyecto
+nota: El plano del plan no la dibuja: la sacamos de la lámina de su estudio de riesgos, con las clases alta y muy alta. El estudio marca además una franja de peligro moderado, más ancha, que el plan no propone como área de riesgo. De los esteros van sólo los tramos que la lámina dibuja más anchos que su error.
+error_m: 7.0
+incertidumbre_borde_m: 7.0
+comprobado_con_calles: True
+trazado: lámina del estudio
+hectareas: 32.97
+vigente_pct: 0
+fuente: PRC_PINTO_EST_ESP_RIESGOS_Y_PROTECCION_(2023_12_20)_(s).pdf
+pagina: 63
+url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar
+Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#cd9541e</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-71.89694,-36.691216 -71.896053,-36.691559 -71.89526,-36.691768 -71.895044,-36.69187 -71.894907,-36.692023 -71.894712,-36.692553 -71.894542,-36.69284 -71.894233,-36.693022 -71.893095,-36.693509 -71.892228,-36.693735 -71.891474,-36.693868 -71.890544,-36.693935 -71.889704,-36.694097 -71.887292,-36.694732 -71.887145,-36.694785 -71.887125,-36.694797 -71.886499,-36.695156 -71.885557,-36.695569 -71.883902,-36.696158 -71.883767,-36.696183 -71.883008,-36.696042 -71.882482,-36.696031 -71.882155,-36.695976 -71.881776,-36.696086 -71.880809,-36.696659 -71.879582,-36.697509 -71.878461,-36.69797 -71.877532,-36.698713 -71.877463,-36.698945 -71.877473,-36.699643 -71.877024,-36.700761 -71.876907,-36.701213 -71.876572,-36.701487 -71.876173,-36.701722 -71.875949,-36.701808 -71.87521,-36.701954 -71.875143,-36.7021 -71.87527,-36.702617 -71.875381,-36.702581 -71.875419,-36.70251 -71.875626,-36.702446 -71.875694,-36.70248 -71.876194,-36.70232 -71.876227,-36.702252 -71.876859,-36.702049 -71.87697,-36.701903 -71.87746,-36.701505 -71.878025,-36.700406 -71.878125,-36.700357 -71.87817,-36.700235 -71.878263,-36.700196 -71.878283,-36.700133 -71.878426,-36.700085 -71.878452,-36.700019 -71.878839,-36.699894 -71.878859,-36.699831 -71.879064,-36.699763 -71.879075,-36.699708 -71.879165,-36.699673 -71.879353,-36.69932 -71.879341,-36.698816 -71.879536,-36.698453 -71.879629,-36.698413 -71.879861,-36.698164 -71.88117,-36.697686 -71.881395,-36.69773 -71.881595,-36.697667 -71.88167,-36.6977 -71.881827,-36.697656 -71.881883,-36.69769 -71.882033,-36.697646 -71.882246,-36.697691 -71.882947,-36.697467 -71.883022,-36.6975 -71.883228,-36.697437 -71.883297,-36.697471 -71.883454,-36.697427 -71.88351,-36.697461 -71.883716,-36.697397 -71.883785,-36.697431 -71.883942,-36.697387 -71.883998,-36.697421 -71.884355,-36.697368 -71.884423,-36.697402 -71.884905,-36.697308 -71.884976,-36.697342 -71.8856,-36.697141 -71.885626,-36.697076 -71.885888,-36.696991 -71.885899,-36.696936 -71.886051,-36.69688 -71.886062,-36.696825 -71.886151,-36.696789 -71.886467,-36.696459 -71.886677,-36.696387 -71.886708,-36.696319 -71.886965,-36.696236 -71.886991,-36.69617 -71.887628,-36.695965 -71.887654,-36.695899 -71.887979,-36.695794 -71.88809,-36.695648 -71.88848,-36.695341 -71.888642,-36.695004 -71.888731,-36.694968 -71.888757,-36.694903 -71.888894,-36.694857 -71.888919,-36.694792 -71.889244,-36.694687 -71.889282,-36.694616 -71.889664,-36.694494 -71.889745,-36.694526 -71.890265,-36.694362 -71.890784,-36.694427 -71.890878,-36.694403 -71.890934,-36.694437 -71.891028,-36.694413 -71.891084,-36.694447 -71.891178,-36.694423 -71.891234,-36.694457 -71.891359,-36.694417 -71.891529,-36.694132 -71.891679,-36.694186 -71.89181,-36.694448 -71.891985,-36.694509 -71.892122,-36.694399 -71.892235,-36.694429 -71.892392,-36.694385 -71.892448,-36.694419 -71.892705,-36.694337 -71.892786,-36.694369 -71.893055,-36.694285 -71.893124,-36.694319 -71.893393,-36.694235 -71.893912,-36.6943 -71.894857,-36.693997 -71.894938,-36.694029 -71.895189,-36.693949 -71.8952,-36.693894 -71.895351,-36.693838 -71.895383,-36.69377 -71.895827,-36.693627 -71.895838,-36.693572 -71.896128,-36.693355 -71.896176,-36.69323 -71.896266,-36.693194 -71.896291,-36.693129 -71.896428,-36.693084 -71.896454,-36.693018 -71.897155,-36.692792 -71.897542,-36.692843 -71.897649,-36.692821 -71.898155,-36.693056 -71.898355,-36.692993 -71.898493,-36.693006 -71.898519,-36.69294 -71.898843,-36.692835 -71.898864,-36.692772 -71.899006,-36.692724 -71.899047,-36.692607 -71.899144,-36.692563 -71.89916,-36.692504 -71.899369,-36.692432 -71.89936,-36.692323 -71.89957,-36.692251 -71.899623,-36.692122 -71.899833,-36.69205 -71.899844,-36.691995 -71.899933,-36.691959 -71.899959,-36.691894 -71.900096,-36.691848 -71.900222,-36.691692 -71.901863,-36.691164 -71.900989,-36.690545 -71.90085,-36.690503 -71.900178,-36.690544 -71.898348,-36.691011 -71.89694,-36.691216</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="a_plan_propuesto_no_rige.134">
+	<name>Área de riesgo propuesta, no rige (Pinto)</name>
+	<description>Zonas de agua en planes propuestos (no rigen) (evidencia A, propuesta sin efecto legal)
+comuna: Pinto
+localidad: Pinto
+codigo: AR1
+nombre: Área de riesgo 1: zonas inundables o potencialmente inundables
+clase: riesgo
+fenomeno: inundación
+plan: Plan regulador propuesto de Pinto
+situacion: propuesta, todavía no rige
+estado_tramite: Anteproyecto
+fecha: diciembre de 2023
+informe: estudio de riesgos del anteproyecto
+nota: El plano del plan no la dibuja: la sacamos de la lámina de su estudio de riesgos, con las clases alta y muy alta. El estudio marca además una franja de peligro moderado, más ancha, que el plan no propone como área de riesgo. De los esteros van sólo los tramos que la lámina dibuja más anchos que su error.
+error_m: 7.0
+incertidumbre_borde_m: 7.0
+comprobado_con_calles: True
+trazado: lámina del estudio
+hectareas: 1.11
+vigente_pct: 0
+fuente: PRC_PINTO_EST_ESP_RIESGOS_Y_PROTECCION_(2023_12_20)_(s).pdf
+pagina: 63
+url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar
+Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#cd9541e</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-71.887071,-36.711109 -71.886739,-36.711213 -71.886583,-36.711149 -71.886376,-36.711212 -71.886307,-36.711179 -71.88612,-36.711239 -71.886104,-36.711298 -71.886001,-36.711333 -71.885757,-36.711238 -71.88555,-36.711302 -71.885481,-36.711268 -71.885268,-36.711332 -71.885206,-36.711298 -71.884699,-36.71146 -71.884618,-36.711428 -71.884461,-36.711472 -71.884405,-36.711438 -71.884029,-36.711558 -71.884018,-36.711613 -71.883866,-36.711669 -71.88381,-36.711753 -71.883203,-36.71194 -71.883036,-36.71239 -71.882877,-36.712454 -71.88293,-36.712585 -71.882776,-36.712837 -71.882851,-36.712988 -71.882976,-36.712948 -71.883167,-36.712657 -71.883415,-36.712515 -71.883543,-36.712245 -71.883878,-36.712133 -71.883889,-36.712078 -71.883978,-36.712042 -71.884057,-36.711855 -71.884154,-36.71181 -71.884185,-36.711742 -71.884517,-36.711637 -71.884592,-36.71167 -71.885037,-36.711528 -71.885118,-36.71156 -71.885757,-36.711356 -71.886007,-36.71145 -71.886514,-36.711288 -71.886683,-36.71135 -71.88712,-36.711209 -71.887071,-36.711109</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="a_plan_propuesto_no_rige.135">
+	<name>Área de riesgo propuesta, no rige (Pinto)</name>
+	<description>Zonas de agua en planes propuestos (no rigen) (evidencia A, propuesta sin efecto legal)
+comuna: Pinto
+localidad: Pinto
+codigo: AR1
+nombre: Área de riesgo 1: zonas inundables o potencialmente inundables
+clase: riesgo
+fenomeno: inundación
+plan: Plan regulador propuesto de Pinto
+situacion: propuesta, todavía no rige
+estado_tramite: Anteproyecto
+fecha: diciembre de 2023
+informe: estudio de riesgos del anteproyecto
+nota: El plano del plan no la dibuja: la sacamos de la lámina de su estudio de riesgos, con las clases alta y muy alta. El estudio marca además una franja de peligro moderado, más ancha, que el plan no propone como área de riesgo. De los esteros van sólo los tramos que la lámina dibuja más anchos que su error.
+error_m: 7.0
+incertidumbre_borde_m: 7.0
+comprobado_con_calles: True
+trazado: lámina del estudio
+hectareas: 1.01
+vigente_pct: 0
+fuente: PRC_PINTO_EST_ESP_RIESGOS_Y_PROTECCION_(2023_12_20)_(s).pdf
+pagina: 63
+url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar
+Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#cd9541e</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-71.890598,-36.710025 -71.890639,-36.709965 -71.890489,-36.709662 -71.890241,-36.709742 -71.890126,-36.709954 -71.890181,-36.71008 -71.890101,-36.710196 -71.890203,-36.710433 -71.890115,-36.710594 -71.889838,-36.71069 -71.889774,-36.710826 -71.888992,-36.711075 -71.888836,-36.711011 -71.888491,-36.711115 -71.88826,-36.71102 -71.88796,-36.711054 -71.887897,-36.71102 -71.887459,-36.71116 -71.887421,-36.711231 -71.887471,-36.71133 -71.887565,-36.711308 -71.887621,-36.711342 -71.887772,-36.711298 -71.887984,-36.711342 -71.888135,-36.711298 -71.888197,-36.711332 -71.888348,-36.711288 -71.88841,-36.711323 -71.888523,-36.711229 -71.888598,-36.711262 -71.888755,-36.711219 -71.888811,-36.711253 -71.888961,-36.711209 -71.889023,-36.711243 -71.889961,-36.710942 -71.889983,-36.710879 -71.89035,-36.7107 -71.890409,-36.710567 -71.890614,-36.710499 -71.890701,-36.710236 -71.890598,-36.710025</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="a_plan_propuesto_no_rige.136">
+	<name>Área de riesgo propuesta, no rige (Pinto)</name>
+	<description>Zonas de agua en planes propuestos (no rigen) (evidencia A, propuesta sin efecto legal)
+comuna: Pinto
+localidad: Pinto
+codigo: AR1
+nombre: Área de riesgo 1: zonas inundables o potencialmente inundables
+clase: riesgo
+fenomeno: inundación
+plan: Plan regulador propuesto de Pinto
+situacion: propuesta, todavía no rige
+estado_tramite: Anteproyecto
+fecha: diciembre de 2023
+informe: estudio de riesgos del anteproyecto
+nota: El plano del plan no la dibuja: la sacamos de la lámina de su estudio de riesgos, con las clases alta y muy alta. El estudio marca además una franja de peligro moderado, más ancha, que el plan no propone como área de riesgo. De los esteros van sólo los tramos que la lámina dibuja más anchos que su error.
+error_m: 7.0
+incertidumbre_borde_m: 7.0
+comprobado_con_calles: True
+trazado: lámina del estudio
+hectareas: 0.56
+vigente_pct: 0
+fuente: PRC_PINTO_EST_ESP_RIESGOS_Y_PROTECCION_(2023_12_20)_(s).pdf
+pagina: 63
+url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar
+Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#cd9541e</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-71.893683,-36.708053 -71.893307,-36.708174 -71.893136,-36.708518 -71.892806,-36.708627 -71.892788,-36.708688 -71.892581,-36.708758 -71.89257,-36.708813 -71.892418,-36.708868 -71.892392,-36.708934 -71.89213,-36.709019 -71.892085,-36.70914 -71.891992,-36.70918 -71.891866,-36.709336 -71.891416,-36.709482 -71.89147,-36.709598 -71.891453,-36.709704 -71.892016,-36.709523 -71.892027,-36.709468 -71.892117,-36.709432 -71.892212,-36.709229 -71.892355,-36.709181 -71.892386,-36.709112 -71.892643,-36.70903 -71.892663,-36.708967 -71.892806,-36.708919 -71.892859,-36.70879 -71.893069,-36.708718 -71.893094,-36.708652 -71.893419,-36.708547 -71.893707,-36.708102 -71.893683,-36.708053</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="a_plan_propuesto_no_rige.137">
+	<name>Área de riesgo propuesta, no rige (Pinto)</name>
+	<description>Zonas de agua en planes propuestos (no rigen) (evidencia A, propuesta sin efecto legal)
+comuna: Pinto
+localidad: Pinto
+codigo: AR1
+nombre: Área de riesgo 1: zonas inundables o potencialmente inundables
+clase: riesgo
+fenomeno: inundación
+plan: Plan regulador propuesto de Pinto
+situacion: propuesta, todavía no rige
+estado_tramite: Anteproyecto
+fecha: diciembre de 2023
+informe: estudio de riesgos del anteproyecto
+nota: El plano del plan no la dibuja: la sacamos de la lámina de su estudio de riesgos, con las clases alta y muy alta. El estudio marca además una franja de peligro moderado, más ancha, que el plan no propone como área de riesgo. De los esteros van sólo los tramos que la lámina dibuja más anchos que su error.
+error_m: 7.0
+incertidumbre_borde_m: 7.0
+comprobado_con_calles: True
+trazado: lámina del estudio
+hectareas: 0.63
+vigente_pct: 0
+fuente: PRC_PINTO_EST_ESP_RIESGOS_Y_PROTECCION_(2023_12_20)_(s).pdf
+pagina: 63
+url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar
+Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#cd9541e</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-71.898609,-36.712436 -71.898477,-36.712595 -71.897657,-36.712858 -71.89762,-36.712929 -71.896618,-36.71325 -71.896645,-36.713336 -71.896454,-36.713695 -71.896354,-36.713744 -71.896268,-36.71394 -71.896116,-36.713996 -71.896145,-36.714077 -71.896062,-36.714234 -71.895778,-36.714338 -71.89575,-36.714428 -71.896194,-36.714353 -71.896346,-36.714091 -71.896368,-36.713923 -71.896786,-36.713744 -71.897127,-36.713332 -71.897524,-36.713062 -71.897969,-36.712951 -71.898088,-36.712806 -71.898574,-36.71263 -71.898725,-36.712449 -71.898822,-36.712427 -71.898797,-36.712377 -71.898609,-36.712436</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="a_plan_propuesto_no_rige.138">
+	<name>Área de riesgo propuesta, no rige (Pinto)</name>
+	<description>Zonas de agua en planes propuestos (no rigen) (evidencia A, propuesta sin efecto legal)
+comuna: Pinto
+localidad: Pinto
+codigo: AR1
+nombre: Área de riesgo 1: zonas inundables o potencialmente inundables
+clase: riesgo
+fenomeno: inundación
+plan: Plan regulador propuesto de Pinto
+situacion: propuesta, todavía no rige
+estado_tramite: Anteproyecto
+fecha: diciembre de 2023
+informe: estudio de riesgos del anteproyecto
+nota: El plano del plan no la dibuja: la sacamos de la lámina de su estudio de riesgos, con las clases alta y muy alta. El estudio marca además una franja de peligro moderado, más ancha, que el plan no propone como área de riesgo. De los esteros van sólo los tramos que la lámina dibuja más anchos que su error.
+error_m: 7.0
+incertidumbre_borde_m: 7.0
+comprobado_con_calles: True
+trazado: lámina del estudio
+hectareas: 1.2
+vigente_pct: 0
+fuente: PRC_PINTO_EST_ESP_RIESGOS_Y_PROTECCION_(2023_12_20)_(s).pdf
+pagina: 63
+url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar
+Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#cd9541e</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-71.90162,-36.705332 -71.90127,-36.70521 -71.901145,-36.70525 -71.901113,-36.705319 -71.900669,-36.705462 -71.900643,-36.705527 -71.900318,-36.705632 -71.900307,-36.705688 -71.900218,-36.705723 -71.90009,-36.705994 -71.899817,-36.706086 -71.899764,-36.706215 -71.899329,-36.706418 -71.899303,-36.706483 -71.898916,-36.706609 -71.898905,-36.706664 -71.898753,-36.706719 -71.898727,-36.706785 -71.898396,-36.706892 -71.898315,-36.70686 -71.897603,-36.70703 -71.897575,-36.707096 -71.897376,-36.707161 -71.897401,-36.707211 -71.89782,-36.707138 -71.897889,-36.707172 -71.898158,-36.707088 -71.898227,-36.707122 -71.89854,-36.707021 -71.898571,-36.706953 -71.899327,-36.70671 -71.89936,-36.706642 -71.899929,-36.706459 -71.900078,-36.706243 -71.90023,-36.706187 -71.900241,-36.706132 -71.90033,-36.706096 -71.900562,-36.705847 -71.9009,-36.70574 -71.901119,-36.705785 -71.901744,-36.705583 -71.90162,-36.705332</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="a_plan_propuesto_no_rige.139">
+	<name>Área de riesgo propuesta, no rige (Pinto)</name>
+	<description>Zonas de agua en planes propuestos (no rigen) (evidencia A, propuesta sin efecto legal)
+comuna: Pinto
+localidad: Pinto
+codigo: AR1
+nombre: Área de riesgo 1: zonas inundables o potencialmente inundables
+clase: riesgo
+fenomeno: inundación
+plan: Plan regulador propuesto de Pinto
+situacion: propuesta, todavía no rige
+estado_tramite: Anteproyecto
+fecha: diciembre de 2023
+informe: estudio de riesgos del anteproyecto
+nota: El plano del plan no la dibuja: la sacamos de la lámina de su estudio de riesgos, con las clases alta y muy alta. El estudio marca además una franja de peligro moderado, más ancha, que el plan no propone como área de riesgo. De los esteros van sólo los tramos que la lámina dibuja más anchos que su error.
+error_m: 7.0
+incertidumbre_borde_m: 7.0
+comprobado_con_calles: True
+trazado: lámina del estudio
+hectareas: 0.67
+vigente_pct: 0
+fuente: PRC_PINTO_EST_ESP_RIESGOS_Y_PROTECCION_(2023_12_20)_(s).pdf
+pagina: 63
+url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar
+Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#cd9541e</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-71.902833,-36.711367 -71.902777,-36.711333 -71.901964,-36.711594 -71.901919,-36.711715 -71.901813,-36.711758 -71.901506,-36.711661 -71.901451,-36.711583 -71.901175,-36.711613 -71.901064,-36.711759 -71.900875,-36.711885 -71.901074,-36.712288 -71.901164,-36.712324 -71.90108,-36.712511 -71.900842,-36.712594 -71.900473,-36.71254 -71.900294,-36.712597 -71.900793,-36.712725 -71.901052,-36.712699 -71.901439,-36.71244 -71.901462,-36.712339 -71.901362,-36.712138 -71.901184,-36.712067 -71.901278,-36.711877 -71.901526,-36.711802 -71.901841,-36.711954 -71.901984,-36.711843 -71.902136,-36.71162 -71.902234,-36.711583 -71.9025,-36.711633 -71.902644,-36.71161 -71.902757,-36.711524 -71.90299,-36.71147 -71.902928,-36.711344 -71.902833,-36.711367</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+  <Placemark id="a_plan_propuesto_no_rige.140">
+	<name>Área de riesgo propuesta, no rige (Pinto)</name>
+	<description>Zonas de agua en planes propuestos (no rigen) (evidencia A, propuesta sin efecto legal)
+comuna: Pinto
+localidad: Pinto
+codigo: AR1
+nombre: Área de riesgo 1: zonas inundables o potencialmente inundables
+clase: riesgo
+fenomeno: inundación
+plan: Plan regulador propuesto de Pinto
+situacion: propuesta, todavía no rige
+estado_tramite: Anteproyecto
+fecha: diciembre de 2023
+informe: estudio de riesgos del anteproyecto
+nota: El plano del plan no la dibuja: la sacamos de la lámina de su estudio de riesgos, con las clases alta y muy alta. El estudio marca además una franja de peligro moderado, más ancha, que el plan no propone como área de riesgo. De los esteros van sólo los tramos que la lámina dibuja más anchos que su error.
+error_m: 7.0
+incertidumbre_borde_m: 7.0
+comprobado_con_calles: True
+trazado: lámina del estudio
+hectareas: 0.56
+vigente_pct: 0
+fuente: PRC_PINTO_EST_ESP_RIESGOS_Y_PROTECCION_(2023_12_20)_(s).pdf
+pagina: 63
+url: https://eae.mma.gob.cl/storage/documents/04_Anteproyecto_Estudios_Técnicos_II_Dic_2023_PRC_Pinto.rar.rar
+Límites del dato: Son propuestas: no rigen y pueden cambiar. Cada polígono declara su error en metros: ajuste de la grilla, diferencia con las calles (nueve de cada diez bloques están por debajo) y grosor del borde.</description><styleUrl>#cd9541e</styleUrl>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-71.906423,-36.704722 -71.906176,-36.704864 -71.906101,-36.705005 -71.90595,-36.705049 -71.905738,-36.705005 -71.905468,-36.705089 -71.9054,-36.705055 -71.904642,-36.705297 -71.904559,-36.705266 -71.904436,-36.705305 -71.90446,-36.705354 -71.904724,-36.705447 -71.90555,-36.705183 -71.905712,-36.705246 -71.905919,-36.705183 -71.905988,-36.705217 -71.906251,-36.705133 -71.906326,-36.705167 -71.906451,-36.705126 -71.906482,-36.705058 -71.906854,-36.704956 -71.906891,-36.704517 -71.90644,-36.704662 -71.906423,-36.704722</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
 </Folder>
 </Document></kml>

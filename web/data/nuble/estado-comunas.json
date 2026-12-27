@@ -7,7 +7,7 @@
   "incertidumbre": "Es un inventario de LO QUE ENCONTRAMOS, no de lo que existe. Que una comuna aparezca sin cartografía significa que no la hallamos en fuentes públicas consultables, no que no se inunde ni que el municipio no la tenga en papel. AUSENCIA DE DATO NO ES AUSENCIA DE RIESGO.",
   "escala_original": null,
   "fecha_dato": "cruce al día de la corrida",
-  "generado": "2026-12-27T11:29:52+00:00"
+  "generado": "2026-12-27T11:57:00+00:00"
  },
  "fuente": "varias",
  "anio": "no declarado por la fuente",
@@ -257,7 +257,7 @@
    "planos_por_estado": {},
    "estudio_rio": null,
    "zonas_dga": 0,
-   "zonas_agua_propuestas": 0,
+   "zonas_agua_propuestas": 8,
    "planos_sin_agua": [],
    "poligonos_vectorizados_por_nosotros": 0,
    "le_falta": [

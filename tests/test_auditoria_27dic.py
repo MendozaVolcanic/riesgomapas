@@ -122,3 +122,14 @@ def test_estudio_del_andalien_declara_error_y_no_se_ofrece_para_bajar():
     assert all(f["properties"]["error_m"] == med["error_declarado_m"] for f in d["features"])
     assert d["procedencia"]["capa_evidencia"] == "C_modelado"
     assert not list((RAIZ / "web/descargas/biobio").glob("*andalien*"))
+
+
+def test_pinto_dice_que_es_propuesta_y_de_donde_salio():
+    d = json.loads((RAIZ / "web/data/nuble/propuestas/zonas-agua.geojson").read_text(encoding="utf-8"))
+    z = [f["properties"] for f in d["features"] if f["properties"]["comuna"] == "Pinto"]
+    assert z and all(p["error_m"] >= 7 and p["situacion"] == "propuesta, todavía no rige" for p in z)
+    assert 30 < sum(p["hectareas"] for p in z) < 50 and len(d["features"]) - len(z) == 132
+    o, = consultar("nuble", punto_en("nuble", "propuestas/zonas-agua.geojson",
+                                     lambda p: p["comuna"] == "Pinto" and p["hectareas"] > 10))
+    assert o["propuesta"] if "propuesta" in o else "plan regulador propuesto de Pinto" in o["porque"]
+    assert "lámina de su estudio de riesgos" in o["detalle"]

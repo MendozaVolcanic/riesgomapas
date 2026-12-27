@@ -33,7 +33,7 @@ def de(comuna, **k):
 
 
 def test_toda_zona_dice_que_es_su_error_y_que_no_rige():
-    assert {f["properties"]["comuna"] for f in FC["features"]} == {"Quillón", "Quirihue"}
+    assert {f["properties"]["comuna"] for f in FC["features"]} == {"Quillón", "Quirihue", "Pinto"}
     assert problemas(FC) == []
     malo = copy.deepcopy(FC)
     malo["features"][0]["properties"]["situacion"] = "vigente"
@@ -44,7 +44,8 @@ def test_desborde_anegamiento_y_proteccion_van_separados():
     que = {(p["comuna"], p["clase"], p["fenomeno"]) for p in (f["properties"] for f in FC["features"])}
     assert que == {("Quillón", "riesgo", "inundación"), ("Quillón", "riesgo", "anegamiento"),
                    ("Quillón", "proteccion", "humedal"), ("Quirihue", "riesgo", "inundación"),
-                   ("Quirihue", "riesgo", "anegamiento"), ("Quirihue", "proteccion", "protección de cauce")}
+                   ("Quirihue", "riesgo", "anegamiento"), ("Quirihue", "proteccion", "protección de cauce"),
+                   ("Pinto", "riesgo", "inundación")}
     # La faja de protección no repite el suelo que ya es riesgo: así las dibuja el plano.
     riesgo = [shape(f["geometry"]).buffer(0) for f in de("Quirihue", clase="riesgo", fenomeno="inundación")]
     for f in de("Quirihue", clase="proteccion"):
