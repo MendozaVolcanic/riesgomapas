@@ -97,8 +97,8 @@ hablan del proyecto, no del terreno.
 
 ### 10. Las descargas para Google Earth no se distinguen entre sí
 
-Siete de los once archivos KML no traen ningún color: Google Earth usa entonces su estilo por omisión, que según la norma KML es relleno blanco opaco, y tapa la foto. Los otros cuatro llevan todos el **mismo borde rojo**, sea plan
-regulador, satélite o trazado nuestro. Las zonas se llaman «CHILLÁN, ARA» o «2023-08-25, 83D», y la carpeta, `a_plan_regulador`.
+Siete de los doce archivos KML no traen ningún color: Google Earth usa entonces su estilo por omisión, que según la norma KML es relleno blanco opaco, y tapa la foto. Los otros cinco llevan todos el **mismo borde rojo**, sea plan
+vigente, plan propuesto, satélite o trazado nuestro. Las zonas se llaman «CHILLÁN, ARA» o «2023-08-25, 83D», y la carpeta, `a_plan_regulador`.
 
 - **Sin comprobar:** no se abrió Google Earth; se leyó el archivo.
 - **Propuesta:** un color por capa, igual al del visor, semitransparente, y nombres en palabras.
@@ -149,7 +149,14 @@ La lista, con enlace, método, efecto legal y licencia, está en [`MAPAS_ENCONTR
 `tools/auditoria/pC_capas_se_entienden.py` toma las capas **del mapa**, no de una lista: una capa nueva entra sola. A cada una le exige casilla, que se pueda apagar, nombre en palabras,
 explicación, una muestra por cada color y respuesta al tocarla.
 
-**Corrida final sobre la v47: pendiente** (espera turno en la fila de CPU). En la v46 denunció, en las tres regiones, los colores sin muestra de los puntos y la falta de explicación del modelo global y de los puntos.
+**Sin corrida final sobre la v47.** Lo que hay es de la v46 y de versiones anteriores del instrumento:
+
+| Corrida | Resultado |
+|---|---|
+| Sin `--control`, tres regiones | Denunció los cuatro colores de los puntos sin muestra (las tres), el tono medio del modelo regional sin muestra (La Araucanía), y la falta de explicación junto a la casilla: modelo global y puntos (las tres), modelo regional (La Araucanía), campamentos (La Araucanía y Biobío) y áreas del plan (Biobío) |
+| Con `--control` | Denunció tres defectos fabricados: leyenda, nombre y casilla. **Los de «qué es» y «toque» no**, porque aquella versión no lograba encender la capa del satélite. Se corrigió, pero la corrida siguiente se cortó. El sexto, «apagar», es nuevo y nunca ha corrido |
+
+Mientras no pase `--control` completo, el instrumento no está probado.
 
 **Lo que no puede juzgar**, y por eso hay un [guion para probarlo con 3 a 5 personas](GUION_PRUEBA_CON_PERSONAS.md):
 
