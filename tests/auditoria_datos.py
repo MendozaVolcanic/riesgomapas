@@ -24,6 +24,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import yaml
+from shapely import STRtree
+from shapely.geometry import shape
 
 RAIZ = Path(__file__).resolve().parent.parent
 # `--region nuble` audita los datos de otra región. Los planos, lo que lee el visor y las
@@ -227,30 +229,52 @@ def auditar_cifras() -> None:
 
 # ---------------------------------------------------------------- 3. planos
 
+def zonas_repetidas(features: list[dict]) -> list[str]:
+    """Zonas de planos que cubren el mismo suelo diciendo lo mismo: misma comuna, nombre
+    y fenómeno, y más de la mitad de la menor dentro de la otra. Compara el suelo y no los
+    vértices, para que una copia corrida unos metros o simplificada también caiga.
+
+    Que un área de anegamiento caiga sobre una de desborde no es una repetición: son dos
+    fenómenos. Tampoco las dos fajas del borde del lago en Pucón: son normas distintas."""
+    grupos: dict[tuple, list] = defaultdict(list)
+    for i, f in enumerate(features):
+        p = f["properties"]
+        # A la latitud de estas regiones un grado de longitud mide 0,79 de uno de latitud:
+        # da lo mismo para comparar áreas entre sí.
+        grupos[(p["comuna"], p["nombre"][:60], p["fenomeno"])].append((i, shape(f["geometry"]).buffer(0)))
+    malas = []
+    for clave, zs in grupos.items():
+        arbol = STRtree([g for _, g in zs])
+        for k, (i, g) in enumerate(zs):
+            for m in arbol.query(g):
+                if m > k and g.intersection(zs[m][1]).area > .5 * min(g.area, zs[m][1].area):
+                    malas.append(f"{', '.join(clave)}: zonas {i} y {zs[m][0]}")
+    return malas
+
+
 def auditar_planos() -> None:
-    print("\n=== 3. Planos georreferenciados ===")
-    pngs = sorted((WEB / "planos").glob("*.png"))
-    por_hash: dict[str, list[str]] = defaultdict(list)
-    total = 0
-    for p in pngs:
-        b = p.read_bytes()
-        total += len(b)
-        por_hash[hashlib.md5(b).hexdigest()].append(p.name)
-    dup = {k: v for k, v in por_hash.items() if len(v) > 1}
-    if dup:
-        desperdicio = sum(
-            (WEB / "planos" / v[0]).stat().st_size * (len(v) - 1) for v in dup.values())
-        detalle = "; ".join(f"{len(v)} copias de {v[0][:40]}" for v in dup.values())
-        falla("planos duplicados",
-              f"{len(pngs)} archivos son {len(por_hash)} planos únicos — "
-              f"{desperdicio/1e6:.1f} MB de {total/1e6:.1f} MB repetidos ({detalle})",
-              "media")
+    print("\n=== 3. Zonas de los planos propuestos ===")
+    # Antes comparaba los PNG de los planos. Se borraron el 27-dic-2026, y sin archivos que
+    # mirar decía «ninguno duplicado» siempre.
+    ruta = WEB / "propuestas" / "zonas-agua.geojson"
+    if ruta.exists():
+        fs = (cargar(ruta) or {}).get("features", [])
+        malas = zonas_repetidas(fs)
+        if not fs:
+            falla("zonas de planos", "el archivo existe y no trae ninguna zona")
+        elif malas:
+            falla("zonas de planos repetidas", f"{len(malas)} pares: " + "; ".join(malas[:5]), "media")
+        else:
+            ok("zonas de planos", f"{len(fs)}, ninguna repetida")
     else:
-        ok("planos", f"{len(pngs)} archivos, ninguno duplicado")
+        print(f"  (no hay zonas de planos propuestos en {REGION})")
 
     # RMSE declarado y aptitud
     malos = []
-    for j in sorted((PROC / "georreferenciado").glob("*.json")):
+    ajustes = sorted((PROC / "georreferenciado").glob("*.json"))
+    if not ajustes:          # en Ñuble la hoja se ubica en el script 32 y el error va en cada zona
+        return
+    for j in ajustes:
         d = cargar(j)
         if not d:
             continue
@@ -430,8 +454,8 @@ def main() -> int:
     auditar_geojson()
     auditar_alcance_regional()
     auditar_cifras()
+    auditar_planos()
     if REGION == "araucania":
-        auditar_planos()
         auditar_publicacion()
         auditar_cifras_en_documentos()
 
