@@ -288,10 +288,12 @@ def auditar_lo_que_dice_el_veredicto(page, aud: Auditoria, etq: str) -> None:
                   " · ".join(f"{m} m {n}" for m, n, _, _ in niveles))
 
     # F-110: con un registro a 501-1.500 m el resumen callaba el modelo.
-    r = ficha([-73.123908, -38.70824819942508])
-    if r["nivel"] != "bajo" or not r["gore"]:
-        aud.falla(f"punto bajo con modelo [{etq}]", f"no corre: {r['nivel']}, gore={r['gore']}")
-    elif "modelo" in r["porQue"]:
+    # Desde el 27-dic-2026 el modelo va antes que el registro lejano: el resumen dice los dos.
+    # El punto de antes quedó en el borde de una huella del satélite; éste es en Freire.
+    r = ficha([-72.641667, -38.970833])
+    if r["nivel"] != "sindato" or not r["gore"]:
+        aud.falla(f"punto con modelo y registro lejano [{etq}]", f"no corre: {r['nivel']}, gore={r['gore']}")
+    elif "modelo" in r["porQue"] and "registro más cercano" in r["porQue"]:
         aud.ok(f"el resumen nombra el modelo bajo un registro lejano [{etq}]")
     else:
         aud.falla(f"el modelo queda callado [{etq}]", r["porQue"][:120])
