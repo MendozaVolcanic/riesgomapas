@@ -118,7 +118,8 @@ Diez comunas no tienen plan regulador, sólo límite urbano. El estado de las 32
   Wayback, y memorias escaneadas de Cholchol, Melipeuco, Galvarino, Curacautín y Padre Las Casas (necesitan OCR).
 - Ribera Norte Villarrica y Pucón (DIRPLAN, 2016) sin abrir.
 - **Pedir por Ley 20.285**: el estudio de deslindes y zonas de alto riesgo de la cuenca del Imperial (1995, sólo se
-  hallaron sus términos de referencia); los diseños de defensas de 1995 en Lautaro, Galvarino y Nueva Imperial; el
+  hallaron sus términos de referencia); los diseños de defensas de 1995 en Lautaro, Galvarino y Nueva Imperial (**ya no: están
+  publicados en el repositorio de la DGA, ver §1.2h**); el
   proyecto de defensas del Cautín urbano (DOH, 2016); los KMZ del plan de emergencia de Teodoro Schmidt.
 - Negativos: `riesgo_inundacion_IPTs_completo` del MINVU tiene 410 polígonos y ninguno en la región; la capa nueva
   `amenaza_desborde_caudal_dga` de SENAPRED sólo cubre Magallanes.
@@ -230,11 +231,50 @@ Quilleco, San Rosendo y Tucapel no tienen plan en GeoIDE.
 
 **Sin abrir, de más a menos prometedor:**
 - [Álbum SIT 449 de la DGA](https://repositoriodirplan.mop.gob.cl/biblioteca/items/067efa9d-01d0-4060-abaf-78308fbd20c8): la
-  lámina que se descartó para Malleco dibuja sus zonas de riesgo entre Nacimiento y Negrete. Aquí sí puede servir.
+  lámina que se descartó para Malleco dibuja sus zonas de riesgo entre Nacimiento y Negrete. **Abierto el 26-dic-2026: sirve,
+  ver §1.2h.**
 - El estudio de riesgos de la modificación 3 del plan de Lebu, único documento del registro ambiental de la región cuyo
-  nombre anuncia cartografía de riesgo.
+  nombre anuncia cartografía de riesgo. **Abierto el 26-dic-2026: ver §1.2h.**
 - El Plan Regulador Metropolitano de Concepción está en vectorial (`08_PRI_Biobio`, 594 polígonos) sólo como
   zonificación: ninguna de sus 26 zonas nombra inundación (leídas el 26-dic-2026). No rinde.
+
+### 1.2h Mapas nuevos en las tres regiones, 26-dic-2026 (auditoría de puntos ciegos)
+
+Todos bajados y mirados como imagen. **Ninguno está en el visor ni se comparó con otra fuente.** Archivos en
+`data/raw/levantamiento_2026-12_puntos-ciegos/`. La tabla ordenada por valor y esfuerzo, con enlaces, está en
+[`docs/auditorias/2026-12-26-puntos-ciegos/MAPAS_ENCONTRADOS.md`](auditorias/2026-12-26-puntos-ciegos/MAPAS_ENCONTRADOS.md).
+
+| Fuente | Comunas que gana | Lo que hay que saber |
+|---|---|---|
+| Álbum SIT 449, láminas 7 a 12 (DGA, 2019) | Santa Juana, Quilaco, San Rosendo, Quilleco, y completa Los Ángeles, Mulchén, Hualqui, Nacimiento, Negrete | Grilla UTM 19S, WGS 84. No declara período de retorno ni método. La mancha incluye el cauce normal. En Concepción, menos de 5 ha |
+| Informe del SIT 449, capítulo 17 | Concepción, Chiguayante, San Pedro de la Paz y otras | Crecida de julio de 2006 sobre foto, sin grilla. Nombra a funcionarios y vecinos: revisar antes de dejar copia |
+| Diagnóstico río Andalién (INH para la DOH, 2015) | Concepción | Iber 2D, 2 a 100 años. Grilla sin rótulos |
+| Cartas CITSU del SHOA | Lota, Trehuaco, y completa Talcahuano, Penco, Tomé, Arauco, Coronel y otras | Tsunami, polígonos KMZ con profundidad. **La carta prohíbe su reproducción parcial o total: enlazar, no copiar** |
+| Defensas fluviales del Imperial (DGA, 1995) | Lautaro; Galvarino y Nueva Imperial ganan período de retorno | Líneas de 5 a 100 años, 1:2.000. Coordenadas locales. Situación sin obras |
+| Planes en trámite: Quillón (2025), Quirihue (2022), Pinto (2023), Yungay (2023) | Quillón, Quirihue, Pinto | **Sin efecto legal.** Quillón y Quirihue traen el riesgo en capas vectoriales del PDF |
+| Desembocadura del Itata (DOP, 2019) | Trehuaco y Coelemu | HEC-RAS 2D, crecidas de 2015 y 2019. Sin grilla |
+| Plan maestro de aguas lluvias de Los Ángeles (DOH, 2003) | Los Ángeles urbano | Anegamientos fechados, 2002 y 2003. Grilla UTM, datum no declarado |
+| Tesis UdeC y UBB | Curanilahue, Chiguayante, Concepción, Arauco | Las comprobadas son CC BY-NC-ND: enlazar; dibujarlas exige permiso |
+
+**No rinde (abierto y mirado):** planes vigentes de San Carlos y San Ignacio, sin zona de inundación; Perquenco, franja fija de
+50 m a cada cauce; plano de Victoria de 1992; el resumen del plan maestro de Temuco y Padre Las Casas (2002) nombra zonas de inundación en
+la leyenda y no dibuja ninguna visible; plan maestro de Villarrica (2016), sólo colectores; «Catastro de obras en cauces» de la
+DGA (2006), es de Santiago. El plan maestro de Talcahuano, San Pedro y Chiguayante (2002) tiene ficha en la DGA, sin archivo.
+
+**Siguen sin ningún mapa:** Padre Las Casas (80.384 personas), San Carlos (55.482), Victoria (33.991), Coihueco (29.605), Freire,
+San Ignacio, Florida, Tucapel y Alto Biobío. En las tres últimas del Biobío no se hizo búsqueda propia.
+
+**Sin abrir, de más a menos prometedor:**
+- [Anexo SIG del SIT 449](https://snia.mop.gob.cl/PIA/items/c1d14625-1b52-4ff3-85d9-a43694e5ab19), 7,1 GB en diez partes. SOSPECHA: trae
+  en vectorial las zonas que en el álbum son imagen. Bajarlo antes de dibujar nada a mano.
+- Alerta de crecidas de la VIII Región (DGA, 1986), 265 MB.
+- Expedientes ambientales de Arauco, Nacimiento, Negrete, Hualqui, Tomé y Talcahuano; primer informe ambiental de Lota.
+- CIGIDEN, catálogo de SERNAGEOMIN (el informe IR-10-43 de 2010 dice tener 21 mapas), SEIA y los ArcGIS regionales.
+- Sitios municipales que no respondieron: El Carmen, Ñiquén, San Fabián, Ninhue, Portezuelo, Ránquil, Cholchol, Melipeuco,
+  Ercilla, Los Sauces, Curacautín, Vilcún, Padre Las Casas. No es ausencia.
+
+**Trampa de la DOH:** la ruta `productosyservicios/Documents/PM/` responde 200 con una página de error. La viva es
+`doh.mop.gob.cl/uploads/sites/8/2024/11/PM-NN-RESUMEN-EJECUTIVO.pdf`.
 
 ### 1.2e Búsqueda del 25-dic-2026 (segunda parte)
 
