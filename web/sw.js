@@ -37,7 +37,7 @@ const ARMAZON = [
   'style.css',
   'regiones.js',
   'region.js',
-  'planos.js',
+  'globos.js',
   'app.js',
   'fondo.js',
   'catalogo.js',

@@ -26,7 +26,7 @@
 | 17 | `17_arclim_desbordes.py` | sitios de desborde de ARClim | — |
 | 18 | `18_vectorizar_laminas.py` | láminas impresas → polígonos | 07 |
 | 09 | `09_exportar_catalogo.py` | catálogo público de documentos | 05, 07, 08 |
-| 32 | `32_leyendas_planos.py` | leyenda de cada plano y zona de cada punto, leídas del PDF original | 10; config/leyendas_planos.yaml; PDF de data/raw/eae/ y GeoTIFF del 08. Después, el 30 |
+| 32 | `32_zonas_agua_planos.py` | zonas ligadas al agua de los planos propuestos → polígonos, desde los trazos del PDF | 10, 27, 06; config/zonas_agua_planos.yaml; PDF de data/raw/eae/ y GeoTIFF del 08. Después, 19, 22, 29 y 30 |
 | 11 | `11_verificar_superposicion.py` | control visual de los planos | 10 |
 | 19 | `19_estado_comunas.py` | inventario del vacío + publica los derivados | 01,06,09,10,16,18 |
 | 20 | `20_paquete_practicante.py` | paquete por provincia para QGIS | 19; opcionales 01,02,06,13,14,15,17,18 |

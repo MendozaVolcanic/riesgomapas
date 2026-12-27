@@ -14,7 +14,7 @@ linealmente entre ellas: una imagen en UTM se vería progresivamente corrida hac
 los bordes de la hoja.
 
 Qué es cada hoja (comuna, localidad, a qué informe pertenece y cuáles son repeticiones)
-sale de config/leyendas_planos.yaml. Con `--solo-indice` se reescribe sólo eso, sin
+sale de config/zonas_agua_planos.yaml. Con `--solo-indice` se reescribe sólo eso, sin
 necesitar los GeoTIFF.
 
 Requiere: 08_georreferenciar_grilla.py (los GeoTIFF de data/processed/<region>/georreferenciado/)
@@ -196,7 +196,7 @@ def describir(items: list[dict]) -> tuple[list[dict], list[dict]]:
     Una hoja publicada que no esté en la configuración es motivo para parar: saldría
     en el visor con el nombre del archivo y sin leyenda.
     """
-    cfg = yaml.safe_load((RAIZ / "config" / "leyendas_planos.yaml").read_text(encoding="utf-8"))
+    cfg = yaml.safe_load((RAIZ / "config" / "zonas_agua_planos.yaml").read_text(encoding="utf-8"))
     planes = {p["comuna"]: p for p in yaml.safe_load(
         (RAIZ / "config" / "planes.yaml").read_text(encoding="utf-8"))["planes"]}
     por_archivo = {i["archivo"]: i for i in items}
@@ -204,7 +204,7 @@ def describir(items: list[dict]) -> tuple[list[dict], list[dict]]:
     for h in cfg["planos"]:
         i = por_archivo.pop(h["archivo"], None)
         if i is None:
-            raise SystemExit(f"{h['archivo']} está en leyendas_planos.yaml y no está publicado")
+            raise SystemExit(f"{h['archivo']} está en zonas_agua_planos.yaml y no está publicado")
         lugar = (h["localidad"] if h["localidad"] == h["comuna"]
                  else f"{h['localidad']}, comuna de {h['comuna']}")
         lamina = f" ({h['lamina']})" if h["lamina"] else ""
@@ -218,7 +218,7 @@ def describir(items: list[dict]) -> tuple[list[dict], list[dict]]:
             "situacion": h.get("situacion", "propuesta, todavía no rige"),
             "fecha": h["fecha"], "informe": h["informe"], "nota": h.get("nota"),
             "pdf_url": EAE + h["pdf"].split("/")[-1], "pagina": h["pagina"],
-            "zonas": "zonas/" + h["archivo"].replace(".pdf", "").replace(".png", "") + ".json",
+
             "tramite": {"texto": t["texto"], "url": t["url"]} if t else None,
             "repetidas_nota": ("Un informe anterior trae otra versión de esta hoja, con "
                                "diferencias: mostramos la más reciente.") if distintas else None,
@@ -229,7 +229,7 @@ def describir(items: list[dict]) -> tuple[list[dict], list[dict]]:
                 raise SystemExit(f"{r['archivo']} figura como repetida y no está publicada")
             repetidos.append({**j, "reemplazada_por": h["archivo"], "mismo_dibujo": r["igual"]})
     if por_archivo:
-        raise SystemExit(f"hojas publicadas sin describir en leyendas_planos.yaml: {list(por_archivo)}")
+        raise SystemExit(f"hojas publicadas sin describir en zonas_agua_planos.yaml: {list(por_archivo)}")
     return planos, repetidos
 
 

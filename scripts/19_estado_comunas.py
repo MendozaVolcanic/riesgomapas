@@ -146,6 +146,10 @@ def main() -> None:
     planos = requerido(WEB_DATA / "planos" / "indice.json",
                        "10_exportar_superposiciones.py (que a su vez necesita 08)"
                        ).get("planos", []) if buscadas else []
+    # Lo que esos planos dicen sobre el agua (script 32). Una región sin planos no lo trae.
+    ruta = WEB_DATA / "propuestas" / "zonas-agua.geojson"
+    propuestas = (json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists()
+                  else {"features": [], "sin_agua": []})
     # El estado de tramitación importa: un anteproyecto no rige sobre nadie.
     planos_por_comuna: dict[str, Counter] = {}
     sin_comuna = []
@@ -292,6 +296,9 @@ def main() -> None:
             "laminas_localizadas": dc["laminas"] if buscadas else None,
             "planos_georreferenciados": sum(pl.values()),
             "planos_por_estado": dict(pl),
+            "zonas_agua_propuestas": sum(1 for f in propuestas["features"]
+                                         if norm(f["properties"]["comuna"]) == k),
+            "planos_sin_agua": [x["localidad"] for x in propuestas["sin_agua"] if norm(x["comuna"]) == k],
             "poligonos_vectorizados_por_nosotros": vect.get(k, 0),
             "le_falta": faltas,
         })

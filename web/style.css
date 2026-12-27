@@ -386,7 +386,7 @@ button[disabled] { opacity: .55; cursor: progress; }
 .muestra { width: 14px; height: 14px; border-radius: 3px; flex: 0 0 auto;
            border: 1px solid rgba(0, 0, 0, .3); }
 .m-areas  { background: var(--muy-alto); }
-.m-planos { background: transparent; border: 2px dashed var(--rio); }
+.m-propuestas { background: rgba(217, 84, 30, .2); border: 2px dashed #d9541e; }
 .m-puntos { background: var(--alto); border-radius: 50%; }
 .m-camp   { background: #6a3fa0; }
 .m-jrc    { background: var(--agua); }
@@ -395,10 +395,6 @@ button[disabled] { opacity: .55; cursor: progress; }
 .m-doc    { background: rgba(31, 138, 112, .25); border: 2px solid #1f8a70; border-radius: 50%; }
 
 .capas-nota { margin: .55rem 0 0; font-size: var(--paso-2); color: var(--tinta-suave); }
-/* La nota de los planos se oculta con su capa apagada; la de la huella
-   observada NO, porque cuando el dato falta es justamente lo que hay que
-   decir. Por eso el selector apunta a la nota de los planos y no a todas. */
-.capas:has(#cap-planos:not(:checked)) .nota-planos { display: none; }
 .nota-sar:empty { display: none; }
 /* El rótulo de la capa E se oculta con su casilla apagada, como el de los
    planos: encendida, dice que es un registro y no un mapa de amenaza. */
@@ -432,26 +428,6 @@ button[disabled] { opacity: .55; cursor: progress; }
   overflow: hidden;
   box-shadow: var(--sombra);
 }
-
-/* La leyenda del plano va pegada bajo el mapa y no flotando encima: en un celular
-   flotando se comería el plano que explica. */
-#leyenda-plano {
-  margin-top: .6rem; padding: .9rem 1rem;
-  background: var(--panel); border: 1px solid var(--linea); border-radius: var(--radio-lg);
-}
-#leyenda-plano h3 { margin: 0 0 .4rem; font-size: var(--paso-4, 1.15rem); }
-#leyenda-plano h4 { margin: .7rem 0 .3rem; font-size: 1rem; }
-#leyenda-plano .capas-fila { margin-bottom: .7rem; }
-.lp-otro[aria-pressed="true"] { border-color: var(--rio); background: var(--rio-claro); }
-.lp-aviso { margin: .2rem 0 .6rem; }
-.lp-agua { padding: .1rem .8rem .7rem; border: 2px solid var(--agua); border-radius: var(--radio); }
-.lp-agua h4 { margin-top: .5rem; }
-.lp-grupos { columns: 17rem 2; column-gap: 1.5rem; }
-.lp-lista { list-style: none; margin: 0; padding: 0; }
-.lp-lista li { display: flex; gap: .5rem; align-items: flex-start; padding: .18rem 0; break-inside: avoid; }
-.lp-grupos h4 { break-after: avoid; }
-.lp-muestra { flex: 0 0 auto; width: 34px; height: 18px; margin-top: .15em;
-  border: 1px solid rgba(0, 0, 0, .35); border-radius: 3px; object-fit: cover; }
 
 /* Los globos de MapLibre son siempre blancos: el texto no puede seguir al tema oscuro. */
 .globo { color: #10242b; max-height: 46vh; overflow: auto; font-size: .95rem; line-height: 1.35; }
