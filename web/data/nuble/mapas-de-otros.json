@@ -7,14 +7,15 @@
   "incertidumbre": "Es una lista de lo que encontramos, no de todo lo que existe.",
   "escala_original": null,
   "fecha_dato": null,
-  "generado": "2026-12-27T05:43:52+00:00"
+  "generado": "2026-12-27T21:02:08+00:00"
  },
  "mapas": [
   {
    "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
    "url": "https://www.shoa.cl/php/citsu.php",
    "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
-   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "por_que_no_esta": "Sus zonas ya se ven en este mapa; la carta original trae más detalle.",
+   "en_visor": true,
    "titulo": "Carta de inundación por tsunami de Cobquecura",
    "anio": 2016,
    "comunas": [
@@ -25,7 +26,8 @@
    "autor": "Servicio Hidrográfico y Oceanográfico de la Armada (SHOA)",
    "url": "https://www.shoa.cl/php/citsu.php",
    "que": "Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo. No habla de ríos.",
-   "por_que_no_esta": "La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.",
+   "por_que_no_esta": "Sus zonas ya se ven en este mapa; la carta original trae más detalle.",
+   "en_visor": true,
    "titulo": "Carta de inundación por tsunami de Boca Itata y Perales",
    "anio": 2016,
    "comunas": [

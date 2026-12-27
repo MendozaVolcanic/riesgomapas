@@ -86,13 +86,14 @@
      dice qué estudios <em>no</em> existen, para que puedas pedirlos.</p>
   <!-- Cómo se lee la respuesta, antes de tenerla. Los mismos tres dibujos que usa la cinta. -->
   <ul class="claves" aria-label="Las tres respuestas posibles">
-    <li><span class="clave v-alto"></span><span><strong>Hay evidencia en este lugar.</strong> Lo marca un
+    <li><span class="clave v-alto"></span><span><strong>Hay evidencia acá o muy cerca.</strong> Lo marca un
       plan regulador, un estudio, un satélite o varios registros.</span></li>
-    <li><span class="clave v-medio"></span><span><strong>Hay señales, pero no es seguro.</strong> Algo pasó
+    <li><span class="clave v-medio"></span><span><strong>Hay señales, pero falta confirmarlo.</strong> Algo pasó
       cerca, o el mapa no es claro justo ahí.</span></li>
     <li><span class="clave v-sindato"></span><span><strong>No lo sabemos.</strong> Ninguna fuente lo dice.
       No es una buena noticia: es un dato que falta.</span></li>
   </ul>
+  <div class="ejemplos" id="ejemplos" hidden></div>
   <section class="respuesta oculto" id="respuesta" tabindex="-1"></section>
     </div>
 
@@ -187,6 +188,8 @@
           <span class="muestra m-gore"></span> Modelo regional, a grandes rasgos</label>
         <label class="chip"><input type="checkbox" id="cap-jrc">
           <span class="muestra m-jrc"></span> Modelo mundial, muy a grandes rasgos</label>
+        <label class="chip"><input type="checkbox" id="cap-tsunami">
+          <span class="muestra m-tsunami"></span> Tsunami, según el SHOA</label>
         <label class="chip"><input type="checkbox" id="cap-estudio">
           <span class="muestra m-est"></span> Crecida grande del río Andalién</label>
       </div>
@@ -278,6 +281,14 @@
      llevarla a la Dirección de Obras de tu municipalidad, adjuntarla a un reclamo o
      mostrársela a quien te vende el terreno. Detrás va el respaldo de cada fuente.</p>
 
+  <a class="enlace-catalogo" href="documentos.html">
+    <strong>¿Qué hay en mi comuna y dónde está? →</strong>
+    <span>En qué está su plan regulador, en qué página está cada mapa y dónde buscar
+    los documentos originales. También puedes descargar los polígonos.</span>
+  </a>
+
+  <details id="sobre-el-visor" open>
+  <summary>Qué trae este visor, cómo leer sus mapas y quiénes lo hacemos</summary>
   <!-- Las cifras se calculan de los datos cargados, no van escritas a mano:
        si el pipeline cambia, la portada no puede quedar mintiendo. -->
   <section class="cifras" id="cifras" aria-label="Qué contiene este visor"></section>
@@ -289,11 +300,6 @@
     <div id="inventario-cuerpo"></div>
   </section>
 
-  <a class="enlace-catalogo" href="documentos.html">
-    <strong>¿Qué hay en mi comuna y dónde está? →</strong>
-    <span>En qué está su plan regulador, en qué página está cada mapa y dónde buscar
-    los documentos originales. También puedes descargar los polígonos.</span>
-  </a>
 
   <section class="comunas con-region">
     <h2>Comunas con más registros de inundación</h2>
@@ -368,6 +374,7 @@
     <p><strong>El día que exista un visor oficial de inundaciones y este sitio se
        pueda apagar, habremos ganado.</strong></p>
   </section>
+  </details>
 </section><!-- /panel-detalle -->
 </main>
 
@@ -387,13 +394,15 @@
      <strong>Gobierno Regional de La Araucanía</strong> (amenazas naturales del
      Plan Regional de Ordenamiento Territorial, 2016; sólo en esa región) ·
      <strong>SENAPRED</strong> (Puntos Críticos, Programa Invierno) ·
+     <strong>SHOA</strong> (cartas de inundación por tsunami) ·
      <strong>INE</strong> (Censo 2024, límites comunales y localidades) ·
      JRC European Commission (Global River Flood Hazard, CC BY 4.0) ·
      Copernicus / ESA Sentinel-1 GRD, vía Microsoft Planetary Computer ·
      <a href="https://www.openstreetmap.org/copyright">© colaboradores de
      OpenStreetMap</a> (fondo del mapa, ODbL, vía Protomaps) · imágenes satelitales © Esri, Maxar, Earthstar Geographics.</p>
   <p>Este sitio no registra nada: la consulta ocurre en tu dispositivo, no se
-     guarda tu dirección ni tu ubicación, y no hay analítica ni cookies. Dos cosas
+     guarda tu dirección ni tu ubicación, y no hay analítica ni cookies. Si compartes un
+     lugar, el enlace lleva su ubicación, y la ve sólo quien lo recibe. Dos cosas
      sí salen de tu aparato: si buscas una <strong>dirección</strong>, ese texto
      va al buscador de OpenStreetMap (los nombres de comunas y localidades no), y
      si eliges la vista <strong>satelital</strong>, las imágenes se bajan de Esri,

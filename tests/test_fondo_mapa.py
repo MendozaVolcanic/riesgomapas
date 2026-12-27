@@ -107,6 +107,9 @@ def test_atribucion_y_letras():
     for f in set(re.findall(r"'(Noto Sans \w+)'", js)):
         assert (RAIZ / "web/vendor/fuentes" / f / "0-255.pbf").exists()
         assert f"'vendor/fuentes/{f}/0-255.pbf'" in SW
+        # El bloque de comillas y rayas tipográficas existe, aunque vacío: sin él se perdían rótulos en Biobío.
+        assert (RAIZ / "web/vendor/fuentes" / f / "8192-8447.pbf").read_bytes().startswith(b"\x0a")
+        assert f"'vendor/fuentes/{f}/8192-8447.pbf'" in SW
 
 
 def test_todas_las_letras_de_los_rotulos_estan_en_la_tipografia():

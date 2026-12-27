@@ -47,7 +47,7 @@ function tarjetaLamina(l, urlDoc) {
     <span class="terminos">${esc((l.terminos || []).slice(0, 3).join(' · '))}</span>`;
   if (g) {
     html += `<span class="geo" title="Georreferenciada automáticamente desde la grilla UTM impresa">
-      ✓ georreferenciada · ${g.resolucion_m_px} m/px · error ${g.rmse_loo_m} m</span>`;
+      ✓ ubicado en el mapa, con ${g.rmse_loo_m} m de error</span>`;
   }
   return html + `</li>`;
 }
@@ -75,8 +75,8 @@ function tarjetaDocumento(d) {
     <p class="doc-meta">${meta.filter(Boolean).join(' · ')}</p>${copia(d.archivo)}`;
   if (conMapa) {
     html += `<p class="doc-hallazgo"><strong>${d.laminas.length}</strong>
-             ${d.laminas.length === 1 ? 'lámina con contenido de inundación' :
-                                        'láminas con contenido de inundación'}. Toca el número de página para abrir el PDF ahí mismo:</p>
+             ${d.laminas.length === 1 ? 'mapa de inundación' :
+                                        'mapas de inundación'}. Toca el número de página para abrir el PDF ahí mismo:</p>
              <ul class="laminas">${d.laminas.map((l) => tarjetaLamina(l, d.url)).join('')}</ul>`;
   } else {
     // No es lo mismo haber buscado y no encontrar que no haber abierto el documento.
@@ -176,7 +176,7 @@ function render(filtro = '') {
   const totDoc = comunas.reduce((a, c) => a + c.n_documentos + c.nuevos.length, 0);
   $('#resumen').textContent =
     `${comunas.length} ${comunas.length === 1 ? 'comuna' : 'comunas'} · ${totDoc} documentos · ${
-      REGION.laminas_buscadas ? `${totLam} láminas con contenido de inundación` : 'falta abrirlos para buscar mapas de inundación'}`;
+      REGION.laminas_buscadas ? `${totLam} mapas de inundación` : 'falta abrirlos para buscar mapas de inundación'}`;
 
   if (!comunas.length) {
     cont.innerHTML = `<p class="nota">No hay documentos indexados para esa comuna.
@@ -189,9 +189,9 @@ function render(filtro = '') {
       <summary>
         <span class="c-nombre">${esc(c.comuna)}</span>
         <span class="c-cifras">${c.n_documentos + c.nuevos.length
-          ? `${REGION.laminas_buscadas ? `${c.n_laminas} láminas · ` : ''}${c.n_documentos + c.nuevos.length} documentos`
+          ? `${REGION.laminas_buscadas ? `${c.n_laminas} mapas · ` : ''}${c.n_documentos + c.nuevos.length} documentos`
           : 'sin documentos encontrados'}${
-          c.n_georreferenciadas ? ` · ${c.n_georreferenciadas} georreferenciadas` : ''}</span>
+          c.n_georreferenciadas ? ` · ${c.n_georreferenciadas} ubicados en el mapa` : ''}</span>
       </summary>
       ${tarjetaPlan(c.plan)}
       ${c.nuevos.map(tarjetaNuevo).join('')}

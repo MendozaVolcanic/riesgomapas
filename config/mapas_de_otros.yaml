@@ -12,7 +12,8 @@ shoa: &shoa
   que: >-
     Muestra hasta dónde llegaría el mar en un tsunami y con qué profundidad, según un modelo.
     No habla de ríos.
-  por_que_no_esta: La carta prohíbe reproducirla sin permiso, así que acá sólo la enlazamos.
+  por_que_no_esta: Sus zonas ya se ven en este mapa; la carta original trae más detalle.
+  en_visor: true
 
 mapas:
   - {<<: *shoa, titulo: 'Carta de inundación por tsunami de Lota', anio: 2023, comunas: [Lota]}

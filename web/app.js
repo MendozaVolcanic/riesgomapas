@@ -19,6 +19,11 @@
 const SITIO = 'https://mendozavolcanic.github.io/riesgomapas/';
 /** Con la región: sin ella, a quien lo recibe se le pregunta antes de mostrar nada. */
 const enlaceSitio = () => `${SITIO}?region=${Region.id}`;
+/** El mismo lugar, para quien lo reciba. Las coordenadas van después del «#», que el navegador
+ *  no le manda a ningún servidor: el sitio sigue sin saber qué miró nadie. */
+const enlaceLugar = (lon, lat) => `${enlaceSitio()}#punto=${lon.toFixed(5)},${lat.toFixed(5)}`;
+/** Se lee al cargar, antes de que las pestañas escriban su nombre en el «#». */
+const PUNTO_DEL_ENLACE = (location.hash.match(/^#punto=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/) || []).slice(1).map(Number);
 
 const RADIOS = { cercano: 300, medio: 500, contexto: 1500 };
 
@@ -57,6 +62,7 @@ const limitesMapa = () => {
 };
 
 const estado = {
+  noLlego: [],          // archivos que la región tiene y no se pudieron cargar
   capasSolas: new Set(),   // las que encendió una respuesta y no la persona
   puntos: null,        // FeatureCollection de puntos críticos de inundación
   jrc: null,           // FeatureCollection mancha modelada RP100
@@ -102,11 +108,38 @@ async function cargarJSON(ruta) {
 /** Una capa que puede no estar. Si la región no la tiene, ni se pide. */
 async function opcional(archivo) {
   if (!tiene(archivo)) return null;
-  try { return await cargarJSON(DATOS + archivo); } catch { return null; }
+  try { return await cargarJSON(DATOS + archivo); } catch { /* un corte breve: se prueba otra vez */ }
+  await new Promise((r) => { setTimeout(r, 700); });
+  try { return await cargarJSON(DATOS + archivo); } catch { estado.noLlego.push(archivo); return null; }
+}
+
+/** Con mala señal un mapa puede no llegar. La respuesta decía «no sabemos» igual que si lo hubiera
+ *  revisado, y era falso: ahora dice cuál falta y que hay que cargar de nuevo. */
+const NOMBRE_ARCHIVO = {
+  'areas-riesgo-inundacion.geojson': 'las áreas de riesgo del plan regulador',
+  'laminas/vectorizadas.geojson': 'las zonas de los planos en papel',
+  'propuestas/zonas-agua.geojson': 'los planes propuestos',
+  'sar/huella-observada.geojson': 'el agua que vio el satélite', 'sar/cobertura-sar.geojson': 'por dónde pasó el satélite',
+  'gore/amenaza-inundacion.geojson': 'el modelo regional', 'jrc/rp100.geojson': 'el modelo mundial',
+  'calles-anegadas.geojson': 'las calles que se anegan', 'campamentos-inundacion.geojson': 'los campamentos',
+  'zonas-dga.geojson': 'el estudio de la DGA', 'estudio-andalien.geojson': 'el estudio del río Andalién',
+  'tsunami-shoa.geojson': 'las cartas de tsunami', 'registros-vecinos.geojson': 'los desbordes de la región vecina',
+  'territorio/comunas.geojson': 'los límites de las comunas',
+};
+function avisoIncompleto() {
+  const xs = estado.noLlego.map((a) => NOMBRE_ARCHIVO[a]).filter(Boolean);
+  return xs.length ? `<p class="aviso-fuerte incompleta"><strong>Esta respuesta está incompleta.</strong> No se
+    ${xs.length > 1 ? 'pudieron' : 'pudo'} cargar ${listaEnEspanol(xs)}. Carga la página de nuevo cuando tengas mejor señal.</p>` : '';
 }
 
 /** Los elementos de una capa con ese valor, con su procedencia. Null si la región no la tiene. */
 const soloDe = (fc, campo, valor) => fc && { ...fc, features: fc.features.filter((f) => f.properties[campo] === valor) };
+
+/** Los lados donde una carta de tsunami se corta (script 39), como líneas para dibujar y medir. */
+const bordesDeCarta = (fc) => ({ type: 'FeatureCollection',
+  features: (fc?.procedencia?.donde_termina_la_carta || []).map((x) => ({ type: 'Feature',
+    properties: { carta: x.carta, lado: x.lado, valor: x.valor },
+    geometry: { type: 'MultiLineString', coordinates: x.lineas } })) });
 
 async function cargarDatos() {
   const [puntos, comunas] = await Promise.all([
@@ -117,7 +150,7 @@ async function cargarDatos() {
   // `estado.puntos` se fija al final: es la señal de que ya se puede consultar, y
   // responder con las capas a medio cargar diría «no cae» de algo que no se miró.
   const [jrc, limites, localidades, gore, pesos, areasRiesgo, planos, propuestas, laminas, estadoComunas,
-    expuesta, inventario, campamentos, documentadas, sar, sarCobertura, sarIndice, calles, mapasDeOtros, zonasDga, vecinos, estudioRio] = await Promise.all([
+    expuesta, inventario, campamentos, documentadas, sar, sarCobertura, sarIndice, calles, mapasDeOtros, zonasDga, vecinos, estudioRio, tsunami, agua] = await Promise.all([
     opcional('jrc/rp100.geojson'),
     opcional('territorio/comunas.geojson'),
     opcional('territorio/localidades.json'),
@@ -165,10 +198,15 @@ async function cargarDatos() {
     opcional('registros-vecinos.geojson'),
     // Crecida de 100 años calculada para un río (script 36). Trae la mancha y el área estudiada.
     opcional('estudio-andalien.geojson'),
+    // Cartas de tsunami del SHOA: hasta dónde entraría el mar y con qué profundidad, según su modelo.
+    opcional('tsunami-shoa.geojson'),
+    // Mar, lagos y ríos anchos (script 40). No es evidencia: avisa que el punto cayó en el agua.
+    opcional('territorio/agua.geojson'),
   ]);
   Object.assign(estado, { propuestas, jrc, limites, gore, pesos, areasRiesgo, laminas, expuesta, inventario,
     campamentos, documentadas, sar, sarCobertura, sarIndice, comunas, calles, zonasDga,
     vecinos: { rios: soloDe(vecinos, 'capa', 'rios'), calles: soloDe(vecinos, 'capa', 'calles') },
+    tsunami, agua, bordesCarta: bordesDeCarta(tsunami),
     estudioRio: soloDe(estudioRio, 'clase', 'mancha'), estudioRioArea: soloDe(estudioRio, 'clase', 'estudiado'),
     mapasDeOtros: mapasDeOtros?.mapas || [],
     areasConAgua: areasRiesgo && { ...areasRiesgo, features: areasRiesgo.features.filter(declaraAgua) },
@@ -313,7 +351,7 @@ function planosQueCubren(lon, lat) {
  *  usan dos cosas: el botón «todas / ninguna» y la sincronización que corre
  *  cuando el mapa termina de agregar capas. */
 const CASILLAS_CAPAS = ['cap-areas', 'cap-derivadas', 'cap-propuestas', 'cap-sar', 'cap-gore',
-                        'cap-jrc', 'cap-puntos', 'cap-calles', 'cap-camp', 'cap-doc', 'cap-dga', 'cap-estudio'];
+                        'cap-jrc', 'cap-puntos', 'cap-calles', 'cap-camp', 'cap-doc', 'cap-dga', 'cap-estudio', 'cap-tsunami'];
 
 /* ------------------------------------------------------------------ fechas */
 
@@ -448,6 +486,29 @@ function estudioDelRio(lon, lat) {
   return a ? { dentro: false, f: a } : null;
 }
 
+/** Si el punto queda más allá de un lado donde se corta una carta de tsunami, a qué distancia. Ahí
+ *  la carta no dijo «no»: no llegó. Sólo mira cerca: más lejos no se sabe qué carta le tocaría. */
+function cartaQueTermina(lon, lat) {
+  let mejor = null;
+  const mLat = 111320, mLon = mLat * Math.cos(lat * Math.PI / 180);
+  for (const { properties: p, geometry: g } of estado.bordesCarta?.features || []) {
+    const afuera = { norte: lat > p.valor, sur: lat < p.valor, este: lon > p.valor, oeste: lon < p.valor }[p.lado];
+    if (!afuera) continue;
+    for (const l of g.coordinates) {
+      for (let i = 1; i < l.length; i++) {
+        const d = _distPuntoSegmento(lon * mLon, lat * mLat, l[i - 1][0] * mLon, l[i - 1][1] * mLat, l[i][0] * mLon, l[i][1] * mLat);
+        if (d <= RADIOS.contexto && (!mejor || d < mejor.d)) mejor = { d, carta: p.carta };
+      }
+    }
+  }
+  return mejor;
+}
+
+/** Cuando nada marca el punto pero algo empieza al lado, el titular lo dice. Primero lo que tiene
+ *  efecto legal. */
+const tituloDeAlLado = (plan, mar) => (plan ? `No sabemos si acá se inunda, pero hay un área de riesgo a ${metros(plan.d)}`
+  : mar && `No sabemos si acá se inunda, pero un tsunami grande podría llegar a ${metros(mar.d)} de acá`);
+
 function evaluar(lon, lat) {
   // Con los de la región vecina: el límite no detiene al río, y un vecino de Mulchén leía
   // «ninguno a menos de 1,5 km» con un registro a 55 m, del lado de Collipulli.
@@ -488,6 +549,18 @@ function evaluar(lon, lat) {
   const dga = poligonosQueContienen(lon, lat, estado.zonasDga);
   const enMancha = dentroDeMancha(lon, lat, estado.jrc);
   const estudio = estudioDelRio(lon, lat);
+  // Dos cartas pueden cubrir el mismo lugar con distinto escenario: primero la más honda.
+  const tsunami = poligonosQueContienen(lon, lat, estado.tsunami)
+    .sort((x, y) => (y.properties.profundidad_min || 0) - (x.properties.profundidad_min || 0));
+
+  // Lo que está al lado y no toca el punto. Con un área de riesgo a cien metros, «no lo marca»
+  // a secas se leía «acá no hay nada» (dos lectores sin contexto, 27-dic-2026).
+  const planCerca = areas.length || laminas.length ? null
+    : [bordeMasCercano(lon, lat, estado.areasConAgua, RADIOS.medio),
+      bordeMasCercano(lon, lat, estado.laminas && { features: estado.laminas.features.filter((f) => f.properties.efecto_legal) }, RADIOS.medio)]
+      .filter(Boolean).sort((x, y) => x.d - y.d)[0] || null;
+  const tsunamiCerca = tsunami.length ? null : bordeMasCercano(lon, lat, estado.tsunami, RADIOS.medio);
+  const finDeCarta = tsunami.length ? null : cartaQueTermina(lon, lat);
 
   // Si no cae dentro de nada, ¿cae en la franja donde el dato ya no distingue?
   const precision = estado.precisionPos || 0;
@@ -526,7 +599,7 @@ function evaluar(lon, lat) {
     // otra mitigación y otro servicio a quién reclamarle—, el sitio lo argumenta
     // en todas partes, y el titular seguía llamando «inundación» a los seis
     // polígonos de anegamiento, napa y marejada.
-    titulo = `Estás en un área de riesgo por ${fenomenosDe(areasAgua)} del plan regulador`;
+    titulo = `El plan regulador marca este lugar como área de riesgo por ${fenomenosDe(areasAgua)}`;
   } else if (laminas.length >= 1) {
     // Una clase «media» de un estudio sin efecto legal no es la misma evidencia
     // que agua medida o un área legal: el estudio distingue dos clases y el
@@ -539,7 +612,7 @@ function evaluar(lon, lat) {
     // el área de riesgo de un plan regulador aprobado —traen `efecto_legal`— y
     // el resto son levantamientos de riesgo sin efecto normativo propio.
     titulo = laminas.some((f) => f.properties.efecto_legal)
-      ? `Estás en un área de riesgo por ${fenomenoDe(laminas)} del ${instrumentoDe(laminas)}`
+      ? `El ${instrumentoDe(laminas)} marca este lugar como área de riesgo por ${fenomenoDe(laminas)}`
       : altas.length
         ? 'Estás dentro de la zona que el estudio de riesgo de tu comuna marcó como inundable'
         : 'Estás en una zona que el estudio de riesgo de tu comuna marcó con peligro medio';
@@ -551,7 +624,7 @@ function evaluar(lon, lat) {
     // también hay borde, porQue() lo dice igual.
     nivel = 'alto';
     decide = 'registros';
-    titulo = 'Tu sector tiene registro de inundaciones';
+    titulo = 'El municipio reportó inundaciones a menos de 300 metros de acá';
   } else if (areas.length) {
     nivel = 'medio';
     decide = 'sin_amenaza';
@@ -563,7 +636,7 @@ function evaluar(lon, lat) {
     // de tu ubicación se superponen. Decir «no» acá sería afirmar de más.
     nivel = 'medio';
     decide = 'borde';
-    titulo = 'Estás justo en el borde de un área marcada como inundable';
+    titulo = 'Estás tan cerca de una zona marcada como inundable que no se distingue si quedas adentro';
   } else if (campamentos.length) {
     // El catastro del MINVU ubica este campamento en área de riesgo por
     // inundación, y la ficha lo decía; el titular, en cambio, podía decir «Sin
@@ -572,6 +645,11 @@ function evaluar(lon, lat) {
     nivel = 'medio';
     decide = 'campamento';
     titulo = 'Estás en un campamento que el catastro del MINVU ubica en área de riesgo por inundación';
+  } else if (tsunami.length) {
+    // Un modelo hecho para este lugar por el servicio a cargo. Medio, igual que el estudio de un río.
+    nivel = 'medio';
+    decide = 'tsunami';
+    titulo = 'Un tsunami grande podría llegar hasta acá';
   } else if (estudio?.dentro) {
     // Un cálculo hidráulico con relieve medido, para este río. Medio, igual que la clase media de
     // un estudio de riesgo sin efecto legal: es más que un modelo a grandes rasgos y menos que
@@ -583,7 +661,7 @@ function evaluar(lon, lat) {
     nivel = 'medio';
     decide = 'registros';
     titulo = en(RADIOS.medio).every((c) => solucionado(c.f))
-      ? 'Cerca hubo inundaciones que SENAPRED da por solucionadas' : 'Hay registros de inundación cerca';
+      ? 'Cerca hubo inundaciones que SENAPRED da por solucionadas' : 'El municipio reportó inundaciones a menos de 500 metros de acá';
   } else if ((validado = modeloValidado(gore, enMancha))) {
     // Un modelo cuyo acierto contra inundaciones reales está medido (ver
     // modeloValidado). Va después de los registros a menos de 500 m porque esa
@@ -606,7 +684,9 @@ function evaluar(lon, lat) {
     // fuentes consultadas» sería falso.
     nivel = 'sindato';
     decide = 'propuesta';
-    titulo = 'Sin registros ni norma vigente, pero un plan propuesto marca este punto';
+    titulo = propuestas.some((f) => f.properties.clase === 'riesgo')
+      ? 'Un plan que todavía no rige marca este lugar como área de riesgo por agua'
+      : 'Un plan que todavía no rige quiere proteger este lugar por el agua';
   } else if (gore.length || enMancha) {
     // No hay registro NI norma, pero un modelo sí dice algo de este punto.
     // «Sin registros en las fuentes consultadas» era falso acá: el modelo
@@ -616,7 +696,7 @@ function evaluar(lon, lat) {
     // deja de negar lo que la ficha de más abajo afirma.
     nivel = 'sindato';
     decide = 'modelo';
-    titulo = 'Sin registros observados ni norma, pero un modelo sí marca este punto';
+    titulo = 'Un cálculo a grandes rasgos marca este lugar, y nada más lo confirma';
   } else if (cerca.length >= 1) {
     // Va después de la propuesta y del modelo: un registro a 900 m no puede tapar que otra
     // fuente marca este mismo punto (1 de cada 10 respuestas de La Araucanía decía «ninguna
@@ -625,16 +705,17 @@ function evaluar(lon, lat) {
     // que un lugar es seguro, así que se pinta y se advierte igual que «sin registros».
     nivel = 'bajo';
     decide = 'lejanos';
-    titulo = `Sin registros en este punto: el más cercano está a ${metros(cerca[0].d)}`;
+    titulo = tituloDeAlLado(planCerca, tsunamiCerca)
+      || `No sabemos si acá se inunda. El desborde más cercano que se conoce está a ${metros(cerca[0].d)}`;
   } else {
     nivel = 'sindato';
     decide = 'nada';
-    titulo = 'Sin registros en las fuentes consultadas';
+    titulo = tituloDeAlLado(planCerca, tsunamiCerca) || 'No sabemos si acá se inunda: las fuentes que revisamos no lo dicen';
   }
 
   return { nivel, titulo, decide, validado, precision: estado.precisionPos || null, cerca, calles, areas, areasAgua, sar, coberturaSar, laminas, propuestas, borde, dga,
            enCoberturaSar: coberturaSar.length > 0,
-           estudio, planos: planosQueCubren(lon, lat),
+           estudio, tsunami, planCerca, tsunamiCerca, finDeCarta, planos: planosQueCubren(lon, lat),
            campamentos,
            enMancha, gore };
 }
@@ -703,7 +784,7 @@ function cifraCentral(n) {
   return n < 10 ? 'menos de 10' : `unas ${redondeo(n)}`;
 }
 
-const ETIQUETA_CAPA = { A_normativo: 'NORMATIVO', A_derivado: 'DERIVADO' };
+const ETIQUETA_CAPA = { A_normativo: 'Lo que dice la norma', A_derivado: 'Dibujado por nosotros' };
 
 function bloqueExpuesta(c) {
   const filas = expuestaDeComuna(c.comuna);
@@ -761,7 +842,7 @@ function bloqueExpuesta(c) {
 function enlacesDeOtros(c) {
   const xs = estado.mapasDeOtros.filter((m) => m.comunas.some((x) => normalizaTexto(x) === normalizaTexto(c.comuna)));
   if (!xs.length) return '';
-  return `<p><strong>Mapas que existen y no están en este visor:</strong></p><ul class="de-otros">${
+  return `<p><strong>Otros mapas de esta comuna, en su sitio original:</strong></p><ul class="de-otros">${
     xs.map((m) => `<li><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${esc(m.titulo)}, ${esc(m.anio)}</a>
       <br><span class="incert">${esc(m.autor)}. ${esc(m.que)} ${esc(m.por_que_no_esta)}</span></li>`).join('')}</ul>`;
 }
@@ -774,15 +855,14 @@ function bloqueComuna(c) {
     ? '<span class="incert">sin dato</span>' : v.toLocaleString('es-CL');
   const tiene = [];
   if (c.poligonos_area_riesgo) {
-    tiene.push(`${c.poligonos_area_riesgo} polígono(s) de área de riesgo en el
-                vectorial público del MINVU`);
+    tiene.push(`${c.poligonos_area_riesgo} áreas de riesgo en el mapa digital del MINVU`);
   }
   if (c.laminas_localizadas) {
-    tiene.push(`${c.laminas_localizadas} lámina(s) de cartografía localizadas
-                dentro de ${c.documentos} documento(s) públicos`);
+    tiene.push(`${c.laminas_localizadas} láminas con mapas encontradas
+                dentro de ${c.documentos} documentos públicos`);
   }
   if (c.zonas_agua_propuestas) {
-    tiene.push(`${c.zonas_agua_propuestas} zona(s) ligadas al agua en su plan
+    tiene.push(`${c.zonas_agua_propuestas} zonas ligadas al agua en su plan
                 propuesto, que no rige`);
   }
   if ((c.planos_sin_agua || []).length) {
@@ -792,7 +872,7 @@ function bloqueComuna(c) {
   if (c.estudio_rio) tiene.push(`un estudio de 2015 que calcula una crecida del río ${esc(c.estudio_rio)}, sin efecto legal y sólo a sus orillas`);
   if (c.zonas_dga) tiene.push('una zona de riesgo de inundación en un estudio de la DGA, sin efecto legal');
   if (c.poligonos_vectorizados_por_nosotros) {
-    tiene.push(`${c.poligonos_vectorizados_por_nosotros} polígono(s) que
+    tiene.push(`${c.poligonos_vectorizados_por_nosotros} zonas que
                 convertimos nosotros desde una lámina impresa`);
   }
 
@@ -951,13 +1031,13 @@ function frasePropuesta(res) {
     ? `área de riesgo por ${listaEnEspanol([...new Set(riesgo.map((f) => esc(f.properties.fenomeno)))])}`
     : p.fenomeno === 'protección de cauce'
       ? `faja de protección de un cauce (código ${esc(p.codigo)})`
-      : `zona de protección (${esc(p.nombre)}), que no es un área de riesgo`;
+      : `zona que el plan quiere cuidar (${esc(p.nombre)}). No es un área de riesgo, y tampoco significa que esté protegida de inundarse`;
   const faja = !riesgo.length && p.fenomeno === 'protección de cauce' ? ` ${esc(p.nota || '')}` : '';
   return `el ${esc(p.plan.charAt(0).toLowerCase() + p.plan.slice(1))} lo marca como
           <strong>${que}</strong>. Es una ${esc(p.situacion)}.${faja}`;
 }
 
-function porQue(res) {
+function partesPorQue(res) {
   const base = porQueBase(res);
   // Lo que acompaña a la razón principal sin cambiar el nivel. Las capas no se
   // fusionan (REGLAS §1.3): el modelo no sube un registro lejano, pero tampoco
@@ -978,21 +1058,60 @@ function porQue(res) {
   }
   if (res.dga.length && res.decide !== 'dga') extra.push(fraseDga(res));
   if (res.estudio?.dentro && res.decide !== 'estudio') extra.push(fraseEstudio(res));
+  if (res.tsunami.length && res.decide !== 'tsunami') extra.push(fraseTsunami(res));
   if (['propuesta', 'modelo', 'dga', 'estudio', 'sin_amenaza'].includes(res.decide) && res.cerca.length) {
     extra.push(`El registro más cercano de un desborde está a ${metros(res.cerca[0].d)}.`);
   }
   if (res.calles.length && res.decide !== 'calles') extra.push(`Además, ${fraseCalles(res)}`);
-  return [base, ...extra].join(' ');
+  const n500 = res.cerca.filter((c) => c.d <= RADIOS.medio).length;
+  if (n500 && ['tsunami', 'borde', 'campamento', 'observada', 'normativa', 'derivada'].includes(res.decide)) {
+    extra.push(`El municipio reportó ${n500} ${n500 === 1 ? 'desborde' : 'desbordes'} de un río o estero a menos de
+      ${RADIOS.medio} metros; el más cercano, a ${metros(res.cerca[0].d)}.`);
+  }
+  if (res.planCerca && !res.borde) {
+    extra.push(`A ${metros(res.planCerca.d)} hay un <strong>área de riesgo del plan regulador</strong>. No llega hasta este
+      punto según su mapa. Pregunta en la Dirección de Obras cuánto se acerca a tu terreno.`);
+  }
+  if (res.tsunamiCerca) extra.push(`A ${metros(res.tsunamiCerca.d)} empieza la zona que un tsunami muy grande podría inundar, según el SHOA.`);
+  return [base, ...extra];
+}
+
+/** Todo seguido, para el texto que se comparte y la hoja. */
+const porQue = (res) => partesPorQue(res).join(' ');
+
+/** En pantalla: la razón principal, y lo demás en una lista. Todo junto era un párrafo de cien
+ *  palabras que nadie termina en un celular. */
+function razonHtml(res) {
+  const [base, ...extra] = partesPorQue(res);
+  const limpia = (t) => t.replace(/^(Además|Por otra parte|También),? /, '').replace(/^./, (x) => x.toUpperCase());
+  return `<p class="por-que">${base}</p>${extra.length
+    ? `<p class="tambien-titulo">Además:</p><ul class="tambien">${extra.map((t) => `<li>${limpia(t)}</li>`).join('')}</ul>` : ''}`;
 }
 
 /** La crecida que calculó un estudio para un río: qué caso, de cuándo y qué no cubre. */
 function fraseEstudio(res) {
   const p = res.estudio.f.properties;
   return `El Instituto Nacional de Hidráulica calculó en ${esc(p.anio)} hasta dónde llegaría una crecida
-          del río ${esc(p.rio)} que ocurre en promedio <strong>una vez cada 100 años</strong>, y este punto queda
-          adentro. Probó dos casos: con las defensas que había en 2015 y con todas las que estaban proyectadas. Acá el agua llega
+          del río ${esc(p.rio)} muy grande, que ocurre en promedio <strong>una vez cada 100 años</strong> y puede pasar
+          cualquier año. Este punto queda adentro. Probó dos casos: con las defensas que había en 2015 y con todas las que estaban proyectadas. Acá el agua llega
           en al menos uno de los dos. Es un cálculo, no agua medida, y el borde que dibujamos tiene
           ±${esc(num(p.error_m))} m de error.`;
+}
+
+/** Cuánta agua: la clase tal como la declara la carta, dicha en palabras. */
+function profundidad(p) {
+  const [a, b] = [p.profundidad_min, p.profundidad_max];
+  if (b == null) return `más de ${num(a)} metros`;
+  return a ? `entre ${num(a)} y ${num(b)} metros` : `hasta ${num(b)} ${b === 1 ? 'metro' : 'metros'}`;
+}
+
+/** La carta de tsunami del SHOA: qué calcula y qué no. */
+function fraseTsunami(res) {
+  const p = res.tsunami[0].properties;
+  return `El Servicio Hidrográfico de la Armada (SHOA) calculó hasta dónde entraría el mar en un tsunami muy
+          grande, y este lugar queda adentro, con <strong>${esc(profundidad(p))} de agua</strong> (carta de
+          ${esc(p.anio)}). Es un cálculo para un caso extremo: no dice cuándo va a pasar ni que vaya a pasar. La orilla
+          de la carta calza con la costa a unos ${esc(num(p.error_m))} metros; su borde tierra adentro no lo pudimos comprobar.`;
 }
 
 /** El estudio de la DGA. Lo que no declara se dice: es lo que le quita peso. */
@@ -1020,7 +1139,7 @@ function fraseCalles(res) {
  *  trazado nuestro o agua medida, y eso cambia cuánto pesa. */
 const QUE_BORDE = {
   normativa: 'un área de riesgo del plan regulador',
-  derivada: 'una zona que la cartografía de un documento oficial marca como inundable (trazado nuestro, desde la lámina impresa)',
+  derivada: 'una zona que la cartografía de un documento oficial marca como inundable (el dibujo es nuestro, desde un plano en papel o imagen)',
   observada: 'una mancha donde el satélite midió agua',
 };
 
@@ -1028,7 +1147,7 @@ function fraseBorde(res) {
   const i = incertidumbreBorde(res.borde.f);
   return `estás a ${metros(res.borde.d)} del borde de
           ${QUE_BORDE[res.borde.capa] || 'un área marcada como inundable'}. Ese
-          borde tiene ±${num(i)} m de incertidumbre${
+          borde puede estar corrido unos ${num(i)} metros${
             res.precision ? ` y tu ubicación ±${Math.round(res.precision)} m` : ''},
           así que a esta distancia <strong>adentro y afuera no se distinguen</strong>.`;
 }
@@ -1039,16 +1158,24 @@ function metros(d) {
   return `${n} ${n === 1 ? 'metro' : 'metros'}`;
 }
 
+/** La clase de un estudio, en una frase que se pueda leer: el dato trae «alto» o «susceptibilidad media». */
+function conClase(c) {
+  const t = String(c || '').toLowerCase();
+  if (/^suscept/.test(t)) return `con ${t}: el terreno se presta para que llegue el agua`;
+  return /^(muy )?(alt|medi|baj)/.test(t) ? `con peligro ${t}` : `como ${t}`;
+}
+
 function claseGore(c) {
   return { MAXIMA: 'máxima', MEDIA: 'media' }[c] || String(c || '').toLowerCase();
 }
 
 function fraseModelo(res) {
   return res.gore.length
-    ? `el modelo regional de 2016 clasifica este punto como amenaza
-       <strong>${esc(claseGore(res.gore[0].properties.clase))}</strong>`
-    : `este punto cae dentro de la mancha que un modelo global calcula para una
-       crecida de 100 años`;
+    ? `un cálculo regional de 2016 pone este punto en su <strong>${
+      res.gore[0].properties.clase === 'MAXIMA' ? 'nivel más alto' : 'segundo nivel más alto'}</strong> de amenaza
+       de inundación (sirve para ver un valle, no una cuadra)`
+    : `un cálculo mundial, muy a grandes rasgos, dice que hasta acá podría llegar una crecida muy grande,
+       de las que ocurren en promedio una vez cada 100 años`;
 }
 
 /** Lo más importante para quien quiere comprar: si el plan derechamente no deja construir. */
@@ -1069,10 +1196,11 @@ function porQueBase(res) {
               ${res.areasAgua[0].properties.estado_plan
                 ? `Ese plan está ${esc(res.areasAgua[0].properties.estado_plan)}: pregunta en la
                    Dirección de Obras si ya rige.`
-                : 'Es la única fuente con efecto legal.'}${noDeja(res)}`;
+                : 'Esto cuenta por ley cuando pides un permiso para construir.'}${noDeja(res)}`;
     }
     case 'dga': return `${fraseDga(res)} Ningún registro cercano ni plan regulador marca este punto.`;
     case 'estudio': return fraseEstudio(res);
+    case 'tsunami': return fraseTsunami(res);
     case 'sin_amenaza': {
       const p = res.areas[0].properties;
       if (p.el_plan_la_llama) {
@@ -1097,11 +1225,9 @@ function porQueBase(res) {
       return `${norma
         ? `El plano del ${esc(instrumentoDe(res.laminas))}${esIntercomunal(res.laminas) ? '' : ' de tu comuna'} marca esta zona como
            <strong>área de riesgo por ${esc(fenomenoDe(res.laminas))}</strong>`
-        : `El estudio de riesgo de tu comuna (${esc(p.anio)}) marcó esta zona como
-           <strong>${esc(String(p.clase).toLowerCase())}</strong>`}.
+        : `El estudio de riesgo de tu comuna (${esc(p.anio)}) marcó esta zona <strong>${esc(conClase(p.clase))}</strong>`}.
         Ese plano está publicado sólo como imagen: la mancha la dibujamos nosotros desde
-        la lámina impresa, con ±${esc(num(incertidumbreBorde(res.laminas[0])))} m
-        de incertidumbre en el borde.${String(p.efecto_legal || '').includes('Ojo:')
+        el plano, y su borde puede estar corrido unos ${esc(num(incertidumbreBorde(res.laminas[0])))} metros.${String(p.efecto_legal || '').includes('Ojo:')
           ? ' <strong>El plano llega hasta acá, pero este lugar queda fuera de las comunas del plan</strong>: pregunta en la Dirección de Obras si rige.' : ''}`;
     }
     case 'borde': {
@@ -1114,8 +1240,7 @@ function porQueBase(res) {
       const nSol = cercanos.filter((c) => solucionado(c.f)).length;
       return `Hay ${cercanos.length} punto${cercanos.length > 1 ? 's' : ''} donde el
               municipio reportó inundación a menos de 500 metros` +
-             (cronicos ? `, y ${cronicos} se ${cronicos > 1 ? 'repiten' : 'repite'}
-              temporada tras temporada.` : '.')
+             (cronicos ? `, y ${cronicos} ${cronicos > 1 ? 'aparecen' : 'aparece'} en 3 o más temporadas de invierno.` : '.')
              + (nSol ? ` SENAPRED da por ${nSol > 1 ? `solucionados ${nSol === cercanos.length ? 'todos' : nSol}` : 'solucionado uno'}: pregunta qué obra se hizo.` : '');
     }
     case 'campamento': {
@@ -1170,7 +1295,7 @@ function textoPlano(html) {
 function pasos(res, c) {
   const dom = c ? `la Dirección de Obras de ${esc(c.comuna)}` : 'la Dirección de Obras de tu municipalidad';
   const norma = res.areas.length || res.laminas.some((f) => f.properties.efecto_legal);
-  const certificado = `Pide en ${dom} el <strong>Certificado de Informaciones Previas</strong> del predio`;
+  const certificado = `Pide en ${dom} el <strong>Certificado de Informaciones Previas</strong> del predio, el papel que dice qué reglas tiene ese terreno`;
   if (zonaNoEdificable(res)) {
     return [`${certificado}: debe decir si está en área de riesgo.`,
       `<strong>El plan no deja construir en esta zona.</strong> Antes de firmar o de pagar, pide por escrito en la
@@ -1178,9 +1303,8 @@ function pasos(res, c) {
   }
   if (norma) {
     return [`${certificado}: debe decir si está en área de riesgo.`,
-      `Área de riesgo no es prohibición, pero para construir el permiso exige un
-       <strong>estudio fundado</strong> de un especialista. Pregunta si existe antes de
-       firmar o de gastar.`];
+      `En general se puede construir, pero sólo con un <strong>estudio fundado</strong>: firmado por un
+       especialista, aprobado, y que diga qué obras hacer. Pregunta si existe antes de firmar o de gastar.`];
   }
   const l = [`${certificado}. Si no menciona inundación, <strong>no significa que no se
       inunde</strong>: sólo informa lo que el plan regulador estudió.`,
@@ -1202,7 +1326,8 @@ function pasos(res, c) {
 function palabraNivel(res) {
   if (res.decide === 'calles') return 'De ríos y esteros no lo sabemos';
   if (['dga', 'propuesta', 'modelo'].includes(res.decide)) return 'Hay un indicio, sin confirmar';
-  return { alto: 'Hay evidencia en este lugar', medio: 'Hay señales, pero no es seguro',
+  if (res.nivel === 'alto' && res.decide === 'registros') return 'Hay evidencia muy cerca de este lugar';
+  return { alto: 'Hay evidencia en este lugar', medio: 'Hay señales, pero falta confirmarlo',
     bajo: 'No lo sabemos', sindato: 'No lo sabemos' }[res.nivel];
 }
 
@@ -1210,6 +1335,13 @@ const cintaVeredicto = (res, etiquetaTitulo = 'h2') => `<div class="veredicto v-
     <p class="nivel">${palabraNivel(res)}</p>
     <${etiquetaTitulo}>${esc(res.titulo)}</${etiquetaTitulo}>
   </div>`;
+
+/** Cuántas veces pasó el satélite, sin la lista de fechas: está en el detalle. */
+function pasadasEnPalabras(res) {
+  const f = fechasDePasada(res.coberturaSar);
+  if (!f.length) return 'Pasó y no vio agua';
+  return f.length === 1 ? `Pasó el ${f[0]} y no vio agua` : `Pasó ${f.length} días y no vio agua; el último, el ${f[f.length - 1]}`;
+}
 
 /** Una línea por fuente: qué dice cada una de este punto. No se suman ni se promedian
  *  (REGLAS §1.3): la persona ve de un vistazo cuáles lo marcan, cuáles no y cuáles no
@@ -1227,34 +1359,42 @@ function filasFuentes(res, c) {
     ? `Zona restringida por ${a.properties.el_plan_la_llama}; otra capa dice inundación` : 'Zona restringida por riesgo, sin decir de qué', a.properties.anio);
   else if (bordePlan) pon('duda', 'Plan regulador', `A ${metros(res.borde.d)} de una zona de riesgo: no se distingue si está adentro`);
   else if (sinMapa) pon('nd', 'Plan regulador', `No encontramos el mapa de riesgo del plan de ${c.comuna}`);
+  else if (res.planCerca) pon('no', 'Plan regulador', `No marca este punto. La zona de riesgo más cercana está a ${metros(res.planCerca.d)}`);
   else pon('no', 'Plan regulador', 'Sus zonas de riesgo no marcan este punto; puede que el plan no llegue hasta acá');
   const estudio = res.laminas.find((f) => !f.properties.efecto_legal);
-  if (estudio) pon('si', 'Estudio de riesgo', `Peligro ${String(estudio.properties.clase).toLowerCase()}, dibujado por nosotros`, estudio.properties.anio);
+  if (estudio) pon('si', 'Estudio de riesgo', `Marca el lugar ${conClase(estudio.properties.clase)}; el dibujo es nuestro`, estudio.properties.anio);
   if (res.propuestas.length) {
     const r = res.propuestas.some((f) => f.properties.clase === 'riesgo');
-    pon('duda', 'Plan propuesto', `${r ? 'Lo marca como área de riesgo' : 'Lo marca como protección'}, pero todavía no rige`);
+    pon('duda', 'Plan propuesto', `${r ? 'Lo marca como área de riesgo' : 'Lo cuida por ser humedal, lago o cauce'}, pero todavía no rige`);
   }
   if (res.estudio) {
     const { anio } = res.estudio.f.properties;
     const rio = `Estudio del río ${res.estudio.f.properties.rio}`;
-    if (res.estudio.dentro) pon('si', rio, 'Calcula que una crecida de 100 años llega hasta acá', anio);
+    if (res.estudio.dentro) pon('si', rio, 'Calcula que una crecida muy grande llega hasta acá', anio);
     else if (res.estudio.borde != null) pon('duda', rio, 'Justo en el borde de la crecida que calcula', anio);
-    else pon('no', rio, 'La crecida de 100 años que calcula no llega a este punto', anio);
+    else pon('no', rio, 'La crecida muy grande que calcula no llega a este punto', anio);
+  }
+  if (estado.tsunami) {
+    const conCarta = c && estado.tsunami.features.some((f) => normalizaTexto(f.properties.comuna) === normalizaTexto(c.comuna));
+    if (res.tsunami.length) pon('si', 'Tsunami, según el SHOA', `El mar llegaría con ${profundidad(res.tsunami[0].properties)} de agua`, res.tsunami[0].properties.anio);
+    else if (res.finDeCarta) pon('nd', 'Tsunami, según el SHOA', `Una carta termina a ${metros(res.finDeCarta.d)} de acá: no sabemos si alguien calculó este lugar`);
+    else if (res.tsunamiCerca) pon('no', 'Tsunami, según el SHOA', `No marca este punto. La zona que marca está a ${metros(res.tsunamiCerca.d)}`);
+    else if (conCarta) pon('no', 'Tsunami, según el SHOA', 'Su carta no marca este lugar; puede que no llegue hasta acá');
   }
   if (res.campamentos.length) {
     pon('si', 'Catastro de campamentos', 'Lo ubica en área de riesgo por inundación', res.campamentos[0].properties.anio);
   }
   if (res.sar.length) pon('si', 'Satélite', `Vio agua el ${fechasDeAgua(res.sar)}`);
   else if (res.borde?.capa === 'observada') pon('duda', 'Satélite', `Vio agua a ${metros(res.borde.d)}: no se distingue si llegó acá`);
-  else if (res.enCoberturaSar) pon('no', 'Satélite', `Pasó y no vio agua (${listaEnEspanol(fechasDePasada(res.coberturaSar))})`);
+  else if (res.enCoberturaSar) pon('no', 'Satélite', `${pasadasEnPalabras(res)}. Entre casas, en laderas y bajo árboles casi no la distingue`);
   else pon('nd', 'Satélite', 'No pasó por acá durante las crecidas que revisamos');
   const cerca500 = res.cerca.filter((x) => x.d <= RADIOS.medio).length;
   const temporada = estado.puntos.features[0]?.properties.anio;
-  if (cerca500) pon('si', 'Desbordes reportados', `${cerca500} a menos de ${RADIOS.medio} m`, temporada);
+  if (cerca500) pon('cerca', 'Desbordes reportados', `${cerca500} a menos de ${RADIOS.medio} m`, temporada);
   else if (res.cerca.length) pon('no', 'Desbordes reportados', `El más cercano, a ${metros(res.cerca[0].d)}`, temporada);
   else pon('no', 'Desbordes reportados', 'Ninguno a menos de 1,5 km', temporada);
   if (estado.calles) {
-    pon(res.calles.length ? 'si' : 'no', 'Calles que se anegan', res.calles.length
+    pon(res.calles.length ? 'cerca' : 'no', 'Calles que se anegan', res.calles.length
       ? `${res.calles.length} a menos de ${RADIOS.cercano} m, por lluvia` : `Ninguna reportada a menos de ${RADIOS.cercano} m`,
     temporada);
   }
@@ -1269,11 +1409,92 @@ function filasFuentes(res, c) {
     ? `Lo marca ${mod.join(' y ')}: es un cálculo, a grandes rasgos` : 'No marcan este punto', '2016');
   return filas;
 }
-const DICE = { si: 'Lo marca', no: 'No lo marca', nd: 'No puede decirlo', duda: 'No es claro' };
+const DICE = { si: 'Sí lo marca', cerca: 'Hay cerca', no: 'No lo marca', nd: 'No lo sabe', duda: 'No es claro' };
 const tablaFuentes = (res, c) => `<ul class="fuentes-punto">${filasFuentes(res, c).map((f) => `
-  <li class="f-${f.marca}"><span class="marca"><span class="solo-lector">${DICE[f.marca]}: </span></span>
-    <strong>${esc(f.fuente)}</strong>
+  <li class="f-${f.marca}"><span class="marca"></span>
+    <strong>${esc(f.fuente)}<span class="dice">${DICE[f.marca]}</span></strong>
     <span>${esc(f.dice)}${f.anio ? ` <span class="f-anio">${esc(f.anio)}</span>` : ''}</span></li>`).join('')}</ul>`;
+
+/** Qué significa para quien tiene que decidir, en una frase. No agrega ningún dato: traduce el
+ *  titular. Donde no se sabe, eso ya lo dice el recuadro de abajo. */
+function enSimple(res) {
+  if (zonaNoEdificable(res)) return 'El plan no deja construir en esta zona. Confírmalo por escrito antes de firmar.';
+  const legal = 'No está prohibido comprar, pero para construir te van a exigir un estudio. Averígualo antes de firmar.';
+  return {
+    observada: 'Acá ya hubo agua. Antes de decidir, pregunta hasta dónde llegó y qué se ha hecho desde entonces.',
+    normativa: legal,
+    derivada: res.laminas.some((f) => f.properties.efecto_legal) ? legal
+      : 'No es una norma, pero es una buena razón para preguntar antes de firmar.',
+    registros: res.nivel === 'alto' ? 'Muy cerca ya hubo problemas. Pregunta a los vecinos hasta dónde llegó el agua.'
+      : 'Cerca hubo problemas, pero no sabemos si el agua alcanza este lugar. Pregunta a los vecinos.',
+    sin_amenaza: 'Puede ser por el agua o por otra cosa. Pregúntalo en la municipalidad antes de decidir.',
+    borde: 'El mapa no alcanza a distinguir si este lugar queda adentro o afuera. Lo prudente es tratarlo como si quedara adentro.',
+    tsunami: 'Es para un caso extremo, pero conviene saberlo antes de comprar o construir en la costa.',
+    estudio: 'Es un cálculo para una crecida muy grande. Es una buena razón para preguntar antes de firmar.',
+    dga: 'Es una pista, no una prueba. Pregunta más antes de decidir.',
+    propuesta: 'Todavía no obliga a nadie, pero podría cambiar lo que se puede construir. Pregunta en qué va ese plan.',
+    modelo: 'Es una pista, no una prueba. Pregunta más antes de decidir.',
+    calles: 'No es un río, pero con lluvia fuerte el agua puede quedarse en la calle.',
+  }[res.decide] || '';
+}
+
+/** Preguntas listas para mandar. Quien compra no sabe qué preguntar, y una respuesta por escrito
+ *  queda. No afirman nada: sólo preguntan. */
+function textoPreguntas(para) {
+  const { etiqueta, lon, lat, comuna } = estado.ultimo;
+  const l = para === 'vende'
+    ? ['Hola. Antes de decidir por este terreno necesito que me respondas por escrito:', '',
+      '1. ¿Se ha inundado alguna vez el terreno, la casa o la calle? ¿Cuándo y hasta qué altura?',
+      '2. ¿Tienes el Certificado de Informaciones Previas del predio? ¿Me mandas una copia?',
+      '3. ¿Se ha hecho algún estudio de riesgo o alguna obra para que no entre el agua?']
+    : [`Hola. Necesito información sobre un predio${comuna ? ` en ${comuna.comuna}` : ''}:`, '',
+      '1. ¿Está en un área de riesgo del plan regulador vigente? ¿Por cuál amenaza?',
+      '2. ¿Se puede construir ahí? ¿Qué estudio se exige?',
+      '3. ¿Hay un plan nuevo en trámite que cambie eso?',
+      '4. ¿La municipalidad tiene registro de inundaciones en ese sector?',
+      '5. ¿Qué necesito para pedir el Certificado de Informaciones Previas?'];
+  return [...l, '', `El lugar: ${etiqueta}`, enlaceLugar(lon, lat)].join('\n');
+}
+
+async function copiar(texto, listo) {
+  try { await navigator.clipboard.writeText(texto); elAviso().textContent = listo; }
+  catch { elAviso().textContent = 'No se pudo copiar en este aparato.'; }
+}
+/** El resultado de un botón se dice al lado del botón: arriba, junto al buscador, no se ve. */
+const elAviso = () => $('#resultado-boton') || elEstado();
+
+/** Leer la respuesta en voz alta. Sólo con una voz instalada en el aparato: las otras mandan el
+ *  texto a un servidor, y este sitio promete que la consulta no sale de aquí. */
+function vozLocal() {
+  const vs = window.speechSynthesis?.getVoices().filter((v) => v.localService && /^es/i.test(v.lang)) || [];
+  return vs.find((v) => /CL|419|MX|US/i.test(v.lang)) || vs[0] || null;
+}
+function escuchar() {
+  const s = window.speechSynthesis;
+  const b = $('#btn-escuchar');
+  if (s.speaking) { s.cancel(); b.textContent = 'Escuchar'; return; }
+  const { res, comuna } = estado.ultimo;
+  const u = new SpeechSynthesisUtterance([palabraNivel(res), res.titulo, enSimple(res), textoPlano(partesPorQue(res)[0]),
+    'Qué puedes hacer ahora.', ...pasos(res, comuna).map(textoPlano)].filter(Boolean).join('. ').replace(/±/g, 'más o menos ')
+    .replace(/\.\./g, '.'));
+  u.voice = vozLocal(); u.lang = u.voice.lang; u.rate = 0.95;
+  u.onend = () => { b.textContent = 'Escuchar'; };
+  b.textContent = 'Detener';
+  s.speak(u);
+}
+
+const PALABRAS = [
+  ['Plan regulador', 'La norma de la comuna que dice qué se puede construir en cada zona.'],
+  ['Área de riesgo', 'Zona donde el plan reconoce un peligro, como el agua. Se puede comprar, pero para construir se exige un estudio.'],
+  ['Certificado de Informaciones Previas', 'Papel de la municipalidad que dice qué reglas rigen para un predio. Se pide en la Dirección de Obras.'],
+  ['Dirección de Obras', 'La oficina de la municipalidad que da los permisos para construir.'],
+  ['Plan propuesto', 'Un borrador. Puede cambiar y todavía no obliga a nadie.'],
+  ['Anegamiento', 'Agua que se junta y no escurre. No es un río que se sale.'],
+  ['Crecida de una vez cada 100 años', 'Cada año hay cerca de 1 posibilidad en 100 de que ocurra una así o mayor. Puede pasar el próximo invierno.'],
+  ['Modelo o cálculo', 'Una cuenta de hasta dónde podría llegar el agua. Nadie la vio ahí.'],
+  ['DGA y MINVU', 'La Dirección General de Aguas y el Ministerio de Vivienda y Urbanismo.'],
+  ['SENAPRED', 'El servicio público a cargo de prevenir y responder a los desastres.'],
+];
 
 /** Respuesta corta: qué se sabe, por qué, qué hacer y qué dice cada fuente. */
 function resumen(res, etiqueta, c) {
@@ -1281,7 +1502,8 @@ function resumen(res, etiqueta, c) {
   let html = `${cintaVeredicto(res)}
     <div class="respuesta-cuerpo">
     <p class="direccion">${esc(etiqueta)}</p>
-    <p class="por-que">${porQue(res)}</p>`;
+    ${avisoIncompleto()}${enSimple(res) ? `<p class="en-simple">${enSimple(res)}</p>` : ''}
+    ${razonHtml(res)}`;
 
   // «Sin registros» es la respuesta que más fácil se lee al revés. La aclaración va pegada
   // al titular, no enterrada, y viaja también en el texto que se comparte por WhatsApp.
@@ -1296,12 +1518,21 @@ function resumen(res, etiqueta, c) {
   const sigue = $('#respuesta-sigue');
   sigue.innerHTML = `<div class="pasos"><h3>Qué puedes hacer ahora</h3>
     <ol><li>${pasos(res, c).join('</li><li>')}</li></ol>
+    <p class="preguntas">Preguntas listas para mandar:</p>
+    <div class="acciones">
+      <button type="button" class="secundario" id="btn-preguntas-vende">Copiar para quien vende</button>
+      <button type="button" class="secundario" id="btn-preguntas-muni">Copiar para la municipalidad</button>
+    </div>
+    <p class="estado" id="resultado-boton" role="status" aria-live="polite"></p>
+    <details class="letra-chica palabras"><summary>Qué significan estas palabras</summary>
+      <dl>${PALABRAS.map(([p, q]) => `<dt>${p}</dt><dd>${q}</dd>`).join('')}</dl></details>
   </div>
   <h3 class="titulo-fuentes">Qué dice cada fuente de este punto</h3>
   ${tablaFuentes(res, c)}
   <div class="acciones">
     <button type="button" id="btn-ver-detalle">Ver todo el detalle y las fuentes</button>
-    <button type="button" class="secundario" id="btn-compartir-corto">Compartir</button>
+    <button type="button" class="secundario" id="btn-compartir-corto">Compartir este lugar</button>
+    ${vozLocal() ? '<button type="button" class="secundario" id="btn-escuchar">Escuchar</button>' : ''}
   </div>
   <p class="si-sube"><a href="que-hacer.html#durante">Si el agua ya está subiendo, parte por acá</a></p>`;
   cont.classList.remove('oculto');
@@ -1309,6 +1540,10 @@ function resumen(res, etiqueta, c) {
   document.body.classList.add('con-respuesta');
   $('#btn-ver-detalle').addEventListener('click', () => irAPestana('detalle'));
   $('#btn-compartir-corto').addEventListener('click', compartir);
+  $('#btn-preguntas-vende').addEventListener('click', () => copiar(textoPreguntas('vende'), 'Copiado. Pégalo en WhatsApp o en un correo.'));
+  $('#btn-preguntas-muni').addEventListener('click', () => copiar(textoPreguntas('muni'), 'Copiado. Pégalo en un correo a la municipalidad.'));
+  window.speechSynthesis?.cancel();   // no seguir leyendo el lugar anterior
+  $('#btn-escuchar')?.addEventListener('click', escuchar);
   traerRespuesta();
 }
 
@@ -1345,7 +1580,7 @@ function armarHoja() {
     ${cintaVeredicto(res, 'h1')}
     <p><strong>Lugar:</strong> ${esc(etiqueta)}${comuna ? `, comuna de ${esc(comuna.comuna)}` : ''}
       (latitud ${lat.toFixed(5)}, longitud ${lon.toFixed(5)}).</p>
-    <p>${porQue(res)}</p>
+    ${avisoIncompleto()}<p>${porQue(res)}</p>
     ${mapa ? `<div class="hoja-doble"><div class="hoja-marco">${mapa}</div>${$('#leyenda').outerHTML.replace('id="leyenda"', '')}</div>` : ''}
     <h2>Qué pedir</h2><ol><li>${pasos(res, comuna).join('</li><li>')}</li></ol>
     <h2>Qué dice cada fuente de este punto</h2>${tablaFuentes(res, comuna)}
@@ -1353,7 +1588,7 @@ function armarHoja() {
       fuente no marque el lugar no significa que no se inunde. Proyecto personal de Nicolás Mendoza y
       Roberto Laregla, geólogos, sin respaldo institucional. Mapa: © colaboradores de OpenStreetMap${
       estado.base === 'satelite' ? ' e imágenes de Esri, Maxar, Earthstar Geographics' : ''}.
-      ${esc(enlaceSitio())}</p>`;
+      ${esc(enlaceLugar(lon, lat))}</p>`;
   document.body.classList.add('con-hoja');
 }
 
@@ -1373,6 +1608,7 @@ function sinSegundaParte() {
  *  vista (medido el 5-dic-2026, tools/auditoria/vM_visor_celular.py). Si ya se
  *  ve, no se mueve nada: en escritorio la página no salta. */
 function traerRespuesta() {
+  $('#sobre-el-visor').open = false;   // con una respuesta a la vista, lo general espera plegado
   const el = $('#respuesta');
   if (!el || el.classList.contains('oculto') || el.closest('[hidden]')) return;
   const r = el.getBoundingClientRect();
@@ -1403,7 +1639,7 @@ function verEnMapa(mover) {
  *  explica; ésta sólo tiene que evitar que un anegamiento se lea como desborde. */
 const FENOMENO_CORTO = {
   anegamiento: 'anegamiento',
-  napa_freatica: 'afloramiento de napa',
+  napa_freatica: 'agua subterránea que sube (napa)',
   litoral: 'inundación desde el mar',
 };
 /** En cuántas comunas hay alguna área de riesgo: cambia mucho de una región a otra. */
@@ -1519,6 +1755,20 @@ function atribucion(fc, primerFeature) {
          `</p>`;
 }
 
+/** Las fuentes que no dicen nada del punto van juntas y plegadas, después de las que sí. Con todo
+ *  abierto el detalle pasaba de dos mil palabras y lo que importaba quedaba repartido. */
+function plegarLoQueNoMarca(cont) {
+  const bloques = [...cont.querySelectorAll('.evidencia[data-no-marca]')];
+  if (!bloques.length) return;
+  const d = document.createElement('details');
+  d.className = 'letra-chica no-marcan';
+  d.innerHTML = `<summary>Lo que revisamos y no marca este punto (${bloques.length})</summary>
+    <p class="incert">Que no lo marquen no significa que no se inunde. Acá está qué mira cada una y qué no puede ver.</p>`;
+  const despues = [...cont.querySelectorAll('.evidencia:not([data-no-marca]):not(.bloque-comuna)')].pop();
+  if (despues) despues.after(d); else bloques[0].before(d);
+  bloques.forEach((b) => d.appendChild(b));
+}
+
 /** El detalle de una consulta pasaba las mil palabras. De cada fuente queda a la vista lo que
  *  dice, su fuente y su año; las explicaciones largas van plegadas, y al imprimir se abren.
  *  No se pliega nada que cambie la lectura: los límites del radar van en su lista. */
@@ -1548,16 +1798,16 @@ function render(res, etiqueta, lon, lat) {
 
   let html = `${cintaVeredicto(res, 'h2')}
     <p class="direccion">${esc(etiqueta)}</p>
-    <p class="por-que">${porQue(res)}</p>
-    ${tablaFuentes(res, comuna)}`;
+    ${razonHtml(res)}`;
   // La razón va también acá, no sólo en el resumen. Esta pestaña es la que se
   // copia y se imprime para la Dirección de Obras; con titular de borde traía
   // el titular y, debajo, «no cae dentro» sin distancia ni incertidumbre: quien
   // la leía se quedaba con la frase negativa (auditoría 15-nov-2026, F-100).
 
   /* --- Capa A: plan regulador. Va primera porque es la única con efecto legal --- */
-  html += `<div class="evidencia">
-    <h3>Plan Regulador Comunal <span class="etiqueta">A · NORMATIVO</span></h3>`;
+  const noMarca = (si) => (si ? ' data-no-marca' : '');
+  html += `<div class="evidencia"${noMarca(!res.areas.length && !res.laminas.length && !res.borde)}>
+    <h3>Plan Regulador Comunal <span class="etiqueta">A · Lo que dice la norma</span></h3>`;
   if (res.areas.length) {
     html += `<p>Este punto cae dentro de <strong>${res.areas.length}</strong>
              ${res.areas.length === 1 ? 'área de riesgo declarada' : 'áreas de riesgo declaradas'}
@@ -1634,7 +1884,7 @@ function render(res, etiqueta, lon, lat) {
     const bordeA = res.borde && ['normativa', 'derivada'].includes(res.borde.capa)
       ? res.borde : null;
     html += res.laminas.length
-      ? `<p>Este punto no está en el vectorial que publica el MINVU. Sí está
+      ? `<p>Este punto no está en el mapa digital que publica el MINVU. Sí está
          dentro de la cartografía de otro documento oficial, que aparece más
          abajo: el organismo todavía no la publica en formato consultable.</p>`
       : bordeA
@@ -1691,7 +1941,7 @@ function render(res, etiqueta, lon, lat) {
     const norma = res.laminas.some((f) => f.properties.efecto_legal);
     html += `<div class="evidencia">
       <h3>${esIntercomunal(res.laminas) ? 'Cartografía del plan intercomunal' : 'Cartografía del documento comunal'}
-          <span class="etiqueta">A · DERIVADO</span></h3>
+          <span class="etiqueta">A · Dibujado por nosotros</span></h3>
       <p>Este punto cae dentro de <strong>${res.laminas.length}</strong>
          ${res.laminas.length === 1 ? 'zona marcada' : 'zonas marcadas'} como
          ${fenomenoDe(res.laminas) === 'inundación' ? 'inundable' : 'anegable'} en la cartografía ${
@@ -1730,9 +1980,9 @@ function render(res, etiqueta, lon, lat) {
      norma declara ni lo que un modelo estima, es agua medida en una fecha.
      Los cuatro casos —vio agua, miró y no vio, no miró, y no tenemos la
      capa— están escritos: el que más importa es el tercero. --- */
-  html += `<div class="evidencia">
+  html += `<div class="evidencia"${noMarca(!res.sar.length && res.borde?.capa !== 'observada')}>
     <h3>Huella de inundación observada por satélite
-        <span class="etiqueta">B · OBSERVADO</span></h3>`;
+        <span class="etiqueta">B · Observado por satélite</span></h3>`;
   if (res.sar.length) {
     for (const { properties: p } of aguaPorCrecida(res.sar)) {
       const f = fechaLarga(p.fecha_observacion);
@@ -1884,8 +2134,8 @@ function render(res, etiqueta, lon, lat) {
   }
 
   /* --- Capa D: registro municipal --- */
-  html += `<div class="evidencia">
-    <h3>Registro oficial de puntos críticos <span class="etiqueta">D · OPERACIONAL</span></h3>`;
+  html += `<div class="evidencia"${noMarca(!cercanos.length)}>
+    <h3>Registro oficial de puntos críticos <span class="etiqueta">D · Reportado por la autoridad</span></h3>`;
   if (cercanos.length) {
     html += `<p>Hay <strong>${res.cerca.length}</strong> ${res.cerca.length === 1 ? 'punto crítico registrado' : 'puntos críticos registrados'}
              a menos de ${RADIOS.contexto} m. Los más cercanos:</p><ul>`;
@@ -1899,7 +2149,7 @@ function render(res, etiqueta, lon, lat) {
     }
     html += `</ul>`;
     if (cronicos.length) {
-      html += `<p><strong>${cronicos.length}</strong> de estos puntos aparece en 3 o más
+      html += `<p><strong>${cronicos.length}</strong> de estos puntos ${cronicos.length === 1 ? 'aparece' : 'aparecen'} en 3 o más
                temporadas del Programa Invierno: no es un evento aislado.</p>`;
     }
     if (responsables.length) {
@@ -1916,7 +2166,7 @@ function render(res, etiqueta, lon, lat) {
 
   if (res.estudio) {
     const p = res.estudio.f.properties;
-    html += `<div class="evidencia"><h3>Estudio del río ${esc(p.rio)} <span class="etiqueta">C · MODELADO</span></h3>
+    html += `<div class="evidencia"${noMarca(!res.estudio.dentro && res.estudio.borde == null)}><h3>Estudio del río ${esc(p.rio)} <span class="etiqueta">C · Calculado</span></h3>
       <p>${res.estudio.dentro ? fraseEstudio(res) : `${res.estudio.borde != null
         ? `Este punto queda a ${metros(res.estudio.borde)} del borde de la crecida de 100 años que calculó un estudio de ${esc(p.anio)}. El borde tiene ±${esc(num(p.error_m))} m de error, así que no se distingue si está adentro o afuera.`
         : `Un estudio de ${esc(p.anio)} calculó hasta dónde llegaría una crecida de 100 años y su mancha no alcanza este punto. <strong>Eso no significa que no se inunde</strong>: es sólo ese río, con el relieve y las obras de entonces.`}`}</p>
@@ -1926,9 +2176,18 @@ function render(res, etiqueta, lon, lat) {
         <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></p></div>`;
   }
 
+  if (res.tsunami.length) {
+    const p = res.tsunami[0].properties;
+    html += `<div class="evidencia"><h3>Tsunami <span class="etiqueta">C · Calculado</span></h3>
+      <p>${fraseTsunami(res)}</p>${atribucion(estado.tsunami, res.tsunami[0])}
+      ${res.tsunami.length > 1 ? `<p>Otras cartas que cubren este lugar: ${res.tsunami.slice(1).map((f) =>
+        `${esc(f.properties.carta)} (${esc(f.properties.anio)}), ${esc(profundidad(f.properties))}`).join('; ')}.</p>` : ''}
+      <p class="incert">${esc(estado.tsunami.procedencia?.incertidumbre || '')}
+        <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver las cartas originales del SHOA</a></p></div>`;
+  }
   if (res.dga.length) {
     const p = res.dga[0].properties;
-    html += `<div class="evidencia"><h3>Zona de un estudio de la DGA <span class="etiqueta">E · DOCUMENTADO</span></h3>
+    html += `<div class="evidencia"><h3>Zona de un estudio de la DGA <span class="etiqueta">E · Según un documento</span></h3>
       <p>${fraseDga(res)}</p>${atribucion(estado.zonasDga, res.dga[0])}
       <p class="incert">El archivo original declara que se hizo por «${esc(p.metodo_original)}». No tiene efecto legal.
         De esta mancha, al menos ${esc(num(p.pct_cauce_osm))} % es cauce.
@@ -1937,8 +2196,8 @@ function render(res, etiqueta, lon, lat) {
 
   /* --- Calles que se anegan: el mismo registro, otro fenómeno --- */
   if (estado.calles) {
-    html += `<div class="evidencia">
-      <h3>Calles que se anegan con la lluvia <span class="etiqueta">D · OPERACIONAL</span></h3>`;
+    html += `<div class="evidencia"${noMarca(!res.calles.length)}>
+      <h3>Calles que se anegan con la lluvia <span class="etiqueta">D · Reportado por la autoridad</span></h3>`;
     html += res.calles.length
       ? `<p>A menos de ${RADIOS.cercano} m hay <strong>${res.calles.length}</strong>
          ${res.calles.length === 1 ? 'punto' : 'puntos'} de este tipo:</p><ul>${
@@ -1954,8 +2213,8 @@ function render(res, etiqueta, lon, lat) {
   }
 
   /* --- Capa C: modelo global --- */
-  html += `<div class="evidencia">
-    <h3>Modelo global de inundación <span class="etiqueta">C · MODELADO</span></h3>`;
+  html += `<div class="evidencia"${noMarca(!res.enMancha && !res.gore.length)}>
+    <h3>Modelo global de inundación <span class="etiqueta">C · Calculado</span></h3>`;
   if (estado.jrc) {
     html += res.enMancha
       ? `<p>Este punto cae <strong>dentro</strong> de la mancha modelada para una
@@ -2006,7 +2265,7 @@ function render(res, etiqueta, lon, lat) {
   if (res.campamentos.length) {
     const p = res.campamentos[0].properties;
     html += `<div class="evidencia">
-      <h3>Viviendas en el área de riesgo <span class="etiqueta">D · OPERACIONAL</span></h3>
+      <h3>Viviendas en el área de riesgo <span class="etiqueta">D · Reportado por la autoridad</span></h3>
       <p>Este punto está dentro del campamento <strong>${esc(p.nombre)}</strong>,
          que el catastro nacional registra con <strong>${p.hogares}</strong>
          ${p.hogares === 1 ? 'hogar' : 'hogares'} en área de riesgo por
@@ -2038,6 +2297,7 @@ function render(res, etiqueta, lon, lat) {
 
   cont.innerHTML = html;
   plegarLetraChica(cont);
+  plegarLoQueNoMarca(cont);
   cont.classList.remove('oculto');
   cont.focus();
 
@@ -2094,7 +2354,7 @@ function textoFicha() {
   // (auditoría 15-nov-2026, F-102).
   const razon = textoPlano(porQue(res));
   const l = [`${res.titulo.toUpperCase()}`, `Ubicación: ${etiqueta}`,
-             `Por qué: ${razon}`, ''];
+             `Por qué: ${razon}`, ...(avisoIncompleto() ? [textoPlano(avisoIncompleto())] : []), ''];
   // La huella observada va arriba: es el dato más concreto de la ficha —una
   // fecha en que hubo agua acá— y es el que la gente reenvía.
   if (res.sar.length) {
@@ -2113,7 +2373,7 @@ function textoFicha() {
     const fechas = fechasDePasada(res.coberturaSar);
     const cuando = fechas.length === 1 ? ` el ${fechas[0]}`
                  : fechas.length ? ` los días ${listaEnEspanol(fechas)}` : '';
-    l.push(`El satélite miró este punto${cuando} y no detectó agua.`);
+    l.push(`El satélite pasó sobre esta zona${cuando} y no detectó agua. Pudo haberla antes o después.`);
     l.push('  Ojo: el radar no ve agua bajo bosque cerrado ni en zona urbana densa,');
     l.push('  y es la foto del instante de la pasada, no el máximo del evento.');
     l.push('');
@@ -2183,6 +2443,7 @@ function textoFicha() {
   } else {
     l.push('Sin puntos críticos registrados en 1,5 km.');
   }
+  if (res.tsunami.length) l.push(textoPlano(fraseTsunami(res)), `  Fuente: ${res.tsunami[0].properties.fuente}`, '');
   if (res.estudio?.dentro) l.push(textoPlano(fraseEstudio(res)), `  Fuente: ${res.estudio.f.properties.fuente}`, '');
   if (res.dga.length) l.push(textoPlano(fraseDga(res)), `  Fuente: ${res.dga[0].properties.fuente}`, '');
   if (res.calles.length) {
@@ -2204,7 +2465,7 @@ function textoFicha() {
   for (const t of pasos(res, estado.ultimo.comuna)) l.push(`• ${textoPlano(t)}`);
   l.push('', 'Esto NO es información oficial ni un pronóstico.',
          'En emergencia: SENAPRED y tu municipio.',
-         `Mira tu propia casa en ${enlaceSitio()}`);
+         `Abre este mismo lugar en el mapa: ${enlaceLugar(estado.ultimo.lon, estado.ultimo.lat)}`);
   return l.join('\n');
 }
 
@@ -2216,9 +2477,9 @@ async function compartir() {
   }
   try {
     await navigator.clipboard.writeText(texto);
-    elEstado().textContent = 'Ficha copiada. Ya puedes pegarla en WhatsApp.';
+    elAviso().textContent = 'Copiado. Ya puedes pegarlo en WhatsApp.';
   } catch {
-    elEstado().textContent = 'No se pudo copiar automáticamente.';
+    elAviso().textContent = 'No se pudo copiar automáticamente.';
   }
 }
 
@@ -2381,6 +2642,11 @@ async function consultar(lon, lat, etiqueta, precision = null) {
   // Fuera del alcance no se evalúa. Si se dejara pasar, `evaluar` devolvería
   // «SIN DATO», que es una afirmación sobre la región elegida, para un punto de
   // Antofagasta, y la ficha se leería como que ahí no se inunda.
+  const agua = Number.isFinite(precision) ? null : aguaEn(lon, lat);
+  if (agua === 'mar' || (agua && dentroDeRegion(lon, lat) && ['bajo', 'sindato'].includes(evaluar(lon, lat).nivel))) {
+    renderAgua(etiqueta, lon, lat, agua);
+    return;
+  }
   if (!dentroDeRegion(lon, lat)) {
     renderFuera(etiqueta, lon, lat, precision);
     return;
@@ -2390,6 +2656,30 @@ async function consultar(lon, lat, etiqueta, precision = null) {
   ponerMarcador(lon, lat);
   mostrarLoQueDecide(res);
   estado.mapa && estado.mapa.flyTo({ center: [lon, lat], zoom: 14 });
+}
+
+/** «mar», «río o lago» o null. El contorno viene metido 20 m hacia el agua, para no tomar por
+ *  agua una casa de la orilla. */
+const aguaEn = (lon, lat) => poligonosQueContienen(lon, lat, estado.agua)[0]?.properties.tipo || null;
+
+/** Tocar el agua no es una duda sobre un terreno. En un río o lago con alguna señal sí se responde. */
+function renderAgua(etiqueta, lon, lat, tipo) {
+  sinSegundaParte();
+  estado.ultimo = null;   // no hay ficha que compartir
+  $('#detalle-ficha').innerHTML = '<p class="nota">El punto que marcaste cayó en el agua. Marca un terreno para ver el detalle.</p>';
+  $('#respuesta').innerHTML = `
+    <div class="veredicto v-comuna"><h2>Marcaste un punto en ${tipo === 'mar' ? 'el mar' : 'un río o un lago'}</h2></div>
+    <p class="direccion">${esc(etiqueta)}</p>
+    <p class="por-que">Para saber de tu terreno, acerca el mapa y tócalo en tierra firme. Si está justo en la orilla, toca el
+      lugar donde está o estaría la casa.</p>
+    <p class="incert">El borde del agua sale de OpenStreetMap, y ríos y playas cambian de lugar.</p>
+    ${estado.mapa ? '<div class="acciones"><button type="button" id="btn-marcar">Marcar el lugar en el mapa</button></div>' : ''}`;
+  $('#respuesta').classList.remove('oculto');
+  $('#btn-marcar')?.addEventListener('click', () => { elEstado().textContent = ''; verEnMapa(); });
+  ponerMarcador(lon, lat);
+  encender(tipo === 'mar' && estado.tsunami ? ['cap-tsunami'] : []);
+  estado.mapa?.flyTo({ center: [lon, lat], zoom: Math.max(14, estado.mapa.getZoom()) });
+  traerRespuesta();
 }
 
 /** Respuesta para un punto fuera del prototipo. No dice «sin riesgo»: dice que
@@ -2615,6 +2905,10 @@ async function ubicarSinRegion(lon, lat, precision) {
 function retomarPendiente() {
   const p = Region.pendiente;
   Region.pendiente = null;
+  if (!p && PUNTO_DEL_ENLACE.length === 2) {
+    consultar(...PUNTO_DEL_ENLACE, 'El lugar que te compartieron');
+    return;
+  }
   if (!p) return;
   if (p.punto) consultar(p.punto[0], p.punto[1], p.etiqueta, p.precision);
   else if (p.comuna) {
@@ -2776,6 +3070,8 @@ const tonoCrecida = () => (crecidas().length < 2 ? TONOS_CRECIDA[0]
  * borde es lo que SENAPRED da por solucionado. */
 const TONO_NIVEL = { 'Muy Alto': '#7a2600', Alto: '#c4500a', Medio: '#f08c2e', Bajo: '#fbd19b' };
 const TONO_CALLES = { 'Muy Alto': '#3d1f6b', Alto: '#6b46a8', Medio: '#a68bd4', Bajo: '#d9cdf0' };
+/* De poca a mucha agua. Celeste a azul de noche: es el mar, y es el único relleno en gama. */
+const TONO_TSUNAMI = ['#8ec5f2', '#3f8fdb', '#1a4fb0', '#14207a'];   // desde 0, 1, 2 y 4 metros
 const TONO_SOL = '#ffffff';
 const porNivel = (t) => ['match', ['get', 'nivel'], ...Object.entries(t).flat(), TONO_SOL];
 const SEGUN_AMENAZA = (si, no) => ['case', ['==', ['get', 'amenaza_declarada'], false], no, si];
@@ -2786,18 +3082,18 @@ const muestra = (color, clase = '') => `<span class="muestra ${clase}" style="ba
 const gama = (t) => Object.entries(t).reverse().map(([, c]) => muestra(c, 'm-circulo')).join('');
 const LEYENDA = {
   'cap-areas': { capas: ['ar-fill'], fila: () => [
-    ['<span class="muestra m-areas"></span>', 'Área de riesgo del plan regulador'],
+    ['<span class="muestra m-areas"></span>', 'Área de riesgo del plan regulador', declaraAgua],
     ...(estado.areasRiesgo?.features.some((f) => !declaraAgua(f))
-      ? [['<span class="muestra m-sin-amenaza"></span>', 'Zona restringida: el plan no dice de qué es el riesgo']] : [])] },
+      ? [['<span class="muestra m-sin-amenaza"></span>', 'Zona restringida: el plan no dice de qué es el riesgo', (f) => !declaraAgua(f)]] : [])] },
   'cap-derivadas': { capas: ['lam-fill'], fila: () => [
     ['<span class="muestra m-derivadas"></span>', 'Zona que dibujamos desde un plano en papel']] },
   'cap-propuestas': { capas: ['prop-fill'], fila: () => [
-    ['<span class="muestra m-propuestas"></span>', 'Área de riesgo propuesta, todavía no rige'],
-    ['<span class="muestra m-proteccion"></span>', 'Protección de un humedal o lago, no es riesgo']] },
+    ['<span class="muestra m-propuestas"></span>', 'Área de riesgo propuesta, todavía no rige', (f) => f.properties.clase === 'riesgo'],
+    ['<span class="muestra m-proteccion"></span>', 'Protección de un humedal o lago, no es riesgo', (f) => f.properties.clase !== 'riesgo']] },
   'cap-sar': { capas: ['sar-fill'], fila: () => (crecidas().length < 2
     ? [[muestra(TONOS_CRECIDA[0]), 'Agua que vio el satélite: llegó al menos hasta acá']]
     : crecidas().map((c, i) => [muestra(TONOS_CRECIDA[i % TONOS_CRECIDA.length]),
-      `Agua que vio el satélite: ${esc(c.evento.nombre)}`])) },
+      `Agua que vio el satélite: ${esc(c.evento.nombre)}`, (f) => f.properties.evento === c.evento.nombre])) },
   'cap-doc': { capas: ['doc-fill', 'doc-punto'], fila: () => [
     ['<span class="muestra m-doc"></span>', 'Inundación documentada: fue en algún lugar del círculo']] },
   'cap-gore': { capas: ['gore-fill'], fila: () => [
@@ -2805,13 +3101,17 @@ const LEYENDA = {
   'cap-jrc': { capas: ['jrc-fill'], fila: () => [
     ['<span class="muestra m-jrc"></span>', 'Modelo mundial: calculado, muy a grandes rasgos']] },
   'cap-puntos': { capas: ['pc-circ'], fila: () => [
-    [gama(TONO_NIVEL), 'Se desbordó un río o estero: de riesgo bajo a muy alto'],
+    [gama(TONO_NIVEL), 'Se desbordó un río o estero: de riesgo bajo a muy alto', (f) => !solucionado(f)],
     ...(estado.puntos.features.some(solucionado)
-      ? [[muestra(TONO_SOL, 'm-circulo'), 'Se desbordó, y SENAPRED lo da por solucionado']] : [])] },
+      ? [[muestra(TONO_SOL, 'm-circulo'), 'Se desbordó, y SENAPRED lo da por solucionado', solucionado]] : [])] },
   'cap-calles': { capas: ['calles-circ'], fila: () => [
     [gama(TONO_CALLES), 'Calle que se anega con la lluvia: de riesgo bajo a muy alto']] },
   'cap-dga': { capas: ['dga-fill'], fila: () => [
     ['<span class="muestra m-dga"></span>', 'Zona de riesgo según un estudio de la DGA, a grandes rasgos']] },
+  'cap-tsunami': { capas: ['tsu-fill', 'tsu-fin'], fila: () => [
+    [TONO_TSUNAMI.map((c) => muestra(`${c}a6`)).join(''),
+      'Agua que dejaría un tsunami muy grande: menos de 1 metro, de 1 a 2, de 2 a 4, y más de 4', (f) => f.layer.id === 'tsu-fill'],
+    ['<span class="muestra m-fin-carta"></span>', 'Acá se corta la carta de tsunami: más allá no hay dato', (f) => f.layer.id === 'tsu-fin']] },
   'cap-estudio': { capas: ['est-fill'], fila: () => [
     ['<span class="muestra m-est"></span>', 'Hasta dónde llegaría una crecida grande del río Andalién, según un estudio']] },
   'cap-camp': { capas: ['camp-fill'], fila: () => [
@@ -2832,14 +3132,19 @@ function pintarLeyenda() {
   for (const [id, l] of Object.entries(LEYENDA)) {
     const capas = l.capas.filter((c) => m.getLayer(c));
     if (!$(`#${id}`)?.checked || !capas.length) continue;
-    const hay = !quieto || m.queryRenderedFeatures({ layers: capas }).length > 0;
-    for (const [mu, texto] of l.fila()) (hay ? filas : ausentes).push([mu, texto]);
+    // Fila por fila: dos colores de una misma capa no siempre están los dos a la vista.
+    const vistos = quieto ? m.queryRenderedFeatures({ layers: capas }) : [];
+    for (const [mu, texto, es] of l.fila()) {
+      if (!quieto || (es ? vistos.some(es) : vistos.length)) filas.push([mu, texto]);
+      else if (!/^Acá/.test(texto)) ausentes.push([mu, texto]);   // un corte que no está a la vista no se anuncia
+    }
   }
   const html = `<p class="leyenda-titulo">${quieto ? 'Lo que ves en el mapa' : 'Lo que está encendido en el mapa'}</p>${
     filas.length ? `<ul>${filas.map(([mu, t]) => `<li>${mu}<span>${t}</span></li>`).join('')}</ul>`
       : '<p>No hay nada marcado en esta parte del mapa. Eso no significa que no se inunde.</p>'}${
     filas.length && ausentes.length ? `<p class="leyenda-ausente">También encendido, pero sin nada en esta vista: ${
-      ausentes.map(([, t]) => t.split(':')[0]).join('; ')}.</p>` : ''}`;
+      ausentes.map(([, t]) => t.split(':')[0]).join('; ')}.</p>` : ''}${
+    filas.length ? '<p class="leyenda-ausente">Donde no hay color puede que nadie lo haya estudiado. No significa que sea seguro.</p>' : ''}`;
   if (el.innerHTML !== html) el.innerHTML = html;
 }
 
@@ -2850,17 +3155,25 @@ function casillasDeLaRespuesta(res) {
   const borde = { normativa: 'cap-areas', derivada: 'cap-derivadas', observada: 'cap-sar' };
   const ids = [{ observada: 'cap-sar', normativa: 'cap-areas', sin_amenaza: 'cap-areas',
     derivada: 'cap-derivadas', registros: 'cap-puntos', lejanos: 'cap-puntos', calles: 'cap-calles',
-    campamento: 'cap-camp', dga: 'cap-dga', estudio: 'cap-estudio', propuesta: 'cap-propuestas', borde: res.borde && borde[res.borde.capa],
+    campamento: 'cap-camp', tsunami: 'cap-tsunami', dga: 'cap-dga', estudio: 'cap-estudio', propuesta: 'cap-propuestas', borde: res.borde && borde[res.borde.capa],
     modelo: res.gore.length ? 'cap-gore' : 'cap-jrc',
     modelo_validado: res.validado?.capa === 'C_jrc100' ? 'cap-jrc' : 'cap-gore' }[res.decide]];
-  if (res.calles.length) ids.push('cap-calles');
-  return ids.filter(Boolean);
+  // Y lo demás que la respuesta nombra: decir «un plan propuesto lo marca» sin mostrarlo en el
+  // mapa se lee como un error.
+  const borde2 = res.borde && borde[res.borde.capa];
+  ids.push(res.calles.length && 'cap-calles', res.propuestas.length && 'cap-propuestas', res.dga.length && 'cap-dga',
+    res.estudio?.dentro && 'cap-estudio', (res.tsunami.length || res.tsunamiCerca || res.finDeCarta) && 'cap-tsunami', res.planCerca && (res.planCerca.f.properties.efecto_legal ? 'cap-derivadas' : 'cap-areas'), res.sar.length && 'cap-sar',
+    res.laminas.length && 'cap-derivadas', res.areas.length && 'cap-areas', borde2,
+    ['registros', 'borde', 'campamento', 'sin_amenaza', 'estudio', 'propuesta', 'modelo', 'tsunami'].includes(res.decide)
+      && (res.gore.length ? 'cap-gore' : res.enMancha && 'cap-jrc'));
+  return [...new Set(ids.filter(Boolean))];
 }
 
 /** Enciende lo que respalda la respuesta. Lo que se prendió solo en la consulta anterior se
  *  apaga; lo que tocó la persona no se mueve. */
-function mostrarLoQueDecide(res) {
-  const ids = casillasDeLaRespuesta(res);
+const mostrarLoQueDecide = (res) => encender(casillasDeLaRespuesta(res));
+
+function encender(ids) {
   const poner = (id, v) => {
     const el = $(`#${id}`);
     if (!el || el.checked === v) return;
@@ -2935,6 +3248,16 @@ function iniciarMapa() {
         paint: { 'fill-color': '#1f5f8b', 'fill-opacity': 0.24 } });
       m.addLayer({ id: 'dga-line', type: 'line', source: 'dga', layout: { visibility: 'none' },
         paint: { 'line-color': '#1f5f8b', 'line-width': 1.6, 'line-dasharray': [4, 2] } });
+    }
+    if (estado.tsunami) {
+      m.addSource('tsu', { type: 'geojson', data: estado.tsunami });
+      m.addLayer({ id: 'tsu-fill', type: 'fill', source: 'tsu', layout: { visibility: 'none' },
+        paint: { 'fill-opacity': 0.65, 'fill-color': ['step', ['get', 'profundidad_min'],
+          TONO_TSUNAMI[0], 1, TONO_TSUNAMI[1], 2, TONO_TSUNAMI[2], 4, TONO_TSUNAMI[3]] } });
+      // Dónde se corta la carta. Sin esta línea, el fin del dibujo se leía como el fin del peligro.
+      m.addSource('tsu-fin', { type: 'geojson', data: estado.bordesCarta });
+      m.addLayer({ id: 'tsu-fin', type: 'line', source: 'tsu-fin', layout: { visibility: 'none' },
+        paint: { 'line-color': '#b3127d', 'line-width': 4, 'line-dasharray': [2, 1.2] } });
     }
     if (estado.estudioRio) {
       m.addSource('est', { type: 'geojson', data: estado.estudioRio });
@@ -3190,14 +3513,15 @@ function iniciarMapa() {
       if (m.getLayer(c)) m.setLayoutProperty(c, 'visibility', v);
     }
     if (e.target.checked && !estado.laminas) {
-      elEstado().textContent = 'Las láminas vectorizadas no están en esta '
-        + 'instalación: corre el script 19 para publicarlas.';
+      elEstado().textContent = 'Esta capa no está disponible en esta región. Eso no significa que no se inunde.';
     }
   });
   alternar('#cap-puntos', 'pc-circ');
   alternar('#cap-calles', 'calles-circ');
   alternar('#cap-dga', 'dga-fill');
   alternar('#cap-dga', 'dga-line');
+  alternar('#cap-tsunami', 'tsu-fill');
+  alternar('#cap-tsunami', 'tsu-fin');
   alternar('#cap-estudio', 'est-fill');
   alternar('#cap-estudio', 'est-line');
   alternar('#cap-jrc', 'jrc-fill');
@@ -3247,8 +3571,7 @@ function iniciarMapa() {
       }
     }
     if (e.target.checked && !estado.documentadas) {
-      elEstado().textContent = 'Las inundaciones documentadas no están en esta '
-        + 'instalación: corre el script 23 para publicarlas.';
+      elEstado().textContent = 'Esta capa no está disponible en esta región. Eso no significa que no se inunde.';
     }
   });
   $('#cap-propuestas').addEventListener('change', (e) => {
@@ -3323,7 +3646,7 @@ function renderCifras() {
   const datos = [
     { n: estado.puntos.features.length,
       t: 'puntos críticos de inundación registrados por SENAPRED' },
-    { n: cronicos, t: 'de ellos son crónicos: se repiten temporada tras temporada' },
+    { n: cronicos, t: 'de ellos aparecen en 3 o más temporadas de invierno' },
     { n: estado.areasRiesgo?.features.length || 0,
       t: `áreas de riesgo de planes reguladores publicadas por el MINVU, en ${comunasConArea} comunas`
         + (comunasConArea ? `: ${desgloseFenomeno(porFenomeno)}` : '') },
@@ -3513,6 +3836,16 @@ function zoomComuna(c) {
 
 /** La respuesta al elegir una comuna: cuántos registros tiene y qué información
  *  existe, sin veredicto de punto. Para saber de una casa hay que elegir la casa. */
+/** Qué se sabe de la comuna, lo más serio primero. «Sin puntos de desborde» se leía «está limpio»
+ *  en Talcahuano, donde el tsunami cubre buena parte de la comuna. */
+function tituloComuna(n, nCalles, conTsunami) {
+  const partes = [conTsunami && 'un tsunami grande podría inundar una parte',
+    n && `${n} ${n === 1 ? 'punto' : 'puntos'} donde se desbordó un río o estero`,
+    !n && nCalles && `${nCalles} ${nCalles === 1 ? 'punto' : 'puntos'} donde se anegan las calles`].filter(Boolean);
+  if (!partes.length) return 'nadie ha reportado desbordes, y eso no significa que no se inunde';
+  return partes.length > 1 ? `${partes[0]}, y hay ${partes[1]}` : partes[0];
+}
+
 function renderComuna(c, feats) {
   const inv = estadoDeComuna(c.comuna);
   const nombre = inv ? inv.comuna : c.comuna;
@@ -3525,7 +3858,9 @@ function renderComuna(c, feats) {
   const deComuna = (f) => normalizaTexto(f.properties.comuna) === normalizaTexto(c.comuna);
   const nCalles = (estado.calles?.features || []).filter(deComuna).length;
   const sinMapa = inv && !inv.poligonos_area_riesgo && !inv.poligonos_vectorizados_por_nosotros;
-  const indicios = inv ? [inv.estudio_rio && `un estudio de una crecida del río ${esc(inv.estudio_rio)}`,
+  const conTsunami = (estado.tsunami?.features || []).some(deComuna);
+  const indicios = inv ? [conTsunami && 'el cálculo de tsunami del SHOA',
+    inv.estudio_rio && `un estudio de una crecida del río ${esc(inv.estudio_rio)}`,
     inv.zonas_dga && 'una zona de un estudio de la DGA',
     inv.zonas_agua_propuestas && 'las zonas de un plan propuesto, que todavía no rige'].filter(Boolean) : [];
   const otros = inv ? enlacesDeOtros(inv) : '';
@@ -3533,16 +3868,16 @@ function renderComuna(c, feats) {
   const cont = $('#respuesta');
   cont.innerHTML = `
     <div class="veredicto v-comuna">
-      <h2>${esc(nombre)}: ${n ? `${n} ${n === 1 ? 'punto' : 'puntos'} donde se
-          desbordó un río o estero` : 'sin puntos de desborde de ríos o esteros reportados'}</h2>
+      <h2>${esc(nombre)}: ${tituloComuna(n, nCalles, conTsunami)}</h2>
     </div>
-    <p class="por-que">${cronicos
+    ${avisoIncompleto()}<p class="por-que">${conTsunami ? `El SHOA calculó hasta dónde entraría el mar en un tsunami muy grande.
+      ${estado.mapa ? 'Es la zona azul del mapa. ' : ''}` : ''}${n ? '' : 'El municipio no ha reportado desbordes de ríos o esteros. '}${cronicos
       ? `${cronicos} ${cronicos === 1 ? 'se repite' : 'se repiten'} en 3 o más
          temporadas del Programa Invierno. `
-      : ''}${estado.mapa && n ? 'Están marcados en el mapa. ' : ''}${nCalles
+      : ''}${estado.mapa && n ? 'Los desbordes están marcados en el mapa. ' : ''}${nCalles
       ? `Además, el municipio reportó ${nCalles} ${nCalles === 1 ? 'punto' : 'puntos'} donde se anegan las calles con la lluvia.` : ''}</p>
     ${sinMapa ? `<p class="por-que"><strong>No encontramos el mapa de riesgo de inundación del plan regulador de
-       ${esc(nombre)}.</strong>${indicios.length ? ` Sí hay ${listaEnEspanol(indicios)}: enciéndela en «Cambiar lo que se ve en el mapa».` : ''}</p>` : ''}${otros}
+       ${esc(nombre)}.</strong>${indicios.length ? ` Sí hay ${listaEnEspanol(indicios)}.${estado.mapa ? ' Lo mostramos en el mapa.' : ''}` : ''}</p>` : ''}${otros}
     <p class="aviso-fuerte">Elegiste una comuna, no un lugar: esto no dice si tu
        casa se inunda. Para eso escribe tu dirección, toca el mapa o usa tu
        ubicación. Donde no hay registro <strong>no significa que no se
@@ -3552,6 +3887,8 @@ function renderComuna(c, feats) {
       <button type="button" id="btn-ver-detalle">Qué información hay para ${esc(nombre)}</button>
     </div>`;
   cont.classList.remove('oculto');
+  encender([conTsunami && 'cap-tsunami', nCalles && 'cap-calles',
+    ...(sinMapa ? [inv.estudio_rio && 'cap-estudio', inv.zonas_dga && 'cap-dga', inv.zonas_agua_propuestas && 'cap-propuestas'] : [])].filter(Boolean));
   traerRespuesta();
   $('#btn-ver-detalle').addEventListener('click', () => irAPestana('detalle'));
 
@@ -3582,6 +3919,11 @@ function enlazarInterfaz() {
   });
   window.addEventListener('afterprint', () => {
     for (const d of document.querySelectorAll('details[data-papel]')) { d.open = false; delete d.dataset.papel; }
+  });
+
+  // El enlace a «Cómo leer un mapa» apunta adentro de lo plegado.
+  document.addEventListener('click', (e) => {
+    if (e.target.closest?.('a[href="#como-leer"]')) $('#sobre-el-visor').open = true;
   });
 
   // El botón «Buscar» no tenía manejador desde el 25-ago-2026: sólo respondía
@@ -3634,6 +3976,7 @@ function esconderCapasQueNoHay() {
     'cap-calles': !tiene('calles-anegadas.geojson'),
     'cap-dga': !tiene('zonas-dga.geojson'),
     'cap-estudio': !tiene('estudio-andalien.geojson'),
+    'cap-tsunami': !tiene('tsunami-shoa.geojson'),
     'cap-camp': !tiene('campamentos-inundacion.geojson')
       || estado.campamentos?.features.length === 0,
   };
@@ -3689,7 +4032,25 @@ async function inicio() {
   renderInventario();
   renderComunas();
   notaSar();
+  ponerEjemplos();
   retomarPendiente();
+}
+
+/** Lugares para probar antes de escribir nada: se entiende más con una respuesta a la vista. */
+const EJEMPLOS = {
+  araucania: [['Angol, en una zona de riesgo', -72.70637, -37.80037], ['Temuco, una calle que se anega', -72.62614, -38.748505]],
+  nuble: [['Chillán Viejo, junto al río Chillán', -72.15831, -36.62895], ['Quillón, donde un plan propuesto marca riesgo', -72.4189, -36.7538]],
+  biobio: [['Lota Bajo, en la costa', -73.159, -37.093], ['Centro de Concepción', -73.0498, -36.827]],
+};
+function ponerEjemplos() {
+  const el = $('#ejemplos');
+  el.innerHTML = `<p>¿Quieres ver cómo funciona? Prueba con un lugar:</p><div class="acciones">${
+    EJEMPLOS[Region.id].map(([t], i) => `<button type="button" class="secundario" data-i="${i}">${esc(t)}</button>`).join('')}</div>`;
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) consultar(...EJEMPLOS[Region.id][b.dataset.i].slice(1), `Ejemplo: ${b.textContent}`);
+  });
+  el.hidden = false;
 }
 
 inicio();

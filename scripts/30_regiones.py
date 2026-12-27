@@ -28,10 +28,10 @@ ORDEN = ("araucania", "nuble", "biobio")
 GUARDAR = (
     "catalogo-documentos.json", "fuentes.json", "originales.json",
     "puntos-criticos-inundacion.geojson", "calles-anegadas.geojson", "zonas-dga.geojson",
-    "estudio-andalien.geojson", "registros-vecinos.geojson",
+    "estudio-andalien.geojson", "registros-vecinos.geojson", "tsunami-shoa.geojson",
     "areas-riesgo-inundacion.geojson", "mapas-de-otros.json",
     "campamentos-inundacion.geojson", "indice-comunas.json", "estado-comunas.json",
-    "territorio/comunas.geojson", "territorio/localidades.json",
+    "territorio/comunas.geojson", "territorio/localidades.json", "territorio/agua.geojson",
     "poblacion-expuesta.json", "inventario.json", "laminas/vectorizadas.geojson",
     "pesos-capas.json", "documentadas/inundaciones-documentadas.geojson",
     "jrc/rp100.geojson", "gore/amenaza-inundacion.geojson", "planos/indice.json",

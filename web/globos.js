@@ -25,6 +25,10 @@ const GLOBO_CAPA = {
     <span class="globo-chico">Con las defensas de 2015 o con todas las proyectadas: el agua llega en al menos uno de los dos casos.
     El borde tiene ±${esc(num(p.error_m))} m de error. No tiene efecto legal.<br>${esc(p.fuente)}<br>
     <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></span>`,
+  'tsu-fill': (p) => `<strong>Un tsunami muy grande llegaría hasta acá</strong><br>
+    Con ${esc(profundidad(p))} de agua, según el cálculo del SHOA.<br><span class="globo-chico">No dice cuándo ni que
+    vaya a pasar.<br>${esc(p.carta)}, ${esc(p.anio)}.<br>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver las cartas originales</a></span>`,
   'dga-fill': (p) => `<strong>Zona de riesgo de inundación según la DGA</strong><br>
     Ríos: ${esc(p.rio)}. Comuna de ${esc(p.comuna)}. El borde tiene cerca de ±${esc(num(p.error_m))} m de error: habla del sector, no de
     una casa.<br><span class="globo-chico">No declara cómo se trazó ni cada cuántos años se inunda. Incluye el cauce.
