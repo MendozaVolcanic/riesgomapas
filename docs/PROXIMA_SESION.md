@@ -1,9 +1,9 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 27-dic-2026, sesión 8: v49 publicada, v50 en pull request
+## Estado al 27-dic-2026, cierre de la sesión 8: v50 publicada, v51 en pull request
 
-Main en `6d85514` y el sitio en **v49**, comprobado: los 18 archivos cambiados son iguales a main, y las tres regiones cargan sin errores en un navegador.
-La v50 (crecida del Itata) está en `claude/s8-itata`, con su pull request abierto. Unirlo publica el sitio y necesita el sí de Nicolás.
+Main en `9eb19a0` y el sitio en **v50**, comprobado archivo por archivo contra main. Las v49 y v50 se unieron con los PR 30 y 31, aprobadas por Nicolás el 27-dic-2026.
+La v51 está en `claude/s8-guia`: pasos de SENAPRED en la guía y tres textos más claros. Unirla publica el sitio.
 
 ### a. Todo en una pantalla
 
@@ -16,8 +16,11 @@ La v50 (crecida del Itata) está en `claude/s8-itata`, con su pull request abier
 | Advertencia del satélite en ciudad, ladera y bajo árboles | publicado | fila «Satélite» de la respuesta |
 | Dónde se corta cada carta del SHOA | publicado | `donde_termina_la_carta` en `tsunami-shoa.geojson`, línea magenta en el mapa |
 | Pruebas de la v49 | celular 141, computador 278, regiones 61, pytest 316, sin fallas; datos sin hallazgos altos | `D:\claude\riesgomapas\s8\*.log` |
-| Crecida del Itata de junio de 2015 | v50, `claude/s8-itata` | `scripts/41_crecida_itata.py`: Coelemu 457 ha, Trehuaco 367 ha, ±30 m |
+| Crecida del Itata de junio de 2015 | publicada, v50 | `scripts/41_crecida_itata.py`: Coelemu 457 ha, Trehuaco 367 ha, ±30 m |
 | Pruebas de la v50 | celular 142, computador 280, regiones 61, sin hallazgos. pytest completo aprobado; la prueba que pide el censo se repitió con él y pasó | `D:\claude\riesgomapas\s8\v50-*.log` |
+| Pasos cortos si el agua sube, y si tiembla en la costa | v51, `claude/s8-guia` | `web/que-hacer.html`, con el texto de senapred.cl leído el 27-dic-2026 |
+| Portada, documentos y cifras de gente, con palabras más claras | v51 | |
+| Pruebas de la v51 | celular 142, computador 280, regiones 61, sin hallazgos; pytest 318 aprobadas | `D:\claude\riesgomapas\s8\v51-*.log` |
 
 Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\v50\`.
 
@@ -25,8 +28,8 @@ Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\
 
 | # | Pregunta | Estado o recomendación | Desde |
 |---|---|---|---|
-| 1 | Publicar la v49 | **Aprobado por Nicolás el 27-dic-2026 y hecho** | 27-dic |
-| 2 | ¿Se publica la v50, con el Itata? | Sí | 27-dic |
+| 1 | Publicar la v49 y la v50 | **Aprobado por Nicolás el 27-dic-2026 y hecho** | 27-dic |
+| 2 | ¿Se publica la v51? | Sí | 27-dic |
 | 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos | 25-dic |
 | 4 | ¿Quiénes son las 3 a 5 personas que prueban el visor? | Gente que esté por comprar o construir. Es lo que más falta | 26-dic |
 | 5 | ¿Quién firma las solicitudes de información? | Alguien que no trabaje en un organismo público, partiendo por Freire | 25-dic |
@@ -45,9 +48,8 @@ El uso de los datos del SHOA está aprobado por Nicolás el 27-dic-2026. No volv
 
 ### d. Problemas abiertos
 
-- La guía `que-hacer.html`: «Si el agua ya está subiendo» da teléfonos y leyes, no pasos cortos. Hay que sacarlos de SENAPRED, con cita, y aparte para tsunami.
-- `documentos.html` en Biobío promete en qué página está cada mapa, y todavía no se abrieron esos documentos.
-- «Unas 120 personas; entre 0 y 7.736» no se entiende en el detalle de la comuna. Tampoco se entiende la portada fuera de las tres regiones.
+- `documentos.html` en Biobío: falta abrir los 248 documentos y anotar cuáles traen mapa.
+- En la primera visita, si la red se corta justo al bajar `app.js`, la página queda muda. No hay aviso ni reintento.
 - CONFIRMADO: 128 de las 614 zonas de Biobío y 2 de las 171 de La Araucanía no traen año. PRICH-R: unas 1.800 ha fuera de sus comunas, con aviso.
 - CONFIRMADO: después del script 32 en Ñuble hay que correr el 38, o Pinto desaparece. Del Andalién no sabemos qué se construyó después de 2015.
 - CONFIRMADO: `test_fondo_mapa.py` falla si corre después de `test_tsunami_shoa.py`: la región queda en la memoria del proceso. En el orden normal pasa.
@@ -69,8 +71,8 @@ Título: 9 Riesgomapas: coordinadora
 Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
 1. Verifica: git status -sb; git fetch; gh pr list; qué versión responde https://mendozavolcanic.github.io/riesgomapas/sw.js.
 2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
-3. Si el pull request de la v50 (claude/s8-itata) sigue abierto, pide el sí para unirlo y comprueba la v50 publicada.
-4. Quita la copia C:\dev\riesgomapas-itata cuando esté unida. Antes, leer DETALLE, sección Worktrees.
+3. Si el pull request de claude/s8-guia (v51) sigue abierto, pide el sí para unirlo y comprueba la v51 publicada.
+4. Pregunta por las decisiones de b que sigan sin respuesta.
 5. Sigue con d, en orden.
 Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
 git add por archivo; navegador por la fila de CPU, sin tocar web/ mientras corre. No enviar solicitudes ni mensajes a terceros.

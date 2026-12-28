@@ -242,8 +242,8 @@ def primera_visita(nav, web, L):
     pg.goto(s.base + "documentos.html")
     pg.wait_for_function("() => document.querySelectorAll('details.comuna').length > 0", timeout=10000)
     t = texto(pg, "main")
-    L.ver("documentos lista las 21 comunas y dice que falta abrirlos",
-          pg.locator("details.comuna").count() == 21 and "falta abrirlos" in t and "0 láminas" not in t)
+    L.ver("documentos lista las 21 comunas y dice que no se han abierto",
+          pg.locator("details.comuna").count() == 21 and "todavía no los abrimos" in t and "0 láminas" not in t)
     pg.wait_for_selector("#descargas-lista a")
     enlaces = pg.eval_on_selector_all("#descargas-lista a", "xs => xs.map((a) => a.href)")
     L.ver("las descargas de Ñuble responden", len(enlaces) == descargas("nuble")
