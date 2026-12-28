@@ -119,6 +119,15 @@ def test_la_pagina_solo_enlaza_a_organismos_oficiales():
     assert not malos, f"enlaces a dominios no oficiales en la página: {malos}"
 
 
+def test_la_pagina_parte_por_los_pasos_de_senapred():
+    """Quien abre la guía con el agua subiendo necesita qué hacer, antes que leyes y alertas."""
+    t = (RAIZ / "web/que-hacer.html").read_text(encoding="utf-8")
+    durante = t[t.index('id="durante"'):t.index('id="antes"')]
+    assert durante.count('class="guia-pasos"') == 2
+    assert durante.index("Aléjate del agua") < durante.index("Sistema de Alerta de Emergencia")
+    assert "senapred.cl/inundaciones/" in durante and "senapred.cl/tsunami/" in durante
+
+
 def test_la_pagina_funciona_sin_red():
     """Sin scripts, hojas ni imágenes externas: todo lo que carga es local."""
     html = PAGINA.read_text(encoding="utf-8")
