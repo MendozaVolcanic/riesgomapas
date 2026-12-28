@@ -325,6 +325,24 @@ def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str)
     finally:
         ctx.close()
 
+    # Los documentos del Biobío dicen en qué página está el mapa y qué muestra; y si viene comprimido, qué abrir.
+    ctx = page.context.browser.new_context(service_workers="block", viewport=page.viewport_size)
+    try:
+        p2 = ctx.new_page()
+        p2.goto(f"{base}/documentos.html?region=biobio#contulmo", wait_until="domcontentloaded")
+        p2.wait_for_selector("details.comuna[open] a.pag", timeout=20000)
+        t, href = p2.locator("details.comuna").inner_text(), p2.locator("a.pag").first.get_attribute("href")
+        ver("Contulmo dice la página y qué muestra", "crecida del lago Lanalhue" in t and "8 mapas" in t and "#page=" in href, href)
+        ver("los documentos del Biobío caben a lo ancho", p2.evaluate("() => document.documentElement.scrollWidth <= innerWidth"))
+        p2.fill("#q", "Arauco")
+        p2.wait_for_function("() => /Horcones: tsunami/.test(document.querySelector('#lista').innerText)", timeout=10000)
+        t = p2.locator("details.comuna").first.inner_text()
+        ver("un mapa dentro de un comprimido dice qué PDF abrir", "viene comprimido" in t and "01 RIESGOS NATURALES" in t, t[:200])
+        p2.fill("#q", "Tucapel")
+        ver("la nota dice que las páginas se miraron", "una por una" in p2.locator("#nota-paginas").inner_text())
+    finally:
+        ctx.close()
+
     # 4. Lo que promete el botón del ejemplo es lo que responde.
     ir("nuble")
     r = page.evaluate("() => EJEMPLOS.nuble.map(([t, x, y]) => [t, evaluar(x, y).decide, aguaEn(x, y)])")
