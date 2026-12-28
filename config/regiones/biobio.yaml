@@ -34,9 +34,13 @@ minvu:
   geoide: "PRC_Biobio"
   regional: null
 
-# Los documentos de los planes están indexados, pero nadie los ha abierto buscando
-# láminas. El visor lo dice así: «no buscadas», no «no encontradas».
-laminas_buscadas: false
+# Los documentos de los planes se abrieron el 27-dic-2026 (script 42) y las páginas con mapa
+# se miraron una por una: config/laminas_revisadas_biobio.yaml. Ninguna está puesta en el
+# visor como plano: eso lo hace el script 10 y aquí no se ha corrido.
+laminas_buscadas: true
+planos_ubicados: false
+# Los sitios de los municipios no se han recorrido (en La Araucanía, script 12).
+municipios_revisados: false
 
 # Qué tiene otra región y aquí no existe. Se muestra tal cual en la ficha.
 no_disponible:

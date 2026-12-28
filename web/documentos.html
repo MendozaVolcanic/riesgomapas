@@ -72,7 +72,7 @@
     <p><strong>Copia guardada</strong> es el mismo archivo que bajamos del sitio
        oficial, por si el enlace se cae. Su huella SHA-256 permite comprobar que nadie
        lo cambió.</p>
-    <p><strong>Las páginas marcadas son candidatas detectadas automáticamente.</strong>
+    <p id="nota-paginas"><strong>Las páginas marcadas son candidatas detectadas automáticamente.</strong>
        El programa abre cada PDF y busca páginas que hablen de inundación o
        anegamiento y que además sean una lámina cartográfica. Puede equivocarse:
        si abres la página y no es un mapa, es un falso positivo.</p>
@@ -91,8 +91,49 @@
   <p id="sello-datos"></p>
 </footer>
 
-<script src="regiones.js"></script>
-<script src="region.js"></script>
-<script src="catalogo.js"></script>
+<!-- Va escrito aquí y no en un archivo: es lo que tiene que funcionar cuando un archivo no llega.
+     Sin esto, si la red se cortaba al bajar un programa la página quedaba muda en la primera visita.
+     Recarga sola dos veces, y lo que ya llegó no se vuelve a bajar. Después lo deja en tus manos. -->
+<script>
+var Arranque = {
+  fallo: false, empezo: false, veces: 2,
+  aviso: function (texto) {
+    var e = document.getElementById('aviso-arranque');
+    if (!e) {
+      e = document.createElement('p');
+      e.id = 'aviso-arranque'; e.className = 'estado'; e.setAttribute('role', 'status');
+      document.getElementById('resumen').insertAdjacentElement('afterend', e);
+    }
+    e.textContent = texto;
+    return e;
+  },
+  falla: function () {
+    if (this.fallo) return;
+    this.fallo = true;
+    // Sin almacenamiento no sabría cuántas veces ya probó: ahí no se recarga sola.
+    try { this.veces = +sessionStorage.getItem('reintentos') || 0; sessionStorage.setItem('reintentos', this.veces + 1); } catch (x) { this.veces = 2; }
+    var n = this.veces, otra = function () { location.reload(); }, b = document.createElement('button');
+    b.type = 'button'; b.className = 'secundario'; b.textContent = 'Intentar ahora'; b.onclick = otra;
+    this.aviso('Se cortó la conexión y la página no cargó completa. ' + (n < 2 ? 'Va a intentar de nuevo en unos segundos. ' : 'Revisa tu señal. ')).appendChild(b);
+    addEventListener('online', otra);
+    if (n < 2) setTimeout(otra, n ? 12000 : 4000);
+  },
+  // La llama el programa al partir. Dice si puede seguir: con recarga pendiente, no.
+  sigue: function () {
+    this.empezo = true;
+    if (this.fallo) return this.veces >= 2;
+    var e = document.getElementById('aviso-arranque');
+    if (e) e.remove();
+    try { sessionStorage.removeItem('reintentos'); } catch (x) { /* nada que borrar */ }
+    return true;
+  }
+};
+setTimeout(function () {
+  if (!Arranque.empezo && !Arranque.fallo) Arranque.aviso('La conexión está lenta: la página todavía se está cargando.');
+}, 8000);
+</script>
+<script src="regiones.js" onerror="Arranque.falla()"></script>
+<script src="region.js" onerror="Arranque.falla()"></script>
+<script src="catalogo.js" onerror="Arranque.falla()"></script>
 </body>
 </html>

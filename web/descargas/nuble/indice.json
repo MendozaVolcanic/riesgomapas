@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/nuble/riesgomapas-nuble.gpkg",
- "gpkg_kb": 1820,
- "sha256": "4bb6ce811d83b050a3cf423d120e1565d5dee0dd08f0fb3a9c55aeae445e66d6",
+ "gpkg_kb": 1816,
+ "sha256": "1202696823f8901f1c9b5413a63d9732ba7097c29c26e73d37d24dd7e6162325",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 116,
    "geojson": "data/nuble/areas-riesgo-inundacion.geojson",
    "kml": "descargas/nuble/a_plan_regulador.kml",
-   "kml_kb": 478
+   "kml_kb": 477
   },
   {
    "capa": "a_trazado_nuestro",
@@ -34,10 +34,10 @@
    "capa": "b_huella_satelite",
    "titulo": "Agua vista por satélite: 26-06-2023, 25-08-2023",
    "evidencia": "B, observado",
-   "elementos": 249,
+   "elementos": 236,
    "geojson": "data/nuble/sar/huella-observada.geojson",
    "kml": "descargas/nuble/b_huella_satelite.kml",
-   "kml_kb": 561
+   "kml_kb": 533
   },
   {
    "capa": "d_puntos_criticos",

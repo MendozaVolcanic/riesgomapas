@@ -134,3 +134,15 @@ ZONAS_SUPERADAS = {
     ("NUEVA IMPERIAL", "ZR-1"): "el PRC actualizado (Resolución 111 del 26-07-2025) "
                                 "la reemplaza por las zonas AR-1 y AR-2",
 }
+
+# Loncoche: GeoIDE no trae fecha ni en la capa ni en el límite urbano. Leído en el Diario Oficial
+# del 14-ene-1991 (data/raw/levantamiento_2026-12/loncoche_ordenanza-prc_1991.pdf), artículo 22.
+INSTRUMENTO_LEIDO: dict[str, tuple[str, str, str]] = {
+    "PRC_Loncoche": ("Plan Regulador Comunal de Loncoche, Resolución 28, Diario Oficial del 14/01/1991",
+                     "14/01/1991", "artículo 22, zonas ZR-2A y ZR-2B: áreas de inundación"),
+}
+# Cada cuánto se inunda cada zona, según ese mismo artículo.
+SE_INUNDA_CADA: dict[tuple[str, str], str] = {
+    ("PRC_Loncoche", "ZR-2A"): "todos los años o cada 2 años",
+    ("PRC_Loncoche", "ZR-2B"): "cada 10 años",
+}

@@ -162,7 +162,7 @@ def test_lo_que_sale_solo_de_la_capa_nacional_lleva_su_duda():
             assert p.get("nota_fuente"), (p["comuna"], p["zona"])
 
 
-@pytest.mark.parametrize("r", ["nuble", "biobio"])
+@pytest.mark.parametrize("r", ["nuble"])     # el Biobío se revisó el 27-dic-2026
 def test_donde_no_se_busco_no_se_dice_que_no_hay(r):
     for c in web(r, "estado-comunas.json")["comunas"]:
         assert c["laminas_localizadas"] is None

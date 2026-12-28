@@ -258,6 +258,16 @@ def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str)
         dice = [any(f.startswith(x) for f in filas) for x in ("Área de riesgo del plan", "Zona restringida")]
         ver(f"la leyenda nombra sólo lo que está a la vista, {nombre}", dice == [riesgo, otra], f"mapa {[riesgo, otra]}, leyenda {dice}")
 
+    # Las crecidas que no están a la vista se nombran una por una: antes salía la misma frase repetida.
+    page.evaluate("""() => { document.querySelectorAll('[id^=cap-]').forEach((c) => {
+        if (c.type === 'checkbox' && c.checked !== (c.id === 'cap-sar')) c.click(); });
+        estado.mapa.jumpTo({ center: [-73.335, -37.30], zoom: 12 }); }""")
+    page.wait_for_function(QUIETO, timeout=30000)
+    t = page.evaluate("() => { pintarLeyenda(); return document.querySelector('#leyenda').innerText; }")
+    ver("la leyenda no repite «agua que vio el satélite» sin decir cuál", t.count("Agua que vio el satélite;") == 0
+        and all(x in t for x in ("agosto de 2023", "junio de 2023", "junio de 2024")), t[:240].replace("\n", " / "))
+    page.evaluate("() => document.querySelectorAll('#cap-areas, #cap-puntos, #cap-sar').forEach((c) => c.click())")
+
     # 3. El mar no es un terreno. Y una casa de la costa no es mar.
     for lon, lat in ((-73.1530, -37.0290), (-73.45, -36.90)):
         preguntar(lon, lat)
@@ -284,6 +294,15 @@ def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str)
     ver("el corte de la carta se ve en el mapa y en la leyenda", page.evaluate(
         "() => estado.mapa.queryRenderedFeatures({ layers: ['tsu-fin'] }).length > 0 && /se corta la carta/.test(document.querySelector('#leyenda').innerText)"))
 
+    # De lejos los campamentos no se dibujaban y la leyenda decía que no había nada.
+    page.evaluate("""() => { document.querySelectorAll('[id^=cap-]').forEach((c) => {
+        if (c.type === 'checkbox' && c.checked !== (c.id === 'cap-camp')) c.click(); });
+        estado.mapa.jumpTo({ center: REGION.inicio.slice(0, 2), zoom: 7 }); }""")
+    page.wait_for_function(QUIETO, timeout=30000)
+    t = page.evaluate("() => { pintarLeyenda(); return document.querySelector('#leyenda').innerText; }")
+    ver("los campamentos se ven también de lejos", "Campamento en área de riesgo" in t and "No hay nada marcado" not in t, t[:160])
+    page.evaluate("() => document.querySelectorAll('#cap-areas, #cap-puntos, #cap-camp').forEach((c) => c.click())")
+
     # Si un mapa no llega, la respuesta no puede callarlo.
     ctx = page.context.browser.new_context(service_workers="block")
     try:
@@ -298,8 +317,56 @@ def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str)
         ctx.close()
     ver("con todo cargado no aparece el aviso", page.locator(".incompleta").count() == 0)
 
+    # Primera visita y la red se corta al bajar un programa: la página avisa y vuelve a intentar sola.
+    for hoja, programa, listo in (("index.html", "app.js", "!!estado.puntos"), ("index.html", "regiones.js", "!!estado.puntos"),
+                                  ("documentos.html", "catalogo.js", "!!CATALOGO")):
+        ctx = page.context.browser.new_context(service_workers="block")
+        try:
+            p2, cortes = ctx.new_page(), []
+            p2.route(f"**/{programa}", lambda r: (cortes.append(1), r.abort())[1] if not cortes else r.continue_())
+            p2.goto(f"{base}/{hoja}?region=biobio", wait_until="domcontentloaded")
+            p2.wait_for_selector("#aviso-arranque button", timeout=10000)
+            t = p2.locator("#aviso-arranque").inner_text()
+            p2.wait_for_function("() => !document.querySelector('#aviso-arranque') && typeof "
+                                 + ("CATALOGO" if hoja == "documentos.html" else "REGION") + f" !== 'undefined' && {listo}", timeout=60000)
+            ver(f"si se corta {programa} en {hoja}, avisa y se recupera", "Se cortó la conexión" in t and len(cortes) == 1, t)
+        finally:
+            ctx.close()
+    # Y si no vuelve, deja de recargar y queda el botón.
+    ctx = page.context.browser.new_context(service_workers="block")
+    try:
+        p2, cortes = ctx.new_page(), []
+        p2.route("**/app.js", lambda r: (cortes.append(1), r.abort())[1])
+        p2.goto(f"{base}/index.html?region=biobio", wait_until="domcontentloaded")
+        p2.wait_for_function("() => /Revisa tu señal/.test(document.querySelector('#aviso-arranque')?.innerText)", timeout=60000)
+        p2.wait_for_timeout(5000)
+        ver("sin red deja de recargar sola y queda el botón", len(cortes) == 3 and p2.locator("#aviso-arranque button").is_visible(), len(cortes))
+    finally:
+        ctx.close()
+
+    # Los documentos del Biobío dicen en qué página está el mapa y qué muestra; y si viene comprimido, qué abrir.
+    ctx = page.context.browser.new_context(service_workers="block", viewport=page.viewport_size)
+    try:
+        p2 = ctx.new_page()
+        p2.goto(f"{base}/documentos.html?region=biobio#contulmo", wait_until="domcontentloaded")
+        p2.wait_for_selector("details.comuna[open] a.pag", timeout=20000)
+        t, href = p2.locator("details.comuna").inner_text(), p2.locator("a.pag").first.get_attribute("href")
+        ver("Contulmo dice la página y qué muestra", "crecida del lago Lanalhue" in t and "8 mapas" in t and "#page=" in href, href)
+        ver("los documentos del Biobío caben a lo ancho", p2.evaluate("() => document.documentElement.scrollWidth <= innerWidth"))
+        p2.fill("#q", "Arauco")
+        p2.wait_for_function("() => /Horcones: tsunami/.test(document.querySelector('#lista').innerText)", timeout=10000)
+        t = p2.locator("details.comuna").first.inner_text()
+        ver("un mapa dentro de un comprimido dice qué PDF abrir", "viene comprimido" in t and "01 RIESGOS NATURALES" in t, t[:200])
+        p2.fill("#q", "Tucapel")
+        ver("la nota dice que las páginas se miraron", "una por una" in p2.locator("#nota-paginas").inner_text())
+    finally:
+        ctx.close()
+
     # 4. Lo que promete el botón del ejemplo es lo que responde.
     ir("nuble")
+    preguntar(-72.1374, -36.6269)
+    t = page.locator("#respuesta").inner_text()
+    ver("con un desborde pegado al punto, se dice a cuánto está", "la más cercana, a " in t and "no sabemos si el agua alcanza" not in t, t[:200].replace("\n", " / "))
     r = page.evaluate("() => EJEMPLOS.nuble.map(([t, x, y]) => [t, evaluar(x, y).decide, aguaEn(x, y)])")
     malos = [x for x in r if ("propuesto" in x[0] and x[1] != "propuesta") or x[2]]
     ver("el ejemplo de Quillón responde por el plan propuesto", not malos and any("propuesto" in x[0] for x in r), r)

@@ -55,6 +55,10 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
+from shapely import make_valid
+from shapely.geometry import mapping, shape
+from shapely.ops import unary_union
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from comun import (  # noqa: E402
@@ -244,6 +248,10 @@ ZONAS_GEOIDE = _T.ZONAS_GEOIDE
 EXCLUIDAS_GEOIDE = _T.EXCLUIDAS_GEOIDE
 ZONAS_SUPERADAS = _T.ZONAS_SUPERADAS
 INSTRUMENTO_DE_CAPA = getattr(_T, "INSTRUMENTO_DE_CAPA", {})
+# Lo mismo, cuando el límite urbano de GeoIDE no sirve para comprobarlo: el año se leyó en la
+# publicación misma.
+INSTRUMENTO_LEIDO = getattr(_T, "INSTRUMENTO_LEIDO", {})
+SE_INUNDA_CADA = getattr(_T, "SE_INUNDA_CADA", {})
 # (capa, ZONA) -> texto. Sólo donde hizo falta: qué más nombra la zona, y qué quedó en duda.
 OTRAS_AMENAZAS = getattr(_T, "OTRAS_AMENAZAS", {})
 NOTAS_DUDA = getattr(_T, "NOTAS_DUDA", {})
@@ -351,7 +359,7 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
                 "sector": (a.get("LOCALIDAD") or a.get("LOC") or a.get("SECTOR") or "").strip() or None,
                 "zona": (a.get("ZONA") or "").strip() or None,
                 "nombre": (nom or "").strip() or None,
-                "clasificacion": (nom or "").strip() if base.startswith("NOM") else
+                "clasificacion": (nom or "").strip() if base.startswith(("NOM", "memoria")) else
                                  f"{(a.get('ZONA') or '').strip()} ({base})",
                 "usos_prohibidos": (a.get("UPROH") or a.get("UPROM") or "").strip() or None,
                 "usos_permitidos": (a.get("UPERM") or "").strip() or None,
@@ -383,7 +391,14 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
                 props["anio_fuente"] = (f"publicación del plan en el Diario Oficial del {publicado} "
                                         f"({donde}); misma fecha y número en Limite_urbano de "
                                         "GeoIDE MINVU. No es el año del estudio de riesgo")
+            if not p_do and capa in INSTRUMENTO_LEIDO:
+                props["instrumento"], publicado, donde = INSTRUMENTO_LEIDO[capa]
+                props["anio"] = publicado[-4:]
+                props["anio_fuente"] = (f"publicación en el Diario Oficial del {publicado} ({donde}). "
+                                        "No es el año del estudio de riesgo")
             corta = (capa, llave[1])
+            if corta in SE_INUNDA_CADA:
+                props["se_inunda_cada"] = SE_INUNDA_CADA[corta]
             if corta in OTRAS_AMENAZAS:
                 props["otras_amenazas"] = OTRAS_AMENAZAS[corta]
             if corta in NOTAS_DUDA:
@@ -426,7 +441,7 @@ def comprobar_instrumentos(limites: list[dict], tabla: dict | None = None) -> No
     malas = []
     for capa, (documento, publicado, _) in tabla.items():
         comuna = norm(COMUNA_DE_CAPA[capa])
-        fuente = {(str(a.get("N_DOC") or "").strip(), (a.get("DO") or "").strip())
+        fuente = {(str(a.get("N_DOC") or "").strip(), (a.get("DO") or a.get("DO_1") or "").strip())
                   for a in (x.get("attributes", {}) for x in limites)
                   if norm(a.get("COM")) == comuna
                   and norm(a.get("INSTRUMENT")).startswith("PLAN REGULADOR COMUNAL")}
@@ -458,7 +473,7 @@ def desde_geoide() -> list[dict]:
         "comunas_con_prc": con_prc}, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"  {len(con_prc)} comunas con plan regulador en GeoIDE")
     if INSTRUMENTO_DE_CAPA:
-        comprobar_instrumentos([x for n, feats in capas if n == "Limite_urbano" for x in feats])
+        comprobar_instrumentos([x for n, feats in capas if n.lower() == "limite_urbano" for x in feats])
     out = seleccionar_geoide(capas)
     log(f"  {len(capas)} capas, {len(out)} polígonos hídricos")
     return out
@@ -497,7 +512,14 @@ def redondear(geom: dict, decimales: int = 6) -> dict:
     def r(c):
         return ([round(v, decimales) for v in c] if isinstance(c[0], (int, float))
                 else [r(x) for x in c])
-    return {**geom, "coordinates": r(geom["coordinates"])}
+    g = {**geom, "coordinates": r(geom["coordinates"])}
+    # Al redondear, un borde muy fino puede cruzarse consigo mismo y la forma deja de ser válida.
+    s = shape(g)
+    if not s.is_valid:
+        partes = [q for q in getattr(make_valid(s), "geoms", [make_valid(s)]) if q.area]
+        s = unary_union([q for q in partes if "Polygon" in q.geom_type])
+        g = json.loads(json.dumps(mapping(s)))
+    return g
 
 
 def centroide(geom: dict) -> tuple[float, float]:

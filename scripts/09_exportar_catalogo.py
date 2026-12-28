@@ -31,7 +31,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from comun import DATA_PROC, WEB_DATA, log, procedencia  # noqa: E402
+import yaml
+
+from comun import CONFIG, DATA_PROC, REGION, WEB_DATA, log, procedencia  # noqa: E402
 
 # Documentos de puro trámite: no aportan nada a un vecino y ensucian el listado.
 RUIDO = ("01_ingreso", "03_rpt", "difusion", "difusión", "desistimiento",
@@ -57,6 +59,26 @@ def cargar_laminas() -> dict[str, list[dict]]:
                 out.setdefault(d["archivo"], [])
                 vistas = {h["pagina"] for h in out[d["archivo"]]}
                 out[d["archivo"]] += [h for h in hits if h["pagina"] not in vistas]
+    return out
+
+
+def cargar_revisadas() -> dict[str, list[dict]] | None:
+    """archivo -> páginas que una persona confirmó mirándolas. None si la región no las tiene.
+
+    Donde existe esta lista manda sobre la detección automática: se publica lo visto.
+    """
+    ruta = CONFIG / f"laminas_revisadas_{REGION}.yaml"
+    if not ruta.exists():
+        return None
+    leidas = {d["archivo"]: d for d in json.loads(
+        (DATA_PROC / "eae" / "candidatas.json").read_text(encoding="utf-8"))}
+    out: dict[str, list[dict]] = {}
+    for x in yaml.safe_load(ruta.read_text(encoding="utf-8")):
+        if x["archivo"] not in leidas:
+            raise SystemExit(f"{ruta.name}: {x['archivo']} no está entre los documentos abiertos (script 42)")
+        out.setdefault(x["archivo"], []).extend(
+            {"pagina": p, "muestra": m, "dentro": x.get("dentro"), "comunas": x.get("comunas")}
+            for p, m in x["paginas"].items())
     return out
 
 
@@ -100,6 +122,7 @@ def main() -> None:
     procs = json.loads(idx.read_text(encoding="utf-8"))
     laminas = cargar_laminas()
     geo = cargar_georreferenciadas()
+    revisadas = cargar_revisadas()
 
     comunas: dict[str, dict] = {}
     for p in procs:
@@ -111,6 +134,9 @@ def main() -> None:
                 if not util(d["archivo"]):
                     continue
                 hits = laminas.get(d["archivo"], [])
+                vistas = [{k: v for k, v in x.items() if v and k != "comunas"}
+                          for x in (revisadas or {}).get(d["archivo"], [])
+                          if not x["comunas"] or comuna in x["comunas"]]
                 entrada["documentos"].append({
                     "archivo": d["archivo"],
                     "url": d["url"],
@@ -119,7 +145,7 @@ def main() -> None:
                     "instrumento": p["instrumento"],
                     "fecha_ingreso_eae": p["fecha_ingreso"],
                     "estado_eae": p["estado"],
-                    "laminas": [{
+                    "laminas": vistas if revisadas is not None else [{
                         "pagina": h["pagina"],
                         "tipo": h.get("tipo_lamina"),
                         "cm": h.get("cm"),
@@ -173,7 +199,7 @@ def main() -> None:
         e["n_documentos"] = len(e["documentos"])
         e["n_laminas"] = sum(len(d["laminas"]) for d in e["documentos"])
         e["n_georreferenciadas"] = sum(
-            1 for d in e["documentos"] for l in d["laminas"] if l["georreferenciada"])
+            1 for d in e["documentos"] for l in d["laminas"] if l.get("georreferenciada"))
 
     orden = sorted(comunas.values(), key=lambda e: (-e["n_laminas"], e["comuna"]))
 
@@ -182,12 +208,15 @@ def main() -> None:
                "Ambiente) — expedientes de planes reguladores comunales",
         url="https://eae.mma.gob.cl/reporte-general",
         metodo="Rastreo del registro nacional, apertura de cada PDF y localización "
-               "de las páginas con cartografía de amenaza hídrica. Las páginas "
-               "marcadas son candidatas detectadas automáticamente: conviene "
-               "confirmarlas al abrirlas.",
+               "de las páginas con cartografía de amenaza hídrica. " + (
+                   "Las páginas marcadas se miraron una por una." if revisadas is not None else
+                   "Las páginas marcadas son candidatas detectadas automáticamente: conviene "
+                   "confirmarlas al abrirlas."),
         capa_evidencia="A_normativo",
-        incertidumbre="La detección de láminas es automática y puede traer falsos "
-                      "positivos. Los enlaces apuntan al documento oficial sin "
+        incertidumbre=("Se buscó por palabras y por imagen, y se puede haber pasado algún mapa. "
+                       if revisadas is not None else
+                       "La detección de láminas es automática y puede traer falsos positivos. ") +
+                      "Los enlaces apuntan al documento oficial sin "
                       "modificar: la fuente de verdad es el PDF, no este índice.",
     )
     destino = WEB_DATA / "catalogo-documentos.json"

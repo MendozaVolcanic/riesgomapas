@@ -1,9 +1,91 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 27-dic-2026, cierre de la sesión 8: v50 publicada, v51 en pull request
+## Estado al 28-dic-2026, sesión 9: v52 en `claude/s9-documentos-biobio`
 
-Main en `9eb19a0` y el sitio en **v50**, comprobado archivo por archivo contra main. Las v49 y v50 se unieron con los PR 30 y 31, aprobadas por Nicolás el 27-dic-2026.
-La v51 está en `claude/s8-guia`: pasos de SENAPRED en la guía y tres textos más claros. Unirla publica el sitio.
+La v52 está probada y en el [PR 33](https://github.com/MendozaVolcanic/riesgomapas/pull/33), a la espera del sí de Nicolás para unir. El sitio publicado sigue en v51 (`ef4d307`).
+
+### a. Todo en una pantalla
+
+| Ítem | Estado | Evidencia |
+|---|---|---|
+| Documentos del Biobío | hecho: 172 abiertos, 79 páginas con mapa, miradas una por una | `config/laminas_revisadas_biobio.yaml`, script 42, `tests/test_documentos_biobio.py` |
+| Florida, Tucapel y Alto Biobío | vueltos a mirar: Florida (2007) y Ralco (1999) tienen plan, sin zona inundable dibujada | `docs/INVENTARIO_FUENTES.md` §1.2f; originales en `data/raw/levantamiento_2026-12_portal-biobio/` |
+| Zonas sin año | de 130 quedan 7, todas del seccional El Venado (San Pedro de la Paz) | `INSTRUMENTO_DE_CAPA` e `INSTRUMENTO_LEIDO` en `scripts/geoide_*.py` |
+| Loncoche dice cada cuánto se inunda cada zona | hecho | ordenanza en el Diario Oficial del 14-ene-1991 |
+| Aviso y reintento si se corta la red al cargar | hecho | `Arranque` en `web/index.html` y `web/documentos.html` |
+| Pruebas de la v52 | celular 153, computador 302, regiones 61, sin hallazgos; pytest 334 aprobadas; datos 172, sin hallazgos altos | `D:\claude\riesgomapas\s9\v52b-*.log` |
+| Revisión de todos los mapas, capa por capa | hecha en las tres regiones, a la vista y con datos | capturas en `D:\claude\riesgomapas\s9\mapas\` y `mapas2\` |
+| Huella del satélite sin los lagos | hecho: La Araucanía de 4.303 a 3.722 ha (eran Colico y Villarrica); Ñuble, 31 ha menos sumando órbitas | `scripts/43_huella_sin_lagos.py`, `tests/test_huella_sin_lagos.py` |
+| Leyenda que no calzaba con el mapa | hecho: tonos, modelo mundial en oliva, crecidas con nombre, campamentos de lejos | `tests/auditoria_e2e.py` |
+| Sesiones viejas de riesgomapas | 13 archivadas, con todas sus ramas subidas y unidas | pedido por Nicolás el 27-dic-2026 |
+
+### b. Decisiones
+
+| # | Pregunta | Recomendación | Desde |
+|---|---|---|---|
+| 1 | Unir la v52, que publica el sitio | Sí, si las pruebas están en verde | 28-dic |
+| 2 | ¿Dónde se respalda `data/raw/`? | Un disco externo. Pesa 7,5 GB y está sólo en C:, que tiene 15 GB libres | 27-dic |
+| 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos | 25-dic |
+| 4 | ¿Quiénes son las 3 a 5 personas que prueban el visor? | Gente que esté por comprar o construir. Es lo que más falta | 26-dic |
+| 5 | ¿Quién firma las solicitudes de información? | Alguien que no trabaje en un organismo público, partiendo por Freire | 25-dic |
+| 6 | ¿Se muestra la capa de campamentos? | Dejarla apagada hasta probar con personas | 27-dic |
+| 7 | Espacio en C: | Preguntado el 27-dic, sin respuesta: no se borró nada. Lo de este proyecto que se puede volver a generar son 3,7 GB de radar en `data/processed/*/sar` | 27-dic |
+
+Las sesiones de otros proyectos no se archivan desde aquí: Nicolás eligió sólo riesgomapas. El SHOA sigue aprobado.
+
+### c. Lo aprendido
+
+- **El límite urbano no siempre es del plan que trae la zona.** Horcones habría salido de 1988 y es de 2014; Nacimiento, de 2015 y es de 2009. Hay que leer la publicación.
+- El detector de láminas perdía 1 de cada 6 mapas: los que comparten página con mucho texto. Aparecieron buscando los títulos de figura.
+- El portal de planes (`portalipt-api.minvu.cl`, región 08) resuelve en un minuto lo que se daba por perdido. Para Ñuble no se ha consultado entero.
+- **El programa nuevo puede encontrarse con la página vieja guardada.** `app.js` no puede depender de algo escrito en `index.html` sin preguntar si existe.
+- Lo que se arregla a mano en un dato publicado se pierde al volver a correr su script: pasó con Cobquecura. El arreglo va en el script.
+- Mirar los mapas encontró lo que 300 comprobaciones no veían: una inundación dibujada dentro de un lago.
+- **Qué trabó:** la fila de pruebas, ocupada por otros proyectos, y el tamaño de la sesión.
+
+### d. Problemas abiertos, por valor
+
+1. **Yungay, listo para hacer.** `x_VFAnteproyecto_Estudios_Técnicos_PRC_Yungay/Estudios Técnicos/ESTUDIO FUNDADO DE RIESGOS.pdf`, en `data/raw/levantamiento_2026-12_puntos-ciegos/nuble-araucania/eae/yungay/`. Página 50, desborde de cauce; página 52, anegamiento; página 60, barro. Una imagen por página, cuadrícula UTM 18S WGS84 cada 2 km con rótulos, y un recuadro aparte con Campanario. Modelo: `scripts/38_pinto_estudio.py`. Antes, leer qué clases toma el plan como área de riesgo, y comprobar con calles.
+2. **Quilleco**: planos propuestos con «áreas de riesgo de inundación» y cuadrícula (`04_Anteproyecto-Planos_PRC_Quilleco_1.pdf.pdf`, páginas 1 y 2). Hoy la comuna no tiene nada en el mapa.
+3. **Documentos de Ñuble**: 130, 1,6 GB, sin abrir. `python scripts/42_abrir_documentos.py --region nuble --bajar`, y seguir igual que en Biobío. Buscar también los títulos de figura.
+4. Lebu, página 64 de su estudio: desborde del río para 10 a 200 años. Contulmo, página 114. Comparar con lo que ya publica el MINVU antes de dibujar.
+5. El Venado: 7 zonas sin año. El sitio de la Municipalidad de Antuco no responde; ahí estaría su estudio de riesgo.
+6. PRICH-R: unas 1.800 ha fuera de sus comunas, con aviso. Nacimiento, 114 ha sin nombre. El límite de Quirihue.
+7. Después del script 32 en Ñuble hay que correr el 38. Después del 06 en La Araucanía, el 25: si no, Lumaco queda con el estado de otro trámite.
+8. `test_fondo_mapa.py` falla si corre después de `test_tsunami_shoa.py`. `pC_capas_se_entienden.py` se cuelga a veces.
+9. Safari en iPhone y Google Earth, sin probar.
+10. **Capas encimadas en la costa.** En Vegas de Itata (-72.839, -36.393) se juntan seis y los colores ya no se parecen a la leyenda; también en Puerto Saavedra y Galvarino. Decidir cuáles se prenden solas.
+11. Estudio del Itata: la mancha termina en recta al este y al sur (-36.411) sin avisar. Confirmar si es el límite del estudio y decirlo, como en el tsunami.
+12. Modelo mundial: pinta ríos fuera de la región (23.000 a 28.000 ha en La Araucanía). Recortarlo al límite en el script 02.
+13. Puerto Saavedra (-73.4005, -38.7946): la zona del plan tiene forma de U y deja parte de la costanera sin color. Comparar con el plano original.
+14. Los pesos de las capas se calcularon con la huella que incluía los lagos. Volver a medir.
+15. Sin mapa y sin nada que enlazar: Padre Las Casas, San Carlos, Victoria, Coihueco, Freire, San Ignacio, Florida, Tucapel y Alto Biobío.
+
+### e. Cerrado, no rehacer
+
+- Los documentos del Biobío, y los planes de Florida, Ralco y los límites urbanos de Tucapel.
+- Lo cerrado en los bloques anteriores sigue cerrado.
+
+### f. Prompt para la próxima sesión
+
+```
+Título: 10 Riesgomapas: coordinadora
+Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
+1. Verifica: git status -sb; git fetch; gh pr list; qué versión responde https://mendozavolcanic.github.io/riesgomapas/sw.js.
+2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
+3. Si el pull request de la v52 sigue abierto, pregunta por él. Si ya se unió, trabaja en una rama nueva desde main.
+4. Pregunta por las decisiones de b que sigan sin respuesta.
+5. Sigue con d, en orden, partiendo por Yungay.
+Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
+git add por archivo; navegador por la fila de CPU, sin tocar web/ mientras corre. No enviar solicitudes ni mensajes a terceros.
+```
+
+---
+
+## Histórico. Estado al 27-dic-2026, cierre de la sesión 8: v51 publicada
+
+Main en `ef4d307` y el sitio en **v51**, comprobado archivo por archivo contra main y en un navegador. Las v49, v50 y v51 se unieron con los PR 30, 31 y 32, aprobadas por
+Nicolás el 27-dic-2026. Este párrafo está en `claude/s9-documentos-biobio`, un paso por delante de main: súbelo con el próximo pull request.
 
 ### a. Todo en una pantalla
 
@@ -18,8 +100,8 @@ La v51 está en `claude/s8-guia`: pasos de SENAPRED en la guía y tres textos m�
 | Pruebas de la v49 | celular 141, computador 278, regiones 61, pytest 316, sin fallas; datos sin hallazgos altos | `D:\claude\riesgomapas\s8\*.log` |
 | Crecida del Itata de junio de 2015 | publicada, v50 | `scripts/41_crecida_itata.py`: Coelemu 457 ha, Trehuaco 367 ha, ±30 m |
 | Pruebas de la v50 | celular 142, computador 280, regiones 61, sin hallazgos. pytest completo aprobado; la prueba que pide el censo se repitió con él y pasó | `D:\claude\riesgomapas\s8\v50-*.log` |
-| Pasos cortos si el agua sube, y si tiembla en la costa | v51, `claude/s8-guia` | `web/que-hacer.html`, con el texto de senapred.cl leído el 27-dic-2026 |
-| Portada, documentos y cifras de gente, con palabras más claras | v51 | |
+| Pasos cortos si el agua sube, y si tiembla en la costa | publicado, v51 | `web/que-hacer.html`, con el texto de senapred.cl leído el 27-dic-2026 |
+| Portada, documentos y cifras de gente, con palabras más claras | publicado, v51 | |
 | Pruebas de la v51 | celular 142, computador 280, regiones 61, sin hallazgos; pytest 318 aprobadas | `D:\claude\riesgomapas\s8\v51-*.log` |
 
 Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\v50\`.
@@ -28,8 +110,7 @@ Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\
 
 | # | Pregunta | Estado o recomendación | Desde |
 |---|---|---|---|
-| 1 | Publicar la v49 y la v50 | **Aprobado por Nicolás el 27-dic-2026 y hecho** | 27-dic |
-| 2 | ¿Se publica la v51? | Sí | 27-dic |
+| 1 | Publicar la v49, la v50 y la v51 | **Aprobado por Nicolás el 27-dic-2026 y hecho** | 27-dic |
 | 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos | 25-dic |
 | 4 | ¿Quiénes son las 3 a 5 personas que prueban el visor? | Gente que esté por comprar o construir. Es lo que más falta | 26-dic |
 | 5 | ¿Quién firma las solicitudes de información? | Alguien que no trabaje en un organismo público, partiendo por Freire | 25-dic |
@@ -73,7 +154,7 @@ Título: 9 Riesgomapas: coordinadora
 Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
 1. Verifica: git status -sb; git fetch; gh pr list; qué versión responde https://mendozavolcanic.github.io/riesgomapas/sw.js.
 2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
-3. Si el pull request de claude/s8-guia (v51) sigue abierto, pide el sí para unirlo y comprueba la v51 publicada.
+3. Sigue en la rama claude/s9-documentos-biobio, que parte de main.
 4. Pregunta por las decisiones de b que sigan sin respuesta.
 5. Sigue con d, en orden.
 Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;

@@ -242,6 +242,32 @@ EXCLUIDAS_GEOIDE: set[tuple[str, str, str]] = {
     ("PRC_Nacimiento_Area_de_riesgo", "", ""),
 }
 PALABRAS_EXTRA = ("DRENAJE",)
+
+# Capas sin fecha propia (27-dic-2026). El documento sale del límite urbano del mismo plan en
+# GeoIDE, y coincide con el portal oficial de planes (portalipt.minvu.cl). El 06 lo vuelve a
+# comparar en cada corrida.
+#
+# Trampa: PRC_Nacimiento trae DO = 28-04-2015, que es el decreto 1626 y sólo deja sin efecto
+# expropiaciones. La zona de riesgo por inundación es del plan de 2009: lo dice la memoria de su
+# modificación («área de riesgo de inundación definida por el PRC vigente»).
+_LU = "según el límite urbano del mismo plan y el portal oficial de planes"
+INSTRUMENTO_DE_CAPA: dict[str, tuple[str, str, str]] = {
+    "PRC_Antuco_Area_de_riesgo": ("Resolución 253", "20/03/2013", _LU),
+    "PRC_Coronel_Area_de_riesgo": ("Decreto 2465", "22/04/2013", _LU),
+    "PRC_Hualqui_Area_de_riesgo": ("Decreto 1495", "25/03/2017", _LU),
+    "PRC_Laja_Area_de_riesgo": ("Resolución 106", "16/10/2008", _LU),
+    "PRC_Nacimiento": ("Resolución 15", "13/07/2009", _LU),
+}
+
+# El límite urbano de Horcones dice 1988, que es el plan original. Las áreas de riesgo llegaron
+# con la modificación de 2014: se leyó en la publicación (portal, instrumento 870) y sus nombres
+# son los de la leyenda del plano MH-02. El seccional El Venado, de San Pedro de la Paz, no está
+# en el portal: esas 7 zonas siguen sin año.
+INSTRUMENTO_LEIDO: dict[str, tuple[str, str, str]] = {
+    "PRC_Arauco_Area_de_riesgo": (
+        "Modificación del Plan Regulador Comunal de Arauco, Área Urbana Horcones, Resolución 110, "
+        "Diario Oficial del 02/10/2014", "02/10/2014", "aprueba el plano MH-02, con sus áreas de riesgo"),
+}
 REPETIDOS_UNA_VEZ = True
 
 _MISMA = "la misma área está en GeoIDE, con el código escrito de otro modo"

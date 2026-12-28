@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/biobio/riesgomapas-biobio.gpkg",
- "gpkg_kb": 3256,
- "sha256": "02e952e75f7cebf7890929a40e004434e76c07425db98ef5f380258c5c797ae5",
+ "gpkg_kb": 3300,
+ "sha256": "ed56bf9a0bef0922287074a796637d9cc2e177fc3b54a9acf9ae0cf15e9382ba",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 614,
    "geojson": "data/biobio/areas-riesgo-inundacion.geojson",
    "kml": "descargas/biobio/a_plan_regulador.kml",
-   "kml_kb": 2709
+   "kml_kb": 2745
   },
   {
    "capa": "b_huella_satelite",

@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/riesgomapas-la-araucania.gpkg",
- "gpkg_kb": 2636,
- "sha256": "3d345e9571aeacd8cf8273e36cb3bd38cae1b7d32d073181cfc2b74cd347ea88",
+ "gpkg_kb": 2516,
+ "sha256": "9164848e0b731b3b0e69343f4591f95971591feca5af2af2aa6f1bbb0975bfe6",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 171,
    "geojson": "data/araucania/areas-riesgo-inundacion.geojson",
    "kml": "descargas/a_plan_regulador.kml",
-   "kml_kb": 1134
+   "kml_kb": 815
   },
   {
    "capa": "a_trazado_nuestro",
@@ -34,10 +34,10 @@
    "capa": "b_huella_satelite",
    "titulo": "Agua vista por satélite: 03-08-2026, 04-08-2026",
    "evidencia": "B, observado",
-   "elementos": 890,
+   "elementos": 768,
    "geojson": "data/araucania/sar/huella-observada.geojson",
    "kml": "descargas/b_huella_satelite.kml",
-   "kml_kb": 2255
+   "kml_kb": 1929
   },
   {
    "capa": "d_puntos_criticos",
