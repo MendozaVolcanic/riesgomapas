@@ -55,6 +55,10 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
+from shapely import make_valid
+from shapely.geometry import mapping, shape
+from shapely.ops import unary_union
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from comun import (  # noqa: E402
@@ -355,7 +359,7 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
                 "sector": (a.get("LOCALIDAD") or a.get("LOC") or a.get("SECTOR") or "").strip() or None,
                 "zona": (a.get("ZONA") or "").strip() or None,
                 "nombre": (nom or "").strip() or None,
-                "clasificacion": (nom or "").strip() if base.startswith("NOM") else
+                "clasificacion": (nom or "").strip() if base.startswith(("NOM", "memoria")) else
                                  f"{(a.get('ZONA') or '').strip()} ({base})",
                 "usos_prohibidos": (a.get("UPROH") or a.get("UPROM") or "").strip() or None,
                 "usos_permitidos": (a.get("UPERM") or "").strip() or None,
@@ -508,7 +512,14 @@ def redondear(geom: dict, decimales: int = 6) -> dict:
     def r(c):
         return ([round(v, decimales) for v in c] if isinstance(c[0], (int, float))
                 else [r(x) for x in c])
-    return {**geom, "coordinates": r(geom["coordinates"])}
+    g = {**geom, "coordinates": r(geom["coordinates"])}
+    # Al redondear, un borde muy fino puede cruzarse consigo mismo y la forma deja de ser válida.
+    s = shape(g)
+    if not s.is_valid:
+        partes = [q for q in getattr(make_valid(s), "geoms", [make_valid(s)]) if q.area]
+        s = unary_union([q for q in partes if "Polygon" in q.geom_type])
+        g = json.loads(json.dumps(mapping(s)))
+    return g
 
 
 def centroide(geom: dict) -> tuple[float, float]:

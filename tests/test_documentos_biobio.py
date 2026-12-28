@@ -69,3 +69,13 @@ def test_se_cae_si_el_limite_urbano_deja_de_respaldar_el_anio(monkeypatch):
     lim[0]["attributes"]["DO_1"] = "01/01/1990"
     with pytest.raises(SystemExit):
         m06.comprobar_instrumentos(lim, biobio.INSTRUMENTO_DE_CAPA)
+
+
+@pytest.mark.parametrize("region", ["araucania", "nuble", "biobio"])
+def test_ninguna_area_de_riesgo_queda_con_la_forma_rota(region):
+    """Al redondear, un borde fino se cruzaba consigo mismo (28-dic-2026)."""
+    from shapely.geometry import shape
+    ruta = RAIZ / "web/data" / region / "areas-riesgo-inundacion.geojson"
+    malas = [f["properties"]["comuna"] for f in json.loads(ruta.read_text(encoding="utf-8"))["features"]
+             if not shape(f["geometry"]).is_valid]
+    assert malas == []

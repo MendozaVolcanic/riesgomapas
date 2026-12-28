@@ -220,7 +220,8 @@ function renderDescargas(d) {
 }
 
 async function inicio() {
-  if (!Arranque.sigue()) return;
+  // Con una copia vieja de la página y el programa nuevo, Arranque no existe: no puede botar todo.
+  if (typeof Arranque !== 'undefined' && !Arranque.sigue()) return;
   // Se registra antes de saber la región: quien duda y se va igual queda con la página.
   registrarServiceWorker();
   const id = await Region.elegida;

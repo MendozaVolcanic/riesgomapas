@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/biobio/riesgomapas-biobio.gpkg",
- "gpkg_kb": 3288,
- "sha256": "0ea21b8e785c8b394b7b2da374c611174fb582da7168a1a315d5ebfda3a5925b",
+ "gpkg_kb": 3300,
+ "sha256": "ed56bf9a0bef0922287074a796637d9cc2e177fc3b54a9acf9ae0cf15e9382ba",
  "capas": [
   {
    "capa": "a_plan_regulador",
