@@ -2,7 +2,7 @@
 
 ## Estado al 28-dic-2026, sesión 9: v52 en `claude/s9-documentos-biobio`
 
-@@ESTADO@@
+La v52 está probada y en el [PR 33](https://github.com/MendozaVolcanic/riesgomapas/pull/33), a la espera del sí de Nicolás para unir. El sitio publicado sigue en v51 (`ef4d307`).
 
 ### a. Todo en una pantalla
 
@@ -13,7 +13,10 @@
 | Zonas sin año | de 130 quedan 7, todas del seccional El Venado (San Pedro de la Paz) | `INSTRUMENTO_DE_CAPA` e `INSTRUMENTO_LEIDO` en `scripts/geoide_*.py` |
 | Loncoche dice cada cuánto se inunda cada zona | hecho | ordenanza en el Diario Oficial del 14-ene-1991 |
 | Aviso y reintento si se corta la red al cargar | hecho | `Arranque` en `web/index.html` y `web/documentos.html` |
-| Pruebas de la v52 | @@PRUEBAS@@ | `D:\claude\riesgomapas\s9\v52-*.log` |
+| Pruebas de la v52 | celular 153, computador 302, regiones 61, sin hallazgos; pytest 334 aprobadas; datos 172, sin hallazgos altos | `D:\claude\riesgomapas\s9\v52b-*.log` |
+| Revisión de todos los mapas, capa por capa | hecha en las tres regiones, a la vista y con datos | capturas en `D:\claude\riesgomapas\s9\mapas\` y `mapas2\` |
+| Huella del satélite sin los lagos | hecho: La Araucanía de 4.303 a 3.722 ha (eran Colico y Villarrica); Ñuble, 31 ha menos sumando órbitas | `scripts/43_huella_sin_lagos.py`, `tests/test_huella_sin_lagos.py` |
+| Leyenda que no calzaba con el mapa | hecho: tonos, modelo mundial en oliva, crecidas con nombre, campamentos de lejos | `tests/auditoria_e2e.py` |
 | Sesiones viejas de riesgomapas | 13 archivadas, con todas sus ramas subidas y unidas | pedido por Nicolás el 27-dic-2026 |
 
 ### b. Decisiones
@@ -35,6 +38,9 @@ Las sesiones de otros proyectos no se archivan desde aquí: Nicolás eligió só
 - **El límite urbano no siempre es del plan que trae la zona.** Horcones habría salido de 1988 y es de 2014; Nacimiento, de 2015 y es de 2009. Hay que leer la publicación.
 - El detector de láminas perdía 1 de cada 6 mapas: los que comparten página con mucho texto. Aparecieron buscando los títulos de figura.
 - El portal de planes (`portalipt-api.minvu.cl`, región 08) resuelve en un minuto lo que se daba por perdido. Para Ñuble no se ha consultado entero.
+- **El programa nuevo puede encontrarse con la página vieja guardada.** `app.js` no puede depender de algo escrito en `index.html` sin preguntar si existe.
+- Lo que se arregla a mano en un dato publicado se pierde al volver a correr su script: pasó con Cobquecura. El arreglo va en el script.
+- Mirar los mapas encontró lo que 300 comprobaciones no veían: una inundación dibujada dentro de un lago.
 - **Qué trabó:** la fila de pruebas, ocupada por otros proyectos, y el tamaño de la sesión.
 
 ### d. Problemas abiertos, por valor
@@ -48,7 +54,12 @@ Las sesiones de otros proyectos no se archivan desde aquí: Nicolás eligió só
 7. Después del script 32 en Ñuble hay que correr el 38. Después del 06 en La Araucanía, el 25: si no, Lumaco queda con el estado de otro trámite.
 8. `test_fondo_mapa.py` falla si corre después de `test_tsunami_shoa.py`. `pC_capas_se_entienden.py` se cuelga a veces.
 9. Safari en iPhone y Google Earth, sin probar.
-10. Sin mapa y sin nada que enlazar: Padre Las Casas, San Carlos, Victoria, Coihueco, Freire, San Ignacio, Florida, Tucapel y Alto Biobío.
+10. **Capas encimadas en la costa.** En Vegas de Itata (-72.839, -36.393) se juntan seis y los colores ya no se parecen a la leyenda; también en Puerto Saavedra y Galvarino. Decidir cuáles se prenden solas.
+11. Estudio del Itata: la mancha termina en recta al este y al sur (-36.411) sin avisar. Confirmar si es el límite del estudio y decirlo, como en el tsunami.
+12. Modelo mundial: pinta ríos fuera de la región (23.000 a 28.000 ha en La Araucanía). Recortarlo al límite en el script 02.
+13. Puerto Saavedra (-73.4005, -38.7946): la zona del plan tiene forma de U y deja parte de la costanera sin color. Comparar con el plano original.
+14. Los pesos de las capas se calcularon con la huella que incluía los lagos. Volver a medir.
+15. Sin mapa y sin nada que enlazar: Padre Las Casas, San Carlos, Victoria, Coihueco, Freire, San Ignacio, Florida, Tucapel y Alto Biobío.
 
 ### e. Cerrado, no rehacer
 
