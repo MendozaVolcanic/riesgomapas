@@ -796,8 +796,8 @@ function bloqueExpuesta(c) {
   const n = (x) => x.toLocaleString('es-CL');
   const items = filas.map(({ capa, v }) => {
     const p = v.personas;
-    const partes = [`<strong>${cifraCentral(p.reparto)}</strong> personas; entre
-      ${n(p.dentro)} y ${n(p.cualquier)} según cómo se cuente.`];
+    const partes = [`<strong>${cifraCentral(p.reparto)}</strong> personas. Podrían
+      ser desde ${n(p.dentro)} hasta ${n(p.cualquier)}: el censo cuenta por manzana, no por casa.`];
     if (v.reparto_con_borde) {
       const [lo, hi] = v.reparto_con_borde;
       partes.push(`Si el borde que dibujamos se corre en su error

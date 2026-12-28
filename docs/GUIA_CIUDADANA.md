@@ -161,6 +161,17 @@ ocultaron hay que reclamarlo dentro del año. Pide el certificado y pregunta
   Son los documentos que dicen qué hace tu comuna en una emergencia. Muchos están
   publicados en el sitio del municipio; si no, se pueden pedir por Transparencia.
 
+### Qué hacer si el agua sube, y si tiembla fuerte en la costa
+
+Resumen de lo que recomienda SENAPRED, sin agregar nada.
+
+- **Río, estero o canal** [F26]: alejarse hacia zonas más altas; evacuar de inmediato si la autoridad lo pide; si no se puede salir,
+  subir a los pisos de arriba; no cruzar puentes ni pasarelas sobre cursos desbordados; no conducir por calles ni pasos bajo
+  nivel inundados; cortar luz, gas y agua si es posible; avisar al 132 o al 133 sin exponerse; no dejar animales encerrados ni amarrados.
+- **Tsunami** [F27]: si un sismo dificulta mantenerse en pie, o el mar se retira de forma inusual, ir de inmediato a terreno
+  elevado, un Punto de Encuentro o un Área de Seguridad; en rutas urbanas, a pie; alejarse de desembocaduras y no cruzar esteros ni ríos;
+  sólo como segunda alternativa, subir en un edificio de al menos ocho pisos; volver cuando la autoridad lo indique.
+
 ### Las alertas
 
 - **SENAPRED** declara los estados de alerta y los difunde a la población, sobre
@@ -462,6 +473,8 @@ y respondieron con código 200, salvo donde se dice otra cosa.
 | F12 | SUBTEL, Sistema de Alerta de Emergencia | https://www.subtel.gob.cl/sae/ | 2026-12-06 |
 | F13 | SENAPRED, Alertas (contenido cargado con JavaScript; leído en navegador) | https://senapred.cl/alertas/ | 2026-12-06 |
 | F14 | Gobierno de Chile, consejos para enfrentar la emergencia climática (números 131, 132, 133) | https://www.gob.cl/noticias/consejos-para-enfrentar-emergencia-climatica/ | 2026-12-06 |
+| F26 | SENAPRED, Inundaciones: recomendaciones | https://senapred.cl/inundaciones/ | 2026-12-27 |
+| F27 | SENAPRED, Tsunami: recomendaciones | https://senapred.cl/tsunami/ | 2026-12-27 |
 | F15 | ChileAtiende, Ficha Básica de Emergencia (FIBE) | https://www.chileatiende.gob.cl/fichas/89601-ficha-basica-de-emergencia-fibe | 2026-12-06 |
 | F16 | Ministerio de Desarrollo Social y Familia, Sistema de Información Social en Emergencias | https://sise.gob.cl/ | 2026-12-06 |
 | F17 | ChileAtiende, Bono de Recuperación | https://www.chileatiende.gob.cl/fichas/121985-bono-de-recuperacion | 2026-12-06 |

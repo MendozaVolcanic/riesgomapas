@@ -176,7 +176,7 @@ function render(filtro = '') {
   const totDoc = comunas.reduce((a, c) => a + c.n_documentos + c.nuevos.length, 0);
   $('#resumen').textContent =
     `${comunas.length} ${comunas.length === 1 ? 'comuna' : 'comunas'} · ${totDoc} documentos · ${
-      REGION.laminas_buscadas ? `${totLam} mapas de inundación` : 'falta abrirlos para buscar mapas de inundación'}`;
+      REGION.laminas_buscadas ? `${totLam} mapas de inundación` : 'todavía no los abrimos: no sabemos cuáles traen un mapa de inundación'}`;
 
   if (!comunas.length) {
     cont.innerHTML = `<p class="nota">No hay documentos indexados para esa comuna.
