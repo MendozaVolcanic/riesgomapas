@@ -4004,6 +4004,7 @@ function esconderCapasQueNoHay() {
 }
 
 async function inicio() {
+  if (!Arranque.sigue()) return;
   // Los controles se enlazan ANTES de esperar los datos.
   //
   // `cargarDatos` baja del orden de 3,7 MB de GeoJSON. En 3G eso es más de un

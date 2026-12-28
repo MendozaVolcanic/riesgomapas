@@ -298,6 +298,33 @@ def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str)
         ctx.close()
     ver("con todo cargado no aparece el aviso", page.locator(".incompleta").count() == 0)
 
+    # Primera visita y la red se corta al bajar un programa: la página avisa y vuelve a intentar sola.
+    for hoja, programa, listo in (("index.html", "app.js", "!!estado.puntos"), ("index.html", "regiones.js", "!!estado.puntos"),
+                                  ("documentos.html", "catalogo.js", "!!CATALOGO")):
+        ctx = page.context.browser.new_context(service_workers="block")
+        try:
+            p2, cortes = ctx.new_page(), []
+            p2.route(f"**/{programa}", lambda r: (cortes.append(1), r.abort())[1] if not cortes else r.continue_())
+            p2.goto(f"{base}/{hoja}?region=biobio", wait_until="domcontentloaded")
+            p2.wait_for_selector("#aviso-arranque button", timeout=10000)
+            t = p2.locator("#aviso-arranque").inner_text()
+            p2.wait_for_function("() => !document.querySelector('#aviso-arranque') && typeof "
+                                 + ("CATALOGO" if hoja == "documentos.html" else "REGION") + f" !== 'undefined' && {listo}", timeout=60000)
+            ver(f"si se corta {programa} en {hoja}, avisa y se recupera", "Se cortó la conexión" in t and len(cortes) == 1, t)
+        finally:
+            ctx.close()
+    # Y si no vuelve, deja de recargar y queda el botón.
+    ctx = page.context.browser.new_context(service_workers="block")
+    try:
+        p2, cortes = ctx.new_page(), []
+        p2.route("**/app.js", lambda r: (cortes.append(1), r.abort())[1])
+        p2.goto(f"{base}/index.html?region=biobio", wait_until="domcontentloaded")
+        p2.wait_for_function("() => /Revisa tu señal/.test(document.querySelector('#aviso-arranque')?.innerText)", timeout=60000)
+        p2.wait_for_timeout(5000)
+        ver("sin red deja de recargar sola y queda el botón", len(cortes) == 3 and p2.locator("#aviso-arranque button").is_visible(), len(cortes))
+    finally:
+        ctx.close()
+
     # 4. Lo que promete el botón del ejemplo es lo que responde.
     ir("nuble")
     r = page.evaluate("() => EJEMPLOS.nuble.map(([t, x, y]) => [t, evaluar(x, y).decide, aguaEn(x, y)])")
