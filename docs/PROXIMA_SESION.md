@@ -3,7 +3,7 @@
 ## Estado al 27-dic-2026, cierre de la sesión 8: v51 publicada
 
 Main en `ef4d307` y el sitio en **v51**, comprobado archivo por archivo contra main y en un navegador. Las v49, v50 y v51 se unieron con los PR 30, 31 y 32, aprobadas por
-Nicolás el 27-dic-2026. Este párrafo está en `claude/s8-guia`, un commit por delante de main: súbelo con el próximo pull request.
+Nicolás el 27-dic-2026. Este párrafo está en `claude/s9-documentos-biobio`, un paso por delante de main: súbelo con el próximo pull request.
 
 ### a. Todo en una pantalla
 
@@ -72,7 +72,7 @@ Título: 9 Riesgomapas: coordinadora
 Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
 1. Verifica: git status -sb; git fetch; gh pr list; qué versión responde https://mendozavolcanic.github.io/riesgomapas/sw.js.
 2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
-3. Sigue en la rama claude/s8-guia o abre una nueva desde ella.
+3. Sigue en la rama claude/s9-documentos-biobio, que parte de main.
 4. Pregunta por las decisiones de b que sigan sin respuesta.
 5. Sigue con d, en orden.
 Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
