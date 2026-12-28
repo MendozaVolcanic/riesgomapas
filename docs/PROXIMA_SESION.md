@@ -1,9 +1,9 @@
 # Continuar riesgomapas: prompt para la próxima sesión
 
-## Estado al 27-dic-2026, cierre de la sesión 8: v50 publicada, v51 en pull request
+## Estado al 27-dic-2026, cierre de la sesión 8: v51 publicada
 
-Main en `9eb19a0` y el sitio en **v50**, comprobado archivo por archivo contra main. Las v49 y v50 se unieron con los PR 30 y 31, aprobadas por Nicolás el 27-dic-2026.
-La v51 está en `claude/s8-guia`: pasos de SENAPRED en la guía y tres textos más claros. Unirla publica el sitio.
+Main en `ef4d307` y el sitio en **v51**, comprobado archivo por archivo contra main y en un navegador. Las v49, v50 y v51 se unieron con los PR 30, 31 y 32, aprobadas por
+Nicolás el 27-dic-2026. Este párrafo está en `claude/s8-guia`, un commit por delante de main: súbelo con el próximo pull request.
 
 ### a. Todo en una pantalla
 
@@ -18,8 +18,8 @@ La v51 está en `claude/s8-guia`: pasos de SENAPRED en la guía y tres textos m�
 | Pruebas de la v49 | celular 141, computador 278, regiones 61, pytest 316, sin fallas; datos sin hallazgos altos | `D:\claude\riesgomapas\s8\*.log` |
 | Crecida del Itata de junio de 2015 | publicada, v50 | `scripts/41_crecida_itata.py`: Coelemu 457 ha, Trehuaco 367 ha, ±30 m |
 | Pruebas de la v50 | celular 142, computador 280, regiones 61, sin hallazgos. pytest completo aprobado; la prueba que pide el censo se repitió con él y pasó | `D:\claude\riesgomapas\s8\v50-*.log` |
-| Pasos cortos si el agua sube, y si tiembla en la costa | v51, `claude/s8-guia` | `web/que-hacer.html`, con el texto de senapred.cl leído el 27-dic-2026 |
-| Portada, documentos y cifras de gente, con palabras más claras | v51 | |
+| Pasos cortos si el agua sube, y si tiembla en la costa | publicado, v51 | `web/que-hacer.html`, con el texto de senapred.cl leído el 27-dic-2026 |
+| Portada, documentos y cifras de gente, con palabras más claras | publicado, v51 | |
 | Pruebas de la v51 | celular 142, computador 280, regiones 61, sin hallazgos; pytest 318 aprobadas | `D:\claude\riesgomapas\s8\v51-*.log` |
 
 Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\v50\`.
@@ -28,8 +28,7 @@ Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\
 
 | # | Pregunta | Estado o recomendación | Desde |
 |---|---|---|---|
-| 1 | Publicar la v49 y la v50 | **Aprobado por Nicolás el 27-dic-2026 y hecho** | 27-dic |
-| 2 | ¿Se publica la v51? | Sí | 27-dic |
+| 1 | Publicar la v49, la v50 y la v51 | **Aprobado por Nicolás el 27-dic-2026 y hecho** | 27-dic |
 | 3 | Token de GitHub en `settings.json` y seis copias | Revocarlo él en GitHub, y después sacarlo de los archivos | 25-dic |
 | 4 | ¿Quiénes son las 3 a 5 personas que prueban el visor? | Gente que esté por comprar o construir. Es lo que más falta | 26-dic |
 | 5 | ¿Quién firma las solicitudes de información? | Alguien que no trabaje en un organismo público, partiendo por Freire | 25-dic |
@@ -73,7 +72,7 @@ Título: 9 Riesgomapas: coordinadora
 Retoma riesgomapas (C:\Users\nmend\OneDrive\Escritorio\claude\Volcanologia\riesgomapas) como sesión principal y coordinadora.
 1. Verifica: git status -sb; git fetch; gh pr list; qué versión responde https://mendozavolcanic.github.io/riesgomapas/sw.js.
 2. Lee CLAUDE.md, REGLAS.md y el primer bloque de docs/PROXIMA_SESION.md.
-3. Si el pull request de claude/s8-guia (v51) sigue abierto, pide el sí para unirlo y comprueba la v51 publicada.
+3. Sigue en la rama claude/s8-guia o abre una nueva desde ella.
 4. Pregunta por las decisiones de b que sigan sin respuesta.
 5. Sigue con d, en orden.
 Reglas: capas nunca se fusionan; ningún número sin su error; data/raw no se modifica; sin guiones largos; español de Chile con tú;
