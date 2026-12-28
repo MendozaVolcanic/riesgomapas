@@ -122,7 +122,7 @@ const NOMBRE_ARCHIVO = {
   'sar/huella-observada.geojson': 'el agua que vio el satélite', 'sar/cobertura-sar.geojson': 'por dónde pasó el satélite',
   'gore/amenaza-inundacion.geojson': 'el modelo regional', 'jrc/rp100.geojson': 'el modelo mundial',
   'calles-anegadas.geojson': 'las calles que se anegan', 'campamentos-inundacion.geojson': 'los campamentos',
-  'zonas-dga.geojson': 'el estudio de la DGA', 'estudio-andalien.geojson': 'el estudio del río Andalién',
+  'zonas-dga.geojson': 'el estudio de la DGA', 'estudio-andalien.geojson': 'el estudio del río Andalién', 'estudio-itata.geojson': 'el estudio del río Itata',
   'tsunami-shoa.geojson': 'las cartas de tsunami', 'registros-vecinos.geojson': 'los desbordes de la región vecina',
   'territorio/comunas.geojson': 'los límites de las comunas',
 };
@@ -197,7 +197,8 @@ async function cargarDatos() {
     // Registros de SENAPRED de las otras regiones, a menos de 1,5 km del límite (script 37).
     opcional('registros-vecinos.geojson'),
     // Crecida de 100 años calculada para un río (script 36). Trae la mancha y el área estudiada.
-    opcional('estudio-andalien.geojson'),
+    // En Ñuble, una crecida que ocurrió, recalculada (script 41). Una región tiene a lo más uno.
+    opcional(['estudio-andalien.geojson', 'estudio-itata.geojson'].find(tiene)),
     // Cartas de tsunami del SHOA: hasta dónde entraría el mar y con qué profundidad, según su modelo.
     opcional('tsunami-shoa.geojson'),
     // Mar, lagos y ríos anchos (script 40). No es evidencia: avisa que el punto cayó en el agua.
@@ -645,7 +646,8 @@ function evaluar(lon, lat) {
     nivel = 'medio';
     decide = 'campamento';
     titulo = 'Estás en un campamento que el catastro del MINVU ubica en área de riesgo por inundación';
-  } else if (tsunami.length) {
+  } else if (tsunami.length && !(estudio?.dentro && estudio.f.properties.caso)) {
+    // Una crecida que ya ocurrió (el Itata en 2015) va antes: para quien compra pesa más que un caso extremo.
     // Un modelo hecho para este lugar por el servicio a cargo. Medio, igual que el estudio de un río.
     nivel = 'medio';
     decide = 'tsunami';
@@ -656,7 +658,9 @@ function evaluar(lon, lat) {
     // agua medida o una norma.
     nivel = 'medio';
     decide = 'estudio';
-    titulo = `Un estudio calculó que una crecida grande del río ${estudio.f.properties.rio} llega hasta acá`;
+    titulo = estudio.f.properties.caso
+      ? `Un estudio calcula que el río ${estudio.f.properties.rio} pudo llegar hasta acá en ${estudio.f.properties.caso}`
+      : `Un estudio calculó que una crecida grande del río ${estudio.f.properties.rio} llega hasta acá`;
   } else if (en(RADIOS.medio).length >= 1) {
     nivel = 'medio';
     decide = 'registros';
@@ -869,7 +873,7 @@ function bloqueComuna(c) {
     tiene.push(`un plano propuesto para ${listaEnEspanol(c.planos_sin_agua.map(esc))} que no trae
                 ninguna zona ligada al agua. Eso no significa que no se inunde`);
   }
-  if (c.estudio_rio) tiene.push(`un estudio de 2015 que calcula una crecida del río ${esc(c.estudio_rio)}, sin efecto legal y sólo a sus orillas`);
+  if (c.estudio_rio) tiene.push(`un estudio que calcula una crecida del río ${esc(c.estudio_rio)}, sin efecto legal y sólo a sus orillas`);
   if (c.zonas_dga) tiene.push('una zona de riesgo de inundación en un estudio de la DGA, sin efecto legal');
   if (c.poligonos_vectorizados_por_nosotros) {
     tiene.push(`${c.poligonos_vectorizados_por_nosotros} zonas que
@@ -1091,6 +1095,12 @@ function razonHtml(res) {
 /** La crecida que calculó un estudio para un río: qué caso, de cuándo y qué no cubre. */
 function fraseEstudio(res) {
   const p = res.estudio.f.properties;
+  if (p.caso) {
+    return `El Ministerio de Obras Públicas recalculó en ${esc(p.anio)} la crecida del río ${esc(p.rio)} de <strong>${esc(p.caso)}</strong>, y este punto
+            queda adentro. Probó dos casos, porque no se sabe cuán abierta estaba la barra de arena de la desembocadura: acá el agua
+            llega en al menos uno de los dos. Es un cálculo, no agua medida, y el borde que dibujamos tiene
+            ±${esc(num(p.error_m))} m de error.`;
+  }
   return `El Instituto Nacional de Hidráulica calculó en ${esc(p.anio)} hasta dónde llegaría una crecida
           del río ${esc(p.rio)} muy grande, que ocurre en promedio <strong>una vez cada 100 años</strong> y puede pasar
           cualquier año. Este punto queda adentro. Probó dos casos: con las defensas que había en 2015 y con todas las que estaban proyectadas. Acá el agua llega
@@ -1370,7 +1380,8 @@ function filasFuentes(res, c) {
   if (res.estudio) {
     const { anio } = res.estudio.f.properties;
     const rio = `Estudio del río ${res.estudio.f.properties.rio}`;
-    if (res.estudio.dentro) pon('si', rio, 'Calcula que una crecida muy grande llega hasta acá', anio);
+    const { caso } = res.estudio.f.properties;
+    if (res.estudio.dentro) pon('si', rio, caso ? `Calcula que en ${caso} el agua pudo llegar hasta acá` : 'Calcula que una crecida muy grande llega hasta acá', anio);
     else if (res.estudio.borde != null) pon('duda', rio, 'Justo en el borde de la crecida que calcula', anio);
     else pon('no', rio, 'La crecida muy grande que calcula no llega a este punto', anio);
   }
@@ -1430,7 +1441,8 @@ function enSimple(res) {
     sin_amenaza: 'Puede ser por el agua o por otra cosa. Pregúntalo en la municipalidad antes de decidir.',
     borde: 'El mapa no alcanza a distinguir si este lugar queda adentro o afuera. Lo prudente es tratarlo como si quedara adentro.',
     tsunami: 'Es para un caso extremo, pero conviene saberlo antes de comprar o construir en la costa.',
-    estudio: 'Es un cálculo para una crecida muy grande. Es una buena razón para preguntar antes de firmar.',
+    estudio: res.estudio?.f.properties.caso ? 'Es un cálculo de una crecida que ya ocurrió. Pregunta a los vecinos hasta dónde llegó el agua ese año.'
+      : 'Es un cálculo para una crecida muy grande. Es una buena razón para preguntar antes de firmar.',
     dga: 'Es una pista, no una prueba. Pregunta más antes de decidir.',
     propuesta: 'Todavía no obliga a nadie, pero podría cambiar lo que se puede construir. Pregunta en qué va ese plan.',
     modelo: 'Es una pista, no una prueba. Pregunta más antes de decidir.',
@@ -2168,11 +2180,12 @@ function render(res, etiqueta, lon, lat) {
     const p = res.estudio.f.properties;
     html += `<div class="evidencia"${noMarca(!res.estudio.dentro && res.estudio.borde == null)}><h3>Estudio del río ${esc(p.rio)} <span class="etiqueta">C · Calculado</span></h3>
       <p>${res.estudio.dentro ? fraseEstudio(res) : `${res.estudio.borde != null
-        ? `Este punto queda a ${metros(res.estudio.borde)} del borde de la crecida de 100 años que calculó un estudio de ${esc(p.anio)}. El borde tiene ±${esc(num(p.error_m))} m de error, así que no se distingue si está adentro o afuera.`
+        ? `Este punto queda a ${metros(res.estudio.borde)} del borde de la crecida ${p.caso ? `de ${esc(p.caso)}` : 'de 100 años'} que calculó un estudio de ${esc(p.anio)}. El borde tiene ±${esc(num(p.error_m))} m de error, así que no se distingue si está adentro o afuera.`
         : `Un estudio de ${esc(p.anio)} calculó hasta dónde llegaría una crecida de 100 años y su mancha no alcanza este punto. <strong>Eso no significa que no se inunde</strong>: es sólo ese río, con el relieve y las obras de entonces.`}`}</p>
       ${atribucion(estado.estudioRio, res.estudio.f)}
-      <p class="incert">No tiene efecto legal. No sabemos qué defensas se construyeron después: pregúntalo en la Dirección de
-        Obras Hidráulicas del MOP. El estudio advierte que se detuvo donde terminaba su relieve, así que el agua podría seguir más allá.
+      <p class="incert">${p.caso ? `No tiene efecto legal. El dibujo incluye el cauce del río y se corta donde termina la figura del estudio: más allá no
+        hay dato. El estudio no declara el error de su cálculo.` : `No tiene efecto legal. No sabemos qué defensas se construyeron después: pregúntalo en la Dirección de
+        Obras Hidráulicas del MOP. El estudio advierte que se detuvo donde terminaba su relieve, así que el agua podría seguir más allá.`}
         <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></p></div>`;
   }
 
@@ -3113,7 +3126,9 @@ const LEYENDA = {
       'Agua que dejaría un tsunami muy grande: menos de 1 metro, de 1 a 2, de 2 a 4, y más de 4', (f) => f.layer.id === 'tsu-fill'],
     ['<span class="muestra m-fin-carta"></span>', 'Acá se corta la carta de tsunami: más allá no hay dato', (f) => f.layer.id === 'tsu-fin']] },
   'cap-estudio': { capas: ['est-fill'], fila: () => [
-    ['<span class="muestra m-est"></span>', 'Hasta dónde llegaría una crecida grande del río Andalién, según un estudio']] },
+    ['<span class="muestra m-est"></span>', estado.estudioRio?.features[0]?.properties.caso
+      ? `Hasta dónde pudo llegar el río ${esc(estado.estudioRio.features[0].properties.rio)} en ${esc(estado.estudioRio.features[0].properties.caso)}, según un cálculo`
+      : 'Hasta dónde llegaría una crecida grande del río Andalién, según un estudio']] },
   'cap-camp': { capas: ['camp-fill'], fila: () => [
     ['<span class="muestra m-camp"></span>', 'Campamento en área de riesgo']] },
 };
@@ -3727,8 +3742,8 @@ function renderInventario() {
       ${comunas(pl.comunas)}. Son anteproyectos: no rigen sobre nadie.</li>`);
   }
   if (inv.estudio_rio) {
-    filas.push(`<li><strong>Estudio del río ${esc(inv.estudio_rio.rio)} (${esc(inv.estudio_rio.anio)}):</strong> hasta dónde llegaría una
-      crecida de 100 años, sólo a sus orillas en ${listaEnEspanol(inv.estudio_rio.comunas.map(esc))}. Es un cálculo y no tiene efecto legal.</li>`);
+    filas.push(`<li><strong>Estudio del río ${esc(inv.estudio_rio.rio)} (${esc(inv.estudio_rio.anio)}):</strong> hasta dónde ${inv.estudio_rio.caso ? `pudo llegar la
+      crecida de ${esc(inv.estudio_rio.caso)}` : 'llegaría una crecida de 100 años'}, sólo a sus orillas en ${listaEnEspanol(inv.estudio_rio.comunas.map(esc))}. Es un cálculo y no tiene efecto legal.</li>`);
   }
   if (inv.zonas_dga?.comunas) {
     filas.push(`<li><strong>Zonas de un estudio de la DGA:</strong> en ${comunas(inv.zonas_dga.comunas)}, a orillas de
@@ -3975,7 +3990,7 @@ function esconderCapasQueNoHay() {
     'cap-doc': !tiene('documentadas/inundaciones-documentadas.geojson'),
     'cap-calles': !tiene('calles-anegadas.geojson'),
     'cap-dga': !tiene('zonas-dga.geojson'),
-    'cap-estudio': !tiene('estudio-andalien.geojson'),
+    'cap-estudio': !tiene('estudio-andalien.geojson') && !tiene('estudio-itata.geojson'),
     'cap-tsunami': !tiene('tsunami-shoa.geojson'),
     'cap-camp': !tiene('campamentos-inundacion.geojson')
       || estado.campamentos?.features.length === 0,

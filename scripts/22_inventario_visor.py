@@ -108,7 +108,7 @@ def main() -> None:
     catalogo = _j("catalogo-documentos.json")["comunas"]
     puntos = _j("puntos-criticos-inundacion.geojson")["features"]
     camp = _j("campamentos-inundacion.geojson")["features"]
-    rio = [f for f in _j("estudio-andalien.geojson", {"features": []})["features"] if f["properties"]["clase"] == "mancha"]
+    rio = [f for f in _j(next((x.name for x in WEB_DATA.glob("estudio-*.geojson")), "estudio-ninguno.geojson"), {"features": []})["features"] if f["properties"]["clase"] == "mancha"]
     dga = _j("zonas-dga.geojson", {"features": []})["features"]
     gore = _j("gore/amenaza-inundacion.geojson", {"features": []})["features"]
     sar = _j("sar/indice.json", {})
@@ -214,6 +214,7 @@ def main() -> None:
             "comunas": len({f["properties"]["comuna"] for f in propuestas}),
         },
         "estudio_rio": {"rio": rio[0]["properties"]["rio"], "anio": rio[0]["properties"]["anio"],
+                        "caso": rio[0]["properties"].get("caso"),
                         "comunas": sorted(f["properties"]["comuna"] for f in rio)} if rio else None,
         "zonas_dga": {"poligonos": len(dga), "comunas": len({f["properties"]["comuna"] for f in dga}),
                       "rios": sorted({f["properties"]["rio"] for f in dga})},

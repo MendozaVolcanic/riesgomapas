@@ -161,6 +161,8 @@ CIEGOS = [
     ("biobio", -73.1590, -37.0930, "medio", "tsunami", "cap-tsunami"),
     # La respuesta nombra un plan propuesto que no puso el titular: igual tiene que verse.
     ("nuble", -71.88367, -36.69656, None, None, "cap-propuestas"),
+    # Una crecida que ocurrió, recalculada, va antes que el tsunami de la misma zona.
+    ("nuble", -72.8573, -36.37661, "medio", "estudio", "cap-estudio"),
 ]
 
 

@@ -190,7 +190,7 @@ def primera_visita(nav, web, L):
            ("cap-areas", "cap-derivadas", "cap-propuestas", "cap-sar", "cap-gore", "cap-jrc", "cap-puntos",
             "cap-calles", "cap-camp", "cap-doc", "cap-dga", "cap-estudio")}
     L.ver("ofrece sólo las capas que hay", {c for c, v in vis.items() if v}
-          == {"cap-areas", "cap-derivadas", "cap-propuestas", "cap-sar", "cap-jrc", "cap-puntos", "cap-calles"}, str(sorted(c for c, v in vis.items() if v)))
+          == {"cap-areas", "cap-derivadas", "cap-propuestas", "cap-sar", "cap-jrc", "cap-puntos", "cap-calles", "cap-estudio"}, str(sorted(c for c, v in vis.items() if v)))
     # Donde el plano en papel rige, parte encendido: apagado, el mapa muestra menos riesgo del que hay.
     # Las calles que se anegan se encienden solas porque la respuesta de la comuna las nombra.
     L.ver("Ñuble parte con lo que rige y los registros", pg.evaluate(

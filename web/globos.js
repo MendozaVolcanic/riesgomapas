@@ -20,11 +20,15 @@ const GLOBO_CAPA = {
     Dirección de Obras.<br>
     <span class="globo-chico">En el plan se llama: ${esc(p.clasificacion || p.zona || 'sin nombre')}<br>
     ${esc(p.fuente || 'fuente no declarada')}<br>Año: ${esc(p.anio || 'no declarado')}</span>`,
-  'est-fill': (p) => `<strong>Hasta acá llegaría una crecida grande del río ${esc(p.rio)}</strong><br>
+  'est-fill': (p) => (p.caso ? `<strong>Hasta acá habría llegado el río ${esc(p.rio)} en ${esc(p.caso)}</strong><br>
+    Es un cálculo de ${esc(p.anio)} para una crecida que sí ocurrió. No es agua medida.<br>
+    <span class="globo-chico">Con la barra de arena poco abierta o más abierta: el agua llega en al menos uno de los dos casos.
+    El borde tiene ±${esc(num(p.error_m))} m de error. No tiene efecto legal.<br>${esc(p.fuente)}<br>
+    <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></span>` : `<strong>Hasta acá llegaría una crecida grande del río ${esc(p.rio)}</strong><br>
     La que ocurre en promedio una vez cada 100 años, según un cálculo de ${esc(p.anio)}. No es agua medida.<br>
     <span class="globo-chico">Con las defensas de 2015 o con todas las proyectadas: el agua llega en al menos uno de los dos casos.
     El borde tiene ±${esc(num(p.error_m))} m de error. No tiene efecto legal.<br>${esc(p.fuente)}<br>
-    <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></span>`,
+    <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Ver el estudio</a></span>`),
   'tsu-fill': (p) => `<strong>Un tsunami muy grande llegaría hasta acá</strong><br>
     Con ${esc(profundidad(p))} de agua, según el cálculo del SHOA.<br><span class="globo-chico">No dice cuándo ni que
     vaya a pasar.<br>${esc(p.carta)}, ${esc(p.anio)}.<br>
