@@ -226,7 +226,7 @@ const REGIONES = {
   "no_disponible": [
    "un modelo de inundación de toda la región"
   ],
-  "laminas_buscadas": false,
+  "laminas_buscadas": true,
   "archivos": [
    "catalogo-documentos.json",
    "puntos-criticos-inundacion.geojson",

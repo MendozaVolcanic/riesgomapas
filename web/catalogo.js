@@ -36,6 +36,14 @@ function tarjetaLamina(l, urlDoc) {
   const g = l.georreferenciada;
   const medida = l.cm ? `${l.cm[0]}×${l.cm[1]} cm` : '';
   const tipo = l.tipo === 'plano' ? `plano de plóter ${medida}` : 'figura en el informe';
+  // Un mapa que una persona miró: se dice qué muestra. Si viene dentro de un ZIP o RAR, el enlace
+  // baja el archivo entero y hay que decir qué PDF abrir.
+  if (l.muestra) {
+    return `<li class="lamina">${l.dentro || !urlDoc
+      ? `<span class="pag">pág. ${l.pagina}</span>`
+      : `<a class="pag" href="${esc(urlDoc)}#page=${l.pagina}" rel="noopener" title="Abre el PDF oficial en esa página">pág. ${l.pagina} →</a>`}
+      <span class="tipo">${esc(l.muestra)}${l.dentro ? `, en «${esc(l.dentro)}»` : ''}</span></li>`;
+  }
   // El fragmento #page=N lo entienden los visores de PDF (navegador incluido):
   // abre el documento directamente en la página del mapa. Es la diferencia entre
   // "está en este PDF de 300 páginas" y "está acá".
@@ -76,12 +84,14 @@ function tarjetaDocumento(d) {
   if (conMapa) {
     html += `<p class="doc-hallazgo"><strong>${d.laminas.length}</strong>
              ${d.laminas.length === 1 ? 'mapa de inundación' :
-                                        'mapas de inundación'}. Toca el número de página para abrir el PDF ahí mismo:</p>
+                                        'mapas de inundación'}. ${
+               d.laminas.some((l) => l.dentro) ? 'El archivo viene comprimido: bájalo y abre el PDF que se indica' :
+                                                 'Toca el número de página para abrir el PDF ahí mismo'}:</p>
              <ul class="laminas">${d.laminas.map((l) => tarjetaLamina(l, d.url)).join('')}</ul>`;
   } else {
     // No es lo mismo haber buscado y no encontrar que no haber abierto el documento.
     html += `<p class="doc-meta incert">${REGION.laminas_buscadas
-      ? 'Sin cartografía de inundación detectada.'
+      ? 'No le encontramos un mapa de inundación.'
       : 'Todavía no abrimos este documento para buscar mapas de inundación.'}</p>`;
   }
   return html + `</div>`;
@@ -236,6 +246,12 @@ async function inicio() {
       + 'Todavía no revisamos en qué está el plan regulador de cada comuna.';
   }
   try { renderDescargas(await (await fetch(`${REGION.descargas}indice.json`)).json()); } catch { /* sin archivos */ }
+  if (CATALOGO.comunas.some((c) => c.documentos.some((d) => d.laminas.some((l) => l.muestra)))) {
+    $('#nota-paginas').innerHTML = `<strong>Las páginas marcadas las miramos una por una.</strong> Un programa buscó en cada
+      documento y una persona revisó lo que encontró. Se nos puede haber pasado algún mapa.`;
+  } else if (!REGION.laminas_buscadas) {
+    $('#nota-paginas').hidden = true;
+  }
   const p = CATALOGO.procedencia || {};
   $('#sello-datos').textContent =
     `${p.fuente || ''} · índice generado ${(p.generado || '').slice(0, 10)}`;

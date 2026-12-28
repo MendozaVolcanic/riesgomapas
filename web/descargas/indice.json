@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/riesgomapas-la-araucania.gpkg",
  "gpkg_kb": 2636,
- "sha256": "3d345e9571aeacd8cf8273e36cb3bd38cae1b7d32d073181cfc2b74cd347ea88",
+ "sha256": "0fd29b87b110da55a283f66886d72ede84761e9f3bc848410a94a2c6164971dc",
  "capas": [
   {
    "capa": "a_plan_regulador",
@@ -10,7 +10,7 @@
    "elementos": 171,
    "geojson": "data/araucania/areas-riesgo-inundacion.geojson",
    "kml": "descargas/a_plan_regulador.kml",
-   "kml_kb": 1134
+   "kml_kb": 815
   },
   {
    "capa": "a_trazado_nuestro",

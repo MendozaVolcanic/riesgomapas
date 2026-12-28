@@ -143,9 +143,11 @@ def main() -> None:
     # Donde nadie ha abierto los documentos buscando mapas no hay planos, y no se
     # puede decir «no encontramos»: se dice que falta buscar.
     buscadas = cfg["laminas_buscadas"]
+    # El registro ambiental no es lo único: en La Araucanía se recorrieron además los municipios.
+    municipios = cfg.get("municipios_revisados", buscadas)
     planos = requerido(WEB_DATA / "planos" / "indice.json",
                        "10_exportar_superposiciones.py (que a su vez necesita 08)"
-                       ).get("planos", []) if buscadas else []
+                       ).get("planos", []) if cfg.get("planos_ubicados", buscadas) else []
     # Lo que esos planos dicen sobre el agua (script 32). Una región sin planos no lo trae.
     ruta = WEB_DATA / "propuestas" / "zonas-agua.geojson"
     propuestas = (json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists()
@@ -276,12 +278,12 @@ def main() -> None:
             faltas.append(f"tiene {dc['documentos']} documentos de planificación en el "
                           "registro ambiental que todavía no abrimos para buscar mapas "
                           "de inundación")
-        elif buscadas and not dc["laminas"]:
+        elif buscadas and not dc["laminas"] and (municipios or dc["documentos"]):
             faltas.append("no le encontramos ninguna lámina de cartografía de "
                           "inundación en documentos públicos")
         if not dc["documentos"]:
             faltas.append("no publica ningún documento de planificación "
-                          "territorial que hayamos podido cosechar" if buscadas else
+                          "territorial que hayamos podido cosechar" if municipios else
                           "no tiene documentos en el registro ambiental de planes, y "
                           "todavía no revisamos el sitio de su municipio")
         # Lo que falta en toda la región se dice en cada comuna: sin eso, quien viene

@@ -276,6 +276,25 @@ San Ignacio, Florida, Tucapel y Alto Biobío. En las tres últimas del Biobío n
 **Trampa de la DOH:** la ruta `productosyservicios/Documents/PM/` responde 200 con una página de error. La viva es
 `doh.mop.gob.cl/uploads/sites/8/2024/11/PM-NN-RESUMEN-EJECUTIVO.pdf`.
 
+### 1.2f Biobío, 27-dic-2026: documentos abiertos y portal de planes
+
+**Registro ambiental.** Se abrieron los 172 documentos distintos del Biobío (10.721 páginas; 3 RAR del estudio de una
+línea eléctrica no se dejan abrir, y no son de una comuna). Traen mapa de inundación 79 páginas: Arauco (Horcones),
+Contulmo, Coronel, Hualpén, Hualqui, Lebu, Nacimiento, Quilleco y el plan metropolitano. La lista, con lo que muestra
+cada página, está en `config/laminas_revisadas_biobio.yaml`.
+
+**Portal de planes** (`region=08`, 165 registros). Dio la fecha de las zonas que no traían año y tres comunas que se
+daban por perdidas:
+
+- **Florida** sí tiene plan regulador: Resolución 53, Diario Oficial del 17-nov-2007. Sus dos planos no dibujan zonas de
+  inundación: el artículo 14 exige un estudio de riesgo «en zonas afectadas», sin decir cuáles.
+- **Alto Biobío**: Ralco está en el plan de Santa Bárbara de 1999. El plano dibuja pendientes y protección de cauces, no
+  una zona inundable.
+- **Tucapel**: sólo límites urbanos de 1979 y 1987. El plan nuevo está en desarrollo.
+- **Quilleco** tiene planos propuestos con «áreas de riesgo de inundación» y cuadrícula: se pueden ubicar.
+- No está el seccional El Venado, de San Pedro de la Paz: sus 7 zonas siguen sin año.
+- No responde el sitio de la Municipalidad de Antuco, que tendría el estudio de riesgo de 2013.
+
 ### 1.2e Búsqueda del 25-dic-2026 (segunda parte)
 
 **Portal oficial de planes, `portalipt.minvu.cl`: funciona.** La página es una aplicación; los datos salen de una API

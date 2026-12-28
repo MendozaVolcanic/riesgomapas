@@ -1,0 +1,58 @@
+# Páginas con un mapa de inundación en los documentos de los planes del Biobío.
+#
+# Miradas una por una como imagen el 27-dic-2026, desde las candidatas que entrega el script 42
+# y desde los títulos de figura de las páginas que el script no marcó. Lo que no está aquí se
+# revisó y no lo trae. Sólo cuentan los mapas que dibujan dónde llega el agua, o un plano cuya
+# leyenda tiene zonas de inundación, anegamiento o tsunami. No cuentan: una foto, un cuadro, un
+# plano de quebradas ni las figuras de «restricciones físicas» de Quilleco, que no dicen cuál.
+#
+# archivo: nombre en el registro ambiental. dentro: el PDF, si el archivo viene comprimido.
+# comunas: sólo si el plan toca más comunas que las que el mapa dibuja.
+- {archivo: "04_Anteproyecto_PRC_Arauco.rar.rar", dentro: "01 RIESGOS NATURALES Y ANTROPICOS MODIFICADO-Model.pdf", paginas: {1: "Horcones: tsunami, río y anegamiento"}}
+- {archivo: "04_Anteproyecto_PRC_Arauco.rar.rar", dentro: "PROPUESTA HORCONES JUNIO-Model.pdf", paginas: {1: "Horcones: plano del plan con sus áreas de riesgo"}}
+- {archivo: "04_Anteproyecto-Planos_PRM_Concepción.pdf.pdf", comunas: [Talcahuano, Penco, Concepción], paginas: {1: "tsunami en la bahía de Concepción"}}
+- {archivo: "04_Anteproyecto-Memoria_PRM_Concepción.pdf.pdf", comunas: [Talcahuano, Penco, Concepción], paginas: {283: "tsunami en la bahía de Concepción"}}
+- archivo: "04_Anteproyecto_PRC_Contulmo.pdf.pdf"
+  paginas:
+    30: "desborde de cauces"
+    32: "anegamiento, aunque la figura se titula «desborde de cauces»"
+    34: "crecida del lago Lanalhue"
+    43: "áreas de riesgo, alternativa 1"
+    55: "áreas de riesgo, alternativa 2"
+    57: "plano de la alternativa 2 con sus áreas de riesgo"
+    68: "plano de la alternativa 3 con sus áreas de riesgo"
+    114: "áreas de riesgo del plan propuesto"
+- {archivo: "04_Anteproyecto-Planos_PRC_Coronel.pdf.pdf", paginas: {2: "Coronel: desborde, anegamiento y tsunami", 3: "Isla Santa María: desborde, anegamiento y tsunami"}}
+- {archivo: "02_IA_PRC_Coronel_Mod_3.pdf.pdf", paginas: {50: "estero La Posada, alternativa 2"}}
+- {archivo: "02_IAC_PRC_Coronel_Mod_3.pdf", paginas: {32: "zona inundable del estero La Posada", 56: "estero La Posada, alternativa 2"}}
+- {archivo: "02_IACr_PRC_Coronel_Mod_3.pdf.pdf", paginas: {54: "estero La Posada, alternativa 1", 57: "estero La Posada, alternativa 2"}}
+- {archivo: "04_Anteproyecto-Memoria_PRC_Coronel_Mod_3.pdf.pdf", paginas: {54: "zona inundable del estero La Posada", 60: "desborde de cauces en Coronel", 71: "zona inundable del estero La Posada", 81: "desborde del estero La Posada", 83: "anegamiento junto al estero La Posada"}}
+- {archivo: "04_Anteproyecto-Memoria_PRC_Coronel_Mod_3_vf.pdf", paginas: {54: "zona inundable del estero La Posada", 60: "desborde de cauces en Coronel", 71: "zona inundable del estero La Posada", 81: "desborde del estero La Posada", 83: "anegamiento junto al estero La Posada"}}
+- {archivo: "04_Anteproyecto-Planos_PRC_Coronel_Mod_3.pdf.pdf", paginas: {1: "estero La Posada: lo vigente y lo propuesto", 3: "peligro de desborde y de anegamiento", 4: "áreas de riesgo del estero La Posada"}}
+- {archivo: "04_Anteproyecto-Plano_PRC_Coronel_Mod_3_vf.pdf", paginas: {1: "estero La Posada: lo vigente y lo propuesto"}}
+- {archivo: "04_Anteproyecto-Anexo_PRC_Coronel_Mod_3.pdf.pdf", paginas: {19: "desborde de cauces en Coronel", 31: "zona inundable del estero La Posada", 32: "zonas inundables de Coronel"}}
+- {archivo: "04_Anteproyecto-Anexos_PRC_Coronel_Mod_3.zip.zip", dentro: "04. Estudio Fundado de Riesgos.pdf", paginas: {19: "desborde de cauces en Coronel", 31: "zona inundable del estero La Posada", 32: "zonas inundables de Coronel"}}
+- {archivo: "04_Anteproyecto-Anexos_PRC_Coronel_Mod_3.zip.zip", dentro: "07. Plano Riesgos y Protección Ambiental 02.pdf", paginas: {1: "peligro de desborde y de anegamiento"}}
+- {archivo: "04_Anteproyecto-Anexos_PRC_Coronel_Mod_3.zip.zip", dentro: "08. Plano Riesgos y Protección Ambiental 03.pdf", paginas: {1: "áreas de riesgo del estero La Posada"}}
+- {archivo: "02_1er_IA-Anexos_PRC_Hualpen.pdf.pdf", paginas: {1: "plano de la alternativa 1, con zonas de restricción por inundación", 2: "plano con tsunami, desborde y anegamiento"}}
+- {archivo: "04_Anteproyecto_PRC_Hualpen_1.pdf.pdf", paginas: {190: "tsunami del 27 de febrero de 2010 y modelo", 192: "tsunami", 197: "desborde de cauce", 202: "anegamiento"}}
+- {archivo: "04_Anteproyecto-Planos_PRC_Hualpen_1.pdf.pdf", paginas: {1: "plano con tsunami, desborde y anegamiento"}}
+- {archivo: "04_Anteproyecto-Plano_PRC_Hualpen_2.pdf.pdf", paginas: {1: "plano con tsunami, desborde y anegamiento"}}
+- {archivo: "04_Anteproyecto-Anexos_PRC_Hualpen_2.zip.zip", dentro: "2.-Informe de Riesgos y de protección ambiental.pdf", paginas: {10: "tsunami del 27 de febrero de 2010 y modelo", 12: "tsunami", 17: "desborde de cauce", 21: "anegamiento"}}
+- {archivo: "02_3er_IA-Anexos_PRC_Hualpén.rar.rar", dentro: "anexo 6  alternativa 1.pdf", paginas: {1: "plano de la alternativa 1, con zonas de restricción por inundación"}}
+- {archivo: "02_3er_IA-Anexos_PRC_Hualpén.rar.rar", dentro: "anexo 7 alternativa 2.pdf", paginas: {1: "plano con tsunami, desborde y anegamiento"}}
+- {archivo: "04_Anteproyecto_Final-Plano_PRC_Hualpén.pdf.pdf", paginas: {1: "plano con tsunami, desborde y anegamiento"}}
+- {archivo: "04_Anteproyecto_Final-Anexos_PRC_Hualpén.rar.rar", dentro: "a.estudio de Factibilidad Sanitaria 2019.12.03.pdf", paginas: {16: "desborde de cauce", 19: "focos de inundación en la ciudad"}}
+- {archivo: "04_Anteproyecto_Final-Anexos_PRC_Hualpén.rar.rar", dentro: "anexo 3 Estudio de Riesgos y de protección ambiental.pdf", paginas: {14: "tsunami del 27 de febrero de 2010 y modelo", 16: "tsunami", 21: "desborde de cauce", 25: "anegamiento"}}
+- {archivo: "04_Anteproyecto_Final-Anexos_PRC_Hualpén.rar.rar", dentro: "Carta de Riesgos y protección ambiental.pdf", paginas: {1: "carta de riesgos: tsunami, desborde y anegamiento"}}
+- {archivo: "02_IA_PRC_Hualqui.pdf.pdf", paginas: {46: "riesgo de inundación por el río Biobío y los esteros"}}
+- {archivo: "04_Anteproyecto_PRC_Hualqui_1.pdf.pdf", paginas: {115: "Quilacoya: área de riesgo de inundación"}}
+- {archivo: "04_Anteproyecto-Estudio_de_Riesgos_PRC_Lebu-Mod_N3_v2.pdf.pdf", paginas: {40: "tsunami", 59: "inundación", 60: "tsunami, según el SHOA", 64: "desborde del río Lebu, de 10 a 200 años"}}
+- {archivo: "02_4to_IA_PRC_Nacimiento.pdf", paginas: {14: "zona de riesgo por inundación"}}
+- {archivo: "02_5to_IA_PRC_Nacimiento.pdf.pdf", paginas: {15: "zona de riesgo por inundación"}}
+- {archivo: "04_Anteproyecto_PRC_Nacimiento_4.pdf.pdf", paginas: {29: "zona de riesgo por inundación"}}
+- {archivo: "04_Ateproyecto-Memoria_PRC_Nacimiento.pdf.pdf", paginas: {30: "zona de riesgo por inundación"}}
+- {archivo: "04_Anteproyecto-Planos_PRC_Nacimiento_4.pdf.pdf", paginas: {1: "plano con zonas inundables por ríos", 2: "áreas de riesgo, lo vigente y lo propuesto"}}
+- {archivo: "04_Anteproyecto-Anexos_PRC_Nacimiento_4.zip.zip", dentro: "5. ANEXO 1 - ESTUDIO DE RIESGOS_20180516.pdf", paginas: {17: "riesgo de inundación a orillas del río Vergara"}}
+- {archivo: "04_Anteproyecto_PRC_Quilleco_1.pdf.pdf", paginas: {22: "riesgo de inundación en la comuna"}}
+- {archivo: "04_Anteproyecto-Planos_PRC_Quilleco_1.pdf.pdf", paginas: {1: "Quilleco: plano con áreas de riesgo de inundación", 2: "Canteras y Villa Mercedes: plano con áreas de riesgo de inundación"}}
