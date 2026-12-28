@@ -35,6 +35,7 @@ Capturas: `D:\claude\riesgomapas\s8\despues\` (v49) y `D:\claude\riesgomapas\s8\
 | 5 | ¿Quién firma las solicitudes de información? | Alguien que no trabaje en un organismo público, partiendo por Freire | 25-dic |
 | 6 | Archivar cinco sesiones que la app no dejó archivar sola | A mano: la 3, la 4, «Volcanología riesgomapas documentación», «arreglos de la auditoría del 15-nov» y «Fondo de mapa propio (PMTiles)» | 27-dic |
 | 7 | ¿Se muestra la capa de campamentos? | Dejarla apagada y decidirlo con las pruebas con personas | 27-dic |
+| 8 | ¿Dónde se respalda `data/raw/`? | Un disco externo. No está en GitHub ni en otro disco: los originales existen sólo en C: | 27-dic |
 
 El uso de los datos del SHOA está aprobado por Nicolás el 27-dic-2026. No volver a preguntarlo.
 
@@ -55,7 +56,8 @@ El uso de los datos del SHOA está aprobado por Nicolás el 27-dic-2026. No volv
 - CONFIRMADO: `test_fondo_mapa.py` falla si corre después de `test_tsunami_shoa.py`: la región queda en la memoria del proceso. En el orden normal pasa.
 - CONFIRMADO: `pC_capas_se_entienden.py` se cuelga a veces. No usarlo como aprobación.
 - SOSPECHA: Nacimiento, 114 ha sin nombre. El límite de Quirihue.
-- Sin hacer: Yungay (mezcla inundación y barro). Safari en iPhone y Google Earth, sin probar.
+- Sin hacer: Yungay. Su AR1 mezcla inundación y barro; las láminas separadas están en su estudio, páginas 50 y 52 (`data/raw/levantamiento_2026-12_puntos-ciegos/nuble-araucania/eae/yungay/`). Safari en iPhone y Google Earth, sin probar.
+- En `.claude/worktrees/` quedan carpetas de copias ya quitadas, sin archivos. Windows no dejó borrarlas.
 - Sin mapa y sin nada que enlazar: Padre Las Casas, San Carlos, Victoria, Coihueco, Freire, San Ignacio, Florida, Tucapel y Alto Biobío.
 
 ### e. Cerrado, no rehacer
