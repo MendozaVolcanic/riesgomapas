@@ -294,6 +294,15 @@ def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str)
     ver("el corte de la carta se ve en el mapa y en la leyenda", page.evaluate(
         "() => estado.mapa.queryRenderedFeatures({ layers: ['tsu-fin'] }).length > 0 && /se corta la carta/.test(document.querySelector('#leyenda').innerText)"))
 
+    # De lejos los campamentos no se dibujaban y la leyenda decía que no había nada.
+    page.evaluate("""() => { document.querySelectorAll('[id^=cap-]').forEach((c) => {
+        if (c.type === 'checkbox' && c.checked !== (c.id === 'cap-camp')) c.click(); });
+        estado.mapa.jumpTo({ center: REGION.inicio.slice(0, 2), zoom: 7 }); }""")
+    page.wait_for_function(QUIETO, timeout=30000)
+    t = page.evaluate("() => { pintarLeyenda(); return document.querySelector('#leyenda').innerText; }")
+    ver("los campamentos se ven también de lejos", "Campamento en área de riesgo" in t and "No hay nada marcado" not in t, t[:160])
+    page.evaluate("() => document.querySelectorAll('#cap-areas, #cap-puntos, #cap-camp').forEach((c) => c.click())")
+
     # Si un mapa no llega, la respuesta no puede callarlo.
     ctx = page.context.browser.new_context(service_workers="block")
     try:
@@ -355,6 +364,9 @@ def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str)
 
     # 4. Lo que promete el botón del ejemplo es lo que responde.
     ir("nuble")
+    preguntar(-72.1374, -36.6269)
+    t = page.locator("#respuesta").inner_text()
+    ver("con un desborde pegado al punto, se dice a cuánto está", "la más cercana, a " in t and "no sabemos si el agua alcanza" not in t, t[:200].replace("\n", " / "))
     r = page.evaluate("() => EJEMPLOS.nuble.map(([t, x, y]) => [t, evaluar(x, y).decide, aguaEn(x, y)])")
     malos = [x for x in r if ("propuesto" in x[0] and x[1] != "propuesta") or x[2]]
     ver("el ejemplo de Quillón responde por el plan propuesto", not malos and any("propuesto" in x[0] for x in r), r)

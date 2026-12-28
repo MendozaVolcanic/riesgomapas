@@ -24,6 +24,7 @@
 | 15 | `15_gore_amenaza.py` | capa C regional a 35 m | — |
 | 31 | `31_lagos_embalses.py` | contorno de lagos y embalses, para que la huella no los cuente. Usado en Biobío | conexión la primera vez |
 | 14 | `14_sar_huella_observada.py` | capa B: huella por Sentinel-1, recortada a la región | 24 (límite); 01 (para verificar); 31 opcional |
+| 43 | `43_huella_sin_lagos.py` | resta lagos y embalses a la huella ya publicada, sin repetir el radar. Usado en La Araucanía y Ñuble | 14, 31. Después, 22 y 29 |
 | 16 | `16_censo_2024.py` | población por manzana y entidad | — |
 | 17 | `17_arclim_desbordes.py` | sitios de desborde de ARClim | — |
 | 18 | `18_vectorizar_laminas.py` | láminas impresas → polígonos | 07 |
