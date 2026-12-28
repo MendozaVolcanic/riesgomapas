@@ -1,7 +1,7 @@
 {
  "gpkg": "descargas/riesgomapas-la-araucania.gpkg",
  "gpkg_kb": 2636,
- "sha256": "0fd29b87b110da55a283f66886d72ede84761e9f3bc848410a94a2c6164971dc",
+ "sha256": "d55f956c78e213cac2fb8bdbc343841debc1087b5da6cac5e4d4052971737cb8",
  "capas": [
   {
    "capa": "a_plan_regulador",

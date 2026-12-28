@@ -337,7 +337,7 @@ comuna: Loncoche
 sector: Loncoche
 zona: ZR-2B
 nombre: Zona ZR-2B
-clasificacion: Zona ZR-2B
+clasificacion: ZR-2B (capa nacional MINVU: INUNDACION)
 usos_prohibidos: Todo otro uso no indicado precedentemente.
 usos_permitidos: Áreas verdes, forestación (vecinal), esparcimiento y turismo (sólo zonas de picnic), ferias libres, y viviendas según especificaciones de la presente ordenanza.
 ordenanza_url_vigente: False
@@ -349,7 +349,7 @@ instrumento: Plan Regulador Comunal de Loncoche, Resolución 28, Diario Oficial 
 fuente: MINVU GeoIDE: interpretación referencial de las áreas de riesgo del Plan Regulador Comunal (Art. 2.1.17 OGUC)
 anio: 1991
 anio_fuente: publicación en el Diario Oficial del 14/01/1991 (artículo 22, zonas ZR-2A y ZR-2B: áreas de inundación). No es el año del estudio de riesgo
-nota_fuente: La ordenanza la define como área de inundación periódica: cada 10 años.
+se_inunda_cada: cada 10 años
 Límites del dato: Son áreas de riesgo del instrumento normativo (Art. 2.1.17 OGUC), no una modelación hidráulica. Sólo existen dentro del límite urbano de comunas con PRC que las haya definido: la ausencia de polígono no significa ausencia de riesgo, significa que el plan regulador no lo zonificó. Los polígonos de GeoIDE son la interpretación que hizo el MINVU de los planos oficiales y el MINVU los publica como información referencial: el plano con efecto legal es el del plan regulador.</description><styleUrl>#cc8322f</styleUrl>
       <Polygon><outerBoundaryIs><LinearRing><coordinates>-72.629563,-39.374702 -72.632298,-39.376464 -72.63315,-39.37563 -72.630736,-39.374282 -72.629563,-39.374702</coordinates></LinearRing></outerBoundaryIs></Polygon>
   </Placemark>
@@ -360,7 +360,7 @@ comuna: Loncoche
 sector: Loncoche
 zona: ZR-2A
 nombre: Zona ZR-2A
-clasificacion: Zona ZR-2A
+clasificacion: ZR-2A (capa nacional MINVU: INUNDACION)
 usos_prohibidos: Todo otro uso no indicado precedentemente.
 usos_permitidos: Áreas verdes, forestación, deportes a escala vecinal, esparcimiento y turismo (sólo zonas de picnic), balneario.
 ordenanza_url_vigente: False
@@ -372,7 +372,7 @@ instrumento: Plan Regulador Comunal de Loncoche, Resolución 28, Diario Oficial 
 fuente: MINVU GeoIDE: interpretación referencial de las áreas de riesgo del Plan Regulador Comunal (Art. 2.1.17 OGUC)
 anio: 1991
 anio_fuente: publicación en el Diario Oficial del 14/01/1991 (artículo 22, zonas ZR-2A y ZR-2B: áreas de inundación). No es el año del estudio de riesgo
-nota_fuente: La ordenanza la define como área de inundación frecuente: todos los años o cada 2 años.
+se_inunda_cada: todos los años o cada 2 años
 Límites del dato: Son áreas de riesgo del instrumento normativo (Art. 2.1.17 OGUC), no una modelación hidráulica. Sólo existen dentro del límite urbano de comunas con PRC que las haya definido: la ausencia de polígono no significa ausencia de riesgo, significa que el plan regulador no lo zonificó. Los polígonos de GeoIDE son la interpretación que hizo el MINVU de los planos oficiales y el MINVU los publica como información referencial: el plano con efecto legal es el del plan regulador.</description><styleUrl>#cc8322f</styleUrl>
       <MultiGeometry><Polygon><outerBoundaryIs><LinearRing><coordinates>-72.629102,-39.376522 -72.629141,-39.376794 -72.629399,-39.376922 -72.629854,-39.376985 -72.630255,-39.376992 -72.630303,-39.377012 -72.630306,-39.37701 -72.630836,-39.377072 -72.631666,-39.377104 -72.632875,-39.377203 -72.633931,-39.377247 -72.634407,-39.377233 -72.636247,-39.376922 -72.636892,-39.376785 -72.637543,-39.376765 -72.638274,-39.37682 -72.638638,-39.376857 -72.637507,-39.376272 -72.637204,-39.376116 -72.637186,-39.375968 -72.636931,-39.375785 -72.636753,-39.375677 -72.636407,-39.37563 -72.63605,-39.375394 -72.635823,-39.375267 -72.635449,-39.375165 -72.635298,-39.375093 -72.635219,-39.375 -72.635111,-39.374813 -72.634989,-39.374817 -72.634778,-39.375014 -72.634568,-39.37523 -72.634252,-39.375297 -72.633791,-39.375407 -72.633304,-39.375479 -72.63315,-39.37563 -72.632298,-39.376464 -72.629563,-39.374702 -72.629562,-39.374702 -72.629516,-39.374825 -72.629526,-39.375029 -72.629511,-39.375225 -72.629472,-39.37544 -72.62939,-39.375793 -72.629228,-39.376051 -72.629186,-39.37621 -72.629102,-39.376522</coordinates></LinearRing></outerBoundaryIs></Polygon><Polygon><outerBoundaryIs><LinearRing><coordinates>-72.640082,-39.377834 -72.640684,-39.378302 -72.6411,-39.378539 -72.641134,-39.378527 -72.641371,-39.378352 -72.641634,-39.378106 -72.641871,-39.377932 -72.642262,-39.377776 -72.642412,-39.377772 -72.642163,-39.377681 -72.640921,-39.377414 -72.640202,-39.377284 -72.639491,-39.376924 -72.639308,-39.377129 -72.639422,-39.377192 -72.639604,-39.377323 -72.639764,-39.377493 -72.640082,-39.377834</coordinates></LinearRing></outerBoundaryIs></Polygon><Polygon><outerBoundaryIs><LinearRing><coordinates>-72.620343,-39.371539 -72.617594,-39.373166 -72.61774,-39.373222 -72.618019,-39.37327 -72.61827,-39.373299 -72.61902,-39.373093 -72.619681,-39.37281 -72.620547,-39.37233 -72.621518,-39.372109 -72.621771,-39.372069 -72.621773,-39.372066 -72.621957,-39.371843 -72.621975,-39.371821 -72.621852,-39.371864 -72.621665,-39.371904 -72.621615,-39.371914 -72.621197,-39.372027 -72.620905,-39.372065 -72.620778,-39.372112 -72.620561,-39.37219 -72.620487,-39.372178 -72.620486,-39.371838 -72.620453,-39.371879 -72.620343,-39.371539</coordinates></LinearRing></outerBoundaryIs></Polygon></MultiGeometry>
   </Placemark>

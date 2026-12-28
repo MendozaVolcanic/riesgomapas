@@ -469,9 +469,9 @@ button[disabled] { opacity: .55; cursor: progress; }
 .m-puntos { background: #c4500a; border-radius: 50%; }
 .m-calles { background: #6b46a8; border-radius: 50%; }
 .m-proteccion { background: rgba(13, 143, 127, .2); border: 2px dashed #0d8f7f; }
-.m-camp   { background: #6a3fa0; }
-.m-jrc    { background: #5b4bb5; }
-.m-gore { background: #1d4f8c; }
+.m-camp   { background: rgba(106, 63, 160, .45); border: 2px solid #6a3fa0; }
+.m-jrc    { background: rgba(107, 122, 31, .4); }
+.m-gore { background: linear-gradient(90deg, rgba(91, 147, 201, .4) 50%, rgba(29, 79, 140, .6) 50%); }
 .m-sar    { background: var(--sar); }
 .m-doc    { background: rgba(55, 71, 79, .12); border: 2px dashed #37474f; border-radius: 50%; }
 @media (prefers-color-scheme: dark) { .m-doc { border-color: #a9bcc4; } }

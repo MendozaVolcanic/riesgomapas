@@ -26,7 +26,7 @@ function normaliza(t) {
 function nombreLegible(archivo) {
   // Los nombres vienen del expediente: "04_Anteproyecto-Planos_PRC_Vilcún.pdf.pdf"
   return archivo
-    .replace(/\.pdf(\.pdf)?$/i, '')
+    .replace(/(\.(pdf|zip|rar))+$/i, '')
     .replace(/^\d+_/, '')
     .replace(/_/g, ' ')
     .trim();

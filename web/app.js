@@ -1193,6 +1193,12 @@ const zonaNoEdificable = (res) => res.areas.find((a) => a.properties.no_deja_con
 const noDeja = (res) => (zonaNoEdificable(res)
   ? ` <strong>El plan no deja construir en esta zona</strong>: dice «${esc(zonaNoEdificable(res).properties.no_deja_construir)}».` : '');
 
+/** Cuando la ordenanza dice cada cuánto se inunda la zona. Es de lo más útil que puede traer un plan. */
+function cadaCuanto(areas) {
+  const c = areas.find((a) => a.properties.se_inunda_cada)?.properties.se_inunda_cada;
+  return c ? ` La ordenanza dice que aquí se inunda <strong>${esc(c)}</strong>.` : '';
+}
+
 function porQueBase(res) {
   switch (res.decide) {
     case 'observada': {
@@ -1206,7 +1212,8 @@ function porQueBase(res) {
               ${res.areasAgua[0].properties.estado_plan
                 ? `Ese plan está ${esc(res.areasAgua[0].properties.estado_plan)}: pregunta en la
                    Dirección de Obras si ya rige.`
-                : 'Esto cuenta por ley cuando pides un permiso para construir.'}${noDeja(res)}`;
+                : 'Esto cuenta por ley cuando pides un permiso para construir.'}${
+                cadaCuanto(res.areasAgua)}${noDeja(res)}`;
     }
     case 'dga': return `${fraseDga(res)} Ningún registro cercano ni plan regulador marca este punto.`;
     case 'estudio': return fraseEstudio(res);
@@ -1841,6 +1848,7 @@ function render(res, etiqueta, lon, lat) {
       if (p.otras_amenazas) {
         html += `<br><span class="incert">También figura por: ${esc(p.otras_amenazas)}.</span>`;
       }
+      if (p.se_inunda_cada) html += `<br>Según la ordenanza, se inunda <strong>${esc(p.se_inunda_cada)}</strong>.`;
       if (p.nota_fuente) html += `<br><span class="incert">Ojo: ${esc(p.nota_fuente)}</span>`;
       if (p.no_deja_construir) html += '<br><strong>El plan no deja construir en esta zona.</strong>';
       if (p.usos_permitidos) html += `<br><span class="incert">Lo que el plan permite: ${esc(p.usos_permitidos)}</span>`;
@@ -3104,13 +3112,13 @@ const LEYENDA = {
     ['<span class="muestra m-propuestas"></span>', 'Área de riesgo propuesta, todavía no rige', (f) => f.properties.clase === 'riesgo'],
     ['<span class="muestra m-proteccion"></span>', 'Protección de un humedal o lago, no es riesgo', (f) => f.properties.clase !== 'riesgo']] },
   'cap-sar': { capas: ['sar-fill'], fila: () => (crecidas().length < 2
-    ? [[muestra(TONOS_CRECIDA[0]), 'Agua que vio el satélite: llegó al menos hasta acá']]
-    : crecidas().map((c, i) => [muestra(TONOS_CRECIDA[i % TONOS_CRECIDA.length]),
+    ? [[muestra(`${TONOS_CRECIDA[0]}80`), 'Agua que vio el satélite: llegó al menos hasta acá']]
+    : crecidas().map((c, i) => [muestra(`${TONOS_CRECIDA[i % TONOS_CRECIDA.length]}80`),
       `Agua que vio el satélite: ${esc(c.evento.nombre)}`, (f) => f.properties.evento === c.evento.nombre])) },
   'cap-doc': { capas: ['doc-fill', 'doc-punto'], fila: () => [
     ['<span class="muestra m-doc"></span>', 'Inundación documentada: fue en algún lugar del círculo']] },
   'cap-gore': { capas: ['gore-fill'], fila: () => [
-    ['<span class="muestra m-gore"></span>', 'Modelo regional: calculado, a grandes rasgos']] },
+    [muestra('#5b93c952') + muestra('#1d4f8c8c'), 'Modelo regional, calculado a grandes rasgos: amenaza media y máxima']] },
   'cap-jrc': { capas: ['jrc-fill'], fila: () => [
     ['<span class="muestra m-jrc"></span>', 'Modelo mundial: calculado, muy a grandes rasgos']] },
   'cap-puntos': { capas: ['pc-circ'], fila: () => [
@@ -3154,11 +3162,15 @@ function pintarLeyenda() {
       else if (!/^Acá/.test(texto)) ausentes.push([mu, texto]);   // un corte que no está a la vista no se anuncia
     }
   }
+  // Sin el nombre de la crecida, «Agua que vio el satélite» salía dos veces seguidas.
+  const nombres = {};
+  for (const [, t] of ausentes) { const [a, ...b] = t.split(': '); (nombres[a] ??= []).push(b.join(': ')); }
+  const faltan = Object.entries(nombres).map(([a, b]) => (/satélite/.test(a) && b[0] ? `${a} (${b.join(', ')})` : a));
   const html = `<p class="leyenda-titulo">${quieto ? 'Lo que ves en el mapa' : 'Lo que está encendido en el mapa'}</p>${
     filas.length ? `<ul>${filas.map(([mu, t]) => `<li>${mu}<span>${t}</span></li>`).join('')}</ul>`
       : '<p>No hay nada marcado en esta parte del mapa. Eso no significa que no se inunde.</p>'}${
     filas.length && ausentes.length ? `<p class="leyenda-ausente">También encendido, pero sin nada en esta vista: ${
-      ausentes.map(([, t]) => t.split(':')[0]).join('; ')}.</p>` : ''}${
+      faltan.join('; ')}.</p>` : ''}${
     filas.length ? '<p class="leyenda-ausente">Donde no hay color puede que nadie lo haya estudiado. No significa que sea seguro.</p>' : ''}`;
   if (el.innerHTML !== html) el.innerHTML = html;
 }
@@ -3238,7 +3250,8 @@ function iniciarMapa() {
       m.addLayer({
         id: 'jrc-fill', type: 'fill', source: 'jrc',
         layout: { visibility: 'none' },
-        paint: { 'fill-color': '#5b4bb5', 'fill-opacity': 0.3 },
+        // Oliva: el violeta de antes se confundía con los campamentos y con una de las crecidas.
+        paint: { 'fill-color': '#6b7a1f', 'fill-opacity': 0.4 },
       });
     }
     // Amenaza regional del GORE 2016: mismo tipo de evidencia que el JRC, con más

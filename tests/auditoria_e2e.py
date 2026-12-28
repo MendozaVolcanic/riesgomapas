@@ -258,6 +258,16 @@ def auditar_lo_que_se_vio_en_capturas(page, aud: Auditoria, base: str, etq: str)
         dice = [any(f.startswith(x) for f in filas) for x in ("Área de riesgo del plan", "Zona restringida")]
         ver(f"la leyenda nombra sólo lo que está a la vista, {nombre}", dice == [riesgo, otra], f"mapa {[riesgo, otra]}, leyenda {dice}")
 
+    # Las crecidas que no están a la vista se nombran una por una: antes salía la misma frase repetida.
+    page.evaluate("""() => { document.querySelectorAll('[id^=cap-]').forEach((c) => {
+        if (c.type === 'checkbox' && c.checked !== (c.id === 'cap-sar')) c.click(); });
+        estado.mapa.jumpTo({ center: [-73.335, -37.30], zoom: 12 }); }""")
+    page.wait_for_function(QUIETO, timeout=30000)
+    t = page.evaluate("() => { pintarLeyenda(); return document.querySelector('#leyenda').innerText; }")
+    ver("la leyenda no repite «agua que vio el satélite» sin decir cuál", t.count("Agua que vio el satélite;") == 0
+        and all(x in t for x in ("agosto de 2023", "junio de 2023", "junio de 2024")), t[:240].replace("\n", " / "))
+    page.evaluate("() => document.querySelectorAll('#cap-areas, #cap-puntos, #cap-sar').forEach((c) => c.click())")
+
     # 3. El mar no es un terreno. Y una casa de la costa no es mar.
     for lon, lat in ((-73.1530, -37.0290), (-73.45, -36.90)):
         preguntar(lon, lat)

@@ -247,6 +247,7 @@ INSTRUMENTO_DE_CAPA = getattr(_T, "INSTRUMENTO_DE_CAPA", {})
 # Lo mismo, cuando el límite urbano de GeoIDE no sirve para comprobarlo: el año se leyó en la
 # publicación misma.
 INSTRUMENTO_LEIDO = getattr(_T, "INSTRUMENTO_LEIDO", {})
+SE_INUNDA_CADA = getattr(_T, "SE_INUNDA_CADA", {})
 # (capa, ZONA) -> texto. Sólo donde hizo falta: qué más nombra la zona, y qué quedó en duda.
 OTRAS_AMENAZAS = getattr(_T, "OTRAS_AMENAZAS", {})
 NOTAS_DUDA = getattr(_T, "NOTAS_DUDA", {})
@@ -392,6 +393,8 @@ def seleccionar_geoide(capas: list[tuple[str, list[dict]]]) -> list[dict]:
                 props["anio_fuente"] = (f"publicación en el Diario Oficial del {publicado} ({donde}). "
                                         "No es el año del estudio de riesgo")
             corta = (capa, llave[1])
+            if corta in SE_INUNDA_CADA:
+                props["se_inunda_cada"] = SE_INUNDA_CADA[corta]
             if corta in OTRAS_AMENAZAS:
                 props["otras_amenazas"] = OTRAS_AMENAZAS[corta]
             if corta in NOTAS_DUDA:
